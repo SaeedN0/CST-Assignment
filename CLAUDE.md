@@ -25,7 +25,9 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - منطق انتقالات حالة الشكوى في وحدة واحدة (state machine) يمر بها **كل** تغيير حالة، ويُكتب في سجل الإجراءات (audit) داخل نفس المعاملة.
 - التحقق من الصلاحية في الخادم دائماً، ولا وصول لشكوى إلا لأطرافها.
 - مقدم الخدمة لا يرى رقم هوية المستفيد ولا عنوانه (A-11).
+- التكامل هجين: API وبوابة يكتبان في نفس صندوق الإحالات بنفس المنطق. نظام مقدم الخدمة محاكاة (A-23..26).
+- كل تغيير حالة يولّد حدثاً (domain event) تستمع له الإشعارات والتكامل والتحليل.
 - اقتراح التصنيف الآلي لا يُطبَّق بدون موافقة الموظف (A-18).
 
 ## هيكل الوثائق
-`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · (قادم) `03-wireframes` · `04-design.md` · `05-database.md` · `06-testing.md` · `07-user-manual.md`
+`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · (قادم) `04-wireframes` · `05-design.md` · `06-database.md` · `07-testing.md` · `08-user-manual.md`
