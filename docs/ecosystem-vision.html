@@ -121,55 +121,64 @@ input[type=range]{width:100%;height:44px;accent-color:#00D2FF}
 .map .edge.on{stroke:url(#gedge);stroke-width:3.5}
 .map .elab{font-size:12.5px;fill:#8A86A8}
 .map .elab.on{fill:var(--violet);font-weight:700}
-/* x-ray / exploded view */
-#xray{background:linear-gradient(180deg,var(--deep),var(--night) 60%,var(--deep));overflow:hidden}
-.xgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:1080px){.xgrid{grid-template-columns:minmax(0,1fr)}}
-.xv{position:relative;height:740px;perspective:2400px;perspective-origin:50% 40%;margin-top:8px}
-.xv-stack{position:absolute;left:50%;top:calc(100% - 150px);width:480px;height:270px;margin:-135px 0 0 -240px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg) scale(var(--sc,1));--gap:122px}
-.xv.asm .xv-stack{--gap:16px}
-.xv-l{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc((4 - var(--i)) * var(--gap)));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .3s;border-radius:18px;cursor:pointer}
-.xv-l .pl{position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1.5px solid rgba(185,166,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.2) inset,0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(2px)}
-.xv-l::after{content:"";position:absolute;inset:-1px;border-radius:18px;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
-.xv-l.sel::after,.xv-l:hover::after{opacity:1}
-.xv-l.sel .pl{background:linear-gradient(135deg,rgba(94,26,213,.42),rgba(0,0,255,.22))}
-.xv.dim .xv-l:not(.sel){opacity:.62}
-.xv-l .tag{position:absolute;bottom:12px;inset-inline-start:14px;font-weight:700;font-size:17px;color:#fff;display:flex;gap:8px;align-items:center}
-.xv-l.screen.sel .tag{background:#00D2FF;color:#07052A}
-.xv-l .tag b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--grad);font-size:13px}
-.xv-l .chips{position:absolute;inset:auto 14px 52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:end}
-.xv-l .chip{font-size:13px;line-height:1.35;color:#E9E5FF;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 9px;transition:all .35s}
-.xv-l .chip.on{background:#00D2FF;color:#07052A;border-color:#fff;font-weight:700;box-shadow:0 0 0 4px rgba(0,210,255,.25),0 0 28px rgba(0,210,255,.75)}
-.xv-l.screen .pl{background:#fff center/cover no-repeat;border-color:#fff}
-.xv-l.screen .tag{color:var(--night);background:#fff;padding:2px 10px 2px 4px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-.xv-axis{position:absolute;inset-block:40px;inset-inline-end:8px;display:flex;flex-direction:column;justify-content:space-between;font-size:12.5px;color:#C9C2F2;text-align:end;pointer-events:none}
-.xv-axis span{display:block}
-@media(max-width:1300px){.xv{--sc:.9}}
-@media(max-width:700px){
- .xv{height:auto;perspective:none}.xv-axis{display:none}
- .xv-stack{position:static;width:auto;height:auto;margin:0;transform:none;display:flex;flex-direction:column;gap:12px}
- .xv-l{position:relative;transform:none!important;min-height:0}
- .xv-l .pl{position:absolute}
- .xv-l .tag{position:relative;bottom:auto;inset-inline-start:auto;padding:12px 14px 0}
- .xv-l .chips{position:relative;inset:auto;padding:10px 14px 14px}
- .xv-l.screen{min-height:220px}.xv-l.screen .tag{position:absolute;bottom:12px;inset-inline-start:14px;padding:2px 10px 2px 4px}
-}
-.scn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;position:relative;z-index:3}
-.scn button{border-color:rgba(255,255,255,.35);color:#fff;font-size:14.5px}
-.scn button[aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}
-.trace{list-style:none;margin:0;padding:0;counter-reset:t}
-.trace li{position:relative;padding:10px 14px;padding-inline-start:48px;border-radius:12px;color:#B8B1E6;font-size:15px;counter-increment:t;cursor:pointer}
-.trace li::before{content:counter(t);position:absolute;inset-inline-start:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.3);font-size:12.5px}
-.trace li .ly{display:block;font-size:12.5px;opacity:.75}
-.trace li.done{color:#E9E5FF}
-.trace li.cur{background:rgba(255,255,255,.08);color:#fff;font-weight:500}
-.trace li.cur::before{background:#00D2FF;color:#07052A;border-color:#00D2FF;font-weight:700}
-.xctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.xctl button{border-color:rgba(255,255,255,.4);color:#fff}
-.xctl .pri{background:#fff;color:var(--night);border-color:#fff}
-.xdet{margin-top:16px}
-.xdet .shots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.xdet .shots a{font-size:13.5px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.08);text-decoration:none}
+/* anatomy / exploded view */
+#xray{background:linear-gradient(180deg,var(--deep),var(--night) 55%,var(--deep))}
+#xray .wrap{max-width:1400px}
+.ax-how{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 22px;padding:0;list-style:none;counter-reset:h}
+.ax-how li{counter-increment:h;font-size:14.5px;color:#DCD7F7;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:5px 14px 5px 6px;padding-inline:6px 14px}
+.ax-how li::before{content:counter(h);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--grad);font-size:12.5px;font-weight:700;color:#fff}
+.ax-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:16px}
+.ax-tabs,.ax-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ax-tabs button,.ax-ctl button{border-color:rgba(255,255,255,.35);color:#fff;font-size:14.5px}
+.ax-tabs button[aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}
+.ax-tabs button small{display:block;font-size:12px;opacity:.75;font-weight:400}
+.ax-ctl button[aria-pressed=true]{background:rgba(0,210,255,.18);border-color:#00D2FF;color:#fff}
+.ax-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:28px;align-items:start}
+@media(max-width:1080px){.ax-grid{grid-template-columns:minmax(0,1fr)}}
+.ax-fig{position:relative}
+.ax-screen{position:relative;z-index:3;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14)}
+.ax-screen .bar3{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#F1EFF8;border-bottom:1px solid #E4E1F2;font-size:12.5px;color:#5B5878}
+.ax-screen .bar3 i{width:10px;height:10px;border-radius:50%;background:#D8D3EC}
+.ax-screen .bar3 span{margin-inline-start:auto;direction:ltr}
+.ax-img{position:relative}
+.ax-img img{display:block;width:100%;height:auto}
+.hs{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;background:var(--violet);color:#fff;font:700 13.5px/1 "Plex Arabic",sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 5px rgba(94,26,213,.28),0 6px 14px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+.hs:hover{transform:translate(-50%,-50%) scale(1.12)}
+.hs[aria-pressed=true]{background:#00D2FF;color:#07052A;box-shadow:0 0 0 7px rgba(0,210,255,.35),0 0 26px rgba(0,210,255,.9)}
+@media(prefers-reduced-motion:no-preference){.hs:not([aria-pressed=true])::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(94,26,213,.7);animation:ping 2.4s ease-out infinite}@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.6);opacity:0}}}
+.ax-layers{position:relative;z-index:2;margin-top:28px;display:grid;gap:14px}
+.ax-band{position:relative;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(185,166,255,.3);padding:14px 16px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:center;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i)*110ms)}
+.ax-band::before{content:"";position:absolute;inset-block:12px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--gradv)}
+.ax-band h3{font-size:16px;margin:0;color:#fff;display:flex;gap:8px;align-items:center}
+.ax-band h3 b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--grad);font-size:12.5px}
+.ax-band p{margin:4px 0 0;font-size:13px;color:#C9C2F2;line-height:1.5}
+.ax-comps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ax-c{position:relative;border-radius:12px;padding:9px 12px;background:rgba(7,5,42,.6);border:1px solid rgba(255,255,255,.14);font-size:14px;color:#E9E5FF;line-height:1.4;transition:background .3s,border-color .3s,box-shadow .3s}
+.ax-c small{display:block;color:#A9A2D6;font-size:12px;margin-top:2px}
+.ax-c.on{background:rgba(0,210,255,.13);border-color:#00D2FF;color:#fff;box-shadow:0 0 0 3px rgba(0,210,255,.16)}
+.ax-c.on small{color:#CFF6FF}
+.ax-c .k{position:absolute;top:-10px;inset-inline-end:-8px;width:22px;height:22px;border-radius:50%;background:#00D2FF;color:#07052A;font-size:12px;font-weight:700;display:none;place-items:center}
+.ax-c.on .k{display:grid}
+.ax-c.dim{opacity:.55}
+.ax-fig.asm .ax-band{transform:translateY(calc(-70px - var(--i) * 55px)) scale(.94);opacity:0;pointer-events:none;transition-delay:calc((3 - var(--i))*60ms)}
+.ax-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible;transition:opacity .4s}
+.ax-fig.asm .ax-wires{opacity:0}
+.ax-wires path{fill:none;stroke:url(#axg);stroke-width:2.2;stroke-dasharray:7 6;stroke-linecap:round}
+.ax-wires path.f{stroke-width:1.4;opacity:.32;stroke-dasharray:3 5}
+.ax-wires circle{fill:#00D2FF}
+.ax-wires line.drop{stroke:#00D2FF;stroke-width:2;stroke-dasharray:2 4;opacity:.55;animation:none}
+@media(prefers-reduced-motion:no-preference){.ax-wires path{animation:axflow 1.1s linear infinite}@keyframes axflow{to{stroke-dashoffset:-26}}}
+.ax-panel{position:sticky;top:76px}
+.ax-panel h3{font-size:20px;margin-top:6px}
+.ax-panel h4{margin:16px 0 8px;font-size:14.5px;color:var(--hi)}
+.ax-path{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ax-path li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.55}
+.ax-path li>b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#00D2FF;color:#07052A;font-size:12px;margin-top:2px}
+.ax-path li span small{display:block;font-size:12.5px;color:#A9A2D6}
+.ax-nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ax-nav a{font-size:14px;align-self:center;margin-inline-start:auto}
+@media(max-width:760px){.ax-band{grid-template-columns:minmax(0,1fr)}.ax-comps{grid-template-columns:minmax(0,1fr)}.hs{width:26px;height:26px;font-size:12px}.ax-panel{position:static}}
+
 /* journey */
 .jgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:28px;align-items:start}
 @media(max-width:940px){.jgrid{grid-template-columns:minmax(0,1fr)}}
@@ -253,7 +262,7 @@ footer{font-size:14px;color:#C9C2F2}
     <li><b>3+1</b><span>مراحل تطور وأفق بعيد</span></li>
    </ul>
    <div class="cta">
-    <a class="p" href="#xray">شاهد تشريح النظام</a>
+    <a class="p" href="#xray">شاهد تشريح الشاشة</a>
     <a class="s" href="04-wireframes/index.html">افتح النموذج الأولي</a>
     <button class="s no-print" type="button" onclick="print()">حفظ PDF</button>
    </div>
@@ -277,7 +286,7 @@ footer{font-size:14px;color:#C9C2F2}
 </header>
 
 <nav class="toc" aria-label="فصول المقترح">
- <a href="#summary"><span>01</span>الملخص</a><a href="#problem"><span>02</span>المشكلة</a><a href="#loop"><span>03</span>الفكرة</a><a href="#eco"><span>04</span>المنظومة</a><a href="#xray"><span>05</span>تشريح النظام</a><a href="#journey"><span>06</span>رحلة الشكوى</a><a href="#states"><span>07</span>محرك الحالات</a><a href="#privacy"><span>08</span>الخصوصية</a><a href="#integration"><span>09</span>التكامل</a><a href="#bench"><span>10</span>المرجعية</a><a href="#dims"><span>11</span>التحول</a><a href="#scale"><span>12</span>التوسع والمستقبل</a><a href="#gov"><span>13</span>الحوكمة والقياس</a><a href="#scope"><span>14</span>المبني والرؤية</a>
+ <a href="#summary"><span>01</span>الملخص</a><a href="#problem"><span>02</span>المشكلة</a><a href="#loop"><span>03</span>الفكرة</a><a href="#eco"><span>04</span>المنظومة</a><a href="#xray"><span>05</span>تشريح الشاشة</a><a href="#journey"><span>06</span>رحلة الشكوى</a><a href="#states"><span>07</span>محرك الحالات</a><a href="#privacy"><span>08</span>الخصوصية</a><a href="#integration"><span>09</span>التكامل</a><a href="#bench"><span>10</span>المرجعية</a><a href="#dims"><span>11</span>التحول</a><a href="#scale"><span>12</span>التوسع والمستقبل</a><a href="#gov"><span>13</span>الحوكمة والقياس</a><a href="#scope"><span>14</span>المبني والرؤية</a>
 </nav>
 
 <!-- ================= 01 SUMMARY ================= -->
@@ -358,28 +367,29 @@ footer{font-size:14px;color:#C9C2F2}
  </div>
 </section>
 
-<!-- ================= 05 X-RAY ================= -->
+<!-- ================= 05 ANATOMY (EXPLODED VIEW) ================= -->
 <section class="band dark" id="xray">
  <div class="wrap">
-  <div class="ch"><b>05</b>تشريح النظام · Exploded View</div>
-  <h2>ما وراء الشاشة: <span class="gtext">خمس طبقات تعمل في كل ضغطة زر</span></h2>
-  <p class="lead">الشاشة التي يراها المستخدم هي الطبقة العليا فقط. فككنا النظام لطبقاته لنُظهر ما يحدث خلفها. اختر سيناريو وشغّله لترى الطلب ينزل عبر الطبقات، أو اضغط أي طبقة لتعرف لماذا صُممت هكذا.</p>
-  <div class="scn" role="group" aria-label="سيناريو التتبع" id="scn"></div>
-  <div class="xgrid">
-   <div class="xv dim" id="xv" aria-label="عرض مفكك لطبقات النظام">
-    <div class="xv-stack" id="xstack"></div>
-       </div>
-   <div>
-    <ol class="trace" id="trace" aria-live="polite"></ol>
-    <div class="xctl">
-     <button class="pri" id="xplay" type="button">▶ تشغيل</button>
-     <button id="xprev" type="button">السابق</button>
-     <button id="xnext" type="button">التالي</button>
-     <button id="xasm" type="button" aria-pressed="false">تجميع الطبقات</button>
-    </div>
-    <div class="card xdet" id="xdet" aria-live="polite"></div>
-   </div>
+  <div class="ch"><b>05</b>تشريح الشاشة · Exploded View</div>
+  <h2>كل ما تراه في الشاشة <span class="gtext">له مصدر واحد في النظام</span></h2>
+  <p class="lead">الشاشة ليست صفحة مستقلة، بل نافذة على النظام. فككنا شاشات فعلية من النموذج الأولي إلى الطبقات التي تصنعها، ليظهر لماذا يرى كل طرف ما يراه، ولماذا يظهر هذا الزر أو يُقفل.</p>
+  <ol class="ax-how"><li>اختر الطرف</li><li>اضغط رقماً على الشاشة</li><li>تتبّع مصدره عبر الطبقات</li></ol>
+  <div class="ax-top">
+   <div class="ax-tabs" role="group" aria-label="شاشة أي طرف" id="axTabs"></div>
+   <div class="ax-ctl"><button type="button" id="axAll" aria-pressed="false">كل الروابط</button><button type="button" id="axAsm" aria-pressed="false">أعد تجميع الشاشة</button></div>
   </div>
+  <div class="ax-grid">
+   <div class="ax-fig asm" id="axFig">
+    <div class="ax-screen">
+     <div class="bar3"><i></i><i></i><i></i><span id="axUrl"></span></div>
+     <div class="ax-img"><img id="axImg" alt="" width="1280" height="1010"><div id="axSpots"></div></div>
+    </div>
+    <div class="ax-layers" id="axLayers"></div>
+    <svg class="ax-wires" id="axWires" aria-hidden="true"><defs><linearGradient id="axg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D2FF"/><stop offset=".6" stop-color="#7F92FF"/><stop offset="1" stop-color="#B9A6FF"/></linearGradient></defs><g id="axPaths"></g></svg>
+   </div>
+   <aside class="card ax-panel" id="axPanel" aria-live="polite"></aside>
+  </div>
+  <p class="small mute" style="margin-top:18px">ثلاث شاشات لشكوى واحدة (CMP-2026-00417): كل طرف يرى إسقاطاً مختلفاً لنفس المصدر بحسب دوره وحالة الشكوى. الطبقات هي نفسها في الثلاث.</p>
  </div>
 </section>
 
@@ -644,58 +654,77 @@ $('#svgmap').addEventListener('click',pick);
 $('#svgmap').addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(ev)}});
 drawMap();
 
-/* ---------- 05 exploded view ---------- */
-const L=[
- {n:'الواجهات',e:'Channels',screen:'b-15-detail',chips:[['ben','بوابة المستفيد'],['prov','بوابة مقدم الخدمة'],['int','البوابة الداخلية'],['dash','لوحة المؤشرات']],
-  what:'ثلاث بوابات ولوحة مؤشرات بنظام تصميم واحد (46 شاشة). كل شاشة تعرض الإجراءات المسموحة في الحالة الحالية فقط، والمقفل يظهر مع سببه.',
-  why:'الواجهة لا تحتوي منطقاً: لوحة "الإجراءات المتاحة" تُبنى من محرك الحالات، فلا تختلف الشاشة عن القاعدة أبداً.',refs:'UI-01..UI-15 · UC-01..UC-18 · A-27..A-38',shots:[['b-15-detail','متابعة المستفيد'],['r-02-case','ملف الباحثة'],['p-01-inbox','صندوق الشركة'],['m-01-dashboard','المؤشرات']]},
- {n:'الصلاحيات والخصوصية',e:'RBAC · PDPL',chips:[['rbac','9 أدوار · التحقق في الخادم'],['party','الوصول لأطراف الشكوى فقط'],['mask','حجب هوية المستفيد عن الشركة'],['vis','مستوى ظهور لكل مرفق']],
-  what:'كل طلب يُتحقق منه في الخادم: من أنت، وهل أنت طرف في هذه الشكوى، وهل هذا الإجراء مسموح لدورك في هذه الحالة.',
-  why:'إخفاء الزر ليس حماية. والشركة تحتاج رقم الخدمة لا هوية المستفيد ولا عنوانه، فلا تصلها (أقل قدر من البيانات).',refs:'FR-AUTH · A-11 · NFR-16',shots:[['x-403','رفض الوصول'],['p-02-referral','ما تراه الشركة']]},
- {n:'محرك المسار والقواعد',e:'State Machine · SLA',chips:[['sm','15 حالة وانتقالات مسموحة'],['sla','مهل بأيام العمل حسب التعقيد'],['esc','تذكير وتصعيد آلي'],['ai','تصنيف مقترح يعتمده موظف']],
-  what:'وحدة واحدة يمر بها كل تغيير حالة. تحدد المالك والمهلة والإجراءات المسموحة، والقواعد (المهل والتصنيفات) بيانات يعدّلها المسؤول.',
-  why:'منطق في مكان واحد يعني أنه لا توجد حالة غير مشروعة، والاختبار سهل، وتغيير مهلة لا يحتاج مبرمجاً.',refs:'SRS §3 · FR-TRG · A-18 · A-21',shots:[['a-03-sla','إعداد المهل'],['t-03-triage','الفرز والتصنيف']]},
- {n:'الأحداث والتكامل',e:'Events · API',chips:[['evt','حدث لكل انتقال'],['api','API ‏/api/v1 بإصدار'],['adp','محوّل لكل مقدم خدمة'],['ntf','إشعارات SMS وبريد (محاكاة)']],
-  what:'كل انتقال يطلق حدثاً (Domain Event)، والإشعارات والتكامل والتحليل مستمعون له. الشركات ترتبط بـ API أو بالبوابة، والمنطق واحد.',
-  why:'إضافة مشغل أو قناة إشعار جديدة لا تمس محرك المسار، وتطوير الـ API لا يكسر أنظمة الشركات.',refs:'FR-INT-01..08 · A-23..A-26 · NFR-15/17/18',shots:[['a-04-providers','طريقة التكامل'],['b-09a-verified','التحقق من البلاغ']]},
- {n:'البيانات والسجل',e:'Data · Audit',chips:[['db','قاعدة تشغيلية'],['audit','سجل إجراءات لا يُعدّل'],['files','المرفقات'],['bi','بيانات التحليل']],
-  what:'كل تغيير يُكتب في سجل الإجراءات داخل نفس المعاملة، فلا تغيير بلا أثر. والأحداث تغذي بيانات التحليل حسب الشركة والتصنيف.',
-  why:'السجل هو الدليل عند الاعتراض والتدقيق، والبيانات المنظمة هي وقود الحلقة المغلقة.',refs:'FR-RPT-01..04 · Audit · SRS §9',shots:[['m-01-dashboard','لوحة المؤشرات'],['c-02-decision','القرار']]}
+/* ---------- 05 anatomy (exploded view) ---------- */
+const AXL=[
+ {n:'الصلاحيات والخصوصية',q:'من يحق له أن يرى ويفعل؟',c:['role','mask','vis']},
+ {n:'محرك المسار والقواعد',q:'ما المسموح الآن، وإلى متى؟',c:['state','guard','sla']},
+ {n:'الأحداث والتكامل',q:'من يجب أن يعرف، ومن أين جاءت المعلومة؟',c:['event','api','ntf']},
+ {n:'البيانات والسجل',q:'ما الذي يبقى دليلاً؟',c:['audit','case','kpi']}
 ];
-const SCN=[
- {t:'أحمد يقدّم شكوى',s:[[0,'ben','أحمد يُدخل رقم بلاغه لدى مدى MD-7781240 ورقم الخدمة في بوابة المستفيد'],[1,'rbac','الخادم يتحقق أنه مستفيد دخل بنفاذ وأن الطلب له'],[3,'api','طلب تحقق لنظام مدى: رقم البلاغ ورقم الخدمة فقط، بلا هوية'],[2,'sm','البلاغ صالح ومضى عليه أكثر من 5 أيام عمل، فالحالة: مسودة ← مقدمة'],[4,'audit','الانتقال يُكتب في السجل داخل نفس المعاملة'],[3,'evt','حدث ComplaintSubmitted يطلق رسالة SMS بالرقم CMP-2026-00417']]},
- {t:'الإحالة لمدى',s:[[0,'int','موظفة الفرز تفتح الشكوى وترى التصنيف المقترح مع سببه'],[2,'ai','الاقتراح لا يُطبّق إلا باعتمادها: خدمات مفعّلة دون طلب · متوسطة'],[2,'sm','قيد الفرز ← محالة لمقدم الخدمة، ومهلة 5 أيام عمل تبدأ'],[1,'mask','حجب الاسم والهوية والعنوان قبل أن يغادر شيء النظام'],[3,'adp','محوّل مدى يضع الإحالة في صندوقها، عبر API أو البوابة'],[0,'prov','مدى ترد: "الرسوم مستحقة"، والرد يُكتب في نفس الصندوق'],[4,'audit','تسجيل الرد وحساب التزام مدى بالمهلة']]},
- {t:'الباحثة تطلب إفادة',s:[[0,'int','سارة تضغط "طلب إفادة من مدى" من لوحة الإجراءات المتاحة','r-02-case'],[1,'party','الزر ظاهر لأنها مالكة الملف والحالة "قيد الدراسة"، والخادم يعيد التحقق'],[2,'sm','قيد الدراسة ← بانتظار إفادة، 5 أيام عمل وتمديد مرة واحدة'],[1,'vis','لا تصل لمدى إلا المرفقات التي حددتها سارة "مرئية لمقدم الخدمة"'],[3,'evt','حدث InfoRequested يصل صندوق مدى، وتذكير قبل نهاية المهلة'],[2,'esc','لو لم ترد مدى: تُسجّل "عدم استجابة" وتعود الشكوى للدراسة'],[4,'bi','عدم الاستجابة يُحتسب في مؤشر التزام مدى']]},
- {t:'من القرار إلى المؤشر',s:[[0,'int','أمين اللجنة يسجّل القرار: قبول مع تعويض، وإعادة 350 ر.س','c-02-decision'],[2,'sm','لدى اللجنة ← صدر القرار ← قيد متابعة التنفيذ'],[3,'ntf','إخطار أحمد ومدى والباحثة بالقرار ومهلة التنفيذ'],[4,'bi','القرار يدخل بيانات التحليل: مدى · تفعيل دون طلب عبر USSD'],[0,'dash','النمط يظهر لمالك الخدمة: 58 شكوى بنفس السبب، بزيادة 42%']]}
-];
-const SHOT={ben:'b-09a-verified',int:'t-03-triage',prov:'p-02-referral',dash:'m-01-dashboard'};
-let sc=0,sp=-1,timer=null,xsel=0;
-const scrim=document.getElementById('xv');
-function drawX(){
- const step=sp>=0?SCN[sc].s[sp]:null;
- const scr=step&&step[0]===0?step[1]:null;
- $('#xstack').innerHTML=L.map((l,i)=>{const on=step?step[0]===i:xsel===i;
-  if(l.screen){const c=scr?l.chips.find(x=>x[0]===scr):null;
-   return `<div class="xv-l screen${on?' sel':''}" style="--i:${i}" data-l="${i}" tabindex="0" role="button" aria-label="طبقة ${esc(l.n)}"><div class="pl" style="background-image:url(${WF}thumbs/${(step&&step[3])||SHOT[scr]||l.screen}.jpg)"></div><div class="tag"><b>${i+1}</b>${esc(c?c[1]:l.n)}</div></div>`}
-  return `<div class="xv-l${on?' sel':''}" style="--i:${i}" data-l="${i}" tabindex="0" role="button" aria-label="طبقة ${esc(l.n)}"><div class="pl"></div><div class="chips">${l.chips.map(c=>`<span class="chip${step&&step[0]===i&&step[1]===c[0]?' on':''}">${esc(c[1])}</span>`).join('')}</div><div class="tag"><b>${i+1}</b>${esc(l.n)}</div></div>`}).join('');
- $('#scn').innerHTML=SCN.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===sc}">${esc(s.t)}</button>`).join('');
- $('#trace').innerHTML=SCN[sc].s.map((s,i)=>`<li data-k="${i}" class="${i<sp?'done':i===sp?'cur':''}">${esc(s[2])}<span class="ly">الطبقة ${s[0]+1}: ${esc(L[s[0]].n)}</span></li>`).join('');
- const l=L[step?step[0]:xsel];
- $('#xdet').innerHTML=`<span class="pill g">الطبقة ${L.indexOf(l)+1} · ${esc(l.e)}</span><h3>${esc(l.n)}</h3><p>${esc(l.what)}</p><dl><dt>لماذا صُممت هكذا</dt><dd>${esc(l.why)}</dd><dt>المراجع</dt><dd>${esc(l.refs)}</dd><dt>شاهدها في النموذج الأولي</dt><dd class="shots">${l.shots.map(s=>`<a href="${WF}${s[0]}.html">${esc(s[1])}</a>`).join('')}</dd></dl>`;
- $('#xprev').disabled=sp<=0;$('#xnext').disabled=sp>=SCN[sc].s.length-1;
+const AXC={role:['الدور والملكية','هل أنت طرف في الشكوى؟'],mask:['حجب البيانات الشخصية','A-11'],vis:['مستوى الظهور','داخلي · للمستفيد · للشركة'],
+ state:['الحالة الحالية','واحدة من 15 حالة'],guard:['الانتقالات وشروطها','ما المسموح من هنا'],sla:['المهل بأيام العمل','حسب التعقيد'],
+ event:['حدث لكل انتقال','Domain Events'],api:['التكامل مع الشركة','API · محوّل · بوابة'],ntf:['الإشعارات','SMS · بريد · داخلي'],
+ audit:['سجل لا يُعدّل','من، متى، من أي حالة'],case:['ملف الشكوى الموحد','مصدر واحد للحقيقة'],kpi:['المؤشرات','الالتزام والتكرار']};
+const AXS={
+ r:{tab:'الباحثة',sub:'قيد الدراسة · 29 أكتوبر',f:'r-02-case',spots:[
+  {id:'st',xy:[73.8,21.4],t:'شارة الحالة: قيد الدراسة',d:'أعلى الملف، بلون وأيقونة ونص.',p:[['state','الحالة تُقرأ من المحرك، لا تُكتب في الواجهة'],['audit','آخر انتقال (مسندة ← قيد الدراسة) مسجّل بوقته ومنفذه']],w:'مصدر الحالة واحد، فلا تختلف بين ما يراه الباحث والمستفيد والشركة في نفس اللحظة.',r:'SRS §3 · FR-CMP'},
+  {id:'sla',xy:[12.8,14],t:'مهلة الدراسة: 5 أيام عمل متبقية',d:'شريط يتناقص حتى 5 نوفمبر.',p:[['sla','شكوى متوسطة = 10 أيام عمل، بلا عطل نهاية الأسبوع والإجازات الرسمية'],['state','العدّ بدأ لحظة دخول الحالة'],['event','قبل النهاية تذكير، وعند التجاوز تصعيد لرئيس الفريق']],w:'المهلة لا تعتمد على ذاكرة الموظف. النظام يحسبها ويذكّر ويصعّد.',r:'A-21 · A-29 · FR-TRG'},
+  {id:'act',xy:[16.6,44.4],t:'زر: إعداد النتيجة والتوصية',d:'الإجراء الأساسي في لوحة "الإجراءات المتاحة"، وتحته سبب إتاحته.',p:[['role','يظهر لسارة لأنها الباحثة المسندة إليها الشكوى'],['guard','مسموح الآن لأن كل طلبات الإفادة أُغلقت'],['state','عند التنفيذ: قيد الدراسة ← بانتظار اعتماد رئيس الفريق'],['audit','الانتقال يُكتب في السجل داخل نفس المعاملة']],w:'لوحة الإجراءات تُبنى من المحرك، فلا يظهر زر لإجراء غير مشروع. والخادم يعيد التحقق حتى لو عُدّل الطلب يدوياً.',r:'UC-10 · FR-INV · CLAUDE.md: state machine'},
+  {id:'lock',xy:[15.6,76.6],t:'إجراء مقفل: إغلاق الشكوى',d:'يظهر مقفلاً مع سببه بدل أن يختفي.',p:[['guard','لا انتقال من "قيد الدراسة" إلى "مغلقة". الإغلاق بعد القرار وثبوت التنفيذ']],w:'المقفل مع سببه يعلّم الموظف القاعدة ويمنعه من البحث عن زر غير موجود.',r:'SRS §3 · NFR قابلية الاستخدام'},
+  {id:'ver',xy:[40.5,51.4],t:'البلاغ لدى الشركة: MD-7781240 موثّق',d:'علامة التوثيق بجانب رقم البلاغ.',p:[['api','تحقق عند التقديم من نظام مدى، برقم البلاغ ورقم الخدمة فقط'],['case','النتيجة محفوظة في الملف ولا يعدّلها أحد']],w:'الباحث لا يضيع وقته في التأكد من أن المستفيد راجع الشركة فعلاً.',r:'UC-18 · A-23 · FR-INT'},
+  {id:'api',xy:[53.8,82.7],t:'حدث في المسار: ردت مدى عبر API',d:'وسم API يبين القناة التي جاء منها الرد.',p:[['api','الرد وصل من نظام مدى عبر محوّلها، بنفس منطق البوابة'],['event','حدث InfoResponded: إشعار لسارة'],['state','بانتظار إفادة ← قيد الدراسة، تلقائياً'],['kpi','زمن رد مدى يدخل في مؤشر التزامها']],w:'التكامل الهجين: لا يهم إن ردت الشركة من نظامها أو من البوابة، النتيجة في الملف واحدة.',r:'A-24 · FR-INT-01..08'},
+  {id:'aud',xy:[17.8,27.6],t:'تبويب السجل (Audit)',d:'كل ما حدث للشكوى منذ تقديمها.',p:[['audit','كل إجراء: من، ومتى، ومن أي حالة إلى أي حالة'],['role','يراه موظفو الهيئة فقط']],w:'الدليل عند الاعتراض أو التدقيق، ولا يمكن حذفه أو تعديله.',r:'CLAUDE.md: audit · SRS §9'}]},
+ p:{tab:'مقدم الخدمة',sub:'محالة · 21 أكتوبر',f:'p-02-referral',spots:[
+  {id:'st',xy:[71.4,18.2],t:'محالة لكم · بانتظار الرد',d:'حالة الإحالة كما تراها الشركة.',p:[['state','محالة لمقدم الخدمة'],['role','مدى ترى فقط شكاوى عملائها المحالة إليها']],w:'الشركة ترى ما يخصها من المسار، لا المسار الداخلي للهيئة.',r:'UC-16 · FR-REF'},
+  {id:'sla',xy:[20.9,14],t:'متبقٍ يوما عمل',d:'مع تنبيه بما يحدث بعد المهلة.',p:[['sla','5 أيام عمل من تاريخ الإحالة'],['guard','عند انتهائها: انتقال تلقائي للدراسة'],['kpi','"عدم استجابة" تُحتسب في مؤشر مدى']],w:'المهلة ملزمة للشركة وظاهرة لها، فلا مفاجآت ولا جدل لاحقاً.',r:'A-19 · FR-REF-04'},
+  {id:'mask',xy:[51.1,47.1],t:'الاسم والهوية والعنوان: محجوبة',d:'الحقل موجود ومقفل، فتعرف الشركة أن البيانات محجوبة عمداً.',p:[['mask','تُحجب في الخادم قبل الإرسال، لا في الواجهة فقط'],['role','لا يملك دور "مقدم الخدمة" صلاحية قراءتها أصلاً']],w:'الشركة تحتاج رقم الخدمة لتحل المشكلة، لا هوية المستفيد ولا عنوانه (نظام حماية البيانات الشخصية).',r:'A-11 · NFR-16'},
+  {id:'att',xy:[56.9,70.3],t:'المرفقات المسموح بمشاركتها (2)',d:'ليست كل مرفقات الشكوى.',p:[['vis','الموظف حدد هذين المرفقين "مرئي لمقدم الخدمة"، والبقية لا تصل'],['audit','مشاركة أي مرفق مسجّلة']],w:'المرفق قد يحتوي بيانات شخصية، فالمشاركة قرار صريح لا افتراض.',r:'FR-DOC · A-11'},
+  {id:'form',xy:[18.1,26.1],t:'نموذج الرد المنظم',d:'نتيجة المعالجة، والمبلغ المُرجع، ونص الرد، والمرفقات.',p:[['api','الشركات المرتبطة ترسل نفس الحقول عبر ‎POST /api/v1/referrals/{id}/response'],['guard','الرد ينقل الشكوى إلى "بانتظار تقييم المستفيد"'],['event','إشعار لأحمد ليقيّم الرد'],['kpi','النتيجة تغذي مؤشر "الحل من الإحالة"']],w:'حقول منظمة بدل رسالة حرة، فيمكن قياس نسبة الحل من الإحالة ومقارنة الشركات.',r:'UC-16 · FR-PRV-03 · A-24'}]},
+ b:{tab:'المستفيد',sub:'محالة · 20 أكتوبر',f:'b-15-detail',spots:[
+  {id:'stages',xy:[50,30.5],t:'متتبع المراحل الخمس',d:'خمس مراحل بلغة يفهمها المستفيد.',p:[['state','كل حالة من الـ 15 مربوطة بمرحلة من خمس'],['vis','الحالات الداخلية (مسندة، بانتظار اعتماد) لا تظهر بأسمائها']],w:'المستفيد لا يحتاج 15 حالة. يحتاج أن يعرف أين هو وكم بقي.',r:'UI-05 · A-27..A-38'},
+  {id:'next',xy:[65,44.8],t:'الخطوة التالية: ننتظر رد مدى حتى 25 أكتوبر',d:'ومكتوب صراحة: لا مطلوب منك شيء الآن.',p:[['sla','التاريخ محسوب من مهلة الإحالة'],['state','المالك الحالي: مقدم الخدمة، لا المستفيد'],['ntf','سيصله إشعار عند وصول الرد']],w:'تجيب عن سؤال "وين وصلت شكواي؟" قبل أن يسأله، فيقل الاتصال بمركز الخدمة.',r:'FR-CMP · FR-NTF'},
+  {id:'sum',xy:[18.4,41.9],t:'ملخص الشكوى',d:'ما قدّمه أحمد فقط.',p:[['vis','الملاحظات الداخلية ومسودة التوصية لا تظهر له'],['case','نفس الملف الذي يعمل عليه الموظفون']],w:'مصدر واحد، وكل طرف يرى ما يخصه منه.',r:'A-11 · FR-DOC'},
+  {id:'lock',xy:[17.5,80.8],t:'سحب الشكوى: غير متاح',d:'مع شرح ما يفعله بدلاً منه.',p:[['guard','السحب مسموح قبل الإحالة فقط. إن حُلّت، يختار "حُلّت" عند تقييم الرد']],w:'المستفيد لا يُترك أمام زر مختفٍ؛ يعرف القاعدة والبديل.',r:'SRS §3 · UC-17'},
+  {id:'ver',xy:[63.4,97],t:'تحققنا من بلاغك لدى الشركة',d:'خطوة في المسار الزمني.',p:[['api','نتيجة التحقق من نظام مدى عند التقديم'],['audit','كل خطوة في المسار الزمني مأخوذة من السجل']],w:'المسار الزمني ليس نصاً يُكتب يدوياً؛ هو السجل نفسه معروضاً للمستفيد.',r:'UC-18 · FR-CMP-06'}]}
+};
+let axk='r',axi=0,axAll=false;
+const fig=$('#axFig');
+function axRender(){
+ const S=AXS[axk],sp=S.spots[axi];
+ $('#axTabs').innerHTML=Object.entries(AXS).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===axk}">${esc(v.tab)}<small>${esc(v.sub)}</small></button>`).join('');
+ $('#axImg').src=WF+'thumbs/ax-'+S.f+'.jpg';$('#axImg').alt='شاشة '+S.tab+' من النموذج الأولي';$('#axUrl').textContent=S.f+'.html';
+ $('#axSpots').innerHTML=S.spots.map((s,i)=>`<button class="hs" data-i="${i}" style="left:${s.xy[0]}%;top:${s.xy[1]}%" aria-pressed="${i===axi}" aria-label="${i+1}: ${esc(s.t)}">${i+1}</button>`).join('');
+ const used=sp.p.map(x=>x[0]);
+ $('#axLayers').innerHTML=AXL.map((l,i)=>`<div class="ax-band" style="--i:${i}"><div><h3><b>${i+2}</b>${esc(l.n)}</h3><p>${esc(l.q)}</p></div><div class="ax-comps">${l.c.map(c=>{const k=used.indexOf(c);return `<div class="ax-c${k>=0?' on':axAll?'':' dim'}" data-c="${c}"><span class="k">${k+1}</span>${esc(AXC[c][0])}<small>${esc(AXC[c][1])}</small></div>`}).join('')}</div></div>`).join('');
+ $('#axPanel').innerHTML=`<span class="pill g">${esc(S.tab)} · العنصر ${axi+1} من ${S.spots.length}</span><h3>${esc(sp.t)}</h3><p class="mute" style="margin:0">${esc(sp.d)}</p><h4>من أين يأتي؟ المسار عبر الطبقات</h4><ol class="ax-path">${sp.p.map((x,k)=>{const L=AXL.findIndex(l=>l.c.includes(x[0]));return `<li><b>${k+1}</b><span>${esc(x[1])}<small>الطبقة ${L+2}: ${esc(AXL[L].n)} ← ${esc(AXC[x[0]][0])}</small></span></li>`}).join('')}</ol><h4>لماذا صُمم هكذا</h4><p style="margin:0">${esc(sp.w)}</p><h4>المراجع</h4><p class="small" style="margin:0">${esc(sp.r)}</p><div class="ax-nav"><button type="button" id="axPrev"${axi===0?' disabled':''}>السابق</button><button type="button" class="pri" id="axNext"${axi===S.spots.length-1?' disabled':''}>التالي</button><a href="${WF}${S.f}.html">افتح الشاشة ←</a></div>`;
+ requestAnimationFrame(axWires);
 }
-function stop(){clearInterval(timer);timer=null;$('#xplay').textContent='▶ تشغيل'}
-function play(){if(timer){stop();return}if(sp>=SCN[sc].s.length-1)sp=-1;$('#xplay').textContent='❚❚ إيقاف';timer=setInterval(()=>{if(sp>=SCN[sc].s.length-1){stop();return}sp++;drawX()},2200);sp++;drawX()}
-$('#xplay').onclick=play;
-$('#xnext').onclick=()=>{stop();sp=Math.min(sp+1,SCN[sc].s.length-1);drawX()};
-$('#xprev').onclick=()=>{stop();sp=Math.max(sp-1,0);drawX()};
-$('#xasm').onclick=e=>{const on=scrim.classList.toggle('asm');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'تفكيك الطبقات':'تجميع الطبقات'};
-$('#scn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();sc=+b.dataset.s;sp=0;drawX()});
-$('#trace').addEventListener('click',e=>{const x=e.target.closest('li');if(!x)return;stop();sp=+x.dataset.k;drawX()});
-const pickL=e=>{const x=e.target.closest('.xv-l');if(!x)return;stop();sp=-1;xsel=+x.dataset.l;drawX();if(e.type==='keydown')document.querySelector(`.xv-l[data-l="${xsel}"]`).focus()};
-$('#xstack').addEventListener('click',pickL);
-$('#xstack').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(e)}});
-drawX();
+function axWires(){
+ const F=fig.getBoundingClientRect(),S=AXS[axk];
+ const W=$('#axWires');W.setAttribute('viewBox',`0 0 ${F.width} ${F.height}`);
+ const ctr=el=>{const r=el.getBoundingClientRect();return [r.left-F.left+r.width/2,r.top-F.top,r.top-F.top+r.height/2]};
+ let out='';
+ S.spots.forEach((s,i)=>{
+  if(i!==axi&&!axAll)return;
+  const h=document.querySelector(`.hs[data-i="${i}"]`);if(!h)return;const [hx,,hy]=ctr(h);
+  const sb=document.querySelector('.ax-screen').getBoundingClientRect().bottom-F.top;
+  if(i===axi)out+=`<line class="drop" x1="${hx}" y1="${hy+18}" x2="${hx}" y2="${sb}"/><circle cx="${hx}" cy="${sb}" r="5"/>`;
+  s.p.forEach(x=>{const c=document.querySelector(`.ax-c[data-c="${x[0]}"]`);if(!c)return;const [cx,cy]=ctr(c);const m=sb+Math.min(70,(cy-sb)/2);
+   out+=`<path class="${i===axi?'':'f'}" d="M${hx} ${sb} C${hx} ${m},${cx} ${m},${cx} ${cy}"/>`+(i===axi?`<circle cx="${cx}" cy="${cy}" r="4"/>`:'')});
+ });
+ $('#axPaths').innerHTML=out;
+}
+$('#axTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;axk=b.dataset.k;axi=0;axRender()});
+$('#axSpots').addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b)return;axi=+b.dataset.i;axRender();document.querySelector(`.hs[data-i="${axi}"]`).focus()});
+$('#axPanel').addEventListener('click',e=>{if(e.target.id==='axNext'){axi++;axRender()}else if(e.target.id==='axPrev'){axi--;axRender()}});
+$('#axAll').onclick=e=>{axAll=!axAll;e.currentTarget.setAttribute('aria-pressed',axAll);axRender()};
+const axToggle=asm=>{fig.classList.toggle('asm',asm);$('#axAsm').setAttribute('aria-pressed',asm);$('#axAsm').textContent=asm?'فكّك الشاشة إلى طبقاتها':'أعد تجميع الشاشة';setTimeout(axWires,950)};
+$('#axAsm').onclick=()=>axToggle(!fig.classList.contains('asm'));
+new ResizeObserver(()=>axWires()).observe(fig);
+$('#axImg').addEventListener('load',axWires);
+const axIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){axIO.disconnect();setTimeout(()=>axToggle(false),350)}},{threshold:.3});
+axIO.observe(fig);
+axRender();
 
 /* ---------- 06 journey ---------- */
 const S=[
