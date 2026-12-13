@@ -196,6 +196,13 @@
   "mobile": false
  },
  {
+  "file": "e-01-escalations.html",
+  "id": "E-01",
+  "title": "الشكاوى المصعّدة مع الاقتراح الآلي",
+  "role": "manager",
+  "mobile": false
+ },
+ {
   "file": "l-01-assign.html",
   "id": "L-01",
   "title": "الإسناد مع عبء الباحثين",

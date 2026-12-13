@@ -9,7 +9,8 @@
 | الباحث المختص | — | — | — | — | — | — | — | `add_document`<br>`add_note`<br>`open_request`<br>`save_result_draft`<br>`set_visibility`<br>`submit_result` | `add_document`<br>`add_note`<br>`extend_request`<br>`open_request`<br>`set_visibility` | عرض | عرض | `accept_evidence`<br>`close_implemented`<br>`close_non_compliance`<br>`reject_evidence` | عرض | — |
 | الإدارة الداخلية | — | — | — | — | — | — | — | — | `forward_request`<br>`respond_request` | — | — | — | — | — |
 | أمين اللجنة | — | — | — | — | — | — | — | — | — | — | `record_decision`<br>`return_for_study`<br>`schedule_session` | — | — | — |
+| مدير الإدارة | — | — | — | — | — | — | `reassign_escalated` | عرض | عرض | `reassign_escalated` | `follow_up_committee` | عرض | — | — |
 | الإدارة العليا | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | مدير النظام | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| الاقتراح الآلي | — | `suggest_classification` | `suggest_classification` | — | — | — | — | — | — | — | — | — | — | — |
+| الاقتراح الآلي | — | `suggest_classification` | `suggest_classification` | — | — | — | `suggest_reassignment` | — | — | `suggest_reassignment` | `suggest_reassignment` | — | — | — |
 | النظام (مؤقتات وقواعد) | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

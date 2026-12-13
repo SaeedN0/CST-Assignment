@@ -4,13 +4,13 @@
 # state_machine.py: see tools/review/cmsmodel.py (StateMachine.fire).
 #
 # Round history: docs/review/rounds/ (model-r1.yaml = SRS v0.4 as written, the baseline).
-# Every change after round 1 is backed by an assumption A-39..A-47 in SRS v0.6 (fix ids in comments).
-# Student decisions: D-2 approved (simple study = 7), D-4 decided (A-47). D-1 and D-3 still open.
+# Every change after round 1 is backed by an assumption A-39..A-48 in SRS v0.7 (fix ids in comments).
+# Student decisions: D-1 decided (A-48 escalation ladder), D-2 approved (simple study = 7), D-4 decided (A-47). D-3 still open.
 
 meta:
   name: CMS complaint lifecycle
-  model_round: 6
-  srs_version: "0.6"
+  model_round: 7
+  srs_version: "0.7"
   story: CMP-2026-00417 (Ahmed vs Mada Telecom, fictional)
 
 calendar:
@@ -33,6 +33,7 @@ roles:
   researcher:  {label: الباحث المختص, kind: internal, lane: researcher}
   dept:        {label: الإدارة الداخلية, kind: internal, lane: dept}
   committee:   {label: أمين اللجنة, kind: internal, lane: committee}
+  manager:     {label: مدير الإدارة, kind: internal, lane: none, note: "above team leads; handles escalations (A-48)"}
   exec:        {label: الإدارة العليا, kind: internal, lane: none, read_only: true}
   admin:       {label: مدير النظام, kind: internal, lane: none}
   system:      {label: النظام (مؤقتات وقواعد), kind: system, lane: system}
@@ -85,6 +86,7 @@ field_access:
   lead:        {visible: [rejection_reasons, rejection_explanation, ref_no, description, service_number, provider_report, category, beneficiary_name, national_id, address, contact, attachments_shared, attachments_internal, internal_notes, ai_suggestion, referral_response, result, decision, audit_log]}
   researcher:  {visible: [rejection_reasons, rejection_explanation, ref_no, description, service_number, provider_report, category, beneficiary_name, national_id, address, contact, attachments_shared, attachments_internal, internal_notes, referral_response, request_question, result, decision, audit_log]}
   committee:   {visible: [rejection_reasons, rejection_explanation, ref_no, description, service_number, provider_report, category, beneficiary_name, attachments_shared, attachments_internal, referral_response, result, decision, audit_log]}
+  manager:     {visible: [ref_no, description, service_number, provider_report, category, beneficiary_name, attachments_shared, referral_response, rejection_reasons, result, decision, audit_log, ai_suggestion]}
   exec:        {visible: [aggregates]}
   admin:       {visible: []}
 
@@ -97,6 +99,7 @@ access:
   lead:        {scope: own_team, states: [submitted, triage, assigned, in_study, awaiting_info, pending_approval, at_committee, decision_issued, implementation, closed]}
   researcher:  {scope: assigned_to_me, states: [in_study, awaiting_info, pending_approval, at_committee, decision_issued, implementation, closed]}
   committee:   {scope: committee_queue, states: [at_committee, decision_issued]}
+  manager:     {scope: escalated_in_department, states: [assigned, in_study, awaiting_info, pending_approval, at_committee, implementation]}
   exec:        {scope: aggregates_only, states: []}
   admin:       {scope: none, states: []}
 
@@ -171,7 +174,7 @@ states:
     aliases: [مسندة]                  # label in SRS <= v0.4 and in the use cases
     owner: lead
     sla: {days: 1, clock: assignment}
-    on_timeout: {type: escalate, to: exec, informational: true}       # decision D-1: who is above the team lead?
+    on_timeout: {type: escalate, to: manager, can_act: reassign_escalated, ai: suggest_reassignment, then: {to: exec, after_days: 1, informational: true}}   # A-48 (D-1)
     beneficiary: {stage: study, next_step: "تُسند لباحث مختص خلال يوم عمل، ثم تبدأ مدة الدراسة", deadline: assignment}
   in_study:
     label: قيد الدراسة
@@ -192,13 +195,13 @@ states:
     label: بانتظار اعتماد رئيس الفريق
     owner: lead
     sla: {days: 2, clock: approval}
-    on_timeout: {type: escalate, to: exec, informational: true}       # D-1
+    on_timeout: {type: escalate, to: manager, can_act: reassign_escalated, ai: suggest_reassignment, then: {to: exec, after_days: 1, informational: true}}   # A-48 (D-1)
     beneficiary: {stage: study, next_step: "انتهت الدراسة، والقرار متوقع قبل {expected_decision}", deadline: expected_decision}
   at_committee:
     label: لدى اللجنة
     owner: committee
     sla: {days: 10, clock: committee}
-    on_timeout: {type: escalate, to: exec, informational: true}       # D-1
+    on_timeout: {type: escalate, to: manager, can_act: follow_up_committee, ai: suggest_reassignment, then: {to: exec, after_days: 1, informational: true}}   # A-48: follow up, never pull from the committee
     beneficiary: {stage: study, next_step: "لدى اللجنة، والقرار متوقع قبل {deadline}", deadline: committee}
   decision_issued:
     label: صدر القرار
@@ -338,8 +341,12 @@ actions:
   - {action: download_decision, actor: beneficiary, states: [closed]}
   - {action: download_decision, actor: provider, states: [implementation, closed]}
   - {action: save_response_draft, actor: provider, states: [awaiting_info]}
-  - {action: suggest_classification, actor: ai, states: [submitted, triage], changes_state: false, output_requires_approval: true}
+  - {action: suggest_classification, actor: ai, states: [submitted, triage], changes_state: false, output_requires_approval: true, approved_by: accept_ai_suggestion}
   - {action: accept_ai_suggestion, actor: triage, states: [triage], audit: "ai_suggestion_accepted|modified"}
+  - {action: suggest_reassignment, actor: ai, states: [assigned, pending_approval, at_committee], changes_state: false,
+     output_requires_approval: true, approved_by: reassign_escalated}                                   # A-48: summary + alternative + draft message
+  - {action: reassign_escalated, actor: manager, states: [assigned, pending_approval], audit: "ai_suggestion_accepted|modified"}   # A-48
+  - {action: follow_up_committee, actor: manager, states: [at_committee]}                            # A-48
   - {action: verify_report_manually, actor: triage, states: [triage], no_ui: true}         # A-39 (T-01 column shows it)
   - {action: reassign, actor: lead, states: [submitted, triage, in_study, awaiting_info, implementation]}   # A-43
   - {action: add_note, actor: researcher, states: [in_study, awaiting_info]}
@@ -421,6 +428,8 @@ screens:
   A-02: {file: a-02-categories.html, role: admin, reqs: [ADM-03, TRG-04]}
   A-03: {file: a-03-sla.html, role: admin, reqs: [ADM-04, NTF-03]}
   A-04: {file: a-04-providers.html, role: admin, reqs: [ADM-05, INT-04, INT-07, INT-08]}
+  E-01: {file: e-01-escalations.html, role: manager, states: [assigned, pending_approval, at_committee], reqs: [TRG-09, TRG-10, NTF-03],
+         actions: {reassign_escalated: "اعتماد الاقتراح وإعادة الإسناد", follow_up_committee: "تسجيل متابعة مع رئيس اللجنة"}}
   X-403: {file: x-403.html, role: system}
 
 # Sample PII from the reference story; must never appear on provider/dept screens (A-11, A-38)
@@ -461,6 +470,8 @@ requirements:
   FR-FUP-03: {transitions: [T25]}
   FR-FUP-05: {transitions: [T26]}
   FR-TRG-08: {actions: [reassign]}
+  FR-TRG-09: {actions: [reassign_escalated, follow_up_committee]}
+  FR-TRG-10: {actions: [suggest_reassignment]}
   FR-REF-01: {transitions: [T07, T08]}
   FR-DOC-01: {all_transitions: audit}
   FR-NTF-01: {all_transitions: notify}

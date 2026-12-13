@@ -10,14 +10,14 @@ flowchart RL
   awaiting_evaluation["بانتظار تقييم المستفيد<br/><small>المستفيد · 5 يوم عمل</small>"] --> awaiting_evaluation_80(["80%: تنبيه المستفيد"])
   awaiting_evaluation_80 --> awaiting_evaluation_100{{"100%: النظام"}} --> awaiting_evaluation_then["تلقائي: لا تقييم: قبول ضمني ← مغلقة"]
   assigned["مسندة للفريق<br/><small>رئيس الفريق · 1 يوم عمل</small>"] --> assigned_80(["80%: تنبيه رئيس الفريق"])
-  assigned_80 --> assigned_100{{"100%: الإدارة العليا"}} --> assigned_then["تنبيه للعلم (قرار مفتوح D-1)"]
+  assigned_80 --> assigned_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> assigned_then["يتدخل: يعتمد اقتراح الآلة ويعيد الإسناد · بعد 1 يوم: الإدارة العليا"]
   in_study["قيد الدراسة<br/><small>الباحث المختص · 7/10/15 يوم</small>"] --> in_study_80(["80%: تنبيه الباحث المختص"])
   in_study_80 --> in_study_100{{"100%: رئيس الفريق"}} --> in_study_then["يتدخل: إعادة إسناد أو متابعة"]
   awaiting_info["بانتظار إفادة<br/><small>الباحث المختص · 7/10/15 يوم</small>"] --> awaiting_info_80(["80%: تنبيه الباحث المختص"])
   awaiting_info_80 --> awaiting_info_100{{"100%: رئيس الفريق"}} --> awaiting_info_then["يتدخل: إعادة إسناد أو متابعة"]
   pending_approval["بانتظار اعتماد رئيس الفريق<br/><small>رئيس الفريق · 2 يوم عمل</small>"] --> pending_approval_80(["80%: تنبيه رئيس الفريق"])
-  pending_approval_80 --> pending_approval_100{{"100%: الإدارة العليا"}} --> pending_approval_then["تنبيه للعلم (قرار مفتوح D-1)"]
+  pending_approval_80 --> pending_approval_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> pending_approval_then["يتدخل: يعتمد اقتراح الآلة ويعيد الإسناد · بعد 1 يوم: الإدارة العليا"]
   at_committee["لدى اللجنة<br/><small>أمين اللجنة · 10 يوم عمل</small>"] --> at_committee_80(["80%: تنبيه أمين اللجنة"])
-  at_committee_80 --> at_committee_100{{"100%: الإدارة العليا"}} --> at_committee_then["تنبيه للعلم (قرار مفتوح D-1)"]
+  at_committee_80 --> at_committee_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> at_committee_then["يتدخل: متابعة مع رئيس اللجنة (بلا سحب) · بعد 1 يوم: الإدارة العليا"]
   implementation["قيد متابعة التنفيذ<br/><small>الباحث المختص · حسب القرار</small>"] --> implementation_80(["80%: تنبيه الباحث المختص"])
   implementation_80 --> implementation_100{{"100%: رئيس الفريق"}} --> implementation_then["يتدخل: إعادة إسناد أو متابعة · يتاح الإغلاق لعدم الالتزام"]

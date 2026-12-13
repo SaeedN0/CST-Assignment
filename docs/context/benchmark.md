@@ -73,6 +73,17 @@ flowchart TD
 | **عدم رد المشغّل في المهلة** يرفعها مباشرة للدراسة ويُحتسب في مؤشره | FCC، CST | ضغط على الالتزام |
 | **التحليل المنهجي** بعد الإغلاق | ISO 10002 البند 8 | التحول من "إغلاق شكاوى" إلى "تحسين القطاع" |
 
+## 6. التصعيد الداخلي: لمن تذهب الشكوى المتأخرة؟ (أُضيف لقرار D-1، SRS v0.7)
+| النمط | من يستخدمه | كيف يعمل |
+|---|---|---|
+| **(أ) المدير المباشر للفريق** | أنظمة إدارة الحالات مثل ServiceNow (تنبيه مدير المجموعة المسؤولة عند 50% و75% و100% من المهلة)، وTelstra في أستراليا ("التصعيد للمستوى الإداري التالي" أو تعيين مدير حالة متخصص) | من يملك الفريق يملك إعادة الإسناد |
+| **(ب) قائمة تصعيد** | Salesforce (قاعدة التصعيد تنقل الحالة لقائمة أو مستخدم محدد وتُشعر صاحبها) | فريق متابعة يستلم المتأخر |
+| **(ج) تقارير للقيادة العليا** | دليل Commonwealth Ombudsman 2023 (القيادة تلتزم وتوفر الموارد وتراجع الأداء)، وISO 10002 (مسؤولية الإدارة العليا ومراجعتها الدورية، وملحق "مخطط التصعيد") | القيادة ترى المؤشرات المجمعة، ولا تستلم كل شكوى |
+
+**ما اخترناه (A-48):** (أ) + (ج). مدير الإدارة يستلم التصعيد ويتصرف، والإدارة العليا ترى المتأخر بعد التصعيد في لوحة المؤشرات. **والإضافة الخاصة بنا:** اقتراح آلي يجهّز القرار للمدير (ملخص، وبديل مع سببه، ومسودة رسالة)، ولا يعيد الإسناد بنفسه، تطبيقاً لضابط الجلسة الثالثة "الآلة تقترح والإنسان يقرر". **ولماذا ليس (ب)؟** قائمة تصعيد تحتاج فريق متابعة دائماً، وهذا حجم لا يناسب جهة بعدد فرق محدود.
+
+**حدود المصادر:** نص ملحق التصعيد في ISO 10002 مدفوع ولم يُقرأ. ومصدر ServiceNow توثيق جامعة تستخدمه ومنتدى مجتمعه، لا التوثيق الرسمي.
+
 ## 5. ما يجب التحقق منه
 - صفحات الهيئة الرسمية (خدمة تصعيد شكاوى الاتصالات) لم تُقرأ مباشرة بسبب قيود الشبكة، والمعلومات من ملخصات نتائج البحث.
 - دليل Commonwealth Ombudsman 2023 (8 مبادئ و8 خطوات) لم يُقرأ لنفس السبب.
@@ -87,3 +98,6 @@ flowchart TD
 - [Ofcom: Making a complaint and using ADR schemes](https://www.ofcom.org.uk/phones-and-broadband/service-quality/adr-schemes)
 - [Al Tamimi: Resolving complaints relating to telecoms in the UAE](https://www.tamimi.com/law-update-articles/resolving-complaints-relating-to-telecoms-in-the-uae) · [UAE Expert Hub: TDRA complaint](https://www.uaeexperthub.com/telecom-complaint-tdra-uae/)
 - [Commonwealth Ombudsman: Better Practice Complaint Handling Guide 2023](https://www.ombudsman.gov.au/__data/assets/pdf_file/0025/290365/Better-Practice-Complaint-Handling-Guide-2023.pdf)
+- [Telstra: Complaint handling process](https://www.Telstra.Com.Au/content/dam/tcom/personal/help/pdf/telstra-complaint-handling-process.pdf) · [ACMA: How to complain to your telco](https://www.acma.gov.au/complain-your-telco)
+- [ServiceNow: SLA Workflow – Notify Assignment Group Manager](https://www.servicenow.com/community/workflow-automation-forum/sla-workflow-notify-assignment-group-manager/m-p/2860259) · [UMD: ServiceNow SLA thresholds](https://train.umd.edu/data/service-now/itsupport﹖id=kb_article_view&sysparm_article=KB0016228.html)
+- [Salesforce Trailhead: Create an Escalation Rule](https://trailhead.salesforce.com/content/learn/projects/create-a-process-for-managing-support-cases/create-an-escalation-rule)

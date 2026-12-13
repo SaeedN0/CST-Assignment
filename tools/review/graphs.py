@@ -300,7 +300,7 @@ def state_machine(m):
 
 
 # ----------------------------------------------------------------------------- 3. permissions heatmap
-ROLE_ORDER = ["beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee", "exec", "admin", "ai", "system"]
+ROLE_ORDER = ["beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee", "manager", "exec", "admin", "ai", "system"]
 
 
 def permissions(m):
@@ -371,7 +371,13 @@ def escalation(m):
             who = "النظام"
         elif to.get("type") == "escalate":
             who = m.roles.get(to["to"], {}).get("label", to["to"])
-            then = ("تنبيه للعلم (قرار مفتوح D-1)" if to.get("informational") else "يتدخل: " + {"reassign": "إعادة إسناد موظف الفرز"}.get(to.get("can_act"), "إعادة إسناد أو متابعة"))
+            acts = {"reassign": "إعادة إسناد موظف الفرز", "reassign_escalated": "يعتمد اقتراح الآلة ويعيد الإسناد",
+                    "follow_up_committee": "متابعة مع رئيس اللجنة (بلا سحب)"}
+            then = ("تنبيه للعلم" if to.get("informational") else "يتدخل: " + acts.get(to.get("can_act"), "إعادة إسناد أو متابعة"))
+            if to.get("ai"):
+                who += " + اقتراح آلي"
+            if to.get("then"):
+                then += f" · بعد {to['then']['after_days']} يوم: {m.roles[to['then']['to']]['label']}"
             if to.get("enables"):
                 then += " · يتاح الإغلاق لعدم الالتزام"
         else:
@@ -385,10 +391,10 @@ def escalation(m):
     mmd = "\n".join(lines)
 
     rh, top = 46, 100
-    W, H = 1180, top + rh * len(rows) + 40
-    cols = [("الحالة", 1160), ("المالك · المهلة", 960), ("عند 80%", 742), ("عند 100% يصل إلى", 535), ("ثم", 330)]
+    W, H = 1240, top + rh * len(rows) + 40
+    cols = [("الحالة", 1220), ("المالك · المهلة", 1020), ("عند 80%", 802), ("عند 100% يصل إلى", 595), ("ثم", 360)]
     out = svg_open(W, H, "سلّم التصعيد لكل حالة: 80% تنبيه، 100% تصعيد")
-    out.append(f'<text x="{W - 20}" y="30" font-size="17" font-weight="700" fill="{INK}" text-anchor="start">سلّم التصعيد (A-06، A-43)</text>')
+    out.append(f'<text x="{W - 20}" y="30" font-size="17" font-weight="700" fill="{INK}" text-anchor="start">سلّم التصعيد (A-06، A-43، A-48)</text>')
     out.append(f'<text x="{W - 20}" y="50" font-size="12" fill="{MUTED}" text-anchor="start">لكل حالة نشطة: من يُنبَّه عند 80% من المهلة، ومن يصله التصعيد عند 100%، وماذا يحدث. مولّد من on_timeout في النموذج</text>')
     for label, x in cols:
         out.append(f'<text x="{x}" y="{top - 14}" font-size="12" font-weight="700" fill="{INK2}" text-anchor="start">{label}</text>')
@@ -396,15 +402,15 @@ def escalation(m):
         y = top + i * rh
         out.append(f'<rect x="10" y="{y}" width="{W - 20}" height="{rh - 6}" rx="6" fill="{CANVAS if i % 2 else "#FFFFFF"}" stroke="{BORDER}" stroke-width="0.6"/>')
         cy = y + rh / 2 + 1
-        out.append(f'<text x="1160" y="{cy}" font-size="12.5" font-weight="700" fill="{INK}" text-anchor="start">{esc(s.label)}</text>')
-        out.append(f'<text x="960" y="{cy}" font-size="12" fill="{INK2}" text-anchor="start">{esc(owner_ar(m, s))} · {esc(sla_text(s))}</text>')
+        out.append(f'<text x="1220" y="{cy}" font-size="12.5" font-weight="700" fill="{INK}" text-anchor="start">{esc(s.label)}</text>')
+        out.append(f'<text x="1020" y="{cy}" font-size="12" fill="{INK2}" text-anchor="start">{esc(owner_ar(m, s))} · {esc(sla_text(s))}</text>')
         remtxt = "" if not rem else (" + تذكير قبل يوم" if s.owner == "beneficiary" else " + تذكير المستفيد")
-        out.append(f'<rect x="552" y="{y + 7}" width="200" height="26" rx="13" fill="{WARN_TINT}" stroke="{WARN}" stroke-width="0.8"/>'
-                   f'<text x="742" y="{cy}" font-size="11.5" fill="{WARN}" text-anchor="start">تنبيه {esc(owner_ar(m, s))}{remtxt}</text>')
-        crit = "الإدارة العليا" in who
-        out.append(f'<rect x="350" y="{y + 7}" width="195" height="26" rx="13" fill="{DANGER_TINT}" stroke="{DANGER}" stroke-width="0.8"/>'
-                   f'<text x="535" y="{cy}" font-size="11.5" fill="{DANGER}" text-anchor="start">{esc(who)}{" ⚑" if crit else ""}</text>')
-        out.append(f'<text x="330" y="{cy}" font-size="11.5" fill="{INK2}" text-anchor="start">{esc(then)}</text>')
+        out.append(f'<rect x="612" y="{y + 7}" width="200" height="26" rx="13" fill="{WARN_TINT}" stroke="{WARN}" stroke-width="0.8"/>'
+                   f'<text x="802" y="{cy}" font-size="11.5" fill="{WARN}" text-anchor="start">تنبيه {esc(owner_ar(m, s))}{remtxt}</text>')
+        crit = "مدير الإدارة" in who
+        out.append(f'<rect x="380" y="{y + 7}" width="225" height="26" rx="13" fill="{DANGER_TINT}" stroke="{DANGER}" stroke-width="0.8"/>'
+                   f'<text x="595" y="{cy}" font-size="11.5" fill="{DANGER}" text-anchor="start">{esc(who)}{" ⚑" if crit else ""}</text>')
+        out.append(f'<text x="360" y="{cy}" font-size="11.5" fill="{INK2}" text-anchor="start">{esc(then)}</text>')
     out.append("</svg>")
     return mmd, "\n".join(out)
 

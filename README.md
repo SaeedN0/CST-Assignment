@@ -5,8 +5,8 @@
 ## حالة المراحل
 | # | المرحلة | المخرجات | الحالة |
 |---|---|---|---|
-| 1 | التحليل والمتطلبات | [قرار التقنيات](docs/00-tech-decision.md) · [SRS v0.6](docs/01-SRS.md) · [حالات الاستخدام](docs/02-use-cases.md) · [الرؤية المنظومية](docs/03-ecosystem-vision.md) ([نسخة تفاعلية](docs/ecosystem-vision.html)) · [المقارنة المعيارية](docs/context/benchmark.md) | 🟡 للمراجعة |
-| 1 | تصميم الواجهات | [وثيقة التصميم والتبرير](docs/04-wireframes.md) · [النموذج الأولي (46 شاشة)](docs/04-wireframes/index.html) · [اللقطات](docs/04-wireframes/screenshots/) | 🟡 للمراجعة |
+| 1 | التحليل والمتطلبات | [قرار التقنيات](docs/00-tech-decision.md) · [SRS v0.7](docs/01-SRS.md) · [حالات الاستخدام](docs/02-use-cases.md) · [الرؤية المنظومية](docs/03-ecosystem-vision.md) ([نسخة تفاعلية](docs/ecosystem-vision.html)) · [المقارنة المعيارية](docs/context/benchmark.md) | 🟡 للمراجعة |
+| 1 | تصميم الواجهات | [وثيقة التصميم والتبرير](docs/04-wireframes.md) · [النموذج الأولي (47 شاشة)](docs/04-wireframes/index.html) · [اللقطات](docs/04-wireframes/screenshots/) | 🟡 للمراجعة |
 | 1 | مراجعة النظام بالنموذج الموحد | [وثيقة المراجعة](docs/09-system-review.md) · [النموذج الموحد](docs/review/model.yaml) · [المخططات المولّدة](docs/review/graphs/graphs.md) · [سجل جولات الفحص](docs/review/rounds/log.md) · الفحوصات `tests/review/` | 🟡 للمراجعة (D-2 وD-4 محسومان، وD-1 وD-3 بانتظار الطالب) |
 | 2 | تصميم النظام | الهيكلية · ERD · مخططات التدفق · الصلاحيات | ⏳ |
 | 3 | التطوير | النظام العملي (Flask) | ⏳ |

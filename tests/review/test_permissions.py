@@ -105,3 +105,39 @@ def test_free_text_internal(m):
     assert internal <= set(m.field_access["provider"].get("masked", [])), "provider screens must show the explanation as withheld"
     assert "rejection_reasons" in m.field_access["provider"]["visible"], \
         "provider must still see the predefined reasons, or it cannot answer the study"
+
+
+@pytest.mark.check(id="P-10", angle="permissions", severity="critical",
+                   title="AI never reassigns: every AI output is a suggestion approved and audited by a human (A-18, A-48)")
+def test_ai_suggests_only(m):
+    ai_roles = {r for r, d in m.roles.items() if d.get("kind") == "ai"}
+    human = {r for r, d in m.roles.items() if d.get("kind") in ("internal", "external")}
+    by_name = {}
+    for a in m.actions:
+        by_name.setdefault(a["action"], []).append(a)
+    problems = []
+    for a in m.actions:
+        if a["actor"] not in ai_roles:
+            continue
+        if a.get("changes_state") is not False:
+            problems.append(f"{a['action']}: may change state")
+        appr = by_name.get(a.get("approved_by") or "", [])
+        if not appr:
+            problems.append(f"{a['action']}: no human approval action declared")
+        for h in appr:
+            if h["actor"] not in human or "accepted" not in str(h.get("audit")):
+                problems.append(f"{a['action']}: approval '{h['action']}' is not a human action audited as accepted/modified")
+    # reassignment and every state change stay with humans or deterministic timers
+    for a in m.actions:
+        if a["action"].startswith("reassign") and a["actor"] in ai_roles:
+            problems.append(f"AI performs {a['action']}")
+    # escalation recipients that get an AI suggestion must be the ones approving it
+    for s in m.states.values():
+        to = s.on_timeout or {}
+        if to.get("ai"):
+            sugg = by_name.get(to["ai"], [])
+            if not sugg or not all(s.id in x.get("states", []) for x in sugg):
+                problems.append(f"{s.id}: AI suggestion '{to['ai']}' not available in this state")
+            if to.get("informational") or m.roles.get(to["to"], {}).get("read_only"):
+                problems.append(f"{s.id}: AI suggestion goes to a recipient who cannot act")
+    assert not problems, "; ".join(problems)

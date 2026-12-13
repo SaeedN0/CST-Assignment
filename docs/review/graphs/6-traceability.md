@@ -55,7 +55,7 @@
 | FR-INV-06 | S | R-03 | T17t, T17ts |
 | FR-NTF-01 | M | B-13, N-01, T-02 | كل الانتقالات (notify) |
 | FR-NTF-02 | M | C-02, N-01 | — |
-| FR-NTF-03 | S | A-03 | — |
+| FR-NTF-03 | M | A-03, E-01 | — |
 | FR-NTF-04 | M | N-01 | — |
 | FR-PRV-01 | M | P-01, P-03 | — |
 | FR-PRV-02 | M | P-03 | T17, T17s |
@@ -79,3 +79,5 @@
 | FR-TRG-06 | M | L-01 | T15 |
 | FR-TRG-07 | S | L-01 | `reassign` |
 | FR-TRG-08 | S | — | `reassign` |
+| FR-TRG-09 | M | E-01 | `reassign_escalated`, `follow_up_committee` |
+| FR-TRG-10 | S | E-01 | `suggest_reassignment` |
