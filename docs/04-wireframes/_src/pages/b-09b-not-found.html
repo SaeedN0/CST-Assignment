@@ -1,0 +1,26 @@
+<!--
+id: B-09b
+title: التحقق من البلاغ: غير موجود
+role: beneficiary
+layout: public
+nav: new
+snapshot: 2026-10-14
+desc: UC-18 استثناء 2أ · لا يمكن المتابعة
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-08-provider.html">{{i:arrow-right}} رجوع</a>
+  <ol class="steps" aria-label="خطوات التقديم"><li class="is-done">مقدم الخدمة</li><li class="is-current" aria-current="step">البلاغ</li><li>التفاصيل</li><li>المرفقات</li><li>المراجعة</li></ol>
+  <div class="error-summary" role="alert"><h2>{{i:alert-circle}} لم نتمكن من التحقق من البلاغ</h2><ul><li><a href="#rep">لم تجد مدى للاتصالات بلاغاً بهذا الرقم مرتبطاً برقم الخدمة 0551284821</a></li></ul></div>
+  <span class="step-count">الخطوة 2 من 5 · مدى للاتصالات</span>
+  <h1>بلاغك لدى مدى للاتصالات</h1>
+  <p class="muted">سنتحقق من البلاغ مباشرة لدى الشركة. لا نرسل لها اسمك ولا رقم هويتك، فقط رقم البلاغ ورقم الخدمة.</p>
+  <div class="field field--error"><label class="label" for="rep">رقم البلاغ لدى الشركة</label><span class="hint">تجده في رسالة الشركة النصية أو تطبيقها، مثل MD-1234567</span>
+    <p class="error-msg" id="rep-err">{{i:alert-circle}} لم تجد الشركة بلاغاً بهذا الرقم مرتبطاً برقم الخدمة. تأكد من الرقمين كما في رسالة الشركة.</p><input class="input input--w10 ltr" id="rep" value="MD-7781204" aria-invalid="true" aria-describedby="rep-err"></div>
+  <div class="field field--error"><label class="label" for="svc">رقم الخدمة</label><span class="hint">رقم الجوال أو رقم الحساب المرتبط بالمشكلة</span>
+    <input class="input input--w10 ltr" id="svc" inputmode="numeric" value="0551284821"></div>
+  <div class="card card--muted"><h2 style="font-size:var(--fs-md)">ما الذي يمكنك فعله؟</h2><ul class="text-sm" style="margin:0">
+    <li>تحقق من الرقم: الأخطاء الشائعة تبديل رقمين متجاورين.</li>
+    <li>تأكد أن رقم الخدمة هو الرقم الذي فتحت عليه البلاغ.</li>
+    <li>إن لم يكن لديك بلاغ، <a href="#">تواصل مع مدى للاتصالات</a> أولاً وعد بعد 5 أيام عمل.</li></ul></div>
+  <div class="btn-group"><a class="btn" href="b-09a-verified.html">{{i:refresh}} أعد التحقق</a><a class="btn btn--quiet" href="#">حفظ كمسودة</a></div>
+</div>

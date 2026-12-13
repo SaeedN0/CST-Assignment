@@ -1,0 +1,48 @@
+<!--
+id: B-15
+title: تفاصيل الشكوى والمسار الزمني
+role: beneficiary
+layout: public
+nav: dashboard
+snapshot: 2026-10-20
+desc: UI-05 · FR-CMP-06/08 · المرحلة الحالية، ومن ينتظر، ومتى
+-->
+<div class="container">
+  <a class="back-link" href="b-06-dashboard.html">{{i:arrow-right}} شكاواي</a>
+  <div class="page-head"><div class="page-head__text">
+    <span class="caption"><span class="ref">CMP-2026-00417</span> · مدى للاتصالات · الفوترة والرسوم</span>
+    <h1>رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</h1>
+    <div class="page-head__meta"><span class="status status--info">{{i:building}} لدى مقدم الخدمة</span><span>قُدّمت {{d:2026-10-14}}</span></div>
+  </div></div>
+  <div class="card">
+    <ol class="stages" aria-label="مراحل الشكوى">
+      <li class="is-done">الاستلام والمراجعة</li><li class="is-current" aria-current="step">لدى مقدم الخدمة</li><li>تقييمك للرد</li><li>الدراسة والقرار</li><li>الإغلاق</li>
+    </ol>
+  </div>
+  <div class="split">
+    <div>
+      <div class="next-step"><span class="next-step__icon">{{i:clock}}</span><div><span class="next-step__label">الخطوة التالية</span>
+        <strong>ننتظر رد مدى للاتصالات حتى {{dw:2026-10-25}}</strong>
+        <p class="text-sm" style="margin:0">لا مطلوب منك شيء الآن. عند وصول الرد ستصلك رسالة لتقرر هل حُلّت مشكلتك. إن لم ترد الشركة في الموعد، تنتقل شكواك للدراسة مباشرة.</p></div></div>
+      <section class="card"><h2>المسار الزمني</h2>
+        <ol class="timeline">
+          <li class="is-future"><span class="tl-dot tl-dot--future">{{i:message}}</span><span class="tl-title">رد مدى للاتصالات</span><span class="tl-meta">متوقع قبل {{d:2026-10-25}}</span></li>
+          <li><span class="tl-dot tl-dot--current">{{i:building}}</span><span class="tl-title">أُحيلت إلى مدى للاتصالات للحل</span><span class="tl-meta">{{dw:2026-10-18}} · مهلة الرد 5 أيام عمل</span></li>
+          <li><span class="tl-dot tl-dot--done">{{i:check}}</span><span class="tl-title">استكملتَ الشكوى بإرفاق الفاتورة</span><span class="tl-meta">{{d:2026-10-15}}</span></li>
+          <li><span class="tl-dot tl-dot--done">{{i:check}}</span><span class="tl-title">طلبنا منك صورة الفاتورة</span><span class="tl-meta">{{d:2026-10-15}}</span>
+            <div class="tl-body"><p>"نحتاج صورة من فاتورة سبتمبر تظهر فيها رسوم الباقة الإضافية."</p></div></li>
+          <li><span class="tl-dot tl-dot--done">{{i:shield}}</span><span class="tl-title">تحققنا من بلاغك لدى الشركة</span><span class="tl-meta">{{d:2026-10-14}} · <span class="ltr">MD-7781240</span></span></li>
+          <li><span class="tl-dot tl-dot--done">{{i:send}}</span><span class="tl-title">قدّمتَ الشكوى</span><span class="tl-meta">{{d:2026-10-14}}</span></li>
+        </ol>
+      </section>
+    </div>
+    <aside class="stack sticky">
+      <section class="card"><h2 style="font-size:var(--fs-lg)">ملخص الشكوى</h2>
+        <dl class="kv"><dt>الرقم المرجعي</dt><dd class="ref">CMP-2026-00417</dd><dt>رقم البلاغ</dt><dd class="ltr">MD-7781240</dd><dt>رقم الخدمة</dt><dd class="ltr">0551284821</dd><dt>المبلغ</dt><dd>500 ر.س بدل 150 ر.س</dd><dt>المرفقات</dt><dd>2 ملف</dd></dl>
+        <a class="btn btn--quiet btn--sm" href="#" style="margin-top:var(--s-3)">عرض الشكوى كما قدّمتها</a></section>
+      <section class="card"><h2 style="font-size:var(--fs-lg)">إجراءات</h2>
+        <a class="btn btn--secondary btn--block" href="#">{{i:clip}} إضافة معلومة أو مرفق</a>
+        <p class="locked" style="margin-top:var(--s-3)">{{i:lock}} <span>سحب الشكوى غير متاح بعد إحالتها للشركة. إن حلّت الشركة مشكلتك، اختر "حُلّت" عند تقييم ردها.</span></p></section>
+    </aside>
+  </div>
+</div>

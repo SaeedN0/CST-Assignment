@@ -1,0 +1,30 @@
+<!--
+id: P-03
+title: الرد على طلب إفادة
+role: provider
+nav: requests
+snapshot: 2026-10-28
+desc: UC-08 · FR-PRV-01/02 · إجابة لكل سؤال، وطلب تمديد بدل التأخر
+-->
+<nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="p-01-inbox.html">الصندوق</a></li><li>طلب إفادة <span class="ref">INF-2026-0233</span></li></ol></nav>
+<div class="page-head"><div class="page-head__text"><span class="caption">الشكوى <span class="ref">CMP-2026-00417</span> · رقم الخدمة <span class="ltr">0551284821</span></span><h1>طلب إفادة من الباحث المختص</h1>
+  <div class="page-head__meta"><span class="status status--warning">{{i:message}} بانتظار إفادتكم</span><span>أُرسل {{d:2026-10-25}}</span><span>من: باحث مختص، فريق الفوترة والأسعار</span></div></div>
+  <div class="sla sla--warn" style="min-width:240px"><span class="sla__text">{{i:clock}} متبقٍ يوما عمل</span><span class="sla__bar"><span style="width:60%"></span></span><span class="sla__date">حتى {{dw:2026-11-01}}</span></div>
+</div>
+<div class="alert alert--neutral">{{i:info}}<div class="alert__body text-sm">هذه مرحلة الدراسة بعد أن رفض المستفيد ردكم على الإحالة. سبب رفضه: "لم أستخدم الرمز *888# ولم يصلني أي رمز تحقق أو رسالة تأكيد للتفعيل."</div></div>
+<form class="card">
+  <ol style="padding:0;list-style:none;margin:0">
+    <li class="field field--wide"><label class="label" for="q1">1. أرفقوا سجل تفعيل الباقة كاملاً: التاريخ والوقت، والقناة، ورقم الطلب.</label>
+      <textarea class="textarea" id="q1" style="min-height:90px">مرفق سجل النظام. التفعيل تم 03-09-2026 الساعة 23:14 عبر USSD *888*4# من الرقم نفسه، رقم الطلب ACT-55190342.</textarea></li>
+    <li class="field field--wide"><label class="label" for="q2">2. هل أُرسل للعميل رمز تحقق (OTP) أو رسالة تأكيد قبل التفعيل؟ أرفقوا الدليل.</label>
+      <textarea class="textarea" id="q2" style="min-height:90px">لا يتطلب التفعيل عبر USSD رمز تحقق في الإجراء الحالي. أُرسلت رسالة إشعار بعد التفعيل (مرفق سجل الرسائل).</textarea></li>
+    <li class="field field--wide"><label class="label" for="q3">3. ما الإجراء المعتمد لديكم لتأكيد موافقة العميل في الخدمات المدفوعة الإضافية؟</label>
+      <textarea class="textarea" id="q3" style="min-height:90px">الإجراء الحالي مرفق (إصدار 2024). جارٍ تحديثه لإضافة خطوة تأكيد.</textarea></li>
+  </ol>
+  <div class="field field--wide"><span class="label">المستندات</span>
+    <ul class="file-list"><li class="file"><span class="file__icon">CSV</span><span class="file__body"><span class="file__name">activation-log-0551284821.csv</span><span class="file__meta">8KB</span></span><span class="vis vis--internal">{{i:lock}} للهيئة فقط</span></li>
+    <li class="file"><span class="file__icon">PDF</span><span class="file__body"><span class="file__name">sms-log-sep-2026.pdf</span><span class="file__meta">96KB</span></span><span class="vis vis--internal">{{i:lock}} للهيئة فقط</span></li>
+    <li class="file"><span class="file__icon">PDF</span><span class="file__body"><span class="file__name">addon-activation-procedure-v2024.pdf</span><span class="file__meta">310KB</span></span><span class="vis vis--internal">{{i:lock}} للهيئة فقط</span></li></ul>
+    <span class="hint">ردود طلبات الإفادة لا تظهر للمستفيد تلقائياً، والباحث يقرر ما يُشارك (FR-DOC-04).</span></div>
+  <div class="btn-group"><a class="btn" href="d-01-clarifications.html">{{i:send}} إرسال الإفادة</a><a class="btn btn--quiet" href="#">حفظ مسودة</a><a class="btn btn--quiet" href="#">{{i:clock}} طلب تمديد المهلة (مرة واحدة)</a></div>
+</form>

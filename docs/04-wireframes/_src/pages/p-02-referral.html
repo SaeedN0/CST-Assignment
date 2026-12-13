@@ -1,0 +1,50 @@
+<!--
+id: P-02
+title: الرد على الإحالة
+role: provider
+nav: referrals
+snapshot: 2026-10-21
+desc: UC-16 · FR-REF-03 · FR-PRV-03 · A-11 · البيانات المسموحة فقط، ورد منظم
+-->
+<nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="p-01-inbox.html">الصندوق</a></li><li>إحالة <span class="ref">CMP-2026-00417</span></li></ol></nav>
+<div class="page-head"><div class="page-head__text"><h1>إحالة: رسوم باقة بيانات لم يطلبها العميل</h1>
+  <div class="page-head__meta"><span class="status status--primary">{{i:send}} محالة لكم · بانتظار الرد</span><span>أُحيلت {{d:2026-10-18}}</span></div></div>
+  <div class="sla sla--warn" style="min-width:240px"><span class="sla__text">{{i:clock}} متبقٍ يوما عمل</span><span class="sla__bar"><span style="width:60%"></span></span><span class="sla__date">حتى {{dw:2026-10-25}}. بعدها تُسجّل "عدم استجابة" وتنتقل للدراسة</span></div>
+</div>
+<div class="split split--wide-aside">
+  <div>
+    <section class="card"><h2>بيانات الشكوى</h2>
+      <dl class="summary summary--compact">
+        <div class="summary__row"><dt>الرقم المرجعي</dt><dd class="ref">CMP-2026-00417</dd></div>
+        <div class="summary__row"><dt>رقم الخدمة</dt><dd class="ltr">0551284821</dd></div>
+        <div class="summary__row"><dt>بلاغكم السابق</dt><dd><span class="ltr">MD-7781240</span> · فُتح {{g:2026-10-05}}</dd></div>
+        <div class="summary__row"><dt>التصنيف</dt><dd>خدمات مفعّلة دون طلب · متوسطة</dd></div>
+        <div class="summary__row"><dt>اسم المستفيد وهويته وعنوانه</dt><dd><span class="masked">{{i:lock}} محجوبة لحماية البيانات الشخصية</span></dd></div>
+      </dl>
+      <h3>وصف المستفيد</h3>
+      <p class="quote">فاتورتي الشهرية عادةً 150 ريال (باقة 150). فاتورة سبتمبر جاءت 500 ريال، وفيها رسوم 350 ريال لـ"باقة بيانات إضافية 50 جيجا" فُعّلت يوم 3 سبتمبر. أنا لم أطلب هذه الباقة ولم يصلني أي رمز تفعيل. بلّغت الشركة يوم 5 أكتوبر، وأغلقوا البلاغ وقالوا إن الرسوم صحيحة. أطلب إلغاء الباقة وإرجاع 350 ريال.</p>
+      <h3>المرفقات المسموح بمشاركتها (2)</h3>
+      <ul class="file-list"><li class="file"><span class="file__icon">JPG</span><span class="file__body"><span class="file__name">invoice-sep-2026-p2.jpg</span></span><a class="btn btn--quiet btn--sm" href="#">{{i:download}} تنزيل</a></li>
+      <li class="file"><span class="file__icon">PNG</span><span class="file__body"><span class="file__name">mada-ticket-closed-sms.png</span></span><a class="btn btn--quiet btn--sm" href="#">{{i:download}} تنزيل</a></li></ul>
+    </section>
+  </div>
+  <aside class="sticky">
+    <form class="card card--action" aria-labelledby="rh">
+      <h2 id="rh">ردكم على الإحالة</h2>
+      <p class="text-sm muted">يصل الرد للمستفيد كما هو، وهو من يقرر هل حُلّت المشكلة.</p>
+      <fieldset><legend class="label">نتيجة المعالجة</legend>
+        <label class="choice"><input type="radio" name="o"><span class="choice__text"><strong>حُلّت المشكلة كلياً</strong></span></label>
+        <label class="choice"><input type="radio" name="o"><span class="choice__text"><strong>حُلّت جزئياً</strong></span></label>
+        <label class="choice"><input type="radio" name="o" checked><span class="choice__text"><strong>لا يوجد خطأ من جهتنا</strong><span class="hint">وضّح السبب والمستند</span></span></label>
+      </fieldset>
+      <div class="field"><label class="label" for="amt">المبلغ المُرجع للعميل <span class="optional">(إن وُجد)</span></label><div class="input-affix" style="max-width:200px"><input class="input ltr" id="amt" value="0"><span class="input-affix__tag">ر.س</span></div></div>
+      <div class="field"><label class="label" for="resp">نص الرد للمستفيد</label>
+        <textarea class="textarea" id="resp">عميلنا العزيز، بعد مراجعة الحساب تبيّن أن "باقة البيانات الإضافية 50 جيجا" فُعّلت بتاريخ 3 سبتمبر 2026 عبر الرمز *888# من نفس رقم الجوال. وعليه فإن الرسوم مستحقة. تم إيقاف تجديد الباقة اعتباراً من أكتوبر حتى لا تتكرر الرسوم.</textarea>
+        <p class="counter">412 حرفاً</p></div>
+      <div class="field"><span class="label">مرفقات الرد</span><ul class="file-list"><li class="file"><span class="file__icon">PDF</span><span class="file__body"><span class="file__name">active-services-sep-2026.pdf</span><span class="file__meta">220KB</span></span></li></ul>
+        <label class="btn btn--secondary btn--sm" for="pf">{{i:upload}} إضافة ملف</label><input id="pf" type="file" class="visually-hidden"></div>
+      <a class="btn btn--block" href="b-06-dashboard.html">{{i:send}} إرسال الرد</a>
+      <p class="text-sm muted" style="margin:var(--s-3) 0 0">بعد الإرسال لا يمكن التعديل. يمكنكم إضافة توضيح لاحق يظهر كرسالة جديدة.</p>
+    </form>
+  </aside>
+</div>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنشاء حساب بالبريد (زائر) مع أخطاء · B-03 · منصة شكاوى الخدمات (نموذج أولي)</title>
+<link rel="stylesheet" href="assets/cms.css">
+</head>
+<body class="shell--public">
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="proto-bar" role="note" aria-label="شريط النموذج الأولي، ليس جزءاً من الواجهة"><span class="pb-id">B-03</span><span>نموذج أولي · زائر الموقع</span><span class="pb-hide-sm">لقطة بتاريخ الأربعاء 14 أكتوبر 2026</span><a href="index.html">فهرس الشاشات</a></div>
+<header class="app-header"><div class="app-header__inner"><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">منصة شكاوى الخدمات<small>بوابة المستفيدين · نموذج تدريبي</small></span></a><div class="header-tools"><a class="btn btn--quiet btn--sm" href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>المساعدة</a><a class="btn btn--quiet btn--sm" href="#" lang="en">English</a></div></div></header><main id="main"><div class="container container--narrow">
+  <a class="back-link" href="b-01-login.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> تغيير وسيلة الدخول</a>
+  <div class="error-summary" role="alert" tabindex="-1" aria-labelledby="es-title">
+    <h2 id="es-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> يوجد خطآن في النموذج</h2>
+    <ul>
+      <li><a href="#passport">أدخل رقم جواز السفر كما هو في الجواز (6 إلى 9 أحرف وأرقام)</a></li>
+      <li><a href="#email">هذا البريد مسجّل مسبقاً، <span style="text-decoration:underline">سجّل الدخول</span> أو استخدم بريداً آخر</a></li>
+    </ul>
+  </div>
+  <h1>إنشاء حساب</h1>
+  <p class="muted">سنرسل رمز تحقق لتفعيل الحساب. كل الحقول مطلوبة إلا إذا ذُكر غير ذلك.</p>
+  <form class="card" novalidate>
+    <fieldset>
+      <legend class="label">أنت</legend>
+      <div class="choice-cards choice-cards--row">
+        <label class="choice choice-card"><input type="radio" name="type"><span class="choice__text"><strong>مواطن</strong><span class="hint">بالهوية الوطنية</span></span></label>
+        <label class="choice choice-card"><input type="radio" name="type"><span class="choice__text"><strong>مقيم</strong><span class="hint">برقم الإقامة</span></span></label>
+        <label class="choice choice-card is-selected"><input type="radio" name="type" checked><span class="choice__text"><strong>زائر</strong><span class="hint">بجواز السفر</span></span></label>
+      </div>
+    </fieldset>
+    <div class="field"><label class="label" for="name">الاسم الكامل</label><input class="input" id="name" autocomplete="name" value="Daniel Okafor"></div>
+    <div class="grid grid-2">
+      <div class="field field--error"><label class="label" for="passport">رقم جواز السفر</label>
+        <p class="error-msg" id="passport-err"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> أدخل رقم جواز السفر كما هو في الجواز (6 إلى 9 أحرف وأرقام)</p>
+        <input class="input ltr" id="passport" value="A12" aria-invalid="true" aria-describedby="passport-err"></div>
+      <div class="field"><label class="label" for="nat">الجنسية</label><select class="select" id="nat"><option>نيجيريا</option></select></div>
+    </div>
+    <div class="field field--error"><label class="label" for="email">البريد الإلكتروني</label>
+      <p class="error-msg" id="email-err"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> هذا البريد مسجّل مسبقاً، <a href="#">سجّل الدخول</a> أو استخدم بريداً آخر</p>
+      <input class="input ltr" id="email" type="email" autocomplete="email" value="d.okafor@example.com" aria-invalid="true" aria-describedby="email-err"></div>
+    <div class="field field--valid"><label class="label" for="mobile">رقم الجوال</label><span class="hint">جوال سعودي يبدأ بـ 05، أو رقم دولي مع رمز الدولة</span>
+      <input class="input input--w20 ltr" id="mobile" type="tel" autocomplete="tel" value="+234 803 555 0142"><span class="valid-msg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> صيغة صحيحة</span></div>
+    <div class="field"><label class="label" for="pw">كلمة المرور</label><span class="hint">8 أحرف على الأقل، منها رقم</span>
+      <input class="input input--w20" id="pw" type="password" autocomplete="new-password" value="password1">
+      <label class="choice" style="min-height:auto"><input type="checkbox"><span class="choice__text text-sm">إظهار كلمة المرور</span></label></div>
+    <div class="btn-group"><button class="btn" type="button">إنشاء الحساب وإرسال الرمز</button></div>
+  </form>
+</div>
+</main><footer class="app-footer"><div class="app-footer__inner"><span>منصة شكاوى الخدمات · نموذج تدريبي بألوان هوية الهيئة، وليس خدمة رسمية</span><a href="#">سياسة الخصوصية</a><a href="#">إمكانية الوصول</a><a href="#">تواصل معنا</a></div></footer>
+</body>
+</html>

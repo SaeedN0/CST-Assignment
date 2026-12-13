@@ -29,5 +29,12 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - كل تغيير حالة يولّد حدثاً (domain event) تستمع له الإشعارات والتكامل والتحليل.
 - اقتراح التصنيف الآلي لا يُطبَّق بدون موافقة الموظف (A-18).
 
+## قواعد الواجهة (من `docs/04-wireframes.md`)
+- الـ Design Tokens في `docs/04-wireframes/assets/cms.css`. في Flask: Bootstrap 5 RTL أساساً + هذه الـ tokens (الجدول في §2.7)، ومكونات المجال (`sla`، `status`، `timeline`، `actions-panel`، `vis`) كـ Jinja macros.
+- ألوان وتدرجات هوية الهيئة (`#5E1AD5` رئيسي) **بلا شعارها** ومع وسم "نموذج تدريبي" (A-31). التدرج في الشعار والشريط العلوي فقط. السماوي واللافندر للزخرفة فقط (تباين ضعيف).
+- لوحة "الإجراءات المتاحة" تُبنى من الـ state machine، والمقفل يظهر مع سببه. ألوان الحالة دائماً مع أيقونة ونص.
+- أسماء مقدمي الخدمات خيالية (مدى، أفق، شبكة الوادي، نجم سات، سحابة الشرق). القصة المرجعية: شكوى أحمد `CMP-2026-00417`.
+- النموذج الأولي يُبنى بـ `python3 docs/04-wireframes/_src/build.py` ثم `node docs/04-wireframes/_src/screenshots.js` ثم `python3 docs/04-wireframes/_src/optimize_screenshots.py`.
+
 ## هيكل الوثائق
-`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · (قادم) `04-wireframes` · `05-design.md` · `06-database.md` · `07-testing.md` · `08-user-manual.md`
+`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · `04-wireframes.md` + `04-wireframes/` (النموذج الأولي) · (قادم) `05-design.md` · `06-database.md` · `07-testing.md` · `08-user-manual.md`

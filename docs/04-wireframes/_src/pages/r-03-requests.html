@@ -1,0 +1,49 @@
+<!--
+id: R-03
+title: ملف الشكوى: الطلبات والإفادات
+role: researcher
+nav: cases
+snapshot: 2026-10-29
+desc: UC-07 · UC-09 · FR-INV-01/02/05/06 · كل طلب بمهلته وحالته، وإنشاء طلب جديد
+-->
+<nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="r-01-cases.html">شكاواي المسندة</a></li><li><span class="ref">CMP-2026-00417</span></li></ol></nav>
+<div class="page-head"><div class="page-head__text"><span class="caption"><span class="ref">CMP-2026-00417</span> · مدى للاتصالات · خدمات مفعّلة دون طلب · متوسطة</span>
+  <h1>رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</h1>
+  <div class="page-head__meta"><span class="status status--primary">{{i:user}} قيد الدراسة</span><span>المستفيد: أحمد الشهري</span><span>مسندة لكِ {{g:2026-10-22}}</span></div></div>
+  <div class="sla sla--ok" style="min-width:230px"><span class="sla__text">{{i:clock}} مهلة الدراسة: 5 أيام عمل</span><span class="sla__bar"><span style="width:50%"></span></span><span class="sla__date">حتى {{dw:2026-11-05}}</span></div>
+</div>
+<nav class="tabs" aria-label="أقسام ملف الشكوى">
+<a href="r-02-case.html">الملخص والمسار</a>
+<a href="r-03-requests.html" aria-current="page">الطلبات والإفادات</a>
+<a href="r-04-documents.html">المراسلات والمرفقات</a>
+<a href="r-05-result.html">النتيجة والتوصية</a>
+<a href="r-06-followup.html">متابعة التنفيذ</a>
+<a href="#">السجل (Audit)</a></nav>
+<div class="split">
+  <div>
+    <article class="message"><div class="message__head"><span class="tag tag--warning">{{i:building}} طلب إفادة · مقدم الخدمة</span><span class="ref">INF-2026-0233</span><span class="spacer"></span><span class="status status--success">{{i:check}} أُجيب {{g:2026-10-29}}</span></div>
+      <div class="message__body">
+        <p class="text-sm muted">أُرسل {{g:2026-10-25}} · المهلة {{g:2026-11-01}} · وصل الرد قبلها بيومي عمل · عبر API</p>
+        <details class="details" open><summary>الأسئلة والإجابات (3)</summary><div class="details__body text-sm">
+          <p><strong>1. سجل التفعيل:</strong> 03-09-2026 الساعة 23:14 عبر <span class="ltr">USSD *888*4#</span>، رقم الطلب <span class="ltr">ACT-55190342</span>.</p>
+          <p><strong>2. رمز التحقق:</strong> "لا يتطلب التفعيل عبر USSD رمز تحقق في الإجراء الحالي. أُرسلت رسالة إشعار بعد التفعيل."</p>
+          <p style="margin:0"><strong>3. إجراء الموافقة:</strong> الإجراء الحالي (إصدار 2024)، "جارٍ تحديثه لإضافة خطوة تأكيد".</p></div></details>
+        <ul class="file-list"><li class="file"><span class="file__icon">CSV</span><span class="file__body"><span class="file__name">activation-log-0551284821.csv</span></span><span class="vis vis--internal">{{i:lock}} داخلي</span></li><li class="file"><span class="file__icon">PDF</span><span class="file__body"><span class="file__name">sms-log-sep-2026.pdf</span></span><span class="vis vis--internal">{{i:lock}} داخلي</span></li><li class="file"><span class="file__icon">PDF</span><span class="file__body"><span class="file__name">addon-activation-procedure-v2024.pdf</span></span><span class="vis vis--internal">{{i:lock}} داخلي</span></li></ul>
+      </div></article>
+    <article class="message"><div class="message__head"><span class="tag">{{i:message}} إيضاح داخلي · إدارة الترخيص والالتزام</span><span class="ref">CLR-2026-0091</span><span class="spacer"></span><span class="status status--success">{{i:check}} أُجيب {{g:2026-10-28}}</span></div>
+      <div class="message__body text-sm"><p><strong>السؤال:</strong> هل لدى مدى للاتصالات مخالفات سابقة تتعلق بتفعيل خدمات دون موافقة؟</p><p style="margin:0"><strong>الرد (عمر الحربي):</strong> نعم، مخالفة واحدة في 2025 (تفعيل خدمات محتوى دون موافقة)، صدر فيها إنذار. مرفق ملخص القرار.</p></div></article>
+  </div>
+  <aside class="sticky">
+    <form class="card actions-panel" aria-labelledby="nr"><h2 id="nr">طلب جديد</h2>
+      <fieldset><legend class="label">موجّه إلى</legend>
+        <label class="choice"><input type="radio" name="to" checked><span class="choice__text"><strong>مدى للاتصالات</strong><span class="hint">طلب إفادة · عبر صندوقها/API</span></span></label>
+        <label class="choice"><input type="radio" name="to"><span class="choice__text"><strong>إدارة داخلية</strong><span class="hint">طلب إيضاح</span></span></label></fieldset>
+      <div class="field"><label class="label" for="qq">الأسئلة والمستندات المطلوبة</label><span class="hint">سؤال في كل سطر. كل سؤال يظهر للطرف بحقل إجابة مستقل</span><textarea class="textarea" id="qq" style="min-height:100px"></textarea></div>
+      <div class="field"><label class="label" for="dl">المهلة</label><div class="input-affix" style="max-width:220px"><input class="input ltr" id="dl" value="5"><span class="input-affix__tag">أيام عمل</span></div><span class="hint" style="margin-top:var(--s-1)">الافتراضي 5 · تنتهي {{g:2026-11-05}}، وهو آخر يوم في مهلة الدراسة</span></div>
+      <fieldset><legend class="label">مرفقات تُشارك مع الطرف</legend>
+        <label class="choice"><input type="checkbox"><span class="choice__text text-sm"><span class="ltr">invoice-sep-2026-p2.jpg</span></span></label></fieldset>
+      <button class="btn btn--block" type="button">{{i:send}} إرسال الطلب</button>
+      <p class="text-sm muted" style="margin:var(--s-3) 0 0">تتحول الحالة إلى "بانتظار إفادة". عند انتهاء المهلة بلا رد تُسجّل "عدم استجابة" وتعود الشكوى لكِ.</p>
+    </form>
+  </aside>
+</div>

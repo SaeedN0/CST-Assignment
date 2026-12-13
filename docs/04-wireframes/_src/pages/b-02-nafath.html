@@ -1,0 +1,30 @@
+<!--
+id: B-02
+title: التحقق عبر نفاذ (محاكاة)
+role: public
+layout: auth
+snapshot: 2026-10-14
+desc: UI-01 · محاكاة نفاذ: رقم التحقق في التطبيق
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-01-login.html">{{i:arrow-right}} تغيير وسيلة الدخول</a>
+  <div class="alert alert--warning">{{i:alert}}<div class="alert__body"><span class="alert__title">بيئة محاكاة</span>هذه شاشة محاكاة لخدمة نفاذ (A-26، القسم 4.3 في SRS). لا يتم أي اتصال فعلي.</div></div>
+  <div class="card">
+    <h1>الدخول عبر نفاذ</h1>
+    <div class="field">
+      <label class="label" for="nid">رقم الهوية الوطنية أو الإقامة</label>
+      <span class="hint" id="nid-hint">10 أرقام، يبدأ بـ 1 للمواطن أو 2 للمقيم</span>
+      <input class="input input--w10 ltr" id="nid" inputmode="numeric" autocomplete="off" value="1087654321" aria-describedby="nid-hint">
+    </div>
+    <div class="card card--muted" style="text-align:center" aria-live="polite">
+      <p class="muted" style="margin-bottom:var(--s-2)">افتح تطبيق نفاذ واختر الرقم التالي لتأكيد الدخول</p>
+      <p style="font-size:56px;font-weight:700;line-height:1;margin:0 0 var(--s-2);color:var(--c-primary)" class="num">47</p>
+      <p class="text-sm muted" style="margin:0">{{i:clock}} ينتهي الطلب خلال <strong class="num">0:58</strong> ثانية</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn" href="b-05-dashboard-empty.html">تم التأكيد في نفاذ (محاكاة)</a>
+      <a class="btn btn--secondary" href="b-01-login.html">إلغاء</a>
+    </div>
+  </div>
+  <details class="details"><summary>ما البيانات التي نستلمها من نفاذ؟</summary><div class="details__body text-sm">الاسم الكامل ورقم الهوية ونوعها فقط. لا نستلم العنوان ولا أي بيانات أخرى. تُعرض لك لاحقاً للتأكيد في ملفك.</div></details>
+</div>

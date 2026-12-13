@@ -1,0 +1,28 @@
+<!--
+id: B-04
+title: رمز التحقق OTP (رمز خاطئ)
+role: public
+layout: auth
+snapshot: 2026-10-14
+desc: UI-02 · رمز خاطئ، والمحاولات المتبقية، وإعادة الإرسال
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-01-login.html">{{i:arrow-right}} تغيير رقم الجوال</a>
+  <div class="card">
+    <h1>أدخل رمز التحقق</h1>
+    <p>أرسلنا رمزاً من 6 أرقام إلى الجوال <strong class="ltr">05•• ••• 4821</strong>. صلاحيته 5 دقائق.</p>
+    <div class="field field--error">
+      <label class="label" for="otp1">رمز التحقق</label>
+      <p class="error-msg" id="otp-err" role="alert">{{i:alert-circle}} الرمز غير صحيح. بقيت لك 3 محاولات قبل إيقاف الدخول مؤقتاً لمدة 15 دقيقة.</p>
+      <div class="otp" role="group" aria-describedby="otp-err">
+        <input class="input" id="otp1" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="4" aria-label="الرقم 1">
+        <input class="input" value="8" aria-label="الرقم 2"><input class="input" value="2" aria-label="الرقم 3">
+        <input class="input" value="9" aria-label="الرقم 4"><input class="input" value="1" aria-label="الرقم 5"><input class="input" value="5" aria-label="الرقم 6">
+      </div>
+    </div>
+    <div class="btn-group"><a class="btn" href="b-05-dashboard-empty.html">تحقق ودخول</a></div>
+    <hr>
+    <p class="text-sm" style="margin:0">لم يصلك الرمز؟ يمكنك طلب رمز جديد بعد <strong class="num">0:45</strong> <button class="btn btn--quiet btn--sm" disabled aria-disabled="true">إعادة الإرسال</button></p>
+  </div>
+  <div class="alert alert--neutral">{{i:info}}<div class="alert__body text-sm"><strong>محاكاة:</strong> الرسائل النصية لا تُرسل فعلياً، والرمز يظهر في سجل الإشعارات للعرض (A-10).</div></div>
+</div>

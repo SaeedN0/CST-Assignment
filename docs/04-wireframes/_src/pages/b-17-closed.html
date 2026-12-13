@@ -1,0 +1,52 @@
+<!--
+id: B-17
+title: أُغلقت الشكوى + استبيان الرضا
+role: beneficiary
+layout: public
+nav: dashboard
+snapshot: 2026-11-18
+desc: UI-05 · FR-FUP-03/04 · A-17 · القرار والتنفيذ وقياس الأثر
+-->
+<div class="container">
+  <a class="back-link" href="b-06-dashboard.html">{{i:arrow-right}} شكاواي</a>
+  <div class="page-head"><div class="page-head__text">
+    <span class="caption"><span class="ref">CMP-2026-00417</span> · مدى للاتصالات</span>
+    <h1>رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</h1>
+    <div class="page-head__meta"><span class="status status--success">{{i:check}} مغلقة: نُفّذ القرار</span><span>أُغلقت {{d:2026-11-18}}</span><span>المدة: 25 يوم عمل</span></div>
+  </div></div>
+  <div class="card"><ol class="stages" aria-label="مراحل الشكوى"><li class="is-done">الاستلام والمراجعة</li><li class="is-done">لدى مقدم الخدمة</li><li class="is-done">تقييمك للرد</li><li class="is-done">الدراسة والقرار</li><li class="is-done is-current" aria-current="step">الإغلاق</li></ol></div>
+  <div class="split">
+    <div>
+      <section class="card card--accent"><h2>قرار اللجنة لصالحك</h2>
+        <p>صدر {{dw:2026-11-10}}: <strong>قبول الشكوى مع تعويض</strong>. أُلزمت مدى للاتصالات بإلغاء الباقة الإضافية وإرجاع <strong>350 ر.س</strong> إلى حسابك.</p>
+        <div class="alert alert--success" style="margin:0">{{i:check}}<div class="alert__body"><span class="alert__title">تم التنفيذ</span>أُضيف رصيد دائن 350 ر.س إلى حسابك بتاريخ {{d:2026-11-16}}، وتحققت الهيئة من ذلك. سيظهر في فاتورة نوفمبر.</div></div>
+        <a class="btn btn--quiet btn--sm" href="#" style="margin-top:var(--s-3)">{{i:download}} نص القرار (PDF)</a>
+      </section>
+      <form class="card card--action" aria-labelledby="sv">
+        <h2 id="sv">كيف كانت تجربتك؟</h2>
+        <p class="muted text-sm">3 أسئلة، أقل من دقيقة. يساعدنا رأيك في تحسين الخدمة.</p>
+        <fieldset><legend class="label">بشكل عام، ما مدى رضاك عن معالجة شكواك؟</legend>
+          <div class="rating">
+            <label><input type="radio" name="r"><span><strong>1</strong>غير راضٍ أبداً</span></label>
+            <label><input type="radio" name="r"><span><strong>2</strong>غير راضٍ</span></label>
+            <label><input type="radio" name="r"><span><strong>3</strong>محايد</span></label>
+            <label class="is-selected"><input type="radio" name="r" checked><span><strong>4</strong>راضٍ</span></label>
+            <label><input type="radio" name="r"><span><strong>5</strong>راضٍ جداً</span></label>
+          </div></fieldset>
+        <fieldset><legend class="label">هل احتجت للاتصال بالهيئة لمعرفة حالة شكواك؟</legend>
+          <div class="row"><label class="choice"><input type="radio" name="c" checked><span class="choice__text">لا</span></label><label class="choice"><input type="radio" name="c"><span class="choice__text">نعم</span></label></div></fieldset>
+        <div class="field"><label class="label" for="cm">ما الذي يمكن تحسينه؟ <span class="optional">(اختياري)</span></label><textarea class="textarea" id="cm" style="min-height:80px">المدة طويلة نسبياً لكن المتابعة كانت واضحة.</textarea></div>
+        <div class="btn-group"><a class="btn" href="m-01-dashboard.html">إرسال التقييم</a></div>
+      </form>
+    </div>
+    <aside class="card"><h2 style="font-size:var(--fs-lg)">المسار الزمني (مختصر)</h2>
+      <ol class="timeline text-sm">
+        <li><span class="tl-dot tl-dot--done">{{i:check}}</span><span class="tl-title">أُغلقت بعد ثبوت التنفيذ</span><span class="tl-meta">{{g:2026-11-18}}</span></li>
+        <li><span class="tl-dot tl-dot--done">{{i:scale}}</span><span class="tl-title">صدر قرار اللجنة</span><span class="tl-meta">{{g:2026-11-10}}</span></li>
+        <li><span class="tl-dot tl-dot--done">{{i:user}}</span><span class="tl-title">دراسة الباحث المختص</span><span class="tl-meta">{{g:2026-10-22}} – {{g:2026-11-03}}</span></li>
+        <li><span class="tl-dot tl-dot--done">{{i:x}}</span><span class="tl-title">رفضتَ رد الشركة</span><span class="tl-meta">{{g:2026-10-22}}</span></li>
+        <li><span class="tl-dot tl-dot--done">{{i:building}}</span><span class="tl-title">أُحيلت للشركة</span><span class="tl-meta">{{g:2026-10-18}}</span></li>
+        <li><span class="tl-dot tl-dot--done">{{i:send}}</span><span class="tl-title">قدّمتَ الشكوى</span><span class="tl-meta">{{g:2026-10-14}}</span></li>
+      </ol><a class="text-sm" href="b-15-detail.html">المسار الكامل</a></aside>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<!--
+id: P-01
+title: صندوق مقدم الخدمة ومؤشر الالتزام
+role: provider
+nav: inbox
+snapshot: 2026-10-21
+desc: UI-10 · FR-INT-03 · FR-PRV-01 · الإحالات والطلبات والقرارات في صندوق واحد، مع مؤشر التزامه
+-->
+<div class="page-head">
+  <div class="page-head__text"><h1>صندوق مدى للاتصالات</h1>
+    <div class="page-head__meta"><span class="status status--success">{{i:link}} متصل عبر API</span><span>آخر سحب من نظامكم قبل 4 دقائق</span><span>يمكن الرد من البوابة أيضاً، والنتيجة واحدة</span></div></div>
+</div>
+<section aria-labelledby="kpi-h"><h2 id="kpi-h" class="visually-hidden">مؤشر الالتزام</h2>
+<div class="grid grid-4" style="margin-bottom:var(--s-5)">
+  <div class="kpi"><span class="kpi__label">الرد خلال المهلة (90 يوماً)</span><span class="kpi__value">84%</span><span class="kpi__delta kpi__delta--bad">{{i:arrow-left}} أقل من المستهدف 90%</span><div class="meter meter--warn"><span style="width:84%"></span></div></div>
+  <div class="kpi"><span class="kpi__label">حُلّت من الإحالة (قبِلها المستفيد)</span><span class="kpi__value">61%</span><span class="kpi__note">متوسط القطاع 58%</span><div class="meter meter--ok"><span style="width:61%"></span></div></div>
+  <div class="kpi"><span class="kpi__label">عدم استجابة مسجّل</span><span class="kpi__value">3</span><span class="kpi__note">آخر 90 يوماً · يُحتسب تنظيمياً</span></div>
+  <div class="kpi"><span class="kpi__label">تنفيذ القرارات في المهلة</span><span class="kpi__value">100%</span><span class="kpi__note">4 قرارات</span><div class="meter meter--ok"><span style="width:100%"></span></div></div>
+</div></section>
+<nav class="tabs" aria-label="أقسام الصندوق">
+  <a href="p-01-inbox.html" aria-current="page">الكل <span class="count count--alert">6</span></a>
+  <a href="#">الإحالات <span class="count">3</span></a><a href="#">طلبات الإفادة <span class="count">2</span></a><a href="p-04-decision.html">القرارات بانتظار التنفيذ <span class="count">1</span></a><a href="#">المغلقة</a>
+</nav>
+<div class="card card--flush table-wrap">
+<table class="table">
+  <caption class="visually-hidden">العناصر المفتوحة في الصندوق مرتبة بالمهلة</caption>
+  <thead><tr><th scope="col" class="th-sort">المهلة</th><th scope="col">النوع</th><th scope="col">الشكوى</th><th scope="col">رقم الخدمة</th><th scope="col">المصدر</th><th scope="col"><span class="visually-hidden">إجراء</span></th></tr></thead>
+  <tbody>
+  <tr><td><div class="sla sla--late"><span class="sla__text">{{i:alert}} ينتهي اليوم</span><span class="sla__bar"><span style="width:95%"></span></span></div></td><td><span class="tag">طلب إفادة</span></td><td class="cell-main"><a href="#">انقطاع الخدمة 3 أيام في حي الملقا</a><span class="cell-sub ref">CMP-2026-00351</span></td><td class="ltr">0502••••17</td><td>—</td><td><a class="btn btn--sm btn--secondary" href="#">رد</a></td></tr>
+  <tr class="is-highlight"><td><div class="sla sla--warn"><span class="sla__text">{{i:clock}} يوما عمل</span><span class="sla__bar"><span style="width:60%"></span></span><span class="sla__date">حتى {{g:2026-10-25}}</span></div></td><td><span class="tag tag--primary">إحالة</span></td><td class="cell-main"><a href="p-02-referral.html">رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</a><span class="cell-sub ref">CMP-2026-00417</span></td><td class="ltr">0551284821</td><td><span class="tag">{{i:link}} سُحبت عبر API</span><span class="cell-sub">بانتظار ردكم</span></td><td><a class="btn btn--sm" href="p-02-referral.html">فتح</a></td></tr>
+  <tr><td><div class="sla sla--ok"><span class="sla__text">{{i:clock}} 4 أيام عمل</span><span class="sla__bar"><span style="width:20%"></span></span></div></td><td><span class="tag tag--primary">إحالة</span></td><td class="cell-main"><a href="#">بطء الإنترنت بعد الترقية</a><span class="cell-sub ref">CMP-2026-00426</span></td><td class="ltr">0538••••02</td><td><span class="tag">بوابة</span></td><td><a class="btn btn--sm btn--secondary" href="#">فتح</a></td></tr>
+  <tr><td><div class="sla sla--ok"><span class="sla__text">{{i:clock}} 7 أيام عمل</span><span class="sla__bar"><span style="width:30%"></span></span></div></td><td><span class="tag tag--warning">قرار: تنفيذ</span></td><td class="cell-main"><a href="#">تعويض عن انقطاع الألياف</a><span class="cell-sub ref">CMP-2026-00187</span></td><td class="ltr">0114••••90</td><td>—</td><td><a class="btn btn--sm btn--secondary" href="#">رفع دليل التنفيذ</a></td></tr>
+  </tbody>
+</table></div>
+<details class="details" style="margin-top:var(--s-4)"><summary>{{i:link}} للمطورين: نفس الصندوق عبر API</summary><div class="details__body">
+<pre class="code">GET  /api/v1/inbox?status=open            → الإحالات وطلبات الإفادة والقرارات الجديدة
+POST /api/v1/referrals/{id}/response      → الرد على إحالة
+POST /api/v1/requests/{id}/response       → الرد على طلب إفادة
+POST /api/v1/decisions/{id}/evidence      → رفع دليل التنفيذ
+Authorization: Bearer &lt;provider-api-key&gt;   (NFR-15)</pre></div></details>

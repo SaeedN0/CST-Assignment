@@ -1,0 +1,21 @@
+<!--
+id: R-01
+title: قائمة عمل الباحث
+role: researcher
+nav: cases
+snapshot: 2026-10-25
+desc: UI-09 · مرتبة بالإجراء المطلوب مني ثم المهلة
+-->
+<div class="page-head"><div class="page-head__text"><h1>شكاواي المسندة</h1><div class="page-head__meta"><span>9 مفتوحة</span><span>3 تحتاج إجراءً منكِ</span><span>4 بانتظار أطراف أخرى</span></div></div></div>
+<div class="filter-chips" role="group" aria-label="تصفية" style="margin-bottom:var(--s-4)">
+  <a class="filter-chip" aria-pressed="true" href="#">تحتاج إجراءً مني <span class="count">3</span></a><a class="filter-chip" aria-pressed="false" href="#">بانتظار إفادة <span class="count">4</span></a><a class="filter-chip" aria-pressed="false" href="#">متابعة تنفيذ <span class="count">2</span></a><a class="filter-chip" aria-pressed="false" href="#">الكل <span class="count">9</span></a>
+</div>
+<div class="card card--flush table-wrap"><table class="table">
+  <caption class="visually-hidden">الشكاوى التي تحتاج إجراءً</caption>
+  <thead><tr><th scope="col">الشكوى</th><th scope="col">الحالة</th><th scope="col">المطلوب منكِ الآن</th><th scope="col" class="th-sort">مهلة الدراسة</th></tr></thead>
+  <tbody>
+  <tr><td class="cell-main"><a href="#">تعويض عن انقطاع الألياف</a><span class="cell-sub"><span class="ref">CMP-2026-00187</span> · أفق للاتصالات</span></td><td><span class="status status--warning">{{i:scale}} متابعة التنفيذ</span></td><td>{{i:file}} وصل دليل التنفيذ: تحقق منه</td><td><div class="sla sla--late"><span class="sla__text">{{i:alert}} تجاوز مهلة التنفيذ</span><span class="sla__bar"><span style="width:100%"></span></span></div></td></tr>
+  <tr class="is-highlight"><td class="cell-main"><a href="r-02-case.html">رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</a><span class="cell-sub"><span class="ref">CMP-2026-00417</span> · مدى للاتصالات · جديدة</span></td><td><span class="status status--info">{{i:users}} مسندة</span></td><td>ابدئي الدراسة: رفض المستفيد رد الشركة</td><td><div class="sla sla--ok"><span class="sla__text">{{i:clock}} 8 أيام عمل</span><span class="sla__bar"><span style="width:80%"></span></span><span class="sla__date">حتى {{g:2026-11-05}}</span></div></td></tr>
+  <tr><td class="cell-main"><a href="#">رسوم خدمة محتوى (اشتراك ألعاب)</a><span class="cell-sub"><span class="ref">CMP-2026-00377</span> · مدى للاتصالات</span></td><td><span class="status status--primary">{{i:user}} قيد الدراسة</span></td><td>وصلت إفادة الشركة: راجعيها</td><td><div class="sla sla--warn"><span class="sla__text">{{i:clock}} يوما عمل</span><span class="sla__bar"><span style="width:15%"></span></span></div></td></tr>
+  </tbody></table></div>
+<div class="empty" style="margin-top:var(--s-5);padding:var(--s-5)"><p class="muted" style="margin:0">{{i:check}} لا توجد شكاوى أعادها رئيس الفريق للتعديل.</p></div>

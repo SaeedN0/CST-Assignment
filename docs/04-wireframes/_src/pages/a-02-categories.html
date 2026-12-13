@@ -1,0 +1,27 @@
+<!--
+id: A-02
+title: التصنيفات والتوجيه
+role: admin
+nav: categories
+snapshot: 2026-12-13
+desc: UI-15 · FR-ADM-03 · A-03 · الفريق الافتراضي وكلمات الاقتراح ودقتها
+-->
+<div class="page-head"><div class="page-head__text"><h1>التصنيفات والتوجيه</h1><p class="muted" style="margin:0">لكل تصنيف فريق افتراضي وكلمات مفتاحية لاقتراح التصنيف. التغيير يسري على الشكاوى الجديدة فقط.</p></div><div class="page-head__actions"><a class="btn" href="#">{{i:plus}} تصنيف جديد</a></div></div>
+<div class="split">
+  <div class="card card--flush table-wrap"><table class="table">
+    <caption class="visually-hidden">التصنيفات</caption>
+    <thead><tr><th scope="col">التصنيف</th><th scope="col">القطاعات</th><th scope="col">الفريق الافتراضي</th><th scope="col">دقة الاقتراح</th><th scope="col">مسار خاص</th></tr></thead>
+    <tbody>
+      <tr><td class="cell-main"><a href="#">الفوترة والرسوم</a></td><td>اتصالات، فضاء</td><td>الفوترة والأسعار</td><td>81%</td><td>—</td></tr>
+      <tr class="is-highlight"><td class="cell-main"><a href="#">خدمات مفعّلة دون طلب</a></td><td>اتصالات</td><td>الفوترة والأسعار</td><td>88%</td><td>—</td></tr>
+      <tr><td class="cell-main"><a href="#">الخصوصية والبيانات الشخصية</a></td><td>الكل</td><td>الخصوصية</td><td>92%</td><td><span class="tag tag--danger">{{i:flag}} حساسة دائماً</span></td></tr>
+      <tr><td class="cell-main"><a href="#">انقطاع الخدمة</a></td><td>الكل</td><td>الجودة والتغطية</td><td>76%</td><td>—</td></tr>
+      <tr><td class="cell-main"><a href="#">البريد والطرود</a></td><td>—</td><td>—</td><td>—</td><td><span class="tag">خارج الاختصاص: توجيه للنقل</span></td></tr>
+    </tbody></table></div>
+  <form class="card sticky"><h2 style="font-size:var(--fs-lg)">تعديل: خدمات مفعّلة دون طلب</h2>
+    <div class="field"><label class="label" for="cn">الاسم الظاهر للمستفيد</label><input class="input" id="cn" value="خدمة فُعّلت دون طلبي"></div>
+    <div class="field"><label class="label" for="ct">الفريق الافتراضي</label><select class="select" id="ct"><option>الفوترة والأسعار</option></select></div>
+    <div class="field"><label class="label" for="kw">كلمات الاقتراح</label><span class="hint">مفصولة بفاصلة. تُعرض لموظف الفرز كسبب للاقتراح</span><textarea class="textarea" id="kw" style="min-height:80px">لم أطلب، تفعيل، فُعّلت، باقة إضافية، اشتراك تلقائي، خدمة محتوى</textarea></div>
+    <div class="card card--ai" style="padding:var(--s-3)"><p class="text-sm" style="margin:0">{{i:cpu}} آخر 90 يوماً: اقتُرح 214 مرة، اعتمده الموظف 188 (88%)، وعُدّل 26. القياس من سجل "قُبل أو عُدّل" (§7.3 في SRS).</p></div>
+    <div class="btn-group"><button class="btn" type="button">حفظ</button></div></form>
+</div>

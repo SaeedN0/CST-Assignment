@@ -1,0 +1,324 @@
+[
+ {
+  "file": "a-01-users.html",
+  "id": "A-01",
+  "title": "المستخدمون والأدوار",
+  "role": "admin",
+  "mobile": false
+ },
+ {
+  "file": "a-02-categories.html",
+  "id": "A-02",
+  "title": "التصنيفات والتوجيه",
+  "role": "admin",
+  "mobile": false
+ },
+ {
+  "file": "a-03-sla.html",
+  "id": "A-03",
+  "title": "المهل وأيام العمل",
+  "role": "admin",
+  "mobile": false
+ },
+ {
+  "file": "a-04-providers.html",
+  "id": "A-04",
+  "title": "مقدمو الخدمات وطريقة التكامل",
+  "role": "admin",
+  "mobile": false
+ },
+ {
+  "file": "b-01-login.html",
+  "id": "B-01",
+  "title": "الدخول واختيار الوسيلة",
+  "role": "public",
+  "mobile": true
+ },
+ {
+  "file": "b-02-nafath.html",
+  "id": "B-02",
+  "title": "التحقق عبر نفاذ (محاكاة)",
+  "role": "public",
+  "mobile": true
+ },
+ {
+  "file": "b-03-register.html",
+  "id": "B-03",
+  "title": "إنشاء حساب بالبريد (زائر) مع أخطاء",
+  "role": "public",
+  "mobile": true
+ },
+ {
+  "file": "b-04-otp.html",
+  "id": "B-04",
+  "title": "رمز التحقق OTP (رمز خاطئ)",
+  "role": "public",
+  "mobile": true
+ },
+ {
+  "file": "b-05-dashboard-empty.html",
+  "id": "B-05",
+  "title": "شكاواي (حالة فارغة)",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-06-dashboard.html",
+  "id": "B-06",
+  "title": "شكاواي (مطلوب منك إجراء)",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-07-start.html",
+  "id": "B-07",
+  "title": "قبل أن تبدأ (صفحة البداية)",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-08-provider.html",
+  "id": "B-08",
+  "title": "الخطوة 1: مقدم الخدمة",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-09-report.html",
+  "id": "B-09",
+  "title": "الخطوة 2: رقم البلاغ (قبل التحقق)",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-09a-verified.html",
+  "id": "B-09a",
+  "title": "التحقق من البلاغ: نجاح",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-09b-not-found.html",
+  "id": "B-09b",
+  "title": "التحقق من البلاغ: غير موجود",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-09c-too-early.html",
+  "id": "B-09c",
+  "title": "التحقق من البلاغ: لم تمر 5 أيام عمل",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-09d-unavailable.html",
+  "id": "B-09d",
+  "title": "التحقق من البلاغ: نظام الشركة لا يرد",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-10-details.html",
+  "id": "B-10",
+  "title": "الخطوة 3: تفاصيل الشكوى",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-11-attachments.html",
+  "id": "B-11",
+  "title": "الخطوة 4: المرفقات (ملف مرفوض)",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-12-review.html",
+  "id": "B-12",
+  "title": "الخطوة 5: راجع قبل الإرسال",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-13-confirmation.html",
+  "id": "B-13",
+  "title": "تم استلام الشكوى",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-14-completion.html",
+  "id": "B-14",
+  "title": "استكمال بيانات الشكوى",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-15-detail.html",
+  "id": "B-15",
+  "title": "تفاصيل الشكوى والمسار الزمني",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-16-evaluate.html",
+  "id": "B-16",
+  "title": "تقييم رد مقدم الخدمة",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "b-17-closed.html",
+  "id": "B-17",
+  "title": "أُغلقت الشكوى + استبيان الرضا",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "c-01-session.html",
+  "id": "C-01",
+  "title": "جدول جلسة اللجنة",
+  "role": "committee",
+  "mobile": false
+ },
+ {
+  "file": "c-02-decision.html",
+  "id": "C-02",
+  "title": "تسجيل قرار اللجنة",
+  "role": "committee",
+  "mobile": false
+ },
+ {
+  "file": "d-01-clarifications.html",
+  "id": "D-01",
+  "title": "صندوق طلبات الإيضاح الداخلية",
+  "role": "dept",
+  "mobile": false
+ },
+ {
+  "file": "l-01-assign.html",
+  "id": "L-01",
+  "title": "الإسناد مع عبء الباحثين",
+  "role": "lead",
+  "mobile": false
+ },
+ {
+  "file": "l-02-approve.html",
+  "id": "L-02",
+  "title": "اعتماد النتيجة أو إعادتها",
+  "role": "lead",
+  "mobile": false
+ },
+ {
+  "file": "m-01-dashboard.html",
+  "id": "M-01",
+  "title": "لوحة المؤشرات",
+  "role": "exec",
+  "mobile": false
+ },
+ {
+  "file": "n-01-notifications.html",
+  "id": "N-01",
+  "title": "مركز الإشعارات",
+  "role": "beneficiary",
+  "mobile": true
+ },
+ {
+  "file": "p-01-inbox.html",
+  "id": "P-01",
+  "title": "صندوق مقدم الخدمة ومؤشر الالتزام",
+  "role": "provider",
+  "mobile": false
+ },
+ {
+  "file": "p-02-referral.html",
+  "id": "P-02",
+  "title": "الرد على الإحالة",
+  "role": "provider",
+  "mobile": false
+ },
+ {
+  "file": "p-03-info-request.html",
+  "id": "P-03",
+  "title": "الرد على طلب إفادة",
+  "role": "provider",
+  "mobile": false
+ },
+ {
+  "file": "p-04-decision.html",
+  "id": "P-04",
+  "title": "قرار اللجنة ورفع دليل التنفيذ",
+  "role": "provider",
+  "mobile": false
+ },
+ {
+  "file": "r-01-cases.html",
+  "id": "R-01",
+  "title": "قائمة عمل الباحث",
+  "role": "researcher",
+  "mobile": false
+ },
+ {
+  "file": "r-02-case.html",
+  "id": "R-02",
+  "title": "ملف الشكوى: الملخص والمسار والإجراءات",
+  "role": "researcher",
+  "mobile": false
+ },
+ {
+  "file": "r-03-requests.html",
+  "id": "R-03",
+  "title": "ملف الشكوى: الطلبات والإفادات",
+  "role": "researcher",
+  "mobile": false
+ },
+ {
+  "file": "r-04-documents.html",
+  "id": "R-04",
+  "title": "ملف الشكوى: المراسلات والمرفقات بمستوى الظهور",
+  "role": "researcher",
+  "mobile": false
+ },
+ {
+  "file": "r-05-result.html",
+  "id": "R-05",
+  "title": "ملف الشكوى: النتيجة والتوصية",
+  "role": "researcher",
+  "mobile": false
+ },
+ {
+  "file": "r-06-followup.html",
+  "id": "R-06",
+  "title": "ملف الشكوى: متابعة التنفيذ والإغلاق",
+  "role": "researcher",
+  "mobile": false
+ },
+ {
+  "file": "t-01-inbox.html",
+  "id": "T-01",
+  "title": "قائمة الوارد للفرز",
+  "role": "triage",
+  "mobile": false
+ },
+ {
+  "file": "t-02-completion.html",
+  "id": "T-02",
+  "title": "الفرز: طلب استكمال من المستفيد",
+  "role": "triage",
+  "mobile": false
+ },
+ {
+  "file": "t-03-triage.html",
+  "id": "T-03",
+  "title": "شاشة الفرز: التصنيف والتعقيد والتوجيه",
+  "role": "triage",
+  "mobile": false
+ },
+ {
+  "file": "x-403.html",
+  "id": "X-403",
+  "title": "لا تملك صلاحية الوصول",
+  "role": "system",
+  "mobile": false
+ }
+]

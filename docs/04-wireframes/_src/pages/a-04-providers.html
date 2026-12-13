@@ -1,0 +1,37 @@
+<!--
+id: A-04
+title: مقدمو الخدمات وطريقة التكامل
+role: admin
+nav: providers
+snapshot: 2026-12-13
+desc: UI-15 · FR-ADM-05 · FR-INT-07 · API أو بوابة، والمفاتيح، وصحة الربط
+-->
+<div class="page-head"><div class="page-head__text"><h1>مقدمو الخدمات والتكامل</h1><div class="page-head__meta"><span>11 مقدم خدمة مرخّص</span><span>2 عبر API · 9 عبر البوابة</span></div></div><div class="page-head__actions"><a class="btn" href="#">{{i:plus}} مقدم خدمة</a></div></div>
+<div class="card card--flush table-wrap"><table class="table">
+  <caption class="visually-hidden">مقدمو الخدمات</caption>
+  <thead><tr><th scope="col">مقدم الخدمة</th><th scope="col">القطاع</th><th scope="col">طريقة التكامل</th><th scope="col">التحقق من البلاغ</th><th scope="col">آخر 24 ساعة</th><th scope="col"><span class="visually-hidden">إجراءات</span></th></tr></thead>
+  <tbody>
+    <tr class="is-highlight"><td class="cell-main">مدى للاتصالات<span class="cell-sub">محاكاة للعرض (A-26)</span></td><td>اتصالات</td><td><span class="tag tag--primary">{{i:link}} API + بوابة</span></td><td><span class="status status--success">{{i:check}} يعمل</span></td><td>412 طلب · 0.7% فشل · متوسط 380ms</td><td><a class="btn btn--quiet btn--sm" href="#a4-mada">إدارة</a></td></tr>
+    <tr><td class="cell-main">أفق للاتصالات</td><td>اتصالات</td><td><span class="tag tag--primary">{{i:link}} API + بوابة</span></td><td><span class="status status--warning">{{i:alert}} بطء</span></td><td>298 طلب · 6% تجاوز 5 ثوانٍ</td><td><a class="btn btn--quiet btn--sm" href="#">إدارة</a></td></tr>
+    <tr><td class="cell-main">شبكة الوادي</td><td>اتصالات</td><td><span class="tag">بوابة فقط</span></td><td><span class="text-sm muted">يدوي في الفرز</span></td><td>—</td><td><a class="btn btn--quiet btn--sm" href="#">إدارة</a></td></tr>
+    <tr><td class="cell-main">نجم سات</td><td>فضاء</td><td><span class="tag">بوابة فقط</span></td><td><span class="text-sm muted">يدوي في الفرز</span></td><td>—</td><td><a class="btn btn--quiet btn--sm" href="#">إدارة</a></td></tr>
+  </tbody></table></div>
+<section class="card" id="a4-mada" style="margin-top:var(--s-4)"><h2 style="font-size:var(--fs-lg)">مدى للاتصالات: إعدادات التكامل</h2>
+  <div class="grid grid-2">
+    <div>
+      <fieldset><legend class="label">طريقة التكامل</legend>
+        <label class="choice"><input type="radio" name="m"><span class="choice__text"><strong>بوابة الويب فقط</strong></span></label>
+        <label class="choice"><input type="radio" name="m" checked><span class="choice__text"><strong>API + بوابة الويب</strong><span class="hint">الطريقتان تكتبان في نفس الصندوق (A-24)</span></span></label></fieldset>
+      <div class="field"><label class="label" for="ep">عنوان خدمة التحقق من البلاغ</label><input class="input ltr" id="ep" value="https://mock-mada.local/api/tickets/verify"></div>
+      <div class="field"><span class="label">مفتاح API</span><p style="margin:0"><span class="ltr">cms_live_••••••••3f9a</span> · أُصدر {{g:2026-09-01}}</p>
+        <div class="row" style="margin-top:var(--s-2)"><button class="btn btn--secondary btn--sm" type="button">{{i:key}} إصدار مفتاح جديد</button><button class="btn btn--danger-outline btn--sm" type="button">إلغاء المفتاح</button></div>
+        <span class="hint" style="margin-top:var(--s-2)">يُعرض المفتاح الجديد مرة واحدة فقط. إلغاؤه يوقف الربط فوراً ويبقى الرد من البوابة متاحاً.</span></div>
+    </div>
+    <div><h3 style="font-size:var(--fs-md)">سجل التكامل (FR-INT-07)</h3>
+      <table class="table table--compact"><caption class="visually-hidden">آخر طلبات التكامل</caption><thead><tr><th scope="col">الوقت</th><th scope="col">العملية</th><th scope="col">النتيجة</th></tr></thead><tbody>
+        <tr><td class="ltr">10:42:13</td><td>GET /inbox</td><td><span class="status status--success">{{i:check}} 200</span></td></tr>
+        <tr><td class="ltr">10:41:57</td><td>verify MD-7790112</td><td><span class="status status--success">{{i:check}} موجود</span></td></tr>
+        <tr><td class="ltr">10:38:02</td><td>verify MD-7781204</td><td><span class="status status--warning">{{i:x}} غير موجود</span></td></tr>
+        <tr><td class="ltr">09:15:40</td><td>verify MD-7788001</td><td><span class="status status--danger">{{i:alert}} مهلة 5 ثوانٍ</span></td></tr>
+      </tbody></table></div>
+  </div></section>

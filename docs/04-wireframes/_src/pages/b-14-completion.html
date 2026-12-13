@@ -1,0 +1,28 @@
+<!--
+id: B-14
+title: استكمال بيانات الشكوى
+role: beneficiary
+layout: public
+nav: dashboard
+snapshot: 2026-10-15
+desc: UC-04 · FR-CMP-07 · المطلوب بالضبط ومهلته
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-06-dashboard.html">{{i:arrow-right}} شكاواي</a>
+  <span class="caption"><span class="ref">CMP-2026-00417</span> · مدى للاتصالات</span>
+  <h1>مطلوب منك استكمال الشكوى</h1>
+  <div class="sla sla--big sla--ok" style="margin-bottom:var(--s-5)"><span class="sla__text">{{i:clock}} متبقٍ 5 أيام عمل</span><span class="sla__bar"><span style="width:100%"></span></span><span class="sla__date">آخر موعد {{dw:2026-10-22}}. إن لم تستكمل تُغلق الشكوى ويمكنك تقديمها من جديد</span></div>
+  <div class="message">
+    <div class="message__head"><span class="avatar">هـ</span><span><span class="message__from">موظف الفرز في الهيئة</span><br><span class="text-sm muted">{{d:2026-10-15}}</span></span></div>
+    <div class="message__body"><p>شكراً أحمد. لدراسة الرسوم نحتاج <strong>صورة من فاتورة سبتمبر</strong> تظهر فيها رسوم "باقة بيانات إضافية 50 جيجا". صفحة واحدة تكفي.</p></div>
+  </div>
+  <form class="card">
+    <h2 style="font-size:var(--fs-lg)">ردك</h2>
+    <div class="field"><label class="label" for="f2">صورة الفاتورة</label><span class="hint">PDF أو JPG أو PNG، حتى 5MB</span>
+      <ul class="file-list"><li class="file"><span class="file__icon">JPG</span><span class="file__body"><span class="file__name">invoice-sep-2026-p2.jpg</span><span class="file__meta">1.1MB · تم الرفع {{i:check}}</span>
+      <label class="choice" style="min-height:auto;padding:var(--s-1) 0 0"><input type="checkbox" checked><span class="choice__text text-sm">يمكن مشاركته مع مدى للاتصالات</span></label></span><button class="btn btn--quiet btn--sm" type="button">إزالة</button></li></ul>
+      <label class="btn btn--secondary btn--sm" for="f2">{{i:upload}} إضافة ملف آخر</label><input type="file" id="f2" class="visually-hidden"></div>
+    <div class="field"><label class="label" for="note">ملاحظة <span class="optional">(اختياري)</span></label><textarea class="textarea" id="note" style="min-height:90px">هذه الصفحة الثانية من الفاتورة، الرسوم في السطر الرابع.</textarea></div>
+    <div class="btn-group"><a class="btn" href="t-03-triage.html">{{i:send}} إرسال الاستكمال</a></div>
+  </form>
+</div>

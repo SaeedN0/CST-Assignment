@@ -1,0 +1,21 @@
+<!--
+id: A-01
+title: المستخدمون والأدوار
+role: admin
+nav: users
+snapshot: 2026-12-13
+desc: UI-15 · FR-ADM-01/02 · RBAC، والفريق، والحالة
+-->
+<div class="page-head"><div class="page-head__text"><h1>المستخدمون والأدوار</h1><div class="page-head__meta"><span>48 مستخدماً داخلياً</span><span>11 حساب مقدم خدمة</span></div></div><div class="page-head__actions"><a class="btn" href="#">{{i:plus}} مستخدم جديد</a></div></div>
+<div class="toolbar"><div class="field"><label class="label text-sm" for="u">بحث</label><input class="input" id="u" placeholder="الاسم أو البريد" style="width:260px"></div><div class="field"><label class="label text-sm" for="r">الدور</label><select class="select" id="r"><option>كل الأدوار</option></select></div><div class="field"><label class="label text-sm" for="tm">الفريق</label><select class="select" id="tm"><option>كل الفرق</option></select></div></div>
+<div class="card card--flush table-wrap"><table class="table">
+  <caption class="visually-hidden">المستخدمون</caption>
+  <thead><tr><th scope="col">الاسم</th><th scope="col">الدور</th><th scope="col">الفريق أو الجهة</th><th scope="col">آخر دخول</th><th scope="col">الحالة</th><th scope="col"><span class="visually-hidden">إجراءات</span></th></tr></thead>
+  <tbody>
+    <tr><td class="cell-main">سارة القحطاني<span class="cell-sub ltr">s.alqahtani@cms.example</span></td><td>باحث مختص</td><td>الفوترة والأسعار</td><td>{{g:2026-12-13}}</td><td><span class="status status--success">{{i:check}} نشط</span></td><td><a class="btn btn--quiet btn--sm" href="#">تعديل</a></td></tr>
+    <tr><td class="cell-main">خالد العتيبي<span class="cell-sub ltr">k.alotaibi@cms.example</span></td><td>رئيس فريق</td><td>الفوترة والأسعار</td><td>{{g:2026-12-12}}</td><td><span class="status status--success">{{i:check}} نشط</span></td><td><a class="btn btn--quiet btn--sm" href="#">تعديل</a></td></tr>
+    <tr><td class="cell-main">لمى الشمري<span class="cell-sub ltr">l.alshammari@cms.example</span></td><td>باحث مختص</td><td>الفوترة والأسعار</td><td>{{g:2026-12-10}}</td><td><span class="status status--warning">{{i:calendar}} إجازة حتى {{g:2026-12-20}}</span></td><td><a class="btn btn--quiet btn--sm" href="#">تعديل</a></td></tr>
+    <tr><td class="cell-main">ريم السبيعي<span class="cell-sub ltr">complaints@mada.example</span></td><td>مقدم خدمة</td><td>مدى للاتصالات</td><td>{{g:2026-12-13}}</td><td><span class="status status--success">{{i:check}} نشط</span></td><td><a class="btn btn--quiet btn--sm" href="#">تعديل</a></td></tr>
+    <tr><td class="cell-main">يوسف المالكي<span class="cell-sub ltr">y.almalki@cms.example</span></td><td>موظف فرز</td><td>الفرز</td><td>{{g:2026-09-02}}</td><td><span class="status">{{i:lock}} معطّل</span></td><td><a class="btn btn--quiet btn--sm" href="#">تفعيل</a></td></tr>
+  </tbody></table></div>
+<div class="alert alert--neutral" style="margin-top:var(--s-4)">{{i:info}}<div class="alert__body text-sm">لا يُحذف مستخدم له إجراءات في سجل الشكاوى، بل يُعطّل، حفاظاً على سلامة السجل (FR-DOC-03). المستخدم الواحد قد يحمل أكثر من دور، والصلاحية تُتحقق في الخادم لكل طلب (NFR-03).</div></div>

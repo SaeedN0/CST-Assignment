@@ -1,0 +1,47 @@
+<!--
+id: B-06
+title: شكاواي (مطلوب منك إجراء)
+role: beneficiary
+layout: public
+nav: dashboard
+snapshot: 2026-10-22
+desc: UI-03 · FR-CMP-06 · ما المطلوب مني أولاً، ثم البقية
+-->
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text"><h1>شكاواي</h1><p class="muted" style="margin:0">3 شكاوى · واحدة تحتاج إجراءً منك</p></div>
+    <div class="page-head__actions"><a class="btn" href="b-07-start.html">{{i:plus}} شكوى جديدة</a></div>
+  </div>
+
+  <h2 style="font-size:var(--fs-lg)">{{i:alert-circle}} مطلوب منك</h2>
+  <article class="case-card case-card--action" aria-labelledby="c417">
+    <div>
+      <h3 class="case-card__title" id="c417"><a href="b-16-evaluate.html">رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</a></h3>
+      <div class="case-card__meta"><span class="ref">CMP-2026-00417</span><span>مدى للاتصالات</span><span>قُدّمت {{g:2026-10-14}}</span></div>
+    </div>
+    <div><span class="status status--warning">{{i:message}} بانتظار تقييمك لرد الشركة</span></div>
+    <div class="case-card__foot">
+      <div class="sla sla--ok"><span class="sla__text">{{i:clock}} متبقٍ 4 أيام عمل للتقييم</span><span class="sla__bar"><span style="width:80%"></span></span><span class="sla__date">آخر موعد {{dw:2026-10-28}}. إن لم تقيّم تُغلق الشكوى كمحلولة</span></div>
+      <a class="btn" href="b-16-evaluate.html">اقرأ الرد وقيّمه {{i:arrow-left}}</a>
+    </div>
+  </article>
+
+  <h2 style="font-size:var(--fs-lg);margin-top:var(--s-6)">شكاوى أخرى</h2>
+  <div class="filter-chips" role="group" aria-label="تصفية الشكاوى" style="margin-bottom:var(--s-3)">
+    <a class="filter-chip" aria-pressed="true" href="#">الكل <span class="count">3</span></a>
+    <a class="filter-chip" aria-pressed="false" href="#">مفتوحة <span class="count">1</span></a>
+    <a class="filter-chip" aria-pressed="false" href="#">مسودات <span class="count">1</span></a>
+    <a class="filter-chip" aria-pressed="false" href="#">مغلقة <span class="count">1</span></a>
+  </div>
+  <article class="case-card">
+    <div><h3 class="case-card__title"><a href="#">انقطاع الإنترنت المنزلي (الألياف)</a></h3>
+      <div class="case-card__meta"><span>مسودة · لم تُرسل</span><span>أفق للاتصالات</span><span>آخر حفظ {{g:2026-10-20}}</span></div></div>
+    <div><span class="status">{{i:edit}} مسودة</span></div>
+    <div class="case-card__foot"><span class="text-sm muted">ينقصها: رقم البلاغ لدى الشركة</span><span class="row"><a class="btn btn--secondary btn--sm" href="#">إكمال التقديم</a><a class="btn btn--quiet btn--sm" href="#">حذف المسودة</a></span></div>
+  </article>
+  <article class="case-card">
+    <div><h3 class="case-card__title"><a href="#">تأخر نقل الرقم من مشغّل لآخر</a></h3>
+      <div class="case-card__meta"><span class="ref">CMP-2026-00093</span><span>شبكة الوادي</span><span>أُغلقت {{g:2026-03-11}}</span></div></div>
+    <div><span class="status status--success">{{i:check}} مغلقة: حُلّت بالإحالة</span></div>
+  </article>
+</div>

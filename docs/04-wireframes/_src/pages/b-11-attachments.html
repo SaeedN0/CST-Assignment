@@ -1,0 +1,36 @@
+<!--
+id: B-11
+title: الخطوة 4: المرفقات (ملف مرفوض)
+role: beneficiary
+layout: public
+nav: new
+snapshot: 2026-10-14
+desc: UI-04 · A-12 · رفض ملف كبير، ومشاركة كل ملف مع الشركة
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-10-details.html">{{i:arrow-right}} رجوع</a>
+  <ol class="steps" aria-label="خطوات التقديم"><li class="is-done">مقدم الخدمة</li><li class="is-done">البلاغ</li><li class="is-done">التفاصيل</li><li class="is-current" aria-current="step">المرفقات</li><li>المراجعة</li></ol>
+  <span class="step-count">الخطوة 4 من 5 · اختيارية</span>
+  <h1>أرفق ما يدعم شكواك</h1>
+  <p class="muted">مثل الفاتورة، أو صورة رسالة الشركة. PDF أو JPG أو PNG، حتى 5MB للملف و5 ملفات.</p>
+  <div class="dropzone">
+    <p style="margin-bottom:var(--s-2)">{{i:upload}} اسحب الملفات هنا أو</p>
+    <label class="btn btn--secondary" for="f">اختر ملفات</label><input id="f" type="file" class="visually-hidden" multiple accept=".pdf,.jpg,.jpeg,.png">
+  </div>
+  <ul class="file-list" aria-live="polite">
+    <li class="file file--error">
+      <span class="file__icon">PDF</span>
+      <span class="file__body"><span class="file__name">invoice-sep-2026-scan.pdf</span>
+        <span class="error-msg" style="margin:0">{{i:alert-circle}} الملف 8.4MB وهو أكبر من 5MB. صغّر حجمه (مثلاً صوّر الصفحة الأولى فقط) أو ارفعه لاحقاً.</span></span>
+      <button class="btn btn--quiet btn--sm" type="button">إزالة</button>
+    </li>
+    <li class="file">
+      <span class="file__icon">PNG</span>
+      <span class="file__body"><span class="file__name">mada-ticket-closed-sms.png</span><span class="file__meta">412KB · تم الرفع {{i:check}}</span>
+        <label class="choice" style="min-height:auto;padding:var(--s-1) 0 0"><input type="checkbox" checked><span class="choice__text text-sm">يمكن مشاركته مع مدى للاتصالات</span></label></span>
+      <button class="btn btn--quiet btn--sm" type="button">إزالة</button>
+    </li>
+  </ul>
+  <details class="details"><summary>من يرى مرفقاتي؟</summary><div class="details__body text-sm">موظفو الهيئة المعنيون بشكواك يرون كل المرفقات. مقدم الخدمة يرى فقط ما تسمح بمشاركته، ولا يرى رقم هويتك ولا عنوانك أبداً.</div></details>
+  <div class="btn-group"><a class="btn" href="b-12-review.html">متابعة</a><a class="btn btn--quiet" href="#">حفظ كمسودة</a></div>
+</div>

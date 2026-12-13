@@ -1,0 +1,59 @@
+<!--
+id: M-01
+title: لوحة المؤشرات
+role: exec
+nav: dashboard
+snapshot: 2026-12-13
+desc: UI-14 · FR-RPT-01..04 · المتكرر، والتزام المقدمين، ونسبة الحل بالإحالة
+-->
+<div class="page-head"><div class="page-head__text"><h1>لوحة المؤشرات</h1><div class="page-head__meta"><span>آخر 30 يوماً ({{g:2026-11-13}} – {{g:2026-12-13}}) مقارنة بالـ 30 السابقة</span><span>تحديث كل ساعة</span></div></div>
+  <div class="page-head__actions"><select class="select" aria-label="الفترة" style="width:160px"><option>آخر 30 يوماً</option></select><select class="select" aria-label="القطاع" style="width:140px"><option>كل القطاعات</option></select><a class="btn btn--secondary" href="#">{{i:download}} CSV</a></div></div>
+
+<div class="grid grid-4" style="margin-bottom:var(--s-4)">
+  <div class="kpi"><span class="kpi__label">شكاوى جديدة</span><span class="kpi__value">1,284</span><span class="kpi__delta kpi__delta--bad">↑ 9% عن الفترة السابقة</span></div>
+  <div class="kpi"><span class="kpi__label">حُلّت في مرحلة الإحالة</span><span class="kpi__value">58%</span><span class="kpi__note">المستهدف 60% · لم تحتج باحثاً</span><div class="meter"><span style="width:58%"></span></div></div>
+  <div class="kpi"><span class="kpi__label">متوسط مدة الإغلاق</span><span class="kpi__value">11.4 <small style="font-size:var(--fs-md)">يوم عمل</small></span><span class="kpi__delta kpi__delta--good">↓ 1.2 يوم</span></div>
+  <div class="kpi"><span class="kpi__label">رضا المستفيدين</span><span class="kpi__value">3.9 <small style="font-size:var(--fs-md)">من 5</small></span><span class="kpi__note">84% لم يحتاجوا للاتصال</span></div>
+</div>
+
+<div class="alert alert--danger">{{i:activity}}<div class="alert__body"><span class="alert__title">نمط متكرر: "خدمات مفعّلة دون طلب" ضد مدى للاتصالات ↑ 42%</span>
+  58 شكوى هذه الفترة مقابل 41 قبلها. 9 منها وصلت للجنة، و7 قرارات لصالح المستفيد، وأُحيلت آلية التفعيل عبر USSD كمخالفة في {{g:2026-11-10}}. <a href="#">عرض الشكاوى الـ 58</a></div></div>
+
+<div class="grid grid-2">
+  <section class="card"><div class="card__head"><h2 style="font-size:var(--fs-lg)">الشكاوى حسب مقدم الخدمة والتصنيف</h2><span class="legend"><span><i class="heat-1"></i>أقل</span><span><i class="heat-4"></i>أكثر</span></span></div>
+    <div class="table-wrap"><table class="table table--compact heat">
+      <caption class="visually-hidden">عدد الشكاوى لكل مقدم خدمة وتصنيف</caption>
+      <thead><tr><th scope="col">مقدم الخدمة</th><th scope="col">فوترة</th><th scope="col">مفعّلة دون طلب</th><th scope="col">انقطاع</th><th scope="col">جودة</th><th scope="col">نقل الرقم</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">مدى للاتصالات</th><td class="hc heat-4" title="مدى · فوترة: 96">96</td><td class="hc heat-3" title="مدى · مفعّلة دون طلب: 58، ↑42%" style="outline:3px solid var(--c-danger);outline-offset:-3px">58 ↑</td><td class="hc heat-3">41</td><td class="hc heat-2">37</td><td class="hc heat-1">12</td></tr>
+        <tr><th scope="row">أفق للاتصالات</th><td class="hc heat-4">88</td><td class="hc heat-1">14</td><td class="hc heat-3">71</td><td class="hc heat-3">44</td><td class="hc heat-1">9</td></tr>
+        <tr><th scope="row">شبكة الوادي</th><td class="hc heat-2">31</td><td class="hc heat-1">6</td><td class="hc heat-2">18</td><td class="hc heat-1">15</td><td class="hc heat-2">22</td></tr>
+        <tr><th scope="row">نجم سات</th><td class="hc heat-1">7</td><td class="hc heat-0">0</td><td class="hc heat-1">11</td><td class="hc heat-2">26</td><td class="hc heat-0">—</td></tr>
+        <tr><th scope="row">سحابة الشرق</th><td class="hc heat-1">5</td><td class="hc heat-0">0</td><td class="hc heat-1">9</td><td class="hc heat-1">4</td><td class="hc heat-0">—</td></tr>
+      </tbody></table></div>
+    <p class="text-sm muted" style="margin:var(--s-2) 0 0">اللون يمثل العدد (0 · 1–15 · 16–40 · 41–80 · أكثر من 80). ↑ مع إطار أحمر = ارتفاع أكثر من 25% عن الفترة السابقة. الأرقام مكتوبة في كل خلية فلا يُعتمد على اللون وحده.</p></section>
+
+  <section class="card"><h2 style="font-size:var(--fs-lg)">أين تُحل الشكاوى؟</h2>
+    <div class="hbar"><span>حُلّت بالإحالة</span><span class="hbar__track"><span class="hbar__fill" style="width:58%"></span></span><span class="hbar__val">58%</span></div>
+    <div class="hbar"><span>بقرار اللجنة</span><span class="hbar__track"><span class="hbar__fill" style="width:19%"></span></span><span class="hbar__val">19%</span></div>
+    <div class="hbar"><span>أُغلقت في الفرز</span><span class="hbar__track"><span class="hbar__fill" style="width:14%"></span></span><span class="hbar__val">14%</span></div>
+    <div class="hbar"><span>سُحبت أو لم تُستكمل</span><span class="hbar__track"><span class="hbar__fill" style="width:9%"></span></span><span class="hbar__val">9%</span></div>
+    <hr><h3 style="font-size:var(--fs-md)">حالة الشكاوى المفتوحة الآن (412)</h3>
+    <div class="hbar"><span>لدى مقدمي الخدمات</span><span class="hbar__track"><span class="hbar__fill" style="width:38%"></span></span><span class="hbar__val">156</span></div>
+    <div class="hbar"><span>قيد الدراسة</span><span class="hbar__track"><span class="hbar__fill" style="width:31%"></span></span><span class="hbar__val">128</span></div>
+    <div class="hbar"><span>بانتظار المستفيد</span><span class="hbar__track"><span class="hbar__fill" style="width:16%"></span></span><span class="hbar__val">66</span></div>
+    <div class="hbar"><span>اللجنة والتنفيذ</span><span class="hbar__track"><span class="hbar__fill" style="width:15%"></span></span><span class="hbar__val">62</span></div>
+    <p class="text-sm" style="margin:var(--s-2) 0 0"><span class="status status--danger">{{i:alert}} 37 متجاوزة للمهلة</span> <a href="#">عرضها</a></p></section>
+</div>
+
+<section class="card" style="margin-top:var(--s-4)"><h2 style="font-size:var(--fs-lg)">التزام مقدمي الخدمات</h2>
+  <div class="table-wrap"><table class="table">
+    <caption class="visually-hidden">مؤشرات التزام مقدمي الخدمات</caption>
+    <thead><tr><th scope="col">مقدم الخدمة</th><th scope="col">طريقة التكامل</th><th scope="col">إحالات</th><th scope="col" class="th-sort">الرد في المهلة</th><th scope="col">حُلّت بالإحالة</th><th scope="col">عدم استجابة</th><th scope="col">تنفيذ القرارات</th></tr></thead>
+    <tbody>
+      <tr><td>شبكة الوادي</td><td><span class="tag">بوابة</span></td><td>61</td><td><span class="status status--danger">{{i:alert}} 68%</span></td><td>49%</td><td>11</td><td>3 من 4</td></tr>
+      <tr class="is-highlight"><td>مدى للاتصالات</td><td><span class="tag">{{i:link}} API</span></td><td>214</td><td><span class="status status--warning">{{i:clock}} 84%</span></td><td>52% <span class="text-sm muted">↓ 9</span></td><td>3</td><td>9 من 9</td></tr>
+      <tr><td>أفق للاتصالات</td><td><span class="tag">{{i:link}} API</span></td><td>187</td><td><span class="status status--success">{{i:check}} 93%</span></td><td>66%</td><td>1</td><td>5 من 5</td></tr>
+      <tr><td>نجم سات</td><td><span class="tag">بوابة</span></td><td>32</td><td><span class="status status--success">{{i:check}} 91%</span></td><td>59%</td><td>0</td><td>1 من 1</td></tr>
+    </tbody></table></div>
+  <p class="text-sm muted" style="margin:var(--s-2) 0 0">المستهدف للرد في المهلة 90%. الحالة: {{i:check}} ≥ 90% · {{i:clock}} 75–89% · {{i:alert}} أقل من 75%.</p></section>

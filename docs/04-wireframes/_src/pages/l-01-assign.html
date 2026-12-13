@@ -1,0 +1,39 @@
+<!--
+id: L-01
+title: الإسناد مع عبء الباحثين
+role: lead
+nav: assign
+snapshot: 2026-10-22
+desc: UI-08 · UC-06 · FR-TRG-06/07 · العبء والإتاحة قبل الاختيار
+-->
+<div class="page-head"><div class="page-head__text"><h1>بانتظار الإسناد</h1><div class="page-head__meta"><span>فريق الفوترة والأسعار</span><span>4 شكاوى</span></div></div></div>
+<div class="split split--wide-aside">
+  <div>
+    <div class="card card--flush table-wrap"><table class="table">
+      <caption class="visually-hidden">شكاوى بانتظار الإسناد</caption>
+      <thead><tr><th scope="col">الشكوى</th><th scope="col">لماذا وصلت</th><th scope="col">التعقيد</th><th scope="col" class="th-sort">مهلة الدراسة</th></tr></thead>
+      <tbody>
+        <tr class="is-highlight"><td class="cell-main"><a href="#">رسوم باقة بيانات لم أطلبها</a><span class="cell-sub"><span class="ref">CMP-2026-00417</span> · مدى للاتصالات</span></td><td><span class="tag tag--danger">{{i:x}} رفض المستفيد رد الشركة</span></td><td>متوسطة</td><td><div class="sla sla--ok"><span class="sla__text">10 أيام عمل</span><span class="sla__bar"><span style="width:100%"></span></span><span class="sla__date">حتى {{g:2026-11-05}}</span></div></td></tr>
+        <tr><td class="cell-main"><a href="#">رسوم تجوال رغم إيقافه</a><span class="cell-sub"><span class="ref">CMP-2026-00405</span> · أفق للاتصالات</span></td><td><span class="tag tag--warning">{{i:clock}} لم ترد الشركة في المهلة</span></td><td>متوسطة</td><td><div class="sla sla--ok"><span class="sla__text">9 أيام عمل</span><span class="sla__bar"><span style="width:90%"></span></span></div></td></tr>
+        <tr><td class="cell-main"><a href="#">احتساب رسوم إنهاء عقد مخالفة</a><span class="cell-sub"><span class="ref">CMP-2026-00410</span> · شبكة الوادي</span></td><td><span class="tag">{{i:flag}} معقدة: إسناد مباشر</span></td><td>معقدة</td><td><div class="sla sla--ok"><span class="sla__text">14 يوم عمل</span><span class="sla__bar"><span style="width:93%"></span></span></div></td></tr>
+      </tbody></table></div>
+    <section class="card" style="margin-top:var(--s-4)"><h2 style="font-size:var(--fs-lg)">ملخص <span class="ref">CMP-2026-00417</span></h2>
+      <p class="text-sm">فاتورة 500 ر.س بدل 150 ر.س بسبب باقة إضافية 350 ر.س يقول المستفيد إنه لم يطلبها. ردت الشركة بأن التفعيل تم عبر <span class="ltr">*888#</span> وأن الرسوم مستحقة، ورفض المستفيد الرد: "لم أستخدم الرمز ولم يصلني رمز تحقق".</p>
+      <p class="text-sm" style="margin:0"><span class="tag tag--danger">{{i:activity}} نمط</span> 41 شكوى مشابهة ضد مدى خلال 30 يوماً.</p></section>
+  </div>
+  <aside class="sticky">
+    <form class="card card--action" aria-labelledby="ah"><h2 id="ah">إسناد <span class="ref">CMP-2026-00417</span></h2>
+      <fieldset><legend class="label">اختر الباحث</legend><span class="hint">مرتب حسب العبء الحالي. "قريبة من المهلة" = تجاوزت 80% من مهلتها</span>
+        <label class="choice choice-card is-selected"><input type="radio" name="r" checked><span class="choice__text"><strong>سارة القحطاني <span class="tag tag--primary">الأقل عبئاً</span></strong>
+          <span class="hint">7 مفتوحة · 1 قريبة من المهلة · خبرة: خدمات مفعّلة دون طلب (12 شكوى)</span><span class="meter"><span style="width:47%"></span></span></span></label>
+        <label class="choice choice-card" style="margin-top:var(--s-2)"><input type="radio" name="r"><span class="choice__text"><strong>محمد الغامدي</strong>
+          <span class="hint">11 مفتوحة · 3 قريبة من المهلة</span><span class="meter meter--warn"><span style="width:73%"></span></span></span></label>
+        <label class="choice choice-card is-disabled" style="margin-top:var(--s-2)"><input type="radio" name="r" disabled><span class="choice__text"><strong>لمى الشمري</strong>
+          <span class="hint">{{i:calendar}} في إجازة حتى {{g:2026-10-27}}، غير متاحة للإسناد</span></span></label>
+      </fieldset>
+      <div class="field"><label class="label" for="n">ملاحظة للباحث <span class="optional">(اختياري)</span></label><textarea class="textarea" id="n" style="min-height:70px">راجعي آلية التفعيل عبر USSD، قد تكون جزءاً من النمط.</textarea></div>
+      <a class="btn btn--block" href="r-01-cases.html">{{i:users}} إسناد لسارة القحطاني</a>
+      <p class="text-sm muted" style="margin:var(--s-3) 0 0">تبدأ مهلة الدراسة (10 أيام عمل) من الإسناد، ويُشعر الباحث والمستفيد.</p>
+    </form>
+  </aside>
+</div>

@@ -1,0 +1,28 @@
+<!--
+id: D-01
+title: صندوق طلبات الإيضاح الداخلية
+role: dept
+nav: requests
+snapshot: 2026-10-28
+desc: UI-11 · UC-09 · FR-DEP-01/02 · قائمة + تفاصيل الطلب والرد في شاشة واحدة
+-->
+<div class="page-head"><div class="page-head__text"><h1>طلبات الإيضاح الواردة</h1><div class="page-head__meta"><span>إدارة الترخيص والالتزام</span><span>2 مفتوحة</span></div></div></div>
+<div class="split" style="grid-template-columns:340px minmax(0,1fr)">
+  <nav aria-label="قائمة الطلبات" class="card card--flush">
+    <a href="d-01-clarifications.html" aria-current="true" style="display:block;padding:var(--s-4);border-bottom:1px solid var(--c-border);background:var(--c-primary-tint);text-decoration:none;color:inherit;box-shadow:inset -4px 0 0 var(--c-primary)">
+      <span class="ref">CLR-2026-0091</span> <span class="tag">مدى للاتصالات</span><strong style="display:block">سوابق تفعيل خدمات دون موافقة</strong>
+      <span class="sla sla--ok" style="margin-top:var(--s-1)"><span class="sla__text">{{i:clock}} 3 أيام عمل</span><span class="sla__bar"><span style="width:60%"></span></span></span></a>
+    <a href="#" style="display:block;padding:var(--s-4);text-decoration:none;color:inherit"><span class="ref">CLR-2026-0088</span> <span class="tag">نجم سات</span><strong style="display:block">حالة ترخيص محطة أرضية</strong>
+      <span class="sla sla--warn" style="margin-top:var(--s-1)"><span class="sla__text">{{i:clock}} يوم عمل</span><span class="sla__bar"><span style="width:20%"></span></span></span></a>
+  </nav>
+  <div>
+    <section class="card"><div class="card__head"><h2>سوابق تفعيل خدمات دون موافقة</h2><span class="status status--warning">{{i:message}} بانتظار ردكم</span></div>
+      <dl class="kv"><dt>من</dt><dd>سارة القحطاني · فريق الفوترة والأسعار</dd><dt>الشكوى</dt><dd><span class="ref">CMP-2026-00417</span> · مدى للاتصالات</dd><dt>أُرسل</dt><dd>{{d:2026-10-26}}</dd><dt>المهلة</dt><dd>{{dw:2026-11-02}}</dd></dl>
+      <p class="quote" style="margin-top:var(--s-4)">هل لدى مدى للاتصالات مخالفات سابقة تتعلق بتفعيل خدمات دون موافقة العميل؟ نرجو ملخص القرار إن وُجد.</p>
+      <p class="text-sm muted" style="margin:0">{{i:lock}} ترى هنا ملخص الشكوى فقط بقدر ما يلزم للإجابة، وليس ملفها الكامل.</p></section>
+    <form class="card card--action"><h2>ردكم</h2>
+      <div class="field field--wide"><label class="label" for="dr">الرد</label><textarea class="textarea" id="dr">نعم، مخالفة واحدة في 2025 (تفعيل خدمات محتوى دون موافقة)، صدر فيها إنذار. مرفق ملخص القرار.</textarea></div>
+      <ul class="file-list"><li class="file"><span class="file__icon">PDF</span><span class="file__body"><span class="file__name">licensing-precedent-2025.pdf</span><span class="file__meta">140KB</span></span><span class="vis vis--internal">{{i:lock}} داخلي</span></li></ul>
+      <div class="btn-group"><a class="btn" href="r-04-documents.html">{{i:send}} إرسال الرد للباحث</a><a class="btn btn--quiet" href="#">{{i:return}} تحويل لإدارة أخرى</a></div></form>
+  </div>
+</div>

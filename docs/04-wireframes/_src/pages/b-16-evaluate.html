@@ -1,0 +1,39 @@
+<!--
+id: B-16
+title: تقييم رد مقدم الخدمة
+role: beneficiary
+layout: public
+nav: dashboard
+snapshot: 2026-10-22
+desc: UC-17 · FR-REF-04..06 · حُلّت أو لم تُحل مع السبب
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-06-dashboard.html">{{i:arrow-right}} شكاواي</a>
+  <span class="caption"><span class="ref">CMP-2026-00417</span> · مدى للاتصالات</span>
+  <h1>ردت مدى للاتصالات على شكواك</h1>
+  <div class="sla sla--ok sla--big" style="margin-bottom:var(--s-5)"><span class="sla__text">{{i:clock}} قيّم الرد خلال 4 أيام عمل</span><span class="sla__bar"><span style="width:80%"></span></span><span class="sla__date">قبل نهاية {{dw:2026-10-28}}. إن لم تقيّم، تُغلق الشكوى كمحلولة</span></div>
+  <div class="message">
+    <div class="message__head"><span class="avatar">{{i:building}}</span><span><span class="message__from">مدى للاتصالات</span><br><span class="text-sm muted">{{d:2026-10-21}} · عبر الربط الآلي</span></span></div>
+    <div class="message__body">
+      <p>عميلنا العزيز، بعد مراجعة الحساب تبيّن أن "باقة البيانات الإضافية 50 جيجا" فُعّلت بتاريخ 3 سبتمبر 2026 عبر الرمز <span class="ltr">*888#</span> من نفس رقم الجوال. وعليه فإن الرسوم مستحقة. تم إيقاف تجديد الباقة اعتباراً من أكتوبر حتى لا تتكرر الرسوم.</p>
+      <ul class="file-list"><li class="file"><span class="file__icon">PDF</span><span class="file__body"><span class="file__name">active-services-sep-2026.pdf</span><span class="file__meta">220KB</span></span><a class="btn btn--quiet btn--sm" href="#">{{i:download}} تنزيل</a></li></ul>
+    </div>
+  </div>
+  <form class="card card--action">
+    <fieldset>
+      <legend class="label--lg" style="font-weight:700">هل حُلّت مشكلتك؟</legend>
+      <label class="choice choice-card"><input type="radio" name="ok"><span class="choice__text"><strong>نعم، حُلّت مشكلتي</strong><span class="hint">تُغلق الشكوى ونسألك عن رضاك</span></span></label>
+      <label class="choice choice-card is-selected" style="margin-top:var(--s-3)"><input type="radio" name="ok" checked><span class="choice__text"><strong>لا، لم تُحل</strong><span class="hint">ينظر فيها باحث مختص في الهيئة بشكل مستقل</span></span></label>
+      <div class="conditional" style="margin-top:var(--s-3)">
+        <fieldset><legend class="label">لماذا لم تُحل؟</legend>
+          <label class="choice"><input type="checkbox" checked><span class="choice__text">الشركة لم تعالج طلبي (المبلغ لم يُرجع)</span></label>
+          <label class="choice"><input type="checkbox" checked><span class="choice__text">لا أتفق مع تبرير الشركة</span></label>
+          <label class="choice"><input type="checkbox"><span class="choice__text">الحل جزئي</span></label>
+        </fieldset>
+        <div class="field"><label class="label" for="why">وضّح للباحث</label><span class="hint">سيُرفق كلامك بملف الشكوى كما هو</span>
+          <textarea class="textarea" id="why">لم أستخدم الرمز *888# ولم يصلني أي رمز تحقق أو رسالة تأكيد للتفعيل. أطلب إرجاع 350 ريال.</textarea></div>
+      </div>
+    </fieldset>
+    <div class="btn-group"><a class="btn" href="l-01-assign.html">إرسال التقييم</a></div>
+  </form>
+</div>

@@ -1,0 +1,32 @@
+<!--
+id: B-09a
+title: التحقق من البلاغ: نجاح
+role: beneficiary
+layout: public
+nav: new
+snapshot: 2026-10-14
+desc: UC-18 · FR-INT-01/02 · بيانات البلاغ من نظام الشركة
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-08-provider.html">{{i:arrow-right}} رجوع</a>
+  <ol class="steps" aria-label="خطوات التقديم"><li class="is-done">مقدم الخدمة</li><li class="is-current" aria-current="step">البلاغ</li><li>التفاصيل</li><li>المرفقات</li><li>المراجعة</li></ol>
+  
+  <span class="step-count">الخطوة 2 من 5 · مدى للاتصالات</span>
+  <h1>بلاغك لدى مدى للاتصالات</h1>
+  <p class="muted">سنتحقق من البلاغ مباشرة لدى الشركة. لا نرسل لها اسمك ولا رقم هويتك، فقط رقم البلاغ ورقم الخدمة.</p>
+  <div class="field field--valid"><label class="label" for="rep">رقم البلاغ لدى الشركة</label><span class="hint">تجده في رسالة الشركة النصية أو تطبيقها، مثل MD-1234567</span>
+    <input class="input input--w10 ltr" id="rep" value="MD-7781240" readonly></div>
+  <div class="field field--valid"><label class="label" for="svc">رقم الخدمة</label><span class="hint">رقم الجوال أو رقم الحساب المرتبط بالمشكلة</span>
+    <input class="input input--w10 ltr" id="svc" inputmode="numeric" value="0551284821"></div>
+  <div class="alert alert--success" role="status">{{i:shield}}<div class="alert__body">
+    <span class="alert__title">تم التحقق من بلاغك لدى مدى للاتصالات</span>
+    <dl class="kv" style="margin-top:var(--s-2)">
+      <dt>تاريخ فتح البلاغ</dt><dd>{{dw:2026-10-05}}</dd>
+      <dt>حالة البلاغ لدى الشركة</dt><dd>مغلق: رُفض الاعتراض على الرسوم</dd>
+      <dt>رقم الخدمة</dt><dd>مطابق {{i:check}}</dd>
+      <dt>مضى على البلاغ</dt><dd>7 أيام عمل (الحد الأدنى 5)</dd>
+    </dl>
+    <p class="text-sm muted" style="margin-top:var(--s-2)">هذه البيانات صادرة من نظام الشركة وستُرفق بشكواك، ولا يمكن تعديلها.</p>
+  </div></div>
+  <div class="btn-group"><a class="btn" href="b-10-details.html">متابعة</a><a class="btn btn--quiet" href="b-09-report.html">تغيير رقم البلاغ</a></div>
+</div>

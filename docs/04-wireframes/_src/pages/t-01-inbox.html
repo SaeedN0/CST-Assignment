@@ -1,0 +1,42 @@
+<!--
+id: T-01
+title: قائمة الوارد للفرز
+role: triage
+nav: inbox
+snapshot: 2026-10-15
+desc: UI-06 · FR-TRG-01 · مرتبة بقرب تجاوز المهلة، مع إشارات التحقق والتكرار
+-->
+<div class="page-head">
+  <div class="page-head__text"><h1>الوارد للفرز</h1><div class="page-head__meta"><span>14 شكوى</span><span class="status status--danger">{{i:alert}} 1 متجاوزة</span><span class="status status--warning">{{i:clock}} 1 تنتهي اليوم</span></div></div>
+  <div class="page-head__actions"><a class="btn" href="t-03-triage.html">ابدأ بالأعلى أولوية {{i:arrow-left}}</a></div>
+</div>
+<div class="toolbar">
+  <div class="field"><label class="label text-sm" for="q">بحث</label><input class="input" id="q" placeholder="رقم مرجعي، رقم بلاغ، أو كلمة" style="width:280px"></div>
+  <div class="field"><label class="label text-sm" for="s">القطاع</label><select class="select" id="s"><option>الكل</option></select></div>
+  <div class="field"><label class="label text-sm" for="p">مقدم الخدمة</label><select class="select" id="p"><option>الكل</option></select></div>
+  <div class="filter-chips" role="group" aria-label="تصفية سريعة">
+    <a class="filter-chip" aria-pressed="true" href="#">الكل <span class="count">14</span></a>
+    <a class="filter-chip" aria-pressed="false" href="#">{{i:alert}} حساسة محتملة <span class="count">1</span></a>
+    <a class="filter-chip" aria-pressed="false" href="#">بانتظار التحقق <span class="count">2</span></a>
+    <a class="filter-chip" aria-pressed="false" href="#">مكررة محتملة <span class="count">1</span></a>
+  </div>
+</div>
+<div class="card card--flush table-wrap">
+<table class="table">
+  <caption class="visually-hidden">الشكاوى الواردة مرتبة حسب المهلة المتبقية</caption>
+  <thead><tr><th scope="col" class="th-sort">المهلة المتبقية</th><th scope="col">الشكوى</th><th scope="col">مقدم الخدمة</th><th scope="col">التصنيف المقترح</th><th scope="col">البلاغ لدى الشركة</th><th scope="col">إشارات</th><th scope="col"><span class="visually-hidden">إجراء</span></th></tr></thead>
+  <tbody>
+  <tr class="is-late"><td><div class="sla sla--late"><span class="sla__text">{{i:alert}} متجاوزة بيوم</span><span class="sla__bar"><span style="width:100%"></span></span></div></td>
+    <td class="cell-main"><a href="#">ضعف الإنترنت الفضائي في المزرعة</a><span class="cell-sub ref">CMP-2026-00398</span></td><td>نجم سات<span class="cell-sub">فضاء</span></td><td><span class="tag tag--accent">{{i:cpu}} جودة الخدمة</span></td><td><span class="status status--warning">{{i:refresh}} بانتظار التحقق</span></td><td><span class="tag">بوابة فقط</span></td><td><a class="btn btn--sm btn--secondary" href="#">فرز</a></td></tr>
+  <tr><td><div class="sla sla--warn"><span class="sla__text">{{i:clock}} تنتهي اليوم</span><span class="sla__bar"><span style="width:15%"></span></span></div></td>
+    <td class="cell-main"><a href="#">تسريب بياناتي في رسالة تسويقية</a><span class="cell-sub ref">CMP-2026-00419</span></td><td>أفق للاتصالات<span class="cell-sub">اتصالات · API</span></td><td><span class="tag tag--accent">{{i:cpu}} الخصوصية</span></td><td><span class="status status--success">{{i:shield}} موثّق</span></td><td><span class="tag tag--danger">{{i:flag}} حساسة محتملة</span></td><td><a class="btn btn--sm btn--secondary" href="#">فرز</a></td></tr>
+  <tr class="is-highlight"><td><div class="sla sla--ok"><span class="sla__text">{{i:clock}} يوما عمل</span><span class="sla__bar"><span style="width:100%"></span></span><span class="sla__date">حتى {{g:2026-10-18}}</span></div></td>
+    <td class="cell-main"><a href="t-02-completion.html">رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</a><span class="cell-sub"><span class="ref">CMP-2026-00417</span> · أحمد الشهري · {{g:2026-10-14}}</span></td><td>مدى للاتصالات<span class="cell-sub">اتصالات · API</span></td><td><span class="tag tag--accent">{{i:cpu}} خدمات مفعّلة دون طلب</span><span class="cell-sub">اختار المستفيد: الفوترة</span></td><td><span class="status status--success">{{i:shield}} موثّق</span><span class="cell-sub">7 أيام عمل</span></td><td><span class="tag tag--warning">بلا مرفق فاتورة</span></td><td><a class="btn btn--sm" href="t-02-completion.html">فرز</a></td></tr>
+  <tr><td><div class="sla sla--ok"><span class="sla__text">{{i:clock}} يوما عمل</span><span class="sla__bar"><span style="width:100%"></span></span></div></td>
+    <td class="cell-main"><a href="#">انقطاع متكرر للألياف</a><span class="cell-sub ref">CMP-2026-00421</span></td><td>أفق للاتصالات<span class="cell-sub">اتصالات · API</span></td><td><span class="tag tag--accent">{{i:cpu}} انقطاع الخدمة</span></td><td><span class="status status--success">{{i:shield}} موثّق</span></td><td><span class="tag">مكررة محتملة: <span class="ref">00388</span></span></td><td><a class="btn btn--sm btn--secondary" href="#">فرز</a></td></tr>
+  <tr><td><div class="sla sla--ok"><span class="sla__text">{{i:clock}} يوما عمل</span><span class="sla__bar"><span style="width:100%"></span></span></div></td>
+    <td class="cell-main"><a href="#">توقف خادم سحابي دون إشعار</a><span class="cell-sub ref">CMP-2026-00422</span></td><td>سحابة الشرق<span class="cell-sub">تقنية</span></td><td><span class="tag">لا اقتراح</span><span class="cell-sub">لا كلمات مطابقة</span></td><td><span class="status status--warning">{{i:refresh}} بانتظار التحقق</span></td><td>—</td><td><a class="btn btn--sm btn--secondary" href="#">فرز</a></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="text-sm muted">عرض 5 من 14 · الترتيب: الأقرب لتجاوز المهلة ثم الأقدم (FR-TRG-01). <a href="#">الصفحة التالية</a></p>

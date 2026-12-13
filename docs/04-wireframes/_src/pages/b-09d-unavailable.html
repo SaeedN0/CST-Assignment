@@ -1,0 +1,29 @@
+<!--
+id: B-09d
+title: التحقق من البلاغ: نظام الشركة لا يرد
+role: beneficiary
+layout: public
+nav: new
+snapshot: 2026-10-14
+desc: UC-18 استثناء 2ج · A-25 · لا يتعطل التقديم
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-08-provider.html">{{i:arrow-right}} رجوع</a>
+  <ol class="steps" aria-label="خطوات التقديم"><li class="is-done">مقدم الخدمة</li><li class="is-current" aria-current="step">البلاغ</li><li>التفاصيل</li><li>المرفقات</li><li>المراجعة</li></ol>
+  
+  <span class="step-count">الخطوة 2 من 5 · مدى للاتصالات</span>
+  <h1>بلاغك لدى مدى للاتصالات</h1>
+  <p class="muted">سنتحقق من البلاغ مباشرة لدى الشركة. لا نرسل لها اسمك ولا رقم هويتك، فقط رقم البلاغ ورقم الخدمة.</p>
+  <div class="field "><label class="label" for="rep">رقم البلاغ لدى الشركة</label><span class="hint">تجده في رسالة الشركة النصية أو تطبيقها، مثل MD-1234567</span>
+    <input class="input input--w10 ltr" id="rep" value="MD-7781240" readonly></div>
+  <div class="field "><label class="label" for="svc">رقم الخدمة</label><span class="hint">رقم الجوال أو رقم الحساب المرتبط بالمشكلة</span>
+    <input class="input input--w10 ltr" id="svc" inputmode="numeric" value="0551284821"></div>
+  <div class="alert alert--info" role="status">{{i:refresh}}<div class="alert__body">
+    <span class="alert__title">تعذّر الوصول لنظام مدى للاتصالات الآن</span>
+    <p>هذا ليس خطأ منك. يمكنك متابعة التقديم، وسنعيد التحقق آلياً خلال الساعات القادمة. إن لم ينجح بعد 3 محاولات، يتحقق موظف الهيئة يدوياً.</p>
+  </div></div>
+  <div class="field"><label class="label" for="repdate">تاريخ فتح البلاغ كما تعرفه</label><span class="hint">يوم/شهر/سنة ميلادي، مثل 05/10/2026. يُستخدم مؤقتاً فقط، ويُستبدل بالتاريخ الرسمي من الشركة عند نجاح التحقق</span>
+    <input class="input input--w10 ltr" id="repdate" inputmode="numeric" placeholder="DD/MM/YYYY" value="05/10/2026"></div>
+  <div class="btn-group"><a class="btn" href="b-10-details.html">متابعة بدون تحقق الآن</a><a class="btn btn--quiet" href="b-09a-verified.html">{{i:refresh}} حاول مرة أخرى</a></div>
+  <p class="text-sm muted">ستظهر شكواك بحالة "بانتظار التحقق من البلاغ" حتى يكتمل التحقق.</p>
+</div>

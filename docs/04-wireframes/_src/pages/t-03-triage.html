@@ -1,0 +1,58 @@
+<!--
+id: T-03
+title: شاشة الفرز: التصنيف والتعقيد والتوجيه
+role: triage
+nav: inbox
+snapshot: 2026-10-18
+desc: UI-07 · UC-05 · FR-TRG-02..05 · FR-REF-01/02 · اقتراح بسببه، والتوجيه يُحسب من التعقيد
+-->
+<nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="t-01-inbox.html">الوارد للفرز</a></li><li><span class="ref">CMP-2026-00417</span></li></ol></nav>
+<div class="page-head"><div class="page-head__text"><h1>رسوم باقة بيانات لم أطلبها في فاتورة سبتمبر</h1>
+  <div class="page-head__meta"><span class="status status--primary">{{i:list}} قيد الفرز · أنتِ</span><span>مدى للاتصالات (API)</span><span>أحمد الشهري · مواطن</span><span>استُكملت {{g:2026-10-15}}</span></div></div>
+  <div class="sla sla--warn" style="min-width:220px"><span class="sla__text">{{i:clock}} مهلة الفرز: تنتهي اليوم</span><span class="sla__bar"><span style="width:15%"></span></span><span class="sla__date">{{dw:2026-10-18}}</span></div>
+</div>
+<div class="split split--wide-aside">
+  <div>
+    <section class="card"><div class="card__head"><h2>الشكوى</h2><a class="text-sm" href="#">عرض كما قدّمها المستفيد</a></div>
+      <p>فاتورتي الشهرية عادةً 150 ريال (باقة 150). فاتورة سبتمبر جاءت 500 ريال، وفيها رسوم 350 ريال لـ"<span class="keyword">باقة</span> بيانات <span class="keyword">إضافية</span> 50 جيجا" <span class="keyword">فُعّلت</span> يوم 3 سبتمبر. أنا <span class="keyword">لم أطلب</span> هذه الباقة ولم يصلني أي رمز <span class="keyword">تفعيل</span>. بلّغت الشركة يوم 5 أكتوبر، وأغلقوا البلاغ وقالوا إن الرسوم صحيحة. أطلب إلغاء الباقة وإرجاع 350 ريال.</p>
+      <dl class="kv"><dt>المبلغ</dt><dd>500 ر.س بدل 150 ر.س · سبتمبر 2026</dd><dt>رقم الخدمة</dt><dd class="ltr">0551284821</dd></dl>
+      <h3 style="margin-top:var(--s-4)">المرفقات (2)</h3>
+      <ul class="file-list"><li class="file"><span class="file__icon">JPG</span><span class="file__body"><span class="file__name">invoice-sep-2026-p2.jpg</span><span class="file__meta">من الاستكمال · {{g:2026-10-15}}</span></span><span class="vis vis--provider">{{i:eye}} يُشارك مع الشركة</span></li>
+      <li class="file"><span class="file__icon">PNG</span><span class="file__body"><span class="file__name">mada-ticket-closed-sms.png</span></span><span class="vis vis--provider">{{i:eye}} يُشارك مع الشركة</span></li></ul>
+    </section>
+    <div class="grid grid-2">
+      <section class="card"><h2 style="font-size:var(--fs-lg)">{{i:shield}} نتيجة التحقق من البلاغ</h2>
+        <dl class="kv"><dt>المصدر</dt><dd>API مدى للاتصالات · {{g:2026-10-14}}</dd><dt>رقم البلاغ</dt><dd class="ltr">MD-7781240</dd><dt>تاريخ الفتح</dt><dd>{{g:2026-10-05}} (7 أيام عمل)</dd><dt>حالته لدى الشركة</dt><dd>مغلق: رُفض الاعتراض</dd><dt>رقم الخدمة</dt><dd>مطابق {{i:check}}</dd></dl></section>
+      <section class="card"><h2 style="font-size:var(--fs-lg)">{{i:search}} شكاوى مشابهة</h2>
+        <p class="text-sm">لا توجد شكوى مفتوحة لنفس المستفيد ضد مدى على نفس رقم الخدمة (FR-CMP-09).</p>
+        <p class="text-sm" style="margin:0"><strong>للاطلاع:</strong> 41 شكوى "خدمات مفعّلة دون طلب" ضد مدى خلال 30 يوماً <span class="tag tag--danger">{{i:activity}} +42%</span></p></section>
+    </div>
+  </div>
+
+  <aside class="sticky">
+    <form class="card card--action actions-panel" aria-labelledby="dec">
+      <h2 id="dec">قرار الفرز</h2>
+      <div class="card card--ai" style="padding:var(--s-4)">
+        <p class="row" style="margin-bottom:var(--s-2)"><span class="tag tag--accent">{{i:cpu}} اقتراح آلي بالكلمات المفتاحية</span><span class="text-sm muted">يحتاج موافقتك (A-18)</span></p>
+        <dl class="kv"><dt>التصنيف</dt><dd>خدمات مفعّلة دون طلب</dd><dt>الفريق</dt><dd>الفوترة والأسعار</dd><dt>السبب</dt><dd>4 كلمات مطابقة: "لم أطلب"، "تفعيل"، "فُعّلت"، "باقة إضافية"</dd><dt>اختيار المستفيد</dt><dd>الفوترة والرسوم</dd></dl>
+        <div class="row" style="margin-top:var(--s-3)"><label class="choice" style="min-height:auto"><input type="radio" name="sg" checked><span class="choice__text text-sm"><strong>اعتماد الاقتراح</strong></span></label><label class="choice" style="min-height:auto"><input type="radio" name="sg"><span class="choice__text text-sm"><strong>تعديل</strong></span></label></div>
+      </div>
+      <fieldset style="margin-top:var(--s-4)"><legend class="label">التعقيد</legend>
+        <div class="choice-cards">
+          <label class="choice choice-card"><input type="radio" name="cx"><span class="choice__text"><strong>بسيطة</strong><span class="hint">دراسة 5 أيام عمل</span></span></label>
+          <label class="choice choice-card is-selected"><input type="radio" name="cx" checked><span class="choice__text"><strong>متوسطة</strong><span class="hint">دراسة 10 أيام عمل · مبلغ محدد ومستندات</span></span></label>
+          <label class="choice choice-card"><input type="radio" name="cx"><span class="choice__text"><strong>معقدة</strong><span class="hint">دراسة 15 يوم عمل · تتجاوز الإحالة</span></span></label>
+        </div></fieldset>
+      <label class="choice"><input type="checkbox"><span class="choice__text"><strong>{{i:flag}} حساسة</strong><span class="hint">مثل تسريب بيانات أو ضرر جسيم. تتجاوز الإحالة للشركة (A-22)</span></span></label>
+      <div class="alert alert--info" role="status" style="margin-top:var(--s-3)">{{i:send}}<div class="alert__body"><span class="alert__title">التوجيه الناتج: إحالة لمدى للاتصالات</span><span class="text-sm">متوسطة وغير حساسة، فتُحال للشركة لترد خلال 5 أيام عمل (حتى {{g:2026-10-25}}) عبر الربط الآلي. إن رفض المستفيد الرد تذهب لفريق الفوترة والأسعار.</span></div></div>
+      <a class="btn btn--block" href="b-15-detail.html">{{i:send}} اعتماد وإحالة للشركة</a>
+      <hr>
+      <p class="label">إجراءات أخرى</p>
+      <ul class="action-list">
+        <li><a class="btn btn--secondary btn--sm" href="t-02-completion.html">{{i:message}} طلب استكمال من المستفيد</a><span class="why">ستتوقف مهلة الفرز حتى يرد</span></li>
+        <li><a class="btn btn--secondary btn--sm" href="#">{{i:users}} إسناد مباشر لفريق (بدون إحالة)</a><span class="why">متاح فقط عند "معقدة" أو "حساسة". مقفل الآن {{i:lock}}</span></li>
+        <li><a class="btn btn--danger-outline btn--sm" href="#">{{i:x}} إغلاق مسبب</a><span class="why">خارج الاختصاص، أو مكررة، أو لم تُراجع لدى الشركة (A-04). يُشعر المستفيد بالسبب</span></li>
+      </ul>
+    </form>
+  </aside>
+</div>

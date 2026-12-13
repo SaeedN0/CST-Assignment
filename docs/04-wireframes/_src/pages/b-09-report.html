@@ -1,0 +1,24 @@
+<!--
+id: B-09
+title: الخطوة 2: رقم البلاغ (قبل التحقق)
+role: beneficiary
+layout: public
+nav: new
+snapshot: 2026-10-14
+desc: UI-04 · UC-18 · إدخال البلاغ ورقم الخدمة
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-08-provider.html">{{i:arrow-right}} رجوع</a>
+  <ol class="steps" aria-label="خطوات التقديم"><li class="is-done">مقدم الخدمة</li><li class="is-current" aria-current="step">البلاغ</li><li>التفاصيل</li><li>المرفقات</li><li>المراجعة</li></ol>
+  
+  <span class="step-count">الخطوة 2 من 5 · مدى للاتصالات</span>
+  <h1>بلاغك لدى مدى للاتصالات</h1>
+  <p class="muted">سنتحقق من البلاغ مباشرة لدى الشركة. لا نرسل لها اسمك ولا رقم هويتك، فقط رقم البلاغ ورقم الخدمة.</p>
+  <div class="field "><label class="label" for="rep">رقم البلاغ لدى الشركة</label><span class="hint">تجده في رسالة الشركة النصية أو تطبيقها، مثل MD-1234567</span>
+    <input class="input input--w10 ltr" id="rep" value="MD-7781240" ></div>
+  <div class="field "><label class="label" for="svc">رقم الخدمة</label><span class="hint">رقم الجوال أو رقم الحساب المرتبط بالمشكلة</span>
+    <input class="input input--w10 ltr" id="svc" inputmode="numeric" value="0551284821"></div>
+  <div class="btn-group"><a class="btn" href="b-09a-verified.html">{{i:shield}} تحقق من البلاغ</a><a class="btn btn--quiet" href="#">حفظ كمسودة</a></div>
+  <details class="details" style="margin-top:var(--s-5)"><summary>لماذا نطلب رقم البلاغ؟</summary><div class="details__body text-sm">الهيئة جهة تصعيد بعد مقدم الخدمة، لا بديل عنه. البلاغ يثبت أنك منحت الشركة فرصة لحل المشكلة، ونأخذ تاريخ فتحه الرسمي من نظام الشركة لاحتساب 5 أيام العمل.</div></details>
+  <p class="text-sm muted">شاشات حالات التحقق: <a href="b-09a-verified.html">نجاح</a> · <a href="b-09b-not-found.html">غير موجود</a> · <a href="b-09c-too-early.html">لم تمر 5 أيام</a> · <a href="b-09d-unavailable.html">نظام الشركة لا يرد</a></p>
+</div>

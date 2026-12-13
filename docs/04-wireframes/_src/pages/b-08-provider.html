@@ -1,0 +1,31 @@
+<!--
+id: B-08
+title: الخطوة 1: مقدم الخدمة
+role: beneficiary
+layout: public
+nav: new
+snapshot: 2026-10-14
+desc: UI-04 · القطاع، ورسالة "البريد خارج الاختصاص"
+-->
+<div class="container container--narrow">
+  <a class="back-link" href="b-07-start.html">{{i:arrow-right}} رجوع</a>
+  <ol class="steps" aria-label="خطوات التقديم"><li class="is-current" aria-current="step">مقدم الخدمة</li><li>البلاغ</li><li>التفاصيل</li><li>المرفقات</li><li>المراجعة</li></ol>
+  <form>
+    <span class="step-count">الخطوة 1 من 5</span>
+    <fieldset>
+      <legend class="label--lg"><h1 style="margin:0">ما نوع الخدمة التي تشتكي منها؟</h1></legend>
+      <div class="choice-cards">
+        <label class="choice choice-card is-selected"><input type="radio" name="sector" checked><span class="choice__text"><strong>الاتصالات</strong><span class="hint">الجوال، والإنترنت، والهاتف الثابت</span></span></label>
+        <label class="choice choice-card"><input type="radio" name="sector"><span class="choice__text"><strong>الفضاء</strong><span class="hint">الإنترنت الفضائي، والاتصالات عبر الأقمار الصناعية</span></span></label>
+        <label class="choice choice-card"><input type="radio" name="sector"><span class="choice__text"><strong>التقنية</strong><span class="hint">الحوسبة السحابية، ومراكز البيانات</span></span></label>
+        <label class="choice choice-card is-disabled"><input type="radio" name="sector"><span class="choice__text"><strong>البريد والطرود</strong><span class="hint">ليست من اختصاص هذه المنصة. <a href="#">قدّم شكواك لدى الهيئة العامة للنقل</a></span></span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="label" for="prov">مقدم الخدمة</label>
+      <span class="hint" id="prov-hint">مقدمو خدمات الاتصالات المرخّصون فقط</span>
+      <select class="select" id="prov" aria-describedby="prov-hint"><option>مدى للاتصالات</option><option>أفق للاتصالات</option><option>شبكة الوادي</option></select>
+    </div>
+    <div class="btn-group"><a class="btn" href="b-09-report.html">متابعة</a><a class="btn btn--quiet" href="#">حفظ كمسودة</a></div>
+  </form>
+</div>
