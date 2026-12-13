@@ -1,0 +1,511 @@
+{
+ "model": "/home/user/CST-Assignment/docs/review/rounds/model-r1.yaml",
+ "results": [
+  {
+   "id": "L-01",
+   "angle": "logical",
+   "severity": "critical",
+   "title": "every state can reach closure",
+   "test": "tests/review/test_logical.py::test_every_state_reaches_terminal",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "L-02",
+   "angle": "logical",
+   "severity": "critical",
+   "title": "no dead ends",
+   "test": "tests/review/test_logical.py::test_no_dead_ends",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "L-03",
+   "angle": "logical",
+   "severity": "critical",
+   "title": "closure reachable even if beneficiary and provider never act",
+   "test": "tests/review/test_logical.py::test_closure_without_external_cooperation",
+   "outcome": "failed",
+   "message": "AssertionError: states that stay open forever if an external party stops responding: ['implementation']\nassert not ['implementation']"
+  },
+  {
+   "id": "L-04",
+   "angle": "logical",
+   "severity": "critical",
+   "title": "every active state has one accountable owner",
+   "test": "tests/review/test_logical.py::test_single_owner",
+   "outcome": "failed",
+   "message": "AssertionError: missing or ambiguous owner: {'awaiting_info': ['provider', 'dept'], 'implementation': ['researcher', 'provider']}\nassert not {'awaiting_info': ['provider', 'dept'], 'implementation': ['researcher', 'provider']}"
+  },
+  {
+   "id": "L-05",
+   "angle": "logical",
+   "severity": "major",
+   "title": "every active state has an SLA",
+   "test": "tests/review/test_logical.py::test_sla_defined",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "L-06",
+   "angle": "logical",
+   "severity": "major",
+   "title": "every active state has a timeout exit or an escalation to a role that can act",
+   "test": "tests/review/test_logical.py::test_timeout_defined",
+   "outcome": "failed",
+   "message": "AssertionError: submitted: escalates to undefined role 'triage_supervisor'; triage: escalates to undefined role 'triage_supervisor'; assigned: no on_timeout; pending_approval: escalates to undefined role 'management'; at_committee: escalates to undefined role 'management'; implementation: escalation target 'lead' cannot act in this state\nassert not [\"submitted: escalates to undefined role 'triage_supervisor'\", \"triage: escalates to undefined role 'triage_supervisor...mittee: escalates to undefined role 'management'\", \"implementation: escalation target 'lead' cannot act in this state\"]"
+  },
+  {
+   "id": "L-07",
+   "angle": "logical",
+   "severity": "major",
+   "title": "every loop has a limit or an escalating clock",
+   "test": "tests/review/test_logical.py::test_cycles_bounded",
+   "outcome": "failed",
+   "message": "AssertionError: unbounded loops: ['at_committee -> in_study -> pending_approval -> at_committee', 'awaiting_completion -> triage -> awaiting_completion', 'in_study -> pending_approval -> in_study']\nassert not ['at_committee -> in_study -> pending_approval -> at_committee', 'awaiting_completion -> triage -> awaiting_completion', 'in_study -> pending_approval -> in_study']"
+  },
+  {
+   "id": "L-08",
+   "angle": "logical",
+   "severity": "major",
+   "title": "actions that hand work back have a limit",
+   "test": "tests/review/test_logical.py::test_returning_actions_limited",
+   "outcome": "failed",
+   "message": "AssertionError: repeatable hand-back actions without a limit: ['reject_evidence']\nassert not ['reject_evidence']"
+  },
+  {
+   "id": "L-09",
+   "angle": "logical",
+   "severity": "critical",
+   "title": "a researcher-owned state is never entered before a researcher is assigned",
+   "test": "tests/review/test_logical.py::test_owner_known_on_entry",
+   "outcome": "failed",
+   "message": "AssertionError: enter a researcher-owned state with no researcher set: ['T08 (triage->assigned by triage)', 'T11 (referred->assigned by system)', 'T13 (awaiting_evaluation->assigned by beneficiary)']\nassert not ['T08 (triage->assigned by triage)', 'T11 (referred->assigned by system)', 'T13 (awaiting_evaluation->assigned by beneficiary)']"
+  },
+  {
+   "id": "L-10",
+   "angle": "logical",
+   "severity": "major",
+   "title": "every status named in the SRS exists in the model",
+   "test": "tests/review/test_logical.py::test_srs_status_names_exist",
+   "outcome": "failed",
+   "message": "AssertionError: status names used in the SRS but not modelled: ['بانتظار التحقق']\nassert not ['بانتظار التحقق']"
+  },
+  {
+   "id": "P-01",
+   "angle": "permissions",
+   "severity": "critical",
+   "title": "AI never changes a state on its own (A-18)",
+   "test": "tests/review/test_permissions.py::test_ai_never_transitions",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "P-02",
+   "angle": "permissions",
+   "severity": "critical",
+   "title": "separation of duties: nobody approves their own result",
+   "test": "tests/review/test_permissions.py::test_separation_of_duties",
+   "outcome": "failed",
+   "message": "AssertionError: T19: approval guard does not exclude the result's author: ''\nassert ('author' in '')"
+  },
+  {
+   "id": "P-03",
+   "angle": "permissions",
+   "severity": "critical",
+   "title": "provider sees only its own inbox items",
+   "test": "tests/review/test_permissions.py::test_provider_scope",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "P-04",
+   "angle": "permissions",
+   "severity": "critical",
+   "title": "PII is masked for provider, internal department, executives and admins (A-11, A-38)",
+   "test": "tests/review/test_permissions.py::test_pii_masking",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "P-05",
+   "angle": "permissions",
+   "severity": "major",
+   "title": "least privilege: no role acts where it cannot see, read-only roles have no actions",
+   "test": "tests/review/test_permissions.py::test_least_privilege",
+   "outcome": "failed",
+   "message": "AssertionError: researcher can 'start_study' in assigned without access\nassert not [\"researcher can 'start_study' in assigned without access\"]"
+  },
+  {
+   "id": "P-06",
+   "angle": "permissions",
+   "severity": "major",
+   "title": "internal department sees the question and a summary only (A-38)",
+   "test": "tests/review/test_permissions.py::test_dept_minimum",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "P-07",
+   "angle": "permissions",
+   "severity": "critical",
+   "title": "beneficiary and provider never see internal fields",
+   "test": "tests/review/test_permissions.py::test_external_no_internal",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "P-08",
+   "angle": "permissions",
+   "severity": "major",
+   "title": "every lifecycle action is performed by exactly one role",
+   "test": "tests/review/test_permissions.py::test_action_single_role",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "G-01",
+   "angle": "programmatic",
+   "severity": "critical",
+   "title": "deterministic: same state+action+actor -> guards form a declared partition",
+   "test": "tests/review/test_programmatic.py::test_deterministic",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "G-02",
+   "angle": "programmatic",
+   "severity": "critical",
+   "title": "every state change emits a domain event and an audit entry",
+   "test": "tests/review/test_programmatic.py::test_event_and_audit",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "G-03",
+   "angle": "programmatic",
+   "severity": "major",
+   "title": "SLA effects reference known clocks",
+   "test": "tests/review/test_programmatic.py::test_clocks_consistent",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "G-04",
+   "angle": "programmatic",
+   "severity": "major",
+   "title": "automatic exits only from transient/system states; human states leave by action or timer",
+   "test": "tests/review/test_programmatic.py::test_auto_only_from_system_states",
+   "outcome": "failed",
+   "message": "AssertionError: a human-owned state changes without the owner acting: ['T02 (submitted)']\nassert not ['T02 (submitted)']"
+  },
+  {
+   "id": "G-05",
+   "angle": "programmatic",
+   "severity": "major",
+   "title": "transient states always resolve",
+   "test": "tests/review/test_programmatic.py::test_transient_resolve",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "G-06",
+   "angle": "programmatic",
+   "severity": "major",
+   "title": "the reference state machine replays Ahmed's journey (CMP-2026-00417)",
+   "test": "tests/review/test_programmatic.py::test_replay_journey",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "G-07",
+   "angle": "programmatic",
+   "severity": "major",
+   "title": "every must-have requirement is traceable to a screen or a model element",
+   "test": "tests/review/test_programmatic.py::test_requirements_traced",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "G-08",
+   "angle": "programmatic",
+   "severity": "major",
+   "title": "every guard has an unambiguous expression",
+   "test": "tests/review/test_programmatic.py::test_guards_expressions",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[base]",
+   "outcome": "failed",
+   "message": "AssertionError: 16 complaints never close; stuck in {'implementation': 16}\nassert 16 == 0"
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[provider_outage]",
+   "outcome": "failed",
+   "message": "AssertionError: 21 complaints never close; stuck in {'implementation': 21}\nassert 21 == 0"
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[beneficiary_silent]",
+   "outcome": "failed",
+   "message": "AssertionError: 19 complaints never close; stuck in {'implementation': 19}\nassert 19 == 0"
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[duplicates]",
+   "outcome": "failed",
+   "message": "AssertionError: 14 complaints never close; stuck in {'implementation': 14}\nassert 14 == 0"
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[researcher_leave]",
+   "outcome": "failed",
+   "message": "AssertionError: 16 complaints never close; stuck in {'implementation': 16}\nassert 16 == 0"
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[researcher_leave_no_rule]",
+   "outcome": "failed",
+   "message": "AssertionError: 16 complaints never close; stuck in {'implementation': 16}\nassert 16 == 0"
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[provider_no_response]",
+   "outcome": "failed",
+   "message": "AssertionError: 23 complaints never close; stuck in {'implementation': 23}\nassert 23 == 0"
+  },
+  {
+   "id": "S-01",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "every simulated complaint closes, in every edge-case scenario",
+   "test": "tests/review/test_realistic.py::test_all_close[evidence_rejected_twice]",
+   "outcome": "failed",
+   "message": "AssertionError: 24 complaints never close; stuck in {'implementation': 24}\nassert 24 == 0"
+  },
+  {
+   "id": "S-02",
+   "angle": "realistic",
+   "severity": "critical",
+   "title": "a named person is responsible for every open complaint on every day",
+   "test": "tests/review/test_realistic.py::test_never_unowned",
+   "outcome": "failed",
+   "message": "AssertionError: 458 complaints spent 9293 complaint-days with no concrete owner\nassert 9293 == 0"
+  },
+  {
+   "id": "S-03",
+   "angle": "realistic",
+   "severity": "major",
+   "title": "every reply to a request lands on a modelled transition",
+   "test": "tests/review/test_realistic.py::test_no_orphan_replies",
+   "outcome": "failed",
+   "message": "AssertionError: 120 replies arrived after the complaint had left 'awaiting_info'\nassert 120 == 0"
+  },
+  {
+   "id": "S-04",
+   "angle": "realistic",
+   "severity": "major",
+   "title": "each SLA is met in at least 85% of cases at base load",
+   "test": "tests/review/test_realistic.py::test_sla_realistic",
+   "outcome": "failed",
+   "message": "AssertionError: SLAs breached in more than 15% of cases: {'study_complex': 0.18, 'study_medium': 0.211, 'study_simple': 0.572}\nassert not {'study_complex': 0.18, 'study_medium': 0.211, 'study_simple': 0.572}"
+  },
+  {
+   "id": "S-05",
+   "angle": "realistic",
+   "severity": "major",
+   "title": "resolution at referral is measurable, and silence is reported apart from explicit acceptance",
+   "test": "tests/review/test_realistic.py::test_referral_measurable",
+   "outcome": "failed",
+   "message": "AssertionError: closures by evaluation timeout are indistinguishable from explicit acceptance (A-20)\nassert 'resolved_by_silence' in {'decided_no_action': 142, 'implemented': 305, 'incomplete': 22, 'resolved_by_referral': 405, ...}"
+  },
+  {
+   "id": "S-06",
+   "angle": "realistic",
+   "severity": "major",
+   "title": "researcher utilisation stays below 85% at base staffing",
+   "test": "tests/review/test_realistic.py::test_workload",
+   "outcome": "failed",
+   "message": "AssertionError: utilisation 0.934\nassert (0.934 is not None and 0.934 <= 0.85)"
+  },
+  {
+   "id": "U-01",
+   "angle": "ui",
+   "severity": "major",
+   "title": "model screens match the built prototype",
+   "test": "tests/review/test_ui.py::test_screens_exist",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "U-02",
+   "angle": "ui",
+   "severity": "major",
+   "title": "every action mapped to a screen is visible on it",
+   "test": "tests/review/test_ui.py::test_actions_on_screen",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "U-03",
+   "angle": "ui",
+   "severity": "critical",
+   "title": "no screen offers an action the role may not do in that state",
+   "test": "tests/review/test_ui.py::test_no_disallowed_action",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "U-04",
+   "angle": "ui",
+   "severity": "major",
+   "title": "every allowed human action appears enabled on at least one screen",
+   "test": "tests/review/test_ui.py::test_every_action_has_screen",
+   "outcome": "failed",
+   "message": "AssertionError: allowed but no screen offers it: [('beneficiary', 'withdraw'), ('lead', 'reassign'), ('researcher', 'extend_request'), ('researcher', 'start_study')]\nassert not [('beneficiary', 'withdraw'), ('lead', 'reassign'), ('researcher', 'extend_request'), ('researcher', 'start_study')]"
+  },
+  {
+   "id": "U-05",
+   "angle": "ui",
+   "severity": "minor",
+   "title": "locked actions are disallowed or guarded",
+   "test": "tests/review/test_ui.py::test_locked_consistent",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "U-06",
+   "angle": "ui",
+   "severity": "major",
+   "title": "internal links resolve",
+   "test": "tests/review/test_ui.py::test_links",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "U-07",
+   "angle": "ui",
+   "severity": "critical",
+   "title": "PII never appears on provider/department screens, and masking is shown",
+   "test": "tests/review/test_ui.py::test_masking_on_screens",
+   "outcome": "failed",
+   "message": "AssertionError: detail screens without the 'masked' notice (P7): ['P-03', 'P-04', 'D-01']\nassert not ['P-03', 'P-04', 'D-01']"
+  },
+  {
+   "id": "U-08",
+   "angle": "ui",
+   "severity": "major",
+   "title": "accessibility scan with Playwright (WCAG 2.2 AA rule subset; axe-core when installed)",
+   "test": "tests/review/test_ui.py::test_accessibility",
+   "outcome": "failed",
+   "message": "AssertionError: serious accessibility violations: t-02-completion.html: label (1) <select class=\"select\" id=\"tpl\" style=\"margin-bottom:var(--s-2)\"><option>نموذج جاهز: صورة الفاتورة</option></select>\nassert not ['t-02-completion.html: label (1) <select class=\"select\" id=\"tpl\" style=\"margin-bottom:var(--s-2)\"><option>نموذج جاهز: صورة الفاتورة</option></select>']"
+  },
+  {
+   "id": "U-09",
+   "angle": "ui",
+   "severity": "major",
+   "title": "token contrast (cms.css) meets WCAG AA",
+   "test": "tests/review/test_ui.py::test_token_contrast",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "U-10",
+   "angle": "ui",
+   "severity": "minor",
+   "title": "screen-to-requirement links match the wireframes document (§6)",
+   "test": "tests/review/test_ui.py::test_matrix_matches_doc",
+   "outcome": "passed",
+   "message": ""
+  },
+  {
+   "id": "W-01",
+   "angle": "workflow",
+   "severity": "major",
+   "title": "each phase is clear to the beneficiary: stage + next step + deadline",
+   "test": "tests/review/test_workflow.py::test_beneficiary_view",
+   "outcome": "failed",
+   "message": "AssertionError: pending_approval: beneficiary sees no date; pending_approval: next step shows a date that is not defined; at_committee: beneficiary sees no date; at_committee: next step shows a date that is not defined\nassert not ['pending_approval: beneficiary sees no date', 'pending_approval: next step shows a date that is not defined', 'at_committee: beneficiary sees no date', 'at_committee: next step shows a date that is not defined']"
+  },
+  {
+   "id": "W-02",
+   "angle": "workflow",
+   "severity": "major",
+   "title": "beneficiary is notified at every transition that matters to them",
+   "test": "tests/review/test_workflow.py::test_beneficiary_notified",
+   "outcome": "failed",
+   "message": "AssertionError: silent for the beneficiary: ['T07 triage->referred', 'T08 triage->assigned', 'T11 referred->assigned']\nassert not ['T07 triage->referred', 'T08 triage->assigned', 'T11 referred->assigned']"
+  },
+  {
+   "id": "W-03",
+   "angle": "workflow",
+   "severity": "major",
+   "title": "provider is notified whenever it has to act",
+   "test": "tests/review/test_workflow.py::test_provider_notified",
+   "outcome": "failed",
+   "message": "AssertionError: provider not told it has to act: ['T07', 'T23']\nassert not ['T07', 'T23']"
+  },
+  {
+   "id": "W-04",
+   "angle": "workflow",
+   "severity": "critical",
+   "title": "no 'lost' complaint: the new owner is notified on every hand-over",
+   "test": "tests/review/test_workflow.py::test_new_owner_notified",
+   "outcome": "failed",
+   "message": "AssertionError: hand-overs where the new owner is not told: ['T04 -> triage (owner triage)', 'T07 -> referred (owner provider)', 'T08 -> assigned (owner researcher)', 'T11 -> assigned (owner researcher)', 'T13 -> assigned (owner researcher)', 'T16: ambiguous owner of awaiting_info', 'T21 -> in_study (owner researcher)', 'T23: ambiguous owner of implementation']\nassert not ['T04 -> triage (owner triage)', 'T07 -> referred (owner provider)', 'T08 -> assigned (owner researcher)', 'T11 -> assigned (owner researcher)', 'T13 -> assigned (owner researcher)', 'T16: ambiguous owner of awaiting_info', ...]"
+  },
+  {
+   "id": "W-05",
+   "angle": "workflow",
+   "severity": "major",
+   "title": "referral path and direct study path converge consistently",
+   "test": "tests/review/test_workflow.py::test_paths_converge",
+   "outcome": "failed",
+   "message": "AssertionError: paths into study notify different parties: ['T08', 'T11', 'T13'] -> [{'lead'}, set(), set()]\nassert set()"
+  },
+  {
+   "id": "W-06",
+   "angle": "workflow",
+   "severity": "minor",
+   "title": "a reminder is sent before every beneficiary deadline",
+   "test": "tests/review/test_workflow.py::test_beneficiary_reminders",
+   "outcome": "failed",
+   "message": "AssertionError: no reminder before the beneficiary's deadline: ['awaiting_completion']\nassert not ['awaiting_completion']"
+  },
+  {
+   "id": "W-07",
+   "angle": "workflow",
+   "severity": "major",
+   "title": "every clock shown to the beneficiary is started on entry",
+   "test": "tests/review/test_workflow.py::test_deadline_clock_started",
+   "outcome": "passed",
+   "message": ""
+  }
+ ],
+ "round": 1,
+ "note": "خط الأساس: SRS v0.4 كما هي"
+}

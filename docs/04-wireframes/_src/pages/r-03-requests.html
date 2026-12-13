@@ -42,7 +42,9 @@ desc: UC-07 · UC-09 · FR-INV-01/02/05/06 · كل طلب بمهلته وحال�
       <div class="field"><label class="label" for="dl">المهلة</label><div class="input-affix" style="max-width:220px"><input class="input ltr" id="dl" value="5"><span class="input-affix__tag">أيام عمل</span></div><span class="hint" style="margin-top:var(--s-1)">الافتراضي 5 · تنتهي {{g:2026-11-05}}، وهو آخر يوم في مهلة الدراسة</span></div>
       <fieldset><legend class="label">مرفقات تُشارك مع الطرف</legend>
         <label class="choice"><input type="checkbox"><span class="choice__text text-sm"><span class="ltr">invoice-sep-2026-p2.jpg</span></span></label></fieldset>
+      <p class="text-sm muted">المهلة الافتراضية 5 أيام عمل. إن انتهت بعد نهاية مهلة الدراسة يظهر تنبيه ولا تُقلَّص تلقائياً (A-46).</p>
       <button class="btn btn--block" type="button">{{i:send}} إرسال الطلب</button>
+      <hr><ul class="action-list"><li><button class="btn btn--secondary btn--sm" type="button" disabled>{{i:clock}} تمديد مهلة الطلب</button><span class="why">لا توجد طلبات مفتوحة الآن. التمديد مرة واحدة لكل طلب (FR-INV-05) {{i:lock}}</span></li></ul>
       <p class="text-sm muted" style="margin:var(--s-3) 0 0">تتحول الحالة إلى "بانتظار إفادة". عند انتهاء المهلة بلا رد تُسجّل "عدم استجابة" وتعود الشكوى لكِ.</p>
     </form>
   </aside>

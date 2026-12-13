@@ -1,0 +1,94 @@
+"""Permission checks: least privilege, separation of duties, scoping, masking, AI governance."""
+import pytest
+
+INTERNAL_ONLY = {"internal_notes", "ai_suggestion", "attachments_internal", "audit_log", "result"}
+PRE_REFERRAL = {"draft", "submitted", "triage", "awaiting_completion"}
+
+
+def role_actions(m, role):
+    """(state, action) pairs the role may perform."""
+    return {(s, a) for s in m.states for a in m.actions_for(role, s)}
+
+
+@pytest.mark.check(id="P-01", angle="permissions", severity="critical", title="AI never changes a state on its own (A-18)")
+def test_ai_never_transitions(m):
+    ai_roles = {r for r, d in m.roles.items() if d.get("kind") == "ai"}
+    assert not [t.id for t in m.transitions if t.actor in ai_roles], "AI is the actor of a transition"
+    for a in m.actions:
+        if a["actor"] in ai_roles:
+            assert a.get("changes_state") is False and a.get("output_requires_approval"), a
+    # the human step that consumes the suggestion must be audited as accepted/modified
+    assert any(a["action"] == "accept_ai_suggestion" and "accepted" in str(a.get("audit")) for a in m.actions)
+
+
+@pytest.mark.check(id="P-02", angle="permissions", severity="critical",
+                   title="separation of duties: nobody approves their own result")
+def test_separation_of_duties(m):
+    approve = [t for t in m.transitions if t.action == "approve_result"]
+    assert approve, "no approval transition"
+    for t in approve:
+        assert t.actor != "researcher", "researcher can approve"
+        g = m.guards.get(t.guard or "", "")
+        assert "author" in g and "!=" in g, f"{t.id}: approval guard does not exclude the result's author: '{g}'"
+    # the one who closes on evidence must not be the provider who uploaded it
+    assert all(t.actor != "provider" for t in m.transitions if t.dst == "closed")
+
+
+@pytest.mark.check(id="P-03", angle="permissions", severity="critical", title="provider sees only its own inbox items")
+def test_provider_scope(m):
+    acc = m.raw["access"]["provider"]
+    assert acc["scope"] == "own_inbox_items"
+    leak = PRE_REFERRAL & set(acc["states"])
+    assert not leak, f"provider can open complaints before referral: {leak}"
+
+
+@pytest.mark.check(id="P-04", angle="permissions", severity="critical",
+                   title="PII is masked for provider, internal department, executives and admins (A-11, A-38)")
+def test_pii_masking(m):
+    pii = {f for f, d in m.fields.items() if d.get("pii")}
+    for role in ("provider", "dept", "exec", "admin"):
+        visible = set(m.field_access.get(role, {}).get("visible", []))
+        assert not (visible & pii), f"{role} sees PII {visible & pii}"
+    masked = set(m.field_access["provider"].get("masked", []))
+    assert {"national_id", "address", "beneficiary_name"} <= masked, "provider masked list incomplete"
+
+
+@pytest.mark.check(id="P-05", angle="permissions", severity="major",
+                   title="least privilege: no role acts where it cannot see, read-only roles have no actions")
+def test_least_privilege(m):
+    problems = []
+    for role, acc in m.raw["access"].items():
+        states = set(m.states) if acc["states"] == "all" else set(acc["states"])
+        for s, a in role_actions(m, role):
+            if s not in states:
+                problems.append(f"{role} can '{a}' in {s} without access")
+    for role in ("exec", "admin"):
+        if role_actions(m, role):
+            problems.append(f"{role} has lifecycle actions {role_actions(m, role)}")
+    assert not problems, "; ".join(sorted(problems))
+
+
+@pytest.mark.check(id="P-06", angle="permissions", severity="major", title="internal department sees the question and a summary only (A-38)")
+def test_dept_minimum(m):
+    assert set(m.field_access["dept"]["visible"]) == {"request_question", "complaint_summary"}
+    assert m.raw["access"]["dept"]["states"] == ["awaiting_info"]
+
+
+@pytest.mark.check(id="P-07", angle="permissions", severity="critical", title="beneficiary and provider never see internal fields")
+def test_external_no_internal(m):
+    for role in ("beneficiary", "provider"):
+        leak = set(m.field_access[role]["visible"]) & INTERNAL_ONLY
+        assert not leak, f"{role} sees internal fields {leak}"
+
+
+@pytest.mark.check(id="P-08", angle="permissions", severity="major",
+                   title="every lifecycle action is performed by exactly one role")
+def test_action_single_role(m):
+    owners = {}
+    for t in m.transitions:
+        if t.trigger == "action":
+            owners.setdefault(t.action, set()).add(t.actor)
+    for a in m.actions:
+        owners.setdefault(a["action"], set()).add(a["actor"])
+    shared = {a: r for a, r in owners.items() if len(r) > 1 and a not in m.raw.get("shared_actions", [])}
+    assert not shared, f"actions performed by several roles (declare in shared_actions if intended): {shared}"

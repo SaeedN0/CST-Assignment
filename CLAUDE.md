@@ -29,6 +29,11 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - كل تغيير حالة يولّد حدثاً (domain event) تستمع له الإشعارات والتكامل والتحليل.
 - اقتراح التصنيف الآلي لا يُطبَّق بدون موافقة الموظف (A-18).
 
+## النموذج الموحد والفحوصات (من `docs/09-system-review.md`)
+- `docs/review/model.yaml` هو المصدر الوحيد للحالات والانتقالات والصلاحيات والإشعارات والشاشات. أي تغيير في المسار: SRS أولاً، ثم النموذج، ثم `python3 tools/review/graphs.py` و`.venv/bin/python -m pytest tests/review`.
+- `tools/review/cmsmodel.py` (`StateMachine.fire`) هو مرجع `state_machine.py` في Flask. الفحوصات في `tests/review/` يجب أن تبقى ناجحة.
+- جولة فحص جديدة تُسجَّل بـ `python3 tools/review/run_rounds.py --round N --note "..."`.
+
 ## قواعد الواجهة (من `docs/04-wireframes.md`)
 - الـ Design Tokens في `docs/04-wireframes/assets/cms.css`. في Flask: Bootstrap 5 RTL أساساً + هذه الـ tokens (الجدول في §2.7)، ومكونات المجال (`sla`، `status`، `timeline`، `actions-panel`، `vis`) كـ Jinja macros.
 - ألوان وتدرجات هوية الهيئة (`#5E1AD5` رئيسي) **بلا شعارها** ومع وسم "نموذج تدريبي" (A-31). التدرج في الشعار والشريط العلوي فقط. السماوي واللافندر للزخرفة فقط (تباين ضعيف).
@@ -37,4 +42,4 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - النموذج الأولي يُبنى بـ `python3 docs/04-wireframes/_src/build.py` ثم `node docs/04-wireframes/_src/screenshots.js` ثم `python3 docs/04-wireframes/_src/optimize_screenshots.py`.
 
 ## هيكل الوثائق
-`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · `04-wireframes.md` + `04-wireframes/` (النموذج الأولي) · (قادم) `05-design.md` · `06-database.md` · `07-testing.md` · `08-user-manual.md`
+`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · `04-wireframes.md` + `04-wireframes/` (النموذج الأولي) · `09-system-review.md` + `review/` (النموذج الموحد `model.yaml` والمخططات المولّدة وسجل جولات الفحص) · (قادم) `05-design.md` · `06-database.md` · `07-testing.md` · `08-user-manual.md`
