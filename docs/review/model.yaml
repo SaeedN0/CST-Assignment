@@ -8,7 +8,7 @@
 
 meta:
   name: CMS complaint lifecycle
-  model_round: 4
+  model_round: 5
   srs_version: "0.5"
   story: CMP-2026-00417 (Ahmed vs Mada Telecom, fictional)
 
