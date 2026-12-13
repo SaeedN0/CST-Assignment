@@ -147,14 +147,14 @@ def test_links(m):
 
 
 @pytest.mark.check(id="U-07", angle="ui", severity="critical",
-                   title="PII never appears on provider/department screens, and masking is shown")
+                   title="PII and internal free text never appear on provider/department screens, and masking is shown")
 def test_masking_on_screens(m):
     leaks, unmarked = [], []
     for sid, sc in m.screens.items():
         if sc["role"] not in ("provider", "dept"):
             continue
         t = norm(body(sc))
-        for pii in m.raw.get("pii_samples", []):
+        for pii in m.raw.get("pii_samples", []) + m.raw.get("internal_text_samples", []):   # A-11, A-38, A-47
             if pii.lower() in t.lower():
                 leaks.append(f"{sid}: '{pii}'")
         if sc.get("states") and sc.get("detail", True) and sid not in ("P-01",) and 'class="masked"' not in body(sc):

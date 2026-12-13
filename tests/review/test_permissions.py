@@ -92,3 +92,16 @@ def test_action_single_role(m):
         owners.setdefault(a["action"], set()).add(a["actor"])
     shared = {a: r for a, r in owners.items() if len(r) > 1 and a not in m.raw.get("shared_actions", [])}
     assert not shared, f"actions performed by several roles (declare in shared_actions if intended): {shared}"
+
+
+@pytest.mark.check(id="P-09", angle="permissions", severity="critical",
+                   title="the beneficiary's free-text explanation stays internal; the provider sees predefined reasons only (A-47)")
+def test_free_text_internal(m):
+    internal = {f for f, d in m.fields.items() if d.get("internal_free_text")}
+    assert internal, "no field is marked internal_free_text (A-47)"
+    for role in ("provider", "dept", "exec", "admin"):
+        leak = set(m.field_access.get(role, {}).get("visible", [])) & internal
+        assert not leak, f"{role} sees internal free text {leak}"
+    assert internal <= set(m.field_access["provider"].get("masked", [])), "provider screens must show the explanation as withheld"
+    assert "rejection_reasons" in m.field_access["provider"]["visible"], \
+        "provider must still see the predefined reasons, or it cannot answer the study"
