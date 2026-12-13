@@ -3,225 +3,463 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منظومة شكاوى الاتصالات</title>
-<meta name="claude:search" content="رؤية منظومية تفاعلية لنظام إدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات، ضمن مشروع تدريبي. خريطة أطراف قابلة للنقر، ومحرك حالات الشكوى، ومحاكي رحلة شكوى، ومصفوفة الخصوصية، ومحاكي واجهة التكامل، ومقارنة معيارية بجهات تنظيمية، وخارطة تطور ومخاطر ومؤشرات أثر. صفحة عربية بألوان كحلي وأزرق وسماوي وبنفسجي مع تدرجات.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<title>مقترح منظومة شكاوى المستفيدين</title>
+<meta name="claude:search" content="مقترح منظومي تفاعلي لنظام إدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات، ضمن مشروع تدريبي. ملخص تنفيذي، والحلقة المغلقة من الشكوى إلى القرار التنظيمي، وتشريح ثلاثي الأبعاد لطبقات النظام مع سيناريوهات تتبع، وخريطة المنظومة، ورحلة شكوى أحمد بلقطات من النموذج الأولي، ومحرك الحالات، ومصفوفة الخصوصية، ومحاكي التكامل، ومقارنة معيارية، وخارطة التوسع، والحوكمة والمؤشرات. ألوان بنفسجي وأزرق وسماوي مع تدرجات.">
 <style>
-:root{color-scheme:light dark;
---navy:#00005f;--navy2:#0a0a7a;--blue:#1515ff;--cyan:#00c2ff;--violet:#5a22d6;--peri:#8b93ff;
---grad:linear-gradient(90deg,#00c2ff 0%,#1515ff 50%,#5a22d6 100%);
---bg:light-dark(#ffffff,#05053a);--ink:light-dark(#0b0b4f,#eef0ff);--mute:light-dark(#4a4f7a,#b3b8e6);
---line:light-dark(#dfe2f5,#25256a);--panel:light-dark(#eef0fb,#0d0d55);--card:light-dark(#ffffff,#121262);--hi:light-dark(#1515ff,#8b93ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(04-wireframes/assets/fonts/plex-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(04-wireframes/assets/fonts/plex-arabic-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(04-wireframes/assets/fonts/plex-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(04-wireframes/assets/fonts/plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(04-wireframes/assets/fonts/plex-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(04-wireframes/assets/fonts/plex-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+:root{color-scheme:light;
+/* Same tokens as the prototype (04-wireframes/assets/cms.css): one identity across all deliverables */
+--violet:#5E1AD5;--blue:#0000FF;--cyan:#00D2FF;--peri:#7F92FF;--lav:#B9A6FF;
+--night:#0E0538;--night2:#160A4A;--deep:#07052A;
+--grad:linear-gradient(to left,#5E1AD5,#0000FF 60%,#00D2FF);
+--gradv:linear-gradient(to bottom,#5E1AD5,#0000FF 60%,#00D2FF);
+--ink:#16123A;--mute:#5B5878;--line:#E4E1F2;--panel:#F6F4FC;--card:#fff;--hi:#5E1AD5;--tint:#F0EAFC;
+--ok:#0F7B3E;--bad:#B42318}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(32px,4.5vw,68px);padding-inline:max(5vw,16px)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.75 "Plex Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--hi)}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px);position:relative}
 .wrap{max-width:1240px;margin-inline:auto}
-h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0 0 .45em;font-weight:700}
-h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
-p{margin:0 0 .8em;max-width:72ch}
+h1,h2,h3{line-height:1.25;margin:0 0 .45em;font-weight:700;letter-spacing:-.2px}
+h1{font-size:clamp(32px,5vw,60px);line-height:1.12}h2{font-size:clamp(26px,3.3vw,40px)}h3{font-size:19px}
+p{margin:0 0 .8em;max-width:74ch}
 .mute{color:var(--mute)}.small{font-size:14px}
-.dark{background:var(--navy);color:#fff;--ink:#fff;--mute:#c4c8ff;--line:rgba(255,255,255,.18);--panel:rgba(255,255,255,.07);--card:rgba(255,255,255,.06);--hi:#00c2ff}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:70ch}
+.dark{background:var(--night);color:#fff;--ink:#fff;--mute:#C9C2F2;--line:rgba(255,255,255,.16);--panel:rgba(255,255,255,.06);--card:rgba(255,255,255,.05);--hi:#B9A6FF;--tint:rgba(185,166,255,.14)}
+.dark a{color:#fff}
 .alt{background:var(--panel)}
-.gline{height:6px;background:var(--grad)}
-nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--navy);color:#fff}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-nav.scroll a{flex:none;color:#dfe2ff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14.5px}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
-.note{display:inline-block;font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:2px 10px;margin-bottom:14px;color:var(--mute)}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
-@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
-figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-svg{display:block;width:100%;height:auto}
-svg text{font-family:"IBM Plex Sans Arabic",sans-serif}
-.map .node{cursor:pointer}
-.map .node rect{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.35);stroke-width:1.5}
-.map .node text{fill:#fff}
-.map .node.on rect{fill:#00c2ff;stroke:#fff}
-.map .node.on text{fill:#00005f}
-.map .node:focus-visible rect{stroke:#fff;stroke-width:3.5}
-.map .core rect{fill:url(#gcore);stroke:none}
-.map .edge{stroke:rgba(255,255,255,.22);stroke-width:2}
-.map .edge.on{stroke:#00c2ff;stroke-width:3}
-.map .elab{font-size:12.5px;fill:#b9bdf5}
-.map .elab.on{fill:#00c2ff;font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.glow::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px 420px at 85% 10%,rgba(94,26,213,.55),transparent 70%),radial-gradient(520px 380px at 10% 90%,rgba(0,0,255,.35),transparent 70%)}
+.glow>.wrap{position:relative}
+.gline{height:5px;background:var(--grad)}
+.gtext{background:linear-gradient(to left,#B9A6FF,#7F92FF 45%,#00D2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtext.l{background:var(--grad);-webkit-background-clip:text;background-clip:text}
+/* chapter head */
+.ch{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;letter-spacing:.3px;color:var(--hi);margin-bottom:14px}
+.ch b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font-size:13.5px}
+.ch::after{content:"";flex:0 1 120px;height:2px;background:var(--grad);opacity:.6}
+/* progress + nav */
+#prog{position:fixed;top:0;inset-inline:0;height:4px;z-index:20;pointer-events:none}
+#prog i{display:block;height:100%;width:0;background:var(--grad);margin-inline-start:0}
+nav.toc{position:sticky;top:0;z-index:10;background:rgba(14,5,56,.94);backdrop-filter:blur(10px);display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;color:#C9C2F2;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:14px;white-space:nowrap}
+nav.toc a span{opacity:.6;margin-inline-end:5px;font-size:12px}
+nav.toc a:hover,nav.toc a:focus-visible,nav.toc a.on{background:rgba(255,255,255,.12);color:#fff}
+nav.toc a.on{box-shadow:inset 0 -2px 0 #00D2FF}
+/* hero */
+.hero{min-height:min(92vh,880px);display:grid;align-items:center;background:var(--deep);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 560px at 80% 20%,rgba(94,26,213,.7),transparent 70%),radial-gradient(700px 500px at 15% 85%,rgba(0,0,255,.45),transparent 70%),radial-gradient(400px 300px at 40% 50%,rgba(0,210,255,.12),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 14px;color:#DCD7F7;margin-bottom:22px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:34px 0;padding:0;list-style:none}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats li{border-inline-start:2px solid rgba(255,255,255,.18);padding-inline-start:14px}
+.stats b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1.05;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:#C9C2F2}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a,.cta button{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.cta .p{background:#fff;color:var(--violet);border:0}
+.cta .s{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff}
+#ring text{font-family:"Plex Arabic",sans-serif}
+@media(prefers-reduced-motion:no-preference){#ring .flow{animation:dash 6s linear infinite}@keyframes dash{to{stroke-dashoffset:-240}}}
+/* generic */
+figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+svg{display:block;width:100%;height:auto}svg text{font-family:"Plex Arabic",sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .card h3{margin-bottom:6px}
-dl{margin:0}dt{font-weight:700;margin-top:12px;font-size:15px;color:var(--hi)}dd{margin:2px 0 0}
-ul{margin:.3em 0;padding-inline-start:1.2em}
-.big{font:700 clamp(32px,4.6vw,54px)/1.05 "Readex Pro",sans-serif}
-.gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.slab{background:var(--grad);color:#fff;border-radius:14px;padding:22px}
+.card.lift{box-shadow:0 1px 2px rgba(22,18,58,.04),0 12px 32px -12px rgba(94,26,213,.18)}
+.slab{background:var(--grad);color:#fff;border-radius:18px;padding:24px;--hi:#fff;--mute:#EDE8FF}
 .slab p{margin:0}.slab h3{color:#fff}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-button{font:inherit;font-size:15px;min-height:44px;padding:8px 15px;border-radius:10px;border:1.5px solid var(--hi);background:transparent;color:var(--ink);cursor:pointer}
-button[aria-pressed=true],button.pri{background:var(--hi);color:#fff;border-color:var(--hi)}
-.dark button[aria-pressed=true],.dark button.pri{color:#00005f}
-button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-button:disabled{opacity:.35;cursor:default}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:880px){.two,.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
-ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-ol.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;color:var(--mute)}
-ol.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-size:14px}
-ol.steps li.done{color:var(--ink)}ol.steps li.done::before{border-color:var(--hi);color:var(--hi)}
-ol.steps li.cur{color:var(--ink);font-weight:700}ol.steps li.cur::before{background:var(--grad);color:#fff;border:0}
-ol.steps li.skip{text-decoration:line-through;opacity:.45}
-.pill{display:inline-block;font-size:13.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);margin:0 0 6px;margin-inline-end:6px;background:var(--panel)}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0}dt{font-weight:700;margin-top:12px;font-size:14.5px;color:var(--hi)}dd{margin:2px 0 0}
+ul{margin:.3em 0;padding-inline-start:1.2em}
+.big{font:700 clamp(34px,4.6vw,58px)/1.05 "Plex Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--hi);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.pri{background:var(--hi);color:#fff;border-color:var(--hi)}
+.dark button[aria-pressed=true],.dark button.pri{color:var(--night)}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.pill{display:inline-block;font-size:13.5px;padding:2px 11px;border-radius:99px;border:1px solid var(--line);margin:0 0 6px;margin-inline-end:6px;background:var(--panel)}
 .pill.g{background:var(--grad);color:#fff;border:0}
-.phase{margin-bottom:14px}
-.phase b{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
-.states{display:flex;flex-wrap:wrap;gap:8px}
-.st{min-height:40px;padding:6px 12px;font-size:14.5px}
-.st.end{border-style:dashed}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--hi);font-weight:700;margin-bottom:12px}
+.idea .num{background:var(--grad);color:#fff}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.vs .arrow{display:grid;place-items:center;font-size:26px;color:var(--hi)}
+@media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}.vs .arrow{transform:rotate(-90deg)}}
+/* loop */
 .rowbar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .bar{height:22px;background:var(--panel);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--peri);border-radius:6px}
+.bar i{display:block;height:100%;background:var(--peri);border-radius:6px;transition:width .3s}
 .bar i.hot{background:var(--grad)}
-input[type=range]{width:100%;height:44px;accent-color:#1515ff}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:14px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
-.layer{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;border-inline-start:5px solid var(--hi)}
-@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}}
-pre{margin:0;background:#00004a;color:#dfe2ff;border-radius:12px;padding:14px;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;overflow-x:auto}
+input[type=range]{width:100%;height:44px;accent-color:#00D2FF}
+/* eco map (light) */
+.map .node{cursor:pointer}
+.map .node rect{fill:#fff;stroke:#D6D0EE;stroke-width:1.5;filter:drop-shadow(0 6px 14px rgba(94,26,213,.12))}
+.map .node text{fill:var(--ink)}
+.map .node .sub{fill:var(--mute)}
+.map .node.on rect{fill:var(--tint);stroke:var(--violet);stroke-width:2.5}
+.map .node:focus-visible rect{stroke:#00A3C7;stroke-width:3.5}
+.map .core rect,.map .core.on rect{fill:url(#gcore);stroke:none}
+.map .core.on rect{stroke:#00D2FF;stroke-width:3}
+.map .core text,.map .core .sub{fill:#fff}
+.map .edge{stroke:#DCD6F2;stroke-width:2}
+.map .edge.on{stroke:url(#gedge);stroke-width:3.5}
+.map .elab{font-size:12.5px;fill:#8A86A8}
+.map .elab.on{fill:var(--violet);font-weight:700}
+/* x-ray / exploded view */
+#xray{background:linear-gradient(180deg,var(--deep),var(--night) 60%,var(--deep));overflow:hidden}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1080px){.xgrid{grid-template-columns:minmax(0,1fr)}}
+.xv{position:relative;height:740px;perspective:2400px;perspective-origin:50% 40%;margin-top:8px}
+.xv-stack{position:absolute;left:50%;top:calc(100% - 150px);width:480px;height:270px;margin:-135px 0 0 -240px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg) scale(var(--sc,1));--gap:122px}
+.xv.asm .xv-stack{--gap:16px}
+.xv-l{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc((4 - var(--i)) * var(--gap)));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .3s;border-radius:18px;cursor:pointer}
+.xv-l .pl{position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1.5px solid rgba(185,166,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.2) inset,0 30px 60px -20px rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+.xv-l::after{content:"";position:absolute;inset:-1px;border-radius:18px;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.xv-l.sel::after,.xv-l:hover::after{opacity:1}
+.xv-l.sel .pl{background:linear-gradient(135deg,rgba(94,26,213,.42),rgba(0,0,255,.22))}
+.xv.dim .xv-l:not(.sel){opacity:.62}
+.xv-l .tag{position:absolute;bottom:12px;inset-inline-start:14px;font-weight:700;font-size:17px;color:#fff;display:flex;gap:8px;align-items:center}
+.xv-l.screen.sel .tag{background:#00D2FF;color:#07052A}
+.xv-l .tag b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--grad);font-size:13px}
+.xv-l .chips{position:absolute;inset:auto 14px 52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:end}
+.xv-l .chip{font-size:13px;line-height:1.35;color:#E9E5FF;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 9px;transition:all .35s}
+.xv-l .chip.on{background:#00D2FF;color:#07052A;border-color:#fff;font-weight:700;box-shadow:0 0 0 4px rgba(0,210,255,.25),0 0 28px rgba(0,210,255,.75)}
+.xv-l.screen .pl{background:#fff center/cover no-repeat;border-color:#fff}
+.xv-l.screen .tag{color:var(--night);background:#fff;padding:2px 10px 2px 4px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.xv-axis{position:absolute;inset-block:40px;inset-inline-end:8px;display:flex;flex-direction:column;justify-content:space-between;font-size:12.5px;color:#C9C2F2;text-align:end;pointer-events:none}
+.xv-axis span{display:block}
+@media(max-width:1300px){.xv{--sc:.9}}
+@media(max-width:700px){
+ .xv{height:auto;perspective:none}.xv-axis{display:none}
+ .xv-stack{position:static;width:auto;height:auto;margin:0;transform:none;display:flex;flex-direction:column;gap:12px}
+ .xv-l{position:relative;transform:none!important;min-height:0}
+ .xv-l .pl{position:absolute}
+ .xv-l .tag{position:relative;bottom:auto;inset-inline-start:auto;padding:12px 14px 0}
+ .xv-l .chips{position:relative;inset:auto;padding:10px 14px 14px}
+ .xv-l.screen{min-height:220px}.xv-l.screen .tag{position:absolute;bottom:12px;inset-inline-start:14px;padding:2px 10px 2px 4px}
+}
+.scn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;position:relative;z-index:3}
+.scn button{border-color:rgba(255,255,255,.35);color:#fff;font-size:14.5px}
+.scn button[aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}
+.trace{list-style:none;margin:0;padding:0;counter-reset:t}
+.trace li{position:relative;padding:10px 14px;padding-inline-start:48px;border-radius:12px;color:#B8B1E6;font-size:15px;counter-increment:t;cursor:pointer}
+.trace li::before{content:counter(t);position:absolute;inset-inline-start:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.3);font-size:12.5px}
+.trace li .ly{display:block;font-size:12.5px;opacity:.75}
+.trace li.done{color:#E9E5FF}
+.trace li.cur{background:rgba(255,255,255,.08);color:#fff;font-weight:500}
+.trace li.cur::before{background:#00D2FF;color:#07052A;border-color:#00D2FF;font-weight:700}
+.xctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.xctl button{border-color:rgba(255,255,255,.4);color:#fff}
+.xctl .pri{background:#fff;color:var(--night);border-color:#fff}
+.xdet{margin-top:16px}
+.xdet .shots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.xdet .shots a{font-size:13.5px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.08);text-decoration:none}
+/* journey */
+.jgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:28px;align-items:start}
+@media(max-width:940px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:7px 8px;border-radius:12px;color:var(--mute);cursor:pointer}
+ol.steps li .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-size:13.5px;background:#fff}
+ol.steps li small{display:block;font-size:12.5px}
+ol.steps li.done{color:var(--ink)}ol.steps li.done .n{border-color:var(--hi);color:var(--hi)}
+ol.steps li.cur{color:var(--ink);font-weight:700;background:var(--tint)}ol.steps li.cur .n{background:var(--grad);color:#fff;border:0}
+ol.steps li.skip{opacity:.38;text-decoration:line-through}
+.device{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(22,18,58,.45);background:#fff}
+.device .bar3{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#F1EFF8;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.device .bar3 i{width:10px;height:10px;border-radius:50%;background:#D8D3EC}
+.device .bar3 span{margin-inline-start:auto;direction:ltr}
+.device img{display:block;width:100%;aspect-ratio:1440/900;object-fit:cover;object-position:top}
+.jmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+/* states */
+.phase{margin-bottom:14px}.phase b{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.states{display:flex;flex-wrap:wrap;gap:8px}
+.st{min-height:40px;padding:6px 12px;font-size:14.5px;background:#fff}
+.st.end{border-style:dashed}
+/* tables */
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:500}
+th,td{text-align:start;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:500}
 td.y{font-weight:700;color:var(--hi)}
-.stage{border-top:5px solid var(--line);padding-top:12px}
-.stage.now{border-image:var(--grad) 1}
-.see{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dark td.y{color:#fff;background:rgba(94,26,213,.35)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+/* privacy */
+.see{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:700px){.see{grid-template-columns:minmax(0,1fr)}}
 .see h3{font-size:16px}
-footer{font-size:14px}
-@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+.see .y h3{color:var(--ok)}.see .n h3{color:var(--bad)}
+pre{margin:0;background:#07052A;color:#DCD7F7;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;overflow-x:auto;min-height:100%}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chip2{font-size:14px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.layer{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;position:relative;overflow:hidden}
+.layer::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--gradv)}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:26px}
+@media(max-width:980px){.road{grid-template-columns:minmax(0,1fr);gap:18px}}
+.road::before{content:"";position:absolute;top:18px;inset-inline:0;height:3px;background:linear-gradient(to left,#00D2FF,#7F92FF 50%,rgba(255,255,255,.15))}
+@media(max-width:980px){.road::before{display:none}}
+.stage{padding:44px 18px 0 18px;position:relative}
+.stage::before{content:"";position:absolute;top:8px;inset-inline-start:18px;width:24px;height:24px;border-radius:50%;background:var(--night);border:3px solid #7F92FF}
+.stage.now::before{background:#00D2FF;border-color:#fff;box-shadow:0 0 0 6px rgba(0,210,255,.25)}
+.stage.far::before{border-style:dashed;border-color:rgba(255,255,255,.5)}
+.stage ul{font-size:15px}
+/* kpi */
+.kpi .big{margin-top:8px}
+/* deliverables */
+.dlv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:880px){.dlv{grid-template-columns:minmax(0,1fr)}}
+.dlv li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;font-size:15px}
+.dlv li b{display:block}
+.dlv li span{font-size:13.5px;color:var(--mute)}
+.dlv li.ok{border-color:color-mix(in srgb,var(--violet) 35%,transparent)}
+.dlv li.ok b::before{content:"✓ ";color:var(--ok)}
+.close-q{font-size:clamp(26px,3.6vw,46px);line-height:1.3;font-weight:700;max-width:24ch}
+footer{font-size:14px;color:#C9C2F2}
+@media print{nav.toc,#prog,.cta,.btns,.scn,.xctl,.no-print{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.band{break-inside:avoid-page;padding-block:28px}.hero{min-height:0}.xv{--gap:96px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="prog" aria-hidden="true"><i></i></div>
 
-<nav class="scroll" aria-label="أقسام الصفحة">
-<a href="#map">المنظومة</a><a href="#states">حالات الشكوى</a><a href="#journey">رحلة الشكوى</a><a href="#loop">الحلقة المغلقة</a><a href="#ux">تجربة كل طرف</a><a href="#privacy">من يرى ماذا</a><a href="#integration">التكامل</a><a href="#bench">المقارنة المعيارية</a><a href="#dims">الأبعاد الخمسة</a><a href="#scale">التوسع</a><a href="#roadmap">خارطة التطور</a><a href="#risks">المخاطر</a><a href="#scope">المبني والرؤية</a><a href="#kpi">مؤشرات الأثر</a>
-</nav>
-<div class="gline"></div>
-
-<section class="band dark" id="map">
+<!-- ================= HERO ================= -->
+<header class="band dark hero" id="top">
  <div class="wrap">
-  <span class="note">مشروع تدريبي · رؤية مقترحة لنظام إدارة شكاوى المستفيدين · ليست صفحة رسمية</span>
-  <h1>الشكوى ليست طلباً يُغلق، بل <span class="gtext" style="background-image:linear-gradient(90deg,#00c2ff,#8b93ff)">إشارة عن جودة السوق</span></h1>
-  <p class="mute">كل شكوى نقطة بيانات عن خدمة مقدم خدمة مرخّص. النظام يربط المستفيد ومقدم الخدمة وإدارات الهيئة في مسار واحد، ثم يحوّل التكرار إلى إجراء تنظيمي. اضغط أي طرف في الخريطة.</p>
-  <div class="hero">
+  <div>
+   <span class="kicker"><i></i>مقترح منظومي · مشروع تدريبي · نسخة للنقاش</span>
+   <h1>من صندوق شكاوى،<br>إلى <span class="gtext">منظومة تنظيمية تتعلّم من كل شكوى</span></h1>
+   <p class="lead" style="color:#DCD7F7">نظام إلكتروني لإدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات والفضاء والتقنية. يربط المستفيد ومقدم الخدمة وإدارات الهيئة في مسار واحد مُحكم، ويحل أغلب الشكاوى قبل أن تصل إلى باحث، ويحوّل المتكرر منها إلى قرار تنظيمي.</p>
+   <ul class="stats">
+    <li><b>15</b><span>حالة، لكل منها مالك ومهلة</span></li>
+    <li><b>9</b><span>أدوار بصلاحيات في الخادم</span></li>
+    <li><b>46</b><span>شاشة في نموذج أولي يعمل</span></li>
+    <li><b>3+1</b><span>مراحل تطور وأفق بعيد</span></li>
+   </ul>
+   <div class="cta">
+    <a class="p" href="#xray">شاهد تشريح النظام</a>
+    <a class="s" href="04-wireframes/index.html">افتح النموذج الأولي</a>
+    <button class="s no-print" type="button" onclick="print()">حفظ PDF</button>
+   </div>
+  </div>
+  <figure aria-label="الحلقة المغلقة: شكوى، ثم حل، ثم بيانات، ثم نمط، ثم إجراء تنظيمي، ثم سوق أفضل">
+   <svg id="ring" viewBox="-40 0 520 440" role="img" aria-label="حلقة مغلقة من ست مراحل تبدأ بالشكوى وتنتهي بسوق أفضل">
+    <defs>
+     <linearGradient id="gring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D2FF"/><stop offset=".5" stop-color="#0000FF"/><stop offset="1" stop-color="#5E1AD5"/></linearGradient>
+     <radialGradient id="gcen"><stop offset="0" stop-color="#5E1AD5" stop-opacity=".9"/><stop offset="1" stop-color="#5E1AD5" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="220" cy="220" r="150" fill="url(#gcen)" opacity=".5"/>
+    <circle cx="220" cy="220" r="160" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="22"/>
+    <circle class="flow" cx="220" cy="220" r="160" fill="none" stroke="url(#gring)" stroke-width="4" stroke-dasharray="40 200" stroke-linecap="round"/>
+    <circle cx="220" cy="220" r="160" fill="none" stroke="url(#gring)" stroke-width="1.5" opacity=".6"/>
+    <g id="ringNodes"></g>
+    <text x="220" y="212" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">الحلقة المغلقة</text>
+    <text x="220" y="240" text-anchor="middle" fill="#C9C2F2" font-size="14">من الحالة الفردية إلى السوق</text>
+   </svg>
+  </figure>
+ </div>
+</header>
+
+<nav class="toc" aria-label="فصول المقترح">
+ <a href="#summary"><span>01</span>الملخص</a><a href="#problem"><span>02</span>المشكلة</a><a href="#loop"><span>03</span>الفكرة</a><a href="#eco"><span>04</span>المنظومة</a><a href="#xray"><span>05</span>تشريح النظام</a><a href="#journey"><span>06</span>رحلة الشكوى</a><a href="#states"><span>07</span>محرك الحالات</a><a href="#privacy"><span>08</span>الخصوصية</a><a href="#integration"><span>09</span>التكامل</a><a href="#bench"><span>10</span>المرجعية</a><a href="#dims"><span>11</span>التحول</a><a href="#scale"><span>12</span>التوسع والمستقبل</a><a href="#gov"><span>13</span>الحوكمة والقياس</a><a href="#scope"><span>14</span>المبني والرؤية</a>
+</nav>
+
+<!-- ================= 01 SUMMARY ================= -->
+<section class="band" id="summary">
+ <div class="wrap">
+  <div class="ch"><b>01</b>الملخص التنفيذي</div>
+  <h2>ثلاث جمل تلخص المقترح</h2>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card lift"><span class="pill">المشكلة</span><h3>الشكوى تُعامل كطلب يُغلق</h3><p class="mute" style="margin:0">المستفيد لا يعرف أين شكواه، والباحث يطارد المراسلات، ومقدم الخدمة يستلم بصيغ مختلفة، والهيئة لا ترى السوق من آلاف الشكاوى.</p></div>
+   <div class="card lift"><span class="pill">الحل</span><h3>مسار واحد يراه كل طرف بصلاحياته</h3><p class="mute" style="margin:0">تحقق آلي من بلاغ المستفيد لدى الشركة، وإحالة كفرصة أخيرة للحل، ودراسة وقرار ملزم للمعقد، وكل خطوة بمهلة وسجل لا يُعدّل.</p></div>
+   <div class="slab"><span class="pill" style="background:rgba(255,255,255,.18);border:0;color:#fff">الأثر</span><h3>كل شكوى تصبح إشارة عن جودة السوق</h3><p>التكرار يتحول إلى نمط يظهر لمالك الخدمة، فيقود إجراءً تنظيمياً يقلل الشكاوى من مصدرها.</p></div>
+  </div>
+  <h3 style="margin-top:44px">أربع أفكار تميّز هذا المقترح</h3>
+  <div class="grid4 idea" style="margin-top:12px">
+   <div class="card"><div class="num">1</div><h3>التحقق الآلي من البلاغ</h3><p class="mute small" style="margin:0">النظام يسأل نظام الشركة مباشرة عن البلاغ، بدل تصديق رقم يكتبه المستفيد. البلاغ غير الصالح يُرفض فوراً، لا بعد أسبوع.</p></div>
+   <div class="card"><div class="num">2</div><h3>الإحالة فرصة أخيرة</h3><p class="mute small" style="margin:0">البسيطة والمتوسطة تُحال للشركة بمهلة 5 أيام عمل، فيتفرغ الباحث للمعقد. مستوحى من TIO وOfcom وTDRA.</p></div>
+   <div class="card"><div class="num">3</div><h3>المستفيد هو الحَكَم</h3><p class="mute small" style="margin:0">لا تُغلق شكوى بعد الإحالة إلا بقبوله، وإن رفض تنتقل للدراسة مباشرة مع سببه. الإغلاق لا يعني "حُلّت" إلا إذا قالها هو.</p></div>
+   <div class="card"><div class="num">4</div><h3>الشكوى إشارة تنظيمية</h3><p class="mute small" style="margin:0">كل انتقال يولّد حدثاً يغذي التحليل، فيظهر المتكرر حسب الشركة والتصنيف، ويتحول من 300 حالة فردية إلى قرار واحد.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 02 PROBLEM ================= -->
+<section class="band alt" id="problem">
+ <div class="wrap">
+  <div class="ch"><b>02</b>المشكلة من عين كل طرف</div>
+  <h2>ستة أطراف، وكل طرف يتعبه شيء مختلف</h2>
+  <p class="lead">بدأنا من تجربة الأطراف لا من الشاشات. اختر الطرف لترى ألمه اليوم، وما يتغير له، وكيف نقيس أن التغيير حصل.</p>
+  <div class="btns" role="group" aria-label="اختر الطرف" id="uxtabs"></div>
+  <div class="vs" id="uxbody" aria-live="polite"></div>
+  <h3 style="margin-top:40px">ستة مبادئ تحكم كل الواجهات</h3>
+  <div class="grid3" id="principles" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<!-- ================= 03 LOOP ================= -->
+<section class="band dark glow" id="loop">
+ <div class="wrap">
+  <div class="ch"><b>03</b>الفكرة المركزية</div>
+  <h2>من الشكوى الفردية إلى <span class="gtext">القرار التنظيمي</span></h2>
+  <p class="lead">النظام يحل الشكوى، ثم يتعلم منها. حرّك المؤشر لترى متى يتحول تكرار مشكلة لدى مقدم خدمة واحد إلى نمط يستحق إجراءً على مستوى السوق.</p>
+  <div class="grid2" style="margin-top:22px">
+   <div>
+    <label for="vol" class="small">شكاوى "خدمات مفعّلة دون طلب" ضد مدى للاتصالات هذا الشهر: <b id="volv"></b></label>
+    <input type="range" id="vol" min="10" max="400" step="10" value="300">
+    <div id="bars"></div>
+    <p class="small mute">المتوسط المعتاد 60 شكوى شهرياً، وعتبة النمط ضعف المتوسط. أرقام توضيحية، ومدى مشغّل تجريبي.</p>
+   </div>
+   <div class="slab" id="verdict" aria-live="polite"></div>
+  </div>
+  <div class="vs" style="margin-top:26px">
+   <div class="card"><h3>بدون رؤية منظومية</h3><p style="margin:0">300 شكوى تُحل واحدة واحدة، كل واحدة بباحث ومراسلات، والمشكلة تعود الشهر القادم.</p></div>
+   <div class="arrow" aria-hidden="true">←</div>
+   <div class="card" style="border-color:rgba(0,210,255,.5)"><h3>مع الرؤية المنظومية</h3><p style="margin:0">النمط يظهر في لوحة المؤشرات، ويُحال لمالك الخدمة، ويُلزم مقدم الخدمة بتغيير آلية التفعيل، فتنخفض الشكاوى من مصدرها.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 04 ECOSYSTEM ================= -->
+<section class="band" id="eco">
+ <div class="wrap">
+  <div class="ch"><b>04</b>المنظومة</div>
+  <h2>ستة أطراف حول نواة واحدة</h2>
+  <p class="lead">لا يتواصل طرف مع آخر خارج النظام. كل تبادل يمر بالنواة، فيُسجّل وتُحسب مهلته ويراه من يحق له فقط. اضغط أي طرف.</p>
+  <div class="two" style="margin-top:20px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
    <figure>
     <svg class="map" viewBox="0 0 760 500" role="img" aria-label="خريطة المنظومة: نواة النظام في الوسط تتصل بالمستفيدين ومقدمي الخدمات وموظفي الهيئة وقيادة الهيئة والجهات الحكومية" id="svgmap">
-     <defs><linearGradient id="gcore" x1="0" x2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".5" stop-color="#1515ff"/><stop offset="1" stop-color="#5a22d6"/></linearGradient></defs>
+     <defs>
+      <linearGradient id="gcore" x1="1" x2="0"><stop offset="0" stop-color="#5E1AD5"/><stop offset=".6" stop-color="#0000FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
+      <linearGradient id="gedge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="760" y2="500"><stop offset="0" stop-color="#00D2FF"/><stop offset=".5" stop-color="#0000FF"/><stop offset="1" stop-color="#5E1AD5"/></linearGradient>
+     </defs>
      <g id="edges"></g><g id="nodes"></g>
     </svg>
-    <figcaption>الخطوط الموصولة بالطرف المختار تظهر بالسماوي، وعليها نوع البيانات المتبادلة.</figcaption>
+    <figcaption>الخطوط الموصولة بالطرف المختار تظهر بالتدرج، وعليها نوع البيانات المتبادلة.</figcaption>
    </figure>
-   <div class="card" id="detail" aria-live="polite"></div>
+   <div class="card lift" id="detail" aria-live="polite"></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="states">
+<!-- ================= 05 X-RAY ================= -->
+<section class="band dark" id="xray">
  <div class="wrap">
-  <h2>محرك الحالات: كل حالة لها مالك ومهلة وإجراءات مسموحة</h2>
-  <p class="mute">هذا قلب النظام. اختر حالة، ثم امشِ في المسار بالضغط على الإجراءات المتاحة منها. لا يمكن الوصول لحالة إلا عبر انتقال مسموح، وكل انتقال يُكتب في سجل لا يُعدّل.</p>
-  <div class="two">
-   <div id="phases"></div>
-   <div class="card" id="stCard" aria-live="polite"></div>
+  <div class="ch"><b>05</b>تشريح النظام · Exploded View</div>
+  <h2>ما وراء الشاشة: <span class="gtext">خمس طبقات تعمل في كل ضغطة زر</span></h2>
+  <p class="lead">الشاشة التي يراها المستخدم هي الطبقة العليا فقط. فككنا النظام لطبقاته لنُظهر ما يحدث خلفها. اختر سيناريو وشغّله لترى الطلب ينزل عبر الطبقات، أو اضغط أي طبقة لتعرف لماذا صُممت هكذا.</p>
+  <div class="scn" role="group" aria-label="سيناريو التتبع" id="scn"></div>
+  <div class="xgrid">
+   <div class="xv dim" id="xv" aria-label="عرض مفكك لطبقات النظام">
+    <div class="xv-stack" id="xstack"></div>
+       </div>
+   <div>
+    <ol class="trace" id="trace" aria-live="polite"></ol>
+    <div class="xctl">
+     <button class="pri" id="xplay" type="button">▶ تشغيل</button>
+     <button id="xprev" type="button">السابق</button>
+     <button id="xnext" type="button">التالي</button>
+     <button id="xasm" type="button" aria-pressed="false">تجميع الطبقات</button>
+    </div>
+    <div class="card xdet" id="xdet" aria-live="polite"></div>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="band alt" id="journey">
+<!-- ================= 06 JOURNEY ================= -->
+<section class="band" id="journey">
  <div class="wrap">
-  <h2>رحلة شكوى واحدة: أغلب الشكاوى لا تحتاج باحثاً</h2>
-  <p class="mute">أحمد جاءته فاتورة 500 ريال بدل 150، وبلّغ مقدم الخدمة قبل 8 أيام دون حل. اختر كيف يتصرف مع رد مقدم الخدمة، ثم تنقّل في الخطوات.</p>
+  <div class="ch"><b>06</b>رحلة شكوى حقيقية في النموذج الأولي</div>
+  <h2>أحمد، وفاتورة 500 ريال بدل 150</h2>
+  <p class="lead">فُعّلت على أحمد باقة بيانات لم يطلبها. بلّغ مدى للاتصالات (مشغّل تجريبي) في 5 أكتوبر ولم تُحل، فصعّد للهيئة. كل خطوة هنا شاشة فعلية من النموذج الأولي، اضغط الصورة لفتحها.</p>
   <div class="btns" role="group" aria-label="قرار أحمد بعد رد مقدم الخدمة">
-   <button id="bAccept" aria-pressed="false">أحمد يقبل الرد</button>
-   <button id="bReject" aria-pressed="true">أحمد يرفض الرد</button>
+   <button id="bAccept" aria-pressed="false">لو قبل أحمد رد الشركة</button>
+   <button id="bReject" aria-pressed="true">أحمد رفض رد الشركة (الرحلة الكاملة)</button>
   </div>
-  <div class="two">
+  <div class="jgrid">
    <ol class="steps" id="steps"></ol>
    <div>
-    <div class="card" id="stepCard" aria-live="polite"></div>
+    <a class="device" id="dev" href="#" style="display:block;text-decoration:none">
+     <div class="bar3"><i></i><i></i><i></i><span id="devUrl"></span></div>
+     <img id="devImg" alt="" width="1440" height="900" loading="lazy">
+    </a>
+    <div class="card" id="stepCard" style="margin-top:16px" aria-live="polite"></div>
     <div class="btns"><button id="prev">السابق</button><button id="next" class="pri">التالي</button></div>
    </div>
   </div>
  </div>
 </section>
 
-<section class="band dark" id="loop">
+<!-- ================= 07 STATES ================= -->
+<section class="band alt" id="states">
  <div class="wrap">
-  <h2>من الشكوى الفردية إلى القرار التنظيمي</h2>
-  <p class="mute">النظام يجمع الشكاوى حسب مقدم الخدمة والتصنيف. حرّك المؤشر لترى متى يتحول التكرار إلى نمط.</p>
-  <div class="grid2">
-   <div>
-    <label for="vol" class="small">شكاوى "خدمات مفعّلة بدون طلب" ضد مقدم خدمة واحد هذا الشهر: <b id="volv"></b></label>
-    <input type="range" id="vol" min="10" max="400" step="10" value="300">
-    <div id="bars"></div>
-    <p class="small mute">المتوسط المعتاد 60 شكوى شهرياً، وعتبة النمط ضعف المتوسط. أرقام توضيحية.</p>
-   </div>
-   <div class="slab" id="verdict" aria-live="polite"></div>
-  </div>
-  <div class="grid2" style="margin-top:20px">
-   <div class="card"><h3>بدون رؤية منظومية</h3><p style="margin:0">300 شكوى تُحل واحدة واحدة، والمشكلة تعود الشهر القادم.</p></div>
-   <div class="card"><h3>مع الرؤية المنظومية</h3><p style="margin:0">النمط يظهر في لوحة المؤشرات، ويُحال لمالك الخدمة، ويُلزم مقدم الخدمة بتغيير آلية التفعيل، فتنخفض الشكاوى من مصدرها.</p></div>
+  <div class="ch"><b>07</b>محرك الحالات (State Machine)</div>
+  <h2>15 حالة، ولا يمكن القفز بينها</h2>
+  <p class="lead">هذا قلب النظام. اختر حالة، ثم امشِ في المسار بالضغط على الإجراءات المسموحة منها. لا يمكن الوصول لحالة إلا عبر انتقال مسموح، وكل انتقال يُكتب في سجل لا يُعدّل داخل نفس المعاملة.</p>
+  <div class="two" style="margin-top:18px">
+   <div id="phases"></div>
+   <div class="card lift" id="stCard" aria-live="polite"></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="ux">
+<!-- ================= 08 PRIVACY ================= -->
+<section class="band" id="privacy">
  <div class="wrap">
-  <h2>تجربة كل طرف: ما يتعبه اليوم وما يتغير</h2>
-  <div class="btns" role="group" aria-label="اختر الطرف" id="uxtabs"></div>
-  <div class="grid3" id="uxbody"></div>
-  <h3 style="margin-top:28px">مبادئ مشتركة لكل الواجهات</h3>
-  <div class="grid3" id="principles"></div>
- </div>
-</section>
-
-<section class="band alt" id="privacy">
- <div class="wrap">
-  <h2>من يرى ماذا: الخصوصية مصممة في النظام</h2>
-  <p class="mute">مبدأ أقل قدر من البيانات (نظام حماية البيانات الشخصية). اختر الدور لترى ما يظهر له وما يُحجب عنه، والتحقق يتم في الخادم لا بإخفاء الأزرار.</p>
+  <div class="ch"><b>08</b>الخصوصية بالتصميم</div>
+  <h2>كل طرف يرى ما يحتاجه فقط</h2>
+  <p class="lead">مبدأ أقل قدر من البيانات (نظام حماية البيانات الشخصية). اختر الدور لترى ما يظهر له وما يُحجب عنه. التحقق يتم في الخادم، لا بإخفاء الأزرار.</p>
   <div class="btns" role="group" aria-label="اختر الدور" id="roles"></div>
   <div class="see" id="seeBody"></div>
  </div>
 </section>
 
-<section class="band" id="integration">
+<!-- ================= 09 INTEGRATION ================= -->
+<section class="band dark glow" id="integration">
  <div class="wrap">
-  <h2>التكامل الهجين: طريقتان تكتبان في صندوق واحد</h2>
-  <p class="mute">مقدمو الخدمات الكبار يرتبطون بواجهة API، والأصغر يستخدمون بوابة الويب. المنطق واحد والنتيجة واحدة للباحث والمستفيد.</p>
-  <figure>
+  <div class="ch"><b>09</b>التكامل مع مقدمي الخدمات</div>
+  <h2>طريقتان للربط، <span class="gtext">ومنطق واحد</span></h2>
+  <p class="lead">مقدمو الخدمات الكبار يرتبطون بواجهة API، والأصغر يستخدمون بوابة الويب. الطريقتان تكتبان في نفس صندوق الإحالات، فالنتيجة واحدة للباحث والمستفيد، ولا يُستبعد مقدم خدمة لأنه غير جاهز تقنياً.</p>
+  <figure style="margin-top:16px">
    <div class="scroll">
-   <svg viewBox="0 0 900 230" style="min-width:640px" role="img" aria-label="مقدم خدمة مرتبط بالـ API ومقدم خدمة عبر البوابة يكتبان في نفس صندوق الإحالات، والصندوق يغذي محرك المسار">
+   <svg viewBox="0 0 900 230" style="min-width:640px;color:#DCD7F7" role="img" aria-label="مقدم خدمة مرتبط بالـ API ومقدم خدمة عبر البوابة يكتبان في نفس صندوق الإحالات، والصندوق يغذي محرك المسار">
     <defs>
-     <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
-     <linearGradient id="gbox" x1="0" x2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".5" stop-color="#1515ff"/><stop offset="1" stop-color="#5a22d6"/></linearGradient>
+     <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7F92FF"/></marker>
+     <linearGradient id="gbox" x1="1" x2="0"><stop offset="0" stop-color="#5E1AD5"/><stop offset=".6" stop-color="#0000FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
     </defs>
-    <g fill="none" stroke="currentColor" stroke-width="1.6">
-     <rect x="700" y="20" width="180" height="62" rx="12"/>
-     <rect x="700" y="148" width="180" height="62" rx="12"/>
-     <rect x="390" y="84" width="200" height="62" rx="12" fill="url(#gbox)" stroke="none"/>
-     <rect x="40" y="84" width="200" height="62" rx="12"/>
+    <g fill="rgba(255,255,255,.05)" stroke="rgba(185,166,255,.55)" stroke-width="1.6">
+     <rect x="700" y="20" width="180" height="62" rx="14"/>
+     <rect x="700" y="148" width="180" height="62" rx="14"/>
+     <rect x="390" y="84" width="200" height="62" rx="14" fill="url(#gbox)" stroke="none"/>
+     <rect x="40" y="84" width="200" height="62" rx="14"/>
+    </g>
+    <g fill="none" stroke="#7F92FF" stroke-width="1.8">
      <path d="M700 51 C640 51 640 100 592 108" marker-end="url(#a2)"/>
      <path d="M700 179 C640 179 640 130 592 122" marker-end="url(#a2)"/>
      <path d="M390 115 L242 115" marker-end="url(#a2)"/>
     </g>
     <g fill="currentColor" font-size="15" text-anchor="middle">
-     <text x="790" y="47">مقدم خدمة كبير</text><text x="790" y="68" font-size="12.5">نظامه الداخلي</text>
-     <text x="790" y="175">مقدم خدمة أصغر</text><text x="790" y="196" font-size="12.5">موظف في البوابة</text>
+     <text x="790" y="47" fill="#fff">مقدم خدمة كبير</text><text x="790" y="68" font-size="12.5">نظامه الداخلي</text>
+     <text x="790" y="175" fill="#fff">مقدم خدمة أصغر</text><text x="790" y="196" font-size="12.5">موظف في البوابة</text>
      <text x="490" y="111" fill="#fff" font-weight="700">صندوق الإحالات</text><text x="490" y="132" font-size="12.5" fill="#fff">منطق واحد للرد</text>
-     <text x="140" y="111">محرك المسار</text><text x="140" y="132" font-size="12.5">حالات · مهل · سجل</text>
+     <text x="140" y="111" fill="#fff">محرك المسار</text><text x="140" y="132" font-size="12.5">حالات · مهل · سجل</text>
      <text x="645" y="36" font-size="12.5">API ‏/api/v1</text><text x="645" y="214" font-size="12.5">بوابة ويب</text>
      <text x="316" y="106" font-size="12.5">حدث: ReferralAnswered</text>
     </g>
@@ -230,97 +468,147 @@ footer{font-size:14px}
    <figcaption>إضافة مقدم خدمة جديد بالـ API لا تغيّر محرك المسار، فقط يُضاف له محوّل (Adapter).</figcaption>
   </figure>
 
-  <h3 style="margin-top:30px">جرّب التحقق الآلي من رقم البلاغ</h3>
-  <p class="mute">عند تقديم الشكوى يسأل النظام نظام مقدم الخدمة عن البلاغ، ويرسل رقم البلاغ ورقم الخدمة فقط بدون هوية المستفيد. اختر سيناريو:</p>
+  <h3 style="margin-top:36px">جرّب التحقق الآلي من رقم البلاغ</h3>
+  <p class="mute">عند تقديم الشكوى يسأل النظام نظام الشركة عن البلاغ، ويرسل رقم البلاغ ورقم الخدمة فقط، بدون هوية المستفيد. اختر سيناريو:</p>
   <div class="btns" role="group" aria-label="سيناريو التحقق" id="apiBtns"></div>
   <div class="grid2">
    <div><p class="small mute" style="margin-bottom:6px">الطلب والرد (محاكاة)</p><pre id="apiCode"></pre></div>
    <div class="card" id="apiUser" aria-live="polite"></div>
   </div>
-
-  <h3 style="margin-top:30px">طبقات النظام</h3>
-  <div id="layers"></div>
-  <h3 style="margin-top:24px">قرارات تصميمية تخدم التطور</h3>
-  <div class="grid2" id="decisions"></div>
+  <h3 style="margin-top:36px">قرارات تصميمية تجعل التكامل قابلاً للنمو</h3>
+  <div class="grid4" id="decisions" style="margin-top:12px"></div>
  </div>
 </section>
 
-<section class="band dark" id="bench">
+<!-- ================= 10 BENCHMARK ================= -->
+<section class="band" id="bench">
  <div class="wrap">
-  <h2>بُني على ما نجح عند غيرنا</h2>
-  <p class="mute">قارنّا المسار بخمس جهات تنظيمية ومعيار دولي. الصفوف المميزة هي ما تبنّاه النظام.</p>
-  <div class="scroll"><table id="benchT" style="min-width:760px"><thead><tr><th>المعيار</th><th>CST</th><th>TIO أستراليا</th><th>FCC أمريكا</th><th>Ofcom بريطانيا</th><th>TDRA الإمارات</th><th>ISO 10002</th><th>نظامنا</th></tr></thead><tbody></tbody></table></div>
-  <p class="small mute" style="margin-top:10px">من ملخصات البحث في المصادر الرسمية وثانوية لبعضها، وتفاصيلها في وثيقة المقارنة المعيارية للمشروع.</p>
+  <div class="ch"><b>10</b>المقارنة المعيارية</div>
+  <h2>لم نبدأ من الصفر: بُني على ما نجح عند غيرنا</h2>
+  <p class="lead">قارنّا المسار بخمس جهات تنظيمية ومعيار دولي على ثمانية معايير، وأخذنا من كل منها أقوى ما فيه. العمود الأخير هو ما تبنّاه المقترح.</p>
+  <div class="scroll" style="margin-top:16px"><table id="benchT" style="min-width:820px"><thead><tr><th>المعيار</th><th>CST</th><th>TIO أستراليا</th><th>FCC أمريكا</th><th>Ofcom بريطانيا</th><th>TDRA الإمارات</th><th>ISO 10002</th><th>المقترح</th></tr></thead><tbody></tbody></table></div>
+  <p class="small mute" style="margin-top:10px">من ملخصات البحث في المصادر الرسمية، وبعضها من مصادر ثانوية. التفاصيل والمراجع في وثيقة المقارنة المعيارية للمشروع.</p>
  </div>
 </section>
 
-<section class="band" id="dims">
+<!-- ================= 11 DIMENSIONS ================= -->
+<section class="band alt" id="dims">
  <div class="wrap">
-  <h2>الأبعاد الخمسة: ما الذي تغيّر فعلاً؟</h2>
-  <p class="mute">التحول الرقمي تغيير في طريقة العمل، والتقنية وسيلة. لكل بعد سؤاله، وهذا جواب النظام عنه.</p>
-  <div class="scroll"><table class="stack" id="dimT"><thead><tr><th>البعد</th><th>سؤاله</th><th>قبل</th><th>بعد</th></tr></thead><tbody></tbody></table></div>
+  <div class="ch"><b>11</b>التحول الرقمي، لا الرقمنة فقط</div>
+  <h2>ما الذي تغيّر فعلاً في الأبعاد الخمسة؟</h2>
+  <p class="lead">تحويل النموذج الورقي إلى نموذج إلكتروني رقمنة. التحول أن تتغير طريقة العمل نفسها. لكل بعد سؤاله، وهذا جواب المقترح عنه.</p>
+  <div class="scroll" style="margin-top:16px"><table class="stack" id="dimT"><thead><tr><th>البعد</th><th>سؤاله</th><th>قبل</th><th>بعد</th></tr></thead><tbody></tbody></table></div>
  </div>
 </section>
 
-<section class="band alt" id="scale">
+<!-- ================= 12 SCALE + ROADMAP ================= -->
+<section class="band dark glow" id="scale">
  <div class="wrap">
-  <h2>يبدأ بسيطاً ويتوسع دون إعادة كتابة</h2>
-  <p class="mute">تطبيق واحد مقسم إلى وحدات (Modular Monolith): الهوية، والشكاوى، والتكامل، والتقارير. لا نفصل خدمات مصغّرة إلا عند حاجة فعلية.</p>
+  <div class="ch"><b>12</b>التوسع والمستقبل</div>
+  <h2>يبدأ بسيطاً، <span class="gtext">ويكبر دون إعادة كتابة</span></h2>
+  <p class="lead">تطبيق واحد مقسم إلى وحدات واضحة (Modular Monolith): الهوية، والشكاوى، والتكامل، والتقارير. لا نفصل خدمات مصغّرة إلا عند حاجة فعلية، لكن كل قرار اليوم يترك الباب مفتوحاً للغد.</p>
   <div class="btns" role="group" aria-label="عرض قابلية التوسع">
    <button id="sNow" aria-pressed="true">اليوم (المشروع)</button>
    <button id="sGrow" aria-pressed="false">عند النمو</button>
   </div>
   <div class="scroll"><table class="stack" id="scaleT"><thead><tr><th>البعد</th><th id="scaleH">الوضع</th><th>ما يسمح بالانتقال</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:44px">خارطة التطور: ثلاث مراحل وأفق بعيد</h3>
+  <div class="road" id="stages"></div>
+  <div class="slab" style="margin-top:30px"><p><b>قاعدة الذكاء الاصطناعي في كل المراحل:</b> يقترح ولا يقرر. كل اقتراح يظهر مع سببه، ويعتمده إنسان، وتُقاس دقته بعد الإطلاق.</p></div>
  </div>
 </section>
 
-<section class="band dark" id="roadmap">
+<!-- ================= 13 GOVERNANCE + KPIs ================= -->
+<section class="band" id="gov">
  <div class="wrap">
-  <h2>ثلاث مراحل، من الأتمتة إلى التحول الرقمي</h2>
-  <div class="grid3" id="stages"></div>
-  <div class="slab" style="margin-top:22px"><p><b>قاعدة الذكاء الاصطناعي في كل المراحل:</b> يقترح ولا يقرر. كل اقتراح يظهر مع سببه، ويعتمده إنسان، وتُقاس دقته بعد الإطلاق.</p></div>
- </div>
-</section>
-
-<section class="band" id="risks">
- <div class="wrap">
-  <h2>المخاطر، ولكل خطر ضابط في التصميم</h2>
+  <div class="ch"><b>13</b>الحوكمة والمخاطر والقياس</div>
+  <h2>من يملك ماذا، وكيف نعرف أنه نجح</h2>
+  <p class="lead">النظام لا ينجح بالتسليم. ينجح حين يُستخدم ويغيّر النتائج. لذلك لكل جزء مالك، ولكل خطر ضابط في التصميم، ولكل مستوى قياس مؤشر.</p>
+  <div class="grid4" id="owners" style="margin-top:18px"></div>
+  <h3 style="margin-top:40px">المخاطر، ولكل خطر ضابط في التصميم</h3>
   <div class="scroll"><table class="stack" id="riskT"><thead><tr><th>الخطر</th><th>أثره</th><th>الضابط في التصميم</th></tr></thead><tbody></tbody></table></div>
- </div>
-</section>
-
-<section class="band alt" id="scope">
- <div class="wrap">
-  <h2>ما يُبنى في المشروع وما هو رؤية</h2>
-  <p class="mute">الوثائق يجب أن تطابق النظام المبني فعلاً، لذلك الفصل هنا صريح.</p>
-  <div class="scroll"><table class="stack" id="scopeT"><thead><tr><th>العنصر</th><th>في المشروع</th><th>لاحقاً</th></tr></thead><tbody></tbody></table></div>
- </div>
-</section>
-
-<section class="band" id="kpi">
- <div class="wrap">
-  <h2>كيف نعرف أنه نجح؟ أربعة مستويات للقياس</h2>
-  <div class="grid2" id="kpis"></div>
+  <h3 style="margin-top:40px">أربعة مستويات للقياس</h3>
+  <div class="grid4 kpi" id="kpis" style="margin-top:12px"></div>
   <p class="small mute" style="margin-top:12px">الأهداف أمثلة مقترحة للنقاش، وليست أرقاماً فعلية. لكل مؤشر تعريف ومصدر ومسؤول ودورية قياس.</p>
  </div>
 </section>
 
+<!-- ================= 14 SCOPE ================= -->
+<section class="band alt" id="scope">
+ <div class="wrap">
+  <div class="ch"><b>14</b>المبني والرؤية</div>
+  <h2>ما يُبنى في المشروع، وما هو رؤية</h2>
+  <p class="lead">الوثائق يجب أن تطابق النظام المبني فعلاً، لذلك الفصل هنا صريح. كل ادعاء في هذه الصفحة له مرجع في المتطلبات أو حالات الاستخدام أو الشاشات.</p>
+  <div class="scroll"><table class="stack" id="scopeT"><thead><tr><th>العنصر</th><th>في المشروع</th><th>لاحقاً</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:40px">مخرجات المشروع</h3>
+  <ul class="dlv" id="dlv"></ul>
+ </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="band dark glow" id="close">
+ <div class="wrap">
+  <p class="close-q">السؤال ليس "كم شكوى أغلقنا؟"<br><span class="gtext">بل "كم شكوى لم تعد تحدث؟"</span></p>
+  <p class="lead" style="color:#DCD7F7">هذا ما يصمم له المقترح: نظام يحل الشكوى اليوم، ويتعلم منها، ويعطي الهيئة ما تحتاجه لتحسين السوق غداً.</p>
+  <div class="cta" style="margin-top:22px"><a class="p" href="04-wireframes/index.html">افتح النموذج الأولي (46 شاشة)</a><a class="s" href="#top">العودة للبداية</a></div>
+ </div>
+</section>
 <div class="gline"></div>
-<footer class="band dark"><div class="wrap">صفحة غير رسمية ضمن مشروع تدريبي: تحليل وتصميم وتطوير نظام إلكتروني لإدارة شكاوى المستفيدين. الألوان مستوحاة من مواد الجلسات التدريبية، والمحتوى رؤية مقترحة من الطالب، وليس صادراً عن هيئة الاتصالات والفضاء والتقنية.</div></footer>
+<footer class="band dark" style="padding-block:28px"><div class="wrap">صفحة غير رسمية ضمن مشروع تدريبي: تحليل وتصميم وتطوير نظام إلكتروني لإدارة شكاوى المستفيدين. الألوان مستوحاة من الهوية العامة للهيئة دون شعارها، وأسماء مقدمي الخدمات خيالية، والمحتوى رؤية مقترحة من الطالب، وليس صادراً عن هيئة الاتصالات والفضاء والتقنية.</div></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+const WF='04-wireframes/';
 
-/* ---------- map ---------- */
+/* ---------- progress + toc ---------- */
+const bar=$('#prog i');
+const links=[...document.querySelectorAll('nav.toc a')];
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+
+/* ---------- hero ring ---------- */
+{const R=['شكوى','حل وقرار','بيانات منظمة','نمط متكرر','إجراء تنظيمي','سوق أفضل'];
+ $('#ringNodes').innerHTML=R.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/R.length,x=220+160*Math.cos(a),y=220+160*Math.sin(a);
+  return `<g><circle cx="${x}" cy="${y}" r="9" fill="${i===0?'#00D2FF':'#fff'}" stroke="#5E1AD5" stroke-width="3"/><text direction="ltr" x="${x+(Math.cos(a)>.3?18:Math.cos(a)<-.3?-18:0)}" y="${y+(Math.sin(a)<-.5?-18:Math.sin(a)>.5?32:6)}" text-anchor="${Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle'}" fill="#fff" font-size="15" font-weight="700">${t}</text></g>`}).join('')}
+
+/* ---------- 02 UX ---------- */
+const U=[
+ {t:'المستفيد',pain:'لا يعرف أين شكواه، ويتصل ويتابع ويعيد شرح المشكلة لكل موظف.',gain:'تقديم بخمس خطوات، وتحقق فوري من البلاغ، ومسار زمني ظاهر مع "الخطوة التالية"، وهو يقرر هل حُلّت.',m:'زمن الحل · الرضا · نسبة من لم يحتج للاتصال'},
+ {t:'موظف الفرز',pain:'شكاوى ناقصة، وأرقام بلاغات غير موثوقة، وتصنيف يدوي.',gain:'بلاغ موثّق آلياً، وتصنيف مقترح مع سببه يعتمده بضغطة، وقائمة مرتبة بالمهل.',m:'زمن الفرز · دقة التصنيف المقترح'},
+ {t:'الباحث',pain:'مطاردة إيميلات، وملفات متفرقة، ونسخ يدوي، ومهل في الذاكرة.',gain:'ملف موحد، ولوحة "الإجراءات المتاحة"، وطلبات إفادة بمهل وتذكير، وشكاوى معقدة فقط.',m:'نسبة الوقت في التحليل والحكم'},
+ {t:'اللجنة',pain:'ملفات غير موحدة الشكل، وأدلة متفرقة.',gain:'نتيجة وتوصية بنموذج ثابت مع الأدلة، وقرار منظم بمهلة محسوبة.',m:'زمن اتخاذ القرار'},
+ {t:'قيادة الهيئة',pain:'لا رؤية للسوق من آلاف الشكاوى.',gain:'المتكرر حسب الشركة والتصنيف، والتزام المشغلين، والاتجاهات.',m:'قرارات تنظيمية مبنية على البيانات'},
+ {t:'مقدم الخدمة',pain:'طلبات بقنوات وصيغ مختلفة، ومهل غير واضحة.',gain:'صندوق واحد، وصيغة موحدة، وربط مباشر بنظامه، ومؤشر التزامه مقارنة بالسوق.',m:'الرد في المهلة · الحل من الإحالة'}
+];
+let ut=0;
+function drawUX(){
+ $('#uxtabs').innerHTML=U.map((u,i)=>`<button id="ux${i}" aria-pressed="${i===ut}" data-i="${i}">${esc(u.t)}</button>`).join('');
+ const u=U[ut];
+ $('#uxbody').innerHTML=`<div class="card"><span class="pill">اليوم</span><p style="margin:0">${esc(u.pain)}</p></div><div class="arrow" aria-hidden="true">←</div><div class="card lift"><span class="pill g">مع النظام</span><p>${esc(u.gain)}</p><p class="small mute" style="margin:0"><b>نقيس النجاح بـ:</b> ${esc(u.m)}</p></div>`;
+}
+$('#uxtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ut=+b.dataset.i;drawUX();$('#ux'+ut).focus()}});drawUX();
+$('#principles').innerHTML=[['مصدر واحد للحقيقة','كل الأطراف ترى نفس الشكوى، كل طرف بصلاحياته.'],['الحالة ظاهرة دائماً','لا أحد يحتاج أن يسأل: وين وصلت؟'],['الخطوة التالية واضحة','كل شاشة تقول ماذا ينتظر منك ومتى.'],['النظام يتولى الروتين','التحقق والتذكير والتصعيد آلية، والحكم للإنسان.'],['منع الخطأ قبل وقوعه','بلاغ غير صالح يُرفض فوراً، والزر المقفل يظهر مع سببه.'],['الخصوصية في التصميم','مقدم الخدمة لا يرى هوية المستفيد ولا عنوانه.']].map((p,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${esc(p[0])}</h3><p class="mute" style="margin:0">${esc(p[1])}</p></div>`).join('');
+
+/* ---------- 03 loop ---------- */
+const base=60,thr=120;
+function drawLoop(){
+ const v=+$('#vol').value;$('#volv').textContent=v;
+ $('#bars').innerHTML=[['المتوسط المعتاد',base,0],['عتبة النمط',thr,0],['هذا الشهر',v,v>=thr]].map(r=>`<div class="rowbar"><span>${r[0]}</span><div class="bar"><i class="${r[2]?'hot':''}" style="width:${Math.round(r[1]/400*100)}%"></i></div><b>${r[1]}</b></div>`).join('');
+ $('#verdict').innerHTML=`<div class="big">${(v/base).toFixed(1)}×</div><p style="margin-top:10px">`+(v>=thr?`<b>نمط متكرر.</b> يظهر لمالك الخدمة في لوحة المؤشرات لدراسة إجراء تنظيمي على مستوى مقدم الخدمة، بدل معالجة ${v} شكوى كلاً على حدة.`:`<b>ضمن المعتاد.</b> تُعالج الشكاوى في مسارها الفردي ويستمر الرصد.`)+`</p>`;
+}
+$('#vol').addEventListener('input',drawLoop);drawLoop();
+
+/* ---------- 04 map ---------- */
 const N=[
- {id:'core',x:380,y:250,w:180,h:76,t:'نظام إدارة الشكاوى',s:'المسار · المهل · السجل',core:1,
+ {id:'core',x:380,y:250,w:190,h:78,t:'نظام إدارة الشكاوى',s:'المسار · المهل · السجل',core:1,
   role:'نواة المنظومة: كل تغيير حالة يمر بمحرك واحد، ويُسجّل في سجل لا يُعدّل، ويولّد حدثاً تستمع له الإشعارات والتكامل والتحليل.',
   give:['حالة الشكوى للجميع، كل طرف بصلاحياته','إشعارات ومهل وتصعيد آلي','بيانات موحدة للتحليل'],take:['الشكاوى والمرفقات','ردود مقدمي الخدمات','قرارات اللجنة'],kpi:'كل المسارات مغطاة، وصفر تغيير حالة بدون سجل'},
  {id:'ben',x:380,y:60,w:190,h:64,t:'المستفيدون',s:'مواطن · مقيم · زائر',
-  role:'يصعّد للهيئة بعد أن لم يحل مقدم الخدمة مشكلته، ويقرر بنفسه هل حُلّت بعد الإحالة.',
+  role:'يصعّد للهيئة بعد أن لم يحل مقدم الخدمة مشكلته خلال 5 أيام عمل، ويقرر بنفسه هل حُلّت بعد الإحالة.',
   give:['الشكوى ورقم بلاغ مقدم الخدمة','المرفقات والاستكمال','قبول رد مقدم الخدمة أو رفضه'],take:['إقرار فوري ورقم مرجعي','مسار زمني ظاهر بدون اتصال','القرار وتقييم الرضا'],kpi:'نسبة من لم يحتج للاتصال للسؤال عن شكواه'},
  {id:'prov',x:100,y:250,w:180,h:64,t:'مقدمو الخدمات',s:'API أو بوابة',
   role:'جهات مرخّصة تستلم الإحالات وطلبات الإفادة والقرارات في صندوق واحد، وترد من نظامها مباشرة أو من البوابة.',
@@ -339,15 +627,15 @@ const E=[
  {a:'ben',b:'core',l:['شكوى · قبول أو رفض الرد'],lx:470,ly:160},
  {a:'core',b:'prov',l:['تحقق API','إحالة · رد'],lx:238,ly:238},
  {a:'core',b:'staff',l:['مهام','قرارات'],lx:522,ly:238},
- {a:'core',b:'lead',l:['مؤشرات وأنماط'],lx:580,ly:360},
+ {a:'core',b:'lead',l:['مؤشرات وأنماط'],lx:548,ly:334},
  {a:'gov',b:'core',l:['هوية'],lx:245,ly:360}
 ];
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
 let sel='core';
 function drawMap(){
- $('#edges').innerHTML=E.map(e=>{const A=byId[e.a],B=byId[e.b],on=sel===e.a||sel===e.b;
+ $('#edges').innerHTML=E.map(e=>{const A=byId[e.a],B=byId[e.b],on=sel===e.a||sel===e.b||sel==='core';
   return `<line class="edge${on?' on':''}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`+e.l.map((t,j)=>`<text class="elab${on?' on':''}" x="${e.lx}" y="${e.ly+j*(e.l.length>1?36:0)}" text-anchor="middle">${esc(t)}</text>`).join('')}).join('');
- $('#nodes').innerHTML=N.map(n=>`<g class="node${n.core?' core':''}${sel===n.id?' on':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x-n.w/2}" y="${n.y-n.h/2}" width="${n.w}" height="${n.h}" rx="14"/><text x="${n.x}" y="${n.y-3}" text-anchor="middle" font-size="17" font-weight="700">${esc(n.t)}</text><text x="${n.x}" y="${n.y+20}" text-anchor="middle" font-size="13">${esc(n.s)}</text></g>`).join('');
+ $('#nodes').innerHTML=N.map(n=>`<g class="node${n.core?' core':''}${sel===n.id?' on':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x-n.w/2}" y="${n.y-n.h/2}" width="${n.w}" height="${n.h}" rx="16"/><text x="${n.x}" y="${n.y-3}" text-anchor="middle" font-size="17" font-weight="700">${esc(n.t)}</text><text class="sub" x="${n.x}" y="${n.y+20}" text-anchor="middle" font-size="13">${esc(n.s)}</text></g>`).join('');
  const n=byId[sel];
  $('#detail').innerHTML=`<h3>${esc(n.t)}</h3><p>${esc(n.role)}</p><dl><dt>يعطي المنظومة</dt><dd><ul>${li(n.give)}</ul></dd><dt>يأخذ منها</dt><dd><ul>${li(n.take)}</ul></dd><dt>مؤشر نجاحه</dt><dd>${esc(n.kpi)}</dd></dl>`;
 }
@@ -356,7 +644,91 @@ $('#svgmap').addEventListener('click',pick);
 $('#svgmap').addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(ev)}});
 drawMap();
 
-/* ---------- state machine ---------- */
+/* ---------- 05 exploded view ---------- */
+const L=[
+ {n:'الواجهات',e:'Channels',screen:'b-15-detail',chips:[['ben','بوابة المستفيد'],['prov','بوابة مقدم الخدمة'],['int','البوابة الداخلية'],['dash','لوحة المؤشرات']],
+  what:'ثلاث بوابات ولوحة مؤشرات بنظام تصميم واحد (46 شاشة). كل شاشة تعرض الإجراءات المسموحة في الحالة الحالية فقط، والمقفل يظهر مع سببه.',
+  why:'الواجهة لا تحتوي منطقاً: لوحة "الإجراءات المتاحة" تُبنى من محرك الحالات، فلا تختلف الشاشة عن القاعدة أبداً.',refs:'UI-01..UI-15 · UC-01..UC-18 · A-27..A-38',shots:[['b-15-detail','متابعة المستفيد'],['r-02-case','ملف الباحثة'],['p-01-inbox','صندوق الشركة'],['m-01-dashboard','المؤشرات']]},
+ {n:'الصلاحيات والخصوصية',e:'RBAC · PDPL',chips:[['rbac','9 أدوار · التحقق في الخادم'],['party','الوصول لأطراف الشكوى فقط'],['mask','حجب هوية المستفيد عن الشركة'],['vis','مستوى ظهور لكل مرفق']],
+  what:'كل طلب يُتحقق منه في الخادم: من أنت، وهل أنت طرف في هذه الشكوى، وهل هذا الإجراء مسموح لدورك في هذه الحالة.',
+  why:'إخفاء الزر ليس حماية. والشركة تحتاج رقم الخدمة لا هوية المستفيد ولا عنوانه، فلا تصلها (أقل قدر من البيانات).',refs:'FR-AUTH · A-11 · NFR-16',shots:[['x-403','رفض الوصول'],['p-02-referral','ما تراه الشركة']]},
+ {n:'محرك المسار والقواعد',e:'State Machine · SLA',chips:[['sm','15 حالة وانتقالات مسموحة'],['sla','مهل بأيام العمل حسب التعقيد'],['esc','تذكير وتصعيد آلي'],['ai','تصنيف مقترح يعتمده موظف']],
+  what:'وحدة واحدة يمر بها كل تغيير حالة. تحدد المالك والمهلة والإجراءات المسموحة، والقواعد (المهل والتصنيفات) بيانات يعدّلها المسؤول.',
+  why:'منطق في مكان واحد يعني أنه لا توجد حالة غير مشروعة، والاختبار سهل، وتغيير مهلة لا يحتاج مبرمجاً.',refs:'SRS §3 · FR-TRG · A-18 · A-21',shots:[['a-03-sla','إعداد المهل'],['t-03-triage','الفرز والتصنيف']]},
+ {n:'الأحداث والتكامل',e:'Events · API',chips:[['evt','حدث لكل انتقال'],['api','API ‏/api/v1 بإصدار'],['adp','محوّل لكل مقدم خدمة'],['ntf','إشعارات SMS وبريد (محاكاة)']],
+  what:'كل انتقال يطلق حدثاً (Domain Event)، والإشعارات والتكامل والتحليل مستمعون له. الشركات ترتبط بـ API أو بالبوابة، والمنطق واحد.',
+  why:'إضافة مشغل أو قناة إشعار جديدة لا تمس محرك المسار، وتطوير الـ API لا يكسر أنظمة الشركات.',refs:'FR-INT-01..08 · A-23..A-26 · NFR-15/17/18',shots:[['a-04-providers','طريقة التكامل'],['b-09a-verified','التحقق من البلاغ']]},
+ {n:'البيانات والسجل',e:'Data · Audit',chips:[['db','قاعدة تشغيلية'],['audit','سجل إجراءات لا يُعدّل'],['files','المرفقات'],['bi','بيانات التحليل']],
+  what:'كل تغيير يُكتب في سجل الإجراءات داخل نفس المعاملة، فلا تغيير بلا أثر. والأحداث تغذي بيانات التحليل حسب الشركة والتصنيف.',
+  why:'السجل هو الدليل عند الاعتراض والتدقيق، والبيانات المنظمة هي وقود الحلقة المغلقة.',refs:'FR-RPT-01..04 · Audit · SRS §9',shots:[['m-01-dashboard','لوحة المؤشرات'],['c-02-decision','القرار']]}
+];
+const SCN=[
+ {t:'أحمد يقدّم شكوى',s:[[0,'ben','أحمد يُدخل رقم بلاغه لدى مدى MD-7781240 ورقم الخدمة في بوابة المستفيد'],[1,'rbac','الخادم يتحقق أنه مستفيد دخل بنفاذ وأن الطلب له'],[3,'api','طلب تحقق لنظام مدى: رقم البلاغ ورقم الخدمة فقط، بلا هوية'],[2,'sm','البلاغ صالح ومضى عليه أكثر من 5 أيام عمل، فالحالة: مسودة ← مقدمة'],[4,'audit','الانتقال يُكتب في السجل داخل نفس المعاملة'],[3,'evt','حدث ComplaintSubmitted يطلق رسالة SMS بالرقم CMP-2026-00417']]},
+ {t:'الإحالة لمدى',s:[[0,'int','موظفة الفرز تفتح الشكوى وترى التصنيف المقترح مع سببه'],[2,'ai','الاقتراح لا يُطبّق إلا باعتمادها: خدمات مفعّلة دون طلب · متوسطة'],[2,'sm','قيد الفرز ← محالة لمقدم الخدمة، ومهلة 5 أيام عمل تبدأ'],[1,'mask','حجب الاسم والهوية والعنوان قبل أن يغادر شيء النظام'],[3,'adp','محوّل مدى يضع الإحالة في صندوقها، عبر API أو البوابة'],[0,'prov','مدى ترد: "الرسوم مستحقة"، والرد يُكتب في نفس الصندوق'],[4,'audit','تسجيل الرد وحساب التزام مدى بالمهلة']]},
+ {t:'الباحثة تطلب إفادة',s:[[0,'int','سارة تضغط "طلب إفادة من مدى" من لوحة الإجراءات المتاحة','r-02-case'],[1,'party','الزر ظاهر لأنها مالكة الملف والحالة "قيد الدراسة"، والخادم يعيد التحقق'],[2,'sm','قيد الدراسة ← بانتظار إفادة، 5 أيام عمل وتمديد مرة واحدة'],[1,'vis','لا تصل لمدى إلا المرفقات التي حددتها سارة "مرئية لمقدم الخدمة"'],[3,'evt','حدث InfoRequested يصل صندوق مدى، وتذكير قبل نهاية المهلة'],[2,'esc','لو لم ترد مدى: تُسجّل "عدم استجابة" وتعود الشكوى للدراسة'],[4,'bi','عدم الاستجابة يُحتسب في مؤشر التزام مدى']]},
+ {t:'من القرار إلى المؤشر',s:[[0,'int','أمين اللجنة يسجّل القرار: قبول مع تعويض، وإعادة 350 ر.س','c-02-decision'],[2,'sm','لدى اللجنة ← صدر القرار ← قيد متابعة التنفيذ'],[3,'ntf','إخطار أحمد ومدى والباحثة بالقرار ومهلة التنفيذ'],[4,'bi','القرار يدخل بيانات التحليل: مدى · تفعيل دون طلب عبر USSD'],[0,'dash','النمط يظهر لمالك الخدمة: 58 شكوى بنفس السبب، بزيادة 42%']]}
+];
+const SHOT={ben:'b-09a-verified',int:'t-03-triage',prov:'p-02-referral',dash:'m-01-dashboard'};
+let sc=0,sp=-1,timer=null,xsel=0;
+const scrim=document.getElementById('xv');
+function drawX(){
+ const step=sp>=0?SCN[sc].s[sp]:null;
+ const scr=step&&step[0]===0?step[1]:null;
+ $('#xstack').innerHTML=L.map((l,i)=>{const on=step?step[0]===i:xsel===i;
+  if(l.screen){const c=scr?l.chips.find(x=>x[0]===scr):null;
+   return `<div class="xv-l screen${on?' sel':''}" style="--i:${i}" data-l="${i}" tabindex="0" role="button" aria-label="طبقة ${esc(l.n)}"><div class="pl" style="background-image:url(${WF}thumbs/${(step&&step[3])||SHOT[scr]||l.screen}.jpg)"></div><div class="tag"><b>${i+1}</b>${esc(c?c[1]:l.n)}</div></div>`}
+  return `<div class="xv-l${on?' sel':''}" style="--i:${i}" data-l="${i}" tabindex="0" role="button" aria-label="طبقة ${esc(l.n)}"><div class="pl"></div><div class="chips">${l.chips.map(c=>`<span class="chip${step&&step[0]===i&&step[1]===c[0]?' on':''}">${esc(c[1])}</span>`).join('')}</div><div class="tag"><b>${i+1}</b>${esc(l.n)}</div></div>`}).join('');
+ $('#scn').innerHTML=SCN.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===sc}">${esc(s.t)}</button>`).join('');
+ $('#trace').innerHTML=SCN[sc].s.map((s,i)=>`<li data-k="${i}" class="${i<sp?'done':i===sp?'cur':''}">${esc(s[2])}<span class="ly">الطبقة ${s[0]+1}: ${esc(L[s[0]].n)}</span></li>`).join('');
+ const l=L[step?step[0]:xsel];
+ $('#xdet').innerHTML=`<span class="pill g">الطبقة ${L.indexOf(l)+1} · ${esc(l.e)}</span><h3>${esc(l.n)}</h3><p>${esc(l.what)}</p><dl><dt>لماذا صُممت هكذا</dt><dd>${esc(l.why)}</dd><dt>المراجع</dt><dd>${esc(l.refs)}</dd><dt>شاهدها في النموذج الأولي</dt><dd class="shots">${l.shots.map(s=>`<a href="${WF}${s[0]}.html">${esc(s[1])}</a>`).join('')}</dd></dl>`;
+ $('#xprev').disabled=sp<=0;$('#xnext').disabled=sp>=SCN[sc].s.length-1;
+}
+function stop(){clearInterval(timer);timer=null;$('#xplay').textContent='▶ تشغيل'}
+function play(){if(timer){stop();return}if(sp>=SCN[sc].s.length-1)sp=-1;$('#xplay').textContent='❚❚ إيقاف';timer=setInterval(()=>{if(sp>=SCN[sc].s.length-1){stop();return}sp++;drawX()},2200);sp++;drawX()}
+$('#xplay').onclick=play;
+$('#xnext').onclick=()=>{stop();sp=Math.min(sp+1,SCN[sc].s.length-1);drawX()};
+$('#xprev').onclick=()=>{stop();sp=Math.max(sp-1,0);drawX()};
+$('#xasm').onclick=e=>{const on=scrim.classList.toggle('asm');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'تفكيك الطبقات':'تجميع الطبقات'};
+$('#scn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();sc=+b.dataset.s;sp=0;drawX()});
+$('#trace').addEventListener('click',e=>{const x=e.target.closest('li');if(!x)return;stop();sp=+x.dataset.k;drawX()});
+const pickL=e=>{const x=e.target.closest('.xv-l');if(!x)return;stop();sp=-1;xsel=+x.dataset.l;drawX();if(e.type==='keydown')document.querySelector(`.xv-l[data-l="${xsel}"]`).focus()};
+$('#xstack').addEventListener('click',pickL);
+$('#xstack').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(e)}});
+drawX();
+
+/* ---------- 06 journey ---------- */
+const S=[
+ {k:'all',t:'التحقق من البلاغ',d:'14 أكتوبر',f:'b-09a-verified',who:'المستفيد والنظام',st:'مسودة',x:'يُدخل أحمد رقم بلاغه لدى مدى. النظام يسأل نظام مدى مباشرة: البلاغ موجود، فُتح 5 أكتوبر، ومغلق دون حل. شرط الأيام الخمسة متحقق بلا تدخل بشري.',dim:'البيانات والتكامل'},
+ {k:'all',t:'إقرار فوري',d:'14 أكتوبر',f:'b-13-confirmation',who:'النظام',st:'مقدمة',x:'رقم مرجعي CMP-2026-00417 برسالة نصية، وشرح واضح لما يحدث بعدها ومتى، وأنه هو من سيقرر هل حُلّت.',dim:'الخدمات'},
+ {k:'all',t:'الفرز والتوجيه',d:'18 أكتوبر',f:'t-03-triage',who:'موظفة الفرز',st:'قيد الفرز',x:'بعد استكمال صورة الفاتورة، تعتمد التصنيف المقترح "خدمات مفعّلة دون طلب · متوسطة"، فتُوجَّه للإحالة لا للباحث.',dim:'الحوكمة'},
+ {k:'all',t:'المتابعة بلا اتصال',d:'20 أكتوبر',f:'b-15-detail',who:'المستفيد',st:'محالة لمقدم الخدمة',x:'يرى أحمد: "لدى مقدم الخدمة، ننتظر رد مدى حتى 25 أكتوبر، ولا مطلوب منك شيء". لا حاجة للاتصال.',dim:'الخدمات'},
+ {k:'all',t:'رد مدى على الإحالة',d:'21 أكتوبر',f:'p-02-referral',who:'مقدم الخدمة',st:'محالة لمقدم الخدمة',x:'مدى ترى ما يلزم للحل فقط، والاسم والهوية والعنوان محجوبة. ترد ردّاً منظماً: "الرسوم مستحقة".',dim:'الإجراءات'},
+ {k:'all',t:'أحمد يقيّم الرد',d:'22 أكتوبر',f:'b-16-evaluate',who:'المستفيد',st:'بانتظار تقييم المستفيد',x:'أحمد يقرر بنفسه: هل حُلّت مشكلتك؟ الإغلاق لا يعني "حُلّت" إلا إذا قالها هو.',dim:'الخدمات'},
+ {k:'acc',t:'إغلاق: حُلّت بالإحالة',d:'22 أكتوبر',f:'b-17-closed',who:'النظام',st:'مغلقة',x:'لو قبل أحمد، تُغلق الشكوى بلا باحث ولا لجنة، ويُعرض استبيان الرضا. هذا هو المسار المستهدف لأغلب الشكاوى.',dim:'الأشخاص'},
+ {k:'rej',t:'الدراسة',d:'25 أكتوبر',f:'r-02-case',who:'الباحثة سارة',st:'قيد الدراسة',x:'رفض أحمد: "لم أستخدم الرمز ولم يصلني أي تأكيد". سارة تطلب سجل التفعيل من مدى، وإيضاحاً من إدارة الترخيص عن سوابق آلية USSD.',dim:'الإجراءات'},
+ {k:'rej',t:'قرار اللجنة',d:'10 نوفمبر',f:'c-02-decision',who:'أمين اللجنة',st:'صدر القرار',x:'ثبت التفعيل دون موافقة صريحة موثّقة. القرار: قبول مع تعويض وإعادة 350 ر.س، بمهلة تنفيذ محسوبة.',dim:'الحوكمة'},
+ {k:'rej',t:'التنفيذ والإغلاق',d:'نوفمبر',f:'r-06-followup',who:'مقدم الخدمة والباحثة',st:'قيد متابعة التنفيذ',x:'مدى ترفع دليل الإعادة عبر الصندوق، وسارة تتحقق وتغلق، ويصل أحمد استبيان الرضا.',dim:'البيانات والتكامل'},
+ {k:'rej',t:'الأثر على السوق',d:'ديسمبر',f:'m-01-dashboard',who:'الإدارة العليا',st:'مغلقة',x:'شكوى أحمد واحدة من 58 بنفس السبب ضد مدى، بزيادة 42%. آلية التفعيل عبر USSD تُحال كمخالفة، فتتوقف المشكلة من مصدرها.',dim:'الحوكمة'}
+];
+let path='rej',cur=0;
+const vis=()=>S.filter(s=>s.k==='all'||s.k===path);
+function drawJ(){
+ const v=vis();if(cur>=v.length)cur=v.length-1;
+ $('#steps').innerHTML=S.map(s=>{const i=v.indexOf(s);return `<li data-j="${i}" class="${i<0?'skip':i<cur?'done':i===cur?'cur':''}"><span class="n">${i<0?'–':i+1}</span><span>${esc(s.t)}<small>${esc(s.d)} · ${esc(s.who)}</small></span></li>`}).join('');
+ const s=v[cur];
+ $('#dev').href=WF+s.f+'.html';$('#devUrl').textContent=s.f+'.html';
+ $('#devImg').src=WF+'thumbs/'+s.f+'.jpg';$('#devImg').alt='لقطة من النموذج الأولي: '+s.t;
+ $('#stepCard').innerHTML=`<p class="small mute" style="margin-bottom:6px">الخطوة ${cur+1} من ${v.length} · ${esc(s.d)}</p><h3>${esc(s.t)}</h3><p>${esc(s.x)}</p><div class="jmeta"><span class="pill g">الحالة: ${esc(s.st)}</span><span class="pill">من يتصرف: ${esc(s.who)}</span><span class="pill">البعد: ${esc(s.dim)}</span></div>`;
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===v.length-1;
+ $('#bAccept').setAttribute('aria-pressed',path==='acc');$('#bReject').setAttribute('aria-pressed',path==='rej');
+}
+$('#prev').onclick=()=>{cur--;drawJ()};$('#next').onclick=()=>{cur++;drawJ()};
+$('#bAccept').onclick=()=>{path='acc';drawJ()};$('#bReject').onclick=()=>{path='rej';drawJ()};
+$('#steps').addEventListener('click',e=>{const x=e.target.closest('li');if(!x||x.dataset.j<0)return;cur=+x.dataset.j;drawJ()});
+drawJ();
+
+/* ---------- 07 state machine ---------- */
 const ST={
  draft:{n:'مسودة',ph:0,o:'المستفيد',sla:'بلا مهلة',d:'الشكوى محفوظة ولم تُرسل، ولا رقم مرجعي لها بعد.',t:[['إرسال','submitted']]},
  submitted:{n:'مقدمة',ph:0,o:'النظام',sla:'فوري',d:'تحقق آلي من البلاغ مع مقدم الخدمة، ثم رقم مرجعي وإقرار فوري للمستفيد.',t:[['استلام تلقائي','triage'],['المستفيد يسحب','withdrawn']]},
@@ -377,151 +749,83 @@ const ST={
 const PH=['الاستقبال والفرز','الإحالة','الدراسة','الاعتماد والقرار','التنفيذ والإغلاق'];
 let cs='triage';
 function drawST(){
- $('#phases').innerHTML=PH.map((p,i)=>`<div class="phase"><b>${esc(p)}</b><div class="states">${Object.entries(ST).filter(([,v])=>v.ph===i).map(([k,v])=>`<button class="st${v.end?' end':''}" data-s="${k}" aria-pressed="${k===cs}">${esc(v.n)}</button>`).join('')}</div></div>`).join('');
+ $('#phases').innerHTML=PH.map((p,i)=>`<div class="phase"><b>${i+1}. ${esc(p)}</b><div class="states">${Object.entries(ST).filter(([,v])=>v.ph===i).map(([k,v])=>`<button class="st${v.end?' end':''}" data-s="${k}" aria-pressed="${k===cs}">${esc(v.n)}</button>`).join('')}</div></div>`).join('');
  const s=ST[cs];
  $('#stCard').innerHTML=`<span class="pill g">${esc(PH[s.ph])}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><dl><dt>المالك</dt><dd>${esc(s.o)}</dd><dt>المهلة</dt><dd>${esc(s.sla)}</dd><dt>الإجراءات المسموحة من هنا</dt><dd>${s.t.length?`<div class="btns">${s.t.map(t=>`<button class="pri" data-go="${t[1]}">${esc(t[0])} ← ${esc(ST[t[1]].n)}</button>`).join('')}</div>`:'لا يوجد، فهذه حالة نهائية.'}</dd></dl>`;
 }
 document.getElementById('states').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s||b.dataset.go;if(k&&ST[k]){cs=k;drawST();const f=document.querySelector(`[data-s="${k}"]`);if(f&&b.dataset.go)f.focus()}});
 drawST();
 
-/* ---------- journey ---------- */
-const S=[
- {k:'all',t:'التقديم',who:'المستفيد',st:'مقدمة',d:'يدخل أحمد مقدم الخدمة ورقم البلاغ ورقم الخدمة، ويرفق الفاتورة.',dim:'الخدمات'},
- {k:'all',t:'تحقق آلي من البلاغ',who:'النظام ونظام مقدم الخدمة',st:'مقدمة',d:'النظام يسأل مقدم الخدمة عبر API: البلاغ موجود، وفُتح قبل 8 أيام، ومغلق بلا حل. شرط الأيام الخمسة متحقق دون تدخل بشري.',dim:'البيانات والتكامل'},
- {k:'all',t:'إقرار فوري',who:'النظام',st:'مقدمة',d:'رقم مرجعي CMP-2026-00001 ورسالة تشرح الخطوة التالية ومتى.',dim:'الخدمات'},
- {k:'all',t:'الفرز',who:'موظف الفرز',st:'قيد الفرز',d:'التصنيف المقترح "فوترة" مع سببه، فيعتمده الموظف ويحدد التعقيد "متوسطة".',dim:'الحوكمة'},
- {k:'all',t:'الإحالة لمقدم الخدمة',who:'مقدم الخدمة',st:'محالة لمقدم الخدمة',d:'الإحالة في صندوقه بمهلة 5 أيام عمل، فيرد: "ألغينا الخدمة وأعدنا 200 ريال".',dim:'الإجراءات'},
- {k:'all',t:'تقييم أحمد للرد',who:'المستفيد',st:'بانتظار تقييم المستفيد',d:'أحمد يقرر بنفسه هل حُلّت مشكلته.',dim:'الخدمات'},
- {k:'acc',t:'إغلاق: حُلّت بالإحالة',who:'النظام',st:'مغلقة',d:'قبل أحمد الرد، فتُغلق بدون باحث ويُعرض استبيان الرضا.',dim:'الأشخاص'},
- {k:'rej',t:'الدراسة',who:'الباحث المختص',st:'قيد الدراسة',d:'رفض أحمد لأن المستحق 350 لا 200. الباحث يطلب إفادة ومستندات الفوترة من مقدم الخدمة.',dim:'الإجراءات'},
- {k:'rej',t:'النتيجة والتوصية',who:'الباحث ورئيس الفريق',st:'لدى اللجنة',d:'الوقائع، والتحليل، والتوصية بإلزام مقدم الخدمة بإعادة 350 ريال. يعتمدها رئيس الفريق ويرفعها.',dim:'الحوكمة'},
- {k:'rej',t:'قرار اللجنة',who:'أمين اللجنة',st:'صدر القرار',d:'قرار ملزم بإعادة 350 ريال خلال 10 أيام، ويُخطر كل الأطراف.',dim:'الحوكمة'},
- {k:'rej',t:'متابعة التنفيذ',who:'مقدم الخدمة والباحث',st:'قيد متابعة التنفيذ',d:'دليل التنفيذ يصل عبر الصندوق، والباحث يتحقق ويقبل.',dim:'البيانات والتكامل'},
- {k:'rej',t:'الإغلاق وقياس الرضا',who:'النظام',st:'مغلقة',d:'إشعار واستبيان، ثم تدخل الشكوى في تحليل المشكلات المتكررة.',dim:'الخدمات'}
-];
-let path='rej',cur=0;
-const vis=()=>S.filter(s=>s.k==='all'||s.k===path);
-function drawJ(){
- const v=vis();if(cur>=v.length)cur=v.length-1;
- $('#steps').innerHTML=S.map(s=>{const i=v.indexOf(s);return `<li class="${i<0?'skip':i<cur?'done':i===cur?'cur':''}">${esc(s.t)}</li>`}).join('');
- const s=v[cur];
- $('#stepCard').innerHTML=`<p class="small mute" style="margin-bottom:6px">الخطوة ${cur+1} من ${v.length}</p><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="pill g">الحالة: ${esc(s.st)}</span><span class="pill">من يتصرف: ${esc(s.who)}</span><span class="pill">البعد: ${esc(s.dim)}</span>`;
- $('#prev').disabled=cur===0;$('#next').disabled=cur===v.length-1;
- $('#bAccept').setAttribute('aria-pressed',path==='acc');$('#bReject').setAttribute('aria-pressed',path==='rej');
-}
-$('#prev').onclick=()=>{cur--;drawJ()};$('#next').onclick=()=>{cur++;drawJ()};
-$('#bAccept').onclick=()=>{path='acc';drawJ()};$('#bReject').onclick=()=>{path='rej';drawJ()};
-drawJ();
-
-/* ---------- loop ---------- */
-const base=60,thr=120;
-function drawLoop(){
- const v=+$('#vol').value;$('#volv').textContent=v;
- $('#bars').innerHTML=[['المتوسط المعتاد',base,0],['عتبة النمط',thr,0],['هذا الشهر',v,v>=thr]].map(r=>`<div class="rowbar"><span>${r[0]}</span><div class="bar"><i class="${r[2]?'hot':''}" style="width:${Math.round(r[1]/400*100)}%"></i></div><b>${r[1]}</b></div>`).join('');
- const ratio=(v/base).toFixed(1);
- $('#verdict').innerHTML=`<div class="big">${ratio}×</div><p style="margin-top:10px">`+(v>=thr?`<b>نمط متكرر.</b> يظهر لمالك الخدمة في لوحة المؤشرات لدراسة إجراء تنظيمي على مستوى مقدم الخدمة، بدل معالجة ${v} شكوى كلاً على حدة.`:`<b>ضمن المعتاد.</b> تُعالج الشكاوى في مسارها الفردي ويستمر الرصد.`)+`</p>`;
-}
-$('#vol').addEventListener('input',drawLoop);drawLoop();
-
-/* ---------- UX ---------- */
-const U=[
- {t:'المستفيد',pain:'لا يعرف أين شكواه، ويتصل ويتابع ويعيد شرح المشكلة.',gain:'تقديم بخطوات، وتحقق فوري من البلاغ، ومسار زمني ظاهر، وهو يقرر هل حُلّت.',m:'زمن الحل · الرضا · نسبة من لم يحتج للاتصال'},
- {t:'موظف الفرز',pain:'شكاوى ناقصة، وأرقام بلاغات غير موثوقة.',gain:'بلاغ موثّق آلياً، وتصنيف مقترح مع سببه، وقائمة بالأولوية والمهل.',m:'زمن الفرز · دقة التصنيف المقترح'},
- {t:'الباحث',pain:'مطاردة إيميلات، وملفات متفرقة، ونسخ يدوي.',gain:'ملف موحد، وطلبات إفادة بمهل وتنبيهات، وشكاوى معقدة فقط.',m:'نسبة الوقت في التحليل والحكم'},
- {t:'اللجنة',pain:'ملفات غير موحدة الشكل.',gain:'نتيجة وتوصية بنموذج ثابت مع الأدلة.',m:'زمن اتخاذ القرار'},
- {t:'قيادة الهيئة',pain:'لا رؤية للسوق من الشكاوى.',gain:'المتكرر، والتزام المشغلين، والاتجاهات.',m:'قرارات تنظيمية مبنية على البيانات'},
- {t:'مقدم الخدمة',pain:'طلبات بقنوات وصيغ مختلفة.',gain:'صندوق واحد، وصيغة موحدة، وربط مباشر بنظامه.',m:'الرد في المهلة · الحل من الإحالة'}
-];
-let ut=0;
-function drawUX(){
- $('#uxtabs').innerHTML=U.map((u,i)=>`<button id="ux${i}" aria-pressed="${i===ut}" data-i="${i}">${esc(u.t)}</button>`).join('');
- const u=U[ut];
- $('#uxbody').innerHTML=`<div class="card"><h3>اليوم</h3><p style="margin:0">${esc(u.pain)}</p></div><div class="card"><h3>مع النظام</h3><p style="margin:0">${esc(u.gain)}</p></div><div class="slab"><h3>نقيس النجاح بـ</h3><p>${esc(u.m)}</p></div>`;
-}
-$('#uxtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ut=+b.dataset.i;drawUX();$('#ux'+ut).focus()}});drawUX();
-$('#principles').innerHTML=[['مصدر واحد للحقيقة','كل الأطراف ترى نفس الشكوى، كل طرف بصلاحياته.'],['الحالة ظاهرة دائماً','لا أحد يحتاج أن يسأل: وين وصلت؟'],['الخطوة التالية واضحة','كل شاشة تقول ماذا ينتظر منك ومتى.'],['النظام يتولى الروتين','التحقق والتذكير والتصعيد آلية، والحكم للإنسان.'],['منع الخطأ قبل وقوعه','بلاغ غير صالح يُرفض فوراً، لا بعد أسبوع.'],['الخصوصية في التصميم','مقدم الخدمة لا يرى هوية المستفيد ولا عنوانه.']].map(p=>`<div class="card"><h3>${esc(p[0])}</h3><p class="mute" style="margin:0">${esc(p[1])}</p></div>`).join('');
-
-/* ---------- privacy ---------- */
+/* ---------- 08 privacy ---------- */
 const F=['اسم المستفيد','رقم الهوية أو الإقامة أو الجواز','الجوال والبريد','العنوان','رقم الخدمة أو الحساب','وصف الشكوى','المرفقات','الملاحظات الداخلية','النتيجة والتوصية','القرار'];
-// y = يرى، p = جزئي (ما يُشارك معه فقط)، n = لا يرى
-const R={
- 'المستفيد':'yyyyyypnny',
- 'مقدم الخدمة':'nnnnyypnny',
- 'الباحث':'yyyyyyyyyy',
- 'الإدارة الداخلية':'nnnnppppnn',
- 'اللجنة':'ynnnyyyyyy'
-};
+// y = sees, p = partial (only what is shared with them), n = hidden
+const R={'المستفيد':'yyyyyypnny','مقدم الخدمة':'nnnnyypnny','الباحث':'yyyyyyyyyy','الإدارة الداخلية':'nnnnppppnn','اللجنة':'ynnnyyyyyy'};
 const RN={'مقدم الخدمة':'يرى ما يحتاجه للحل فقط. المرفقات التي يحددها الباحث "مرئية لمقدم الخدمة" فقط.','الإدارة الداخلية':'ترى فقط ما يرفقه الباحث بطلب الإيضاح.','المستفيد':'لا يرى الملاحظات الداخلية ولا مسودة التوصية، ويرى القرار.','الباحث':'يرى الملف كاملاً لأنه مالك الدراسة.','اللجنة':'ترى ما يلزم للقرار، دون بيانات التواصل.'};
 let role='مقدم الخدمة';
 function drawP(){
  $('#roles').innerHTML=Object.keys(R).map(r=>`<button data-r="${r}" aria-pressed="${r===role}">${esc(r)}</button>`).join('');
  const m=R[role];const g=c=>F.filter((f,i)=>m[i]===c);
- const col=(h,a)=>`<div class="card"><h3>${h} (${a.length})</h3>${a.length?`<ul>${li(a)}</ul>`:'<p class="mute" style="margin:0">لا شيء</p>'}</div>`;
- $('#seeBody').innerHTML=col('يرى',g('y'))+col('يرى جزءاً مما يُشارك معه',g('p'))+col('محجوب عنه',g('n'))+`<p class="small mute" style="grid-column:1/-1;margin:0">${esc(RN[role])}</p>`;
+ const col=(h,a,c)=>`<div class="card ${c}"><h3>${h} (${a.length})</h3>${a.length?`<ul>${li(a)}</ul>`:'<p class="mute" style="margin:0">لا شيء</p>'}</div>`;
+ $('#seeBody').innerHTML=col('✓ يرى',g('y'),'y')+col('◐ يرى جزءاً مما يُشارك معه',g('p'),'')+col('✕ محجوب عنه',g('n'),'n')+`<p class="small mute" style="grid-column:1/-1;margin:0">${esc(RN[role])}</p>`;
 }
 $('#roles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){role=b.dataset.r;drawP();document.querySelector(`[data-r="${role}"]`).focus()}});drawP();
 
-/* ---------- API simulator ---------- */
+/* ---------- 09 API simulator ---------- */
 const A={
- ok:{b:'بلاغ صالح',res:'200 OK\n{\n  "ticket": "STC-88231",\n  "found": true,\n  "service_match": true,\n  "opened_at": "2026-12-03",\n  "status": "closed_unresolved"\n}',u:'<b>✓ تم التحقق من البلاغ.</b> فُتح قبل 8 أيام عمل ولم يُحل. يمكنك المتابعة إلى تفاصيل الشكوى.'},
- nf:{b:'رقم غير موجود',res:'200 OK\n{\n  "ticket": "STC-00000",\n  "found": false\n}',u:'<b>✗ لم نتمكن من التحقق من البلاغ.</b> تأكد من الرقم كما يظهر في رسالة مقدم الخدمة. لا يمكن المتابعة برقم غير موثّق.'},
- early:{b:'لم تمر 5 أيام',res:'200 OK\n{\n  "ticket": "STC-90412",\n  "found": true,\n  "service_match": true,\n  "opened_at": "2026-12-10",\n  "status": "open"\n}',u:'<b>⏳ البلاغ ما زال ضمن مهلة مقدم الخدمة.</b> يمكنك تقديم الشكوى ابتداءً من 2026-12-17 إن لم تُحل. سنذكّرك في ذلك اليوم إن رغبت.'},
- down:{b:'نظام مقدم الخدمة لا يرد',res:'504 Gateway Timeout\n(بعد 5 ثوانٍ، المحاولة 1 من 3)',u:'<b>⚙ استلمنا شكواك.</b> سنكمل التحقق من البلاغ آلياً خلال ساعات، ولن يؤخر ذلك معالجة شكواك. بعد 3 محاولات فاشلة تُحال للتحقق اليدوي.'}
+ ok:{b:'بلاغ صالح',tk:'MD-7781240',res:'200 OK\n{\n  "ticket": "MD-7781240",\n  "found": true,\n  "service_match": true,\n  "opened_at": "2026-10-05",\n  "status": "closed_unresolved"\n}',u:'<b>✓ تم التحقق من بلاغك لدى مدى للاتصالات.</b> فُتح في 5 أكتوبر ولم يُحل. يمكنك المتابعة إلى تفاصيل الشكوى.'},
+ nf:{b:'رقم غير موجود',tk:'MD-0000000',res:'200 OK\n{\n  "ticket": "MD-0000000",\n  "found": false\n}',u:'<b>✕ لم نجد هذا البلاغ لدى مدى للاتصالات.</b> تأكد من الرقم كما يظهر في رسالة الشركة أو تطبيقها. لا يمكن المتابعة برقم غير موثّق.'},
+ early:{b:'لم تمر 5 أيام عمل',tk:'MD-7781240',res:'200 OK\n{\n  "ticket": "MD-7781240",\n  "found": true,\n  "service_match": true,\n  "opened_at": "2026-10-05",\n  "status": "open"\n}\n// today: 2026-10-08',u:'<b>⏳ امنح مدى للاتصالات فرصة لحل المشكلة.</b> مضى على بلاغك 3 أيام عمل من 5. يمكنك تقديم الشكوى ابتداءً من 12 أكتوبر إن لم تُحل، وسنذكّرك.'},
+ down:{b:'نظام الشركة لا يرد',tk:'MD-7781240',res:'504 Gateway Timeout\n(after 5s, attempt 1 of 3)',u:'<b>⚙ استلمنا شكواك.</b> سنكمل التحقق من البلاغ آلياً خلال ساعات، ولن يؤخر ذلك معالجة شكواك. بعد 3 محاولات فاشلة يتحقق منه موظف يدوياً.'}
 };
 let ak='ok';
 function drawA(){
  $('#apiBtns').innerHTML=Object.entries(A).map(([k,v])=>`<button data-a="${k}" aria-pressed="${k===ak}">${esc(v.b)}</button>`).join('');
- const t=ak==='ok'?'STC-88231':ak==='nf'?'STC-00000':ak==='early'?'STC-90412':'STC-88231';
- $('#apiCode').textContent=`POST /verify-ticket\nAuthorization: Bearer ‹provider-key›\n{\n  "ticket": "${t}",\n  "service_number": "05XXXXXXXX"\n}\n\n← ${A[ak].res}`;
+ $('#apiCode').textContent=`POST /api/v1/tickets/verify\nAuthorization: Bearer ‹provider-key›\n{\n  "ticket": "${A[ak].tk}",\n  "service_number": "05XXXXXXXX"\n}\n// no name, no national ID, no address\n\n← ${A[ak].res}`;
  $('#apiUser').innerHTML=`<p class="small mute" style="margin-bottom:6px">ما يراه المستفيد</p><p style="margin:0">${A[ak].u}</p>`;
 }
 $('#apiBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ak=b.dataset.a;drawA();document.querySelector(`[data-a="${ak}"]`).focus()}});drawA();
+$('#decisions').innerHTML=[['كل تغيير حالة يولّد حدثاً','الإشعارات والتكامل والتحليل تستمع للأحداث، فإضافة مستهلك جديد لا تمس منطق المسار.'],['محوّل لكل مقدم خدمة','لكل شركة نظام مختلف، والمحوّل يترجم، والنواة لا تتغير.'],['القواعد في البيانات لا في الكود','تغيير مهلة أو إضافة تصنيف أو قطاع لا يحتاج مبرمجاً.'],['API بإصدار','تطوير النظام لا يكسر أنظمة مقدمي الخدمات المرتبطة.']].map((d,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${esc(d[0])}</h3><p class="mute small" style="margin:0">${esc(d[1])}</p></div>`).join('');
 
-/* ---------- layers & decisions ---------- */
-$('#layers').innerHTML=[['القنوات',['بوابة المستفيد','بوابة مقدم الخدمة','البوابة الداخلية']],['التطبيق',['محرك المسار (State Machine)','قواعد قابلة للإعداد','سجل الإجراءات','أحداث النظام']],['التكامل',['API ‏/api/v1','محوّل لكل مقدم خدمة','إشعارات: بريد · SMS · داخلي']],['البيانات',['القاعدة التشغيلية','المرفقات','بيانات التحليل']]].map(l=>`<div class="layer"><b>${esc(l[0])}</b><div class="chips">${l[1].map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`).join('');
-$('#decisions').innerHTML=[['كل تغيير حالة يولّد حدثاً','الإشعارات والتكامل والتحليل تستمع للأحداث، فإضافة مستهلك جديد لا تمس منطق المسار.'],['محوّل لكل مقدم خدمة','لكل مقدم نظام مختلف، والمحوّل يترجم، والنواة لا تتغير.'],['القواعد في البيانات لا في الكود','تغيير مهلة أو إضافة تصنيف أو قطاع لا يحتاج مبرمجاً.'],['API بإصدار','تطوير النظام لا يكسر أنظمة مقدمي الخدمات.']].map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p class="mute" style="margin:0">${esc(d[1])}</p></div>`).join('');
-
-/* ---------- benchmark ---------- */
+/* ---------- 10 benchmark ---------- */
 const BM=[
- ['مراجعة مقدم الخدمة أولاً','نعم، 5 أيام','نعم','—','نعم','نعم، برقم مرجعي','—','نعم، 5 أيام عمل ومتحقق منها آلياً',1],
- ['إحالة قبل الدراسة','نعم','نعم (Referral)','نعم','عبر ADR','نعم','تقييم أولي','نعم، للبسيطة والمتوسطة',1],
- ['مهلة رد مقدم الخدمة','غير منشورة بوضوح','—','30 يوماً','—','3 أيام بعد التدخل','مبدأ التوقيت','5 أيام عمل',1],
- ['مهل حسب التعقيد','—','—','—','—','5 / 10 / 15 يوم عمل','—','5 / 10 / 15 يوم عمل',1],
- ['المستفيد يقبل أو يعترض','نعم، 5 أيام','نعم','نعم (Rebuttal)','نعم','—','إبلاغ القرار','نعم، 5 أيام',1],
- ['قرار ملزم','نعم','نعم (Determination)','لا في الفردية','عبر ADR','نعم','—','نعم، قرار لجنة',1],
- ['تحليل البيانات والمتكرر','—','تقارير دورية','—','مراجعات','—','البند 8','لوحة المتكرر والالتزام',1],
- ['إقرار وتتبع','نعم','نعم','نعم','نعم','نعم','البند 7','إقرار فوري ومسار زمني',1]
+ ['مراجعة مقدم الخدمة أولاً','نعم، 5 أيام','نعم','—','نعم','نعم، برقم مرجعي','—','نعم، 5 أيام عمل ومتحقق منها آلياً'],
+ ['إحالة قبل الدراسة','نعم','نعم (Referral)','نعم','عبر ADR','نعم','تقييم أولي','نعم، للبسيطة والمتوسطة'],
+ ['مهلة رد مقدم الخدمة','غير منشورة بوضوح','—','30 يوماً','—','3 أيام بعد التدخل','مبدأ التوقيت','5 أيام عمل'],
+ ['مهل حسب التعقيد','—','—','—','—','5 / 10 / 15 يوم عمل','—','5 / 10 / 15 يوم عمل'],
+ ['المستفيد يقبل أو يعترض','نعم، 5 أيام','نعم','نعم (Rebuttal)','نعم','—','إبلاغ القرار','نعم، 5 أيام'],
+ ['قرار ملزم','نعم','نعم (Determination)','لا في الفردية','عبر ADR','نعم','—','نعم، قرار لجنة'],
+ ['تحليل البيانات والمتكرر','—','تقارير دورية','—','مراجعات','—','البند 8','لوحة المتكرر والالتزام'],
+ ['إقرار وتتبع','نعم','نعم','نعم','نعم','نعم','البند 7','إقرار فوري ومسار زمني']
 ];
 $('#benchT tbody').innerHTML=BM.map(r=>`<tr>${r.slice(0,7).map((c,i)=>`<td${i===0?' style="font-weight:700"':''}>${esc(c)}</td>`).join('')}<td class="y">${esc(r[7])}</td></tr>`).join('');
 
-/* ---------- dims ---------- */
+/* ---------- 11 dims ---------- */
 $('#dimT tbody').innerHTML=[['الإجراءات','ما الخطوة التي ألغيناها؟','إيميلات ومطاردة بين الإدارات والمشغل','الإحالة والإفادات داخل النظام، وأغلب البسيطة تُحل بلا باحث'],['البيانات والتكامل','من أين تأتي البيانات ومن يثق فيها؟','رقم بلاغ يكتبه المستفيد بلا تحقق','تحقق آلي من نظام مقدم الخدمة، وسجل موحد'],['الحوكمة','لو اختلف نظامان، من كلمته تمشي؟','القاعدة في رأس الموظف','مهل وقواعد في النظام، والقرار للجنة، وسجل لا يُعدّل'],['الأشخاص','ما الذي يتغير في يوم الموظف؟','إدخال ونسخ ومتابعة','تحليل وحكم على الأدلة'],['الخدمات','هل صارت أسهل على المستفيد؟','يتصل ليعرف أين شكواه','الحالة ظاهرة، وهو يقرر هل حُلّت']].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="mute">${esc(r[1])}</td><td>${esc(r[2])}</td><td class="y">${esc(r[3])}</td></tr>`).join('');
 
-/* ---------- scale ---------- */
+/* ---------- 12 scale + roadmap ---------- */
 const SC=[['الحجم','SQLite، وآلاف الشكاوى','PostgreSQL، وملايين السجلات','ORM يجعل التبديل إعداداً'],['المستخدمون','خادم واحد','عدة خوادم خلف موزع حمل','التطبيق بلا حالة (Stateless)'],['المرفقات','مجلد محلي','تخزين كائنات','طبقة تخزين مجرّدة'],['التكامل','طلبات مباشرة','طابور رسائل مع إعادة محاولة','الأحداث مفصولة عن المسار'],['مقدمو الخدمات','واحد محاكى + بوابة','عشرات المرتبطين','محوّل لكل مقدم + معيار API'],['القطاعات','اتصالات · فضاء · تقنية','قطاعات جديدة','القطاع والتصنيف بيانات'],['التحليل','استعلامات مباشرة','مستودع بيانات منفصل','الأحداث تغذي التحليل']];
 let grow=false;
 function drawScale(){
  $('#scaleH').textContent=grow?'عند النمو':'اليوم (المشروع)';
- $('#scaleT tbody').innerHTML=SC.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(grow?r[2]:r[1])}</td><td class="mute">${esc(r[3])}</td></tr>`).join('');
+ $('#scaleT tbody').innerHTML=SC.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="${grow?'y':''}">${esc(grow?r[2]:r[1])}</td><td class="mute">${esc(r[3])}</td></tr>`).join('');
  $('#sNow').setAttribute('aria-pressed',!grow);$('#sGrow').setAttribute('aria-pressed',grow);
 }
 $('#sNow').onclick=()=>{grow=false;drawScale()};$('#sGrow').onclick=()=>{grow=true;drawScale()};drawScale();
-
-/* ---------- roadmap ---------- */
 $('#stages').innerHTML=[
- {t:'المرحلة 1: هذا المشروع',l:'رقمنة + أتمتة',now:1,i:['تقديم ومتابعة إلكترونية','تحقق آلي من البلاغ','إحالة وصناديق لمقدمي الخدمات','مهل وتصعيد','لوحة مؤشرات أساسية'],ai:'اقتراح تصنيف بالكلمات المفتاحية، والإنسان يعتمد'},
- {t:'المرحلة 2: التكامل الكامل',l:'أتمتة متقدمة',i:['Webhooks فورية لمقدمي الخدمات','معيار API موحد لكل المرخصين','تطبيق جوال','بيئة اختبار لمقدمي الخدمات قبل الربط'],ai:'تنبؤي: تصنيف بتعلم الآلة تُقاس دقته. توليدي: ملخص للشكوى مع مراجعه'},
- {t:'المرحلة 3: تحول رقمي',l:'تحول رقمي',i:['ربط الشكاوى بقياسات الجودة الميدانية','كشف الأعطال من تجمّع الشكاوى جغرافياً','بطاقات أداء علنية لمقدمي الخدمات','إجراء استباقي قبل أن يشتكي الناس'],ai:'وكيلي: يجمع ويطابق ويقترح، قراءة فقط، وأي إجراء بموافقة بشرية'}
-].map(r=>`<div class="stage${r.now?' now':''}"><span class="pill${r.now?' g':''}">${esc(r.l)}</span><h3 style="margin-top:8px">${esc(r.t)}</h3><ul>${li(r.i)}</ul><p class="small"><b>الذكاء الاصطناعي:</b> ${esc(r.ai)}</p></div>`).join('');
+ {t:'المرحلة 1: هذا المشروع',l:'رقمنة + أتمتة',c:'now',i:['تقديم ومتابعة إلكترونية','تحقق آلي من البلاغ','إحالة وصناديق لمقدمي الخدمات','مهل وتصعيد','لوحة مؤشرات أساسية'],ai:'اقتراح تصنيف بالكلمات المفتاحية، والإنسان يعتمد'},
+ {t:'المرحلة 2: التكامل الكامل',l:'أتمتة متقدمة',i:['Webhooks فورية لمقدمي الخدمات','معيار API موحد لكل المرخصين','تطبيق جوال','بيئة اختبار للشركات قبل الربط'],ai:'تنبؤي: تصنيف بتعلم الآلة تُقاس دقته. توليدي: ملخص للشكوى مع مراجعه'},
+ {t:'المرحلة 3: تحول رقمي',l:'تحول رقمي',i:['ربط الشكاوى بقياسات الجودة الميدانية','كشف الأعطال من تجمّع الشكاوى جغرافياً','بطاقات أداء علنية لمقدمي الخدمات','إجراء استباقي قبل أن يشتكي الناس'],ai:'وكيلي: يجمع ويطابق ويقترح، قراءة فقط، وأي إجراء بموافقة بشرية'},
+ {t:'الأفق البعيد: منصة وطنية',l:'رؤية',c:'far',i:['المحرك نفسه لجهات تنظيمية أخرى، لأن القواعد بيانات','مؤشر وطني لتجربة المستفيد عبر القطاعات','بيانات مفتوحة مجمّعة بلا بيانات شخصية'],ai:'مقارنة الأنماط عبر القطاعات، والقرار دائماً بشري'}
+].map(r=>`<div class="stage ${r.c||''}"><span class="pill${r.c==='now'?' g':''}">${esc(r.l)}</span><h3 style="margin-top:8px">${esc(r.t)}</h3><ul>${li(r.i)}</ul><p class="small mute"><b style="color:#fff">الذكاء الاصطناعي:</b> ${esc(r.ai)}</p></div>`).join('');
 
-/* ---------- risks ---------- */
+/* ---------- 13 governance ---------- */
+$('#owners').innerHTML=[['مالك الخدمة','إدارة حماية المستفيدين: تملك المسار والمهل، وتعتمد أي تغيير في القواعد.'],['مالك البيانات','يحدد من يرى ماذا، ومدة الحفظ، وما يُنشر مجمّعاً بلا بيانات شخصية.'],['مجلس التكامل','مع مقدمي الخدمات: معيار الـ API، وبيئة الاختبار، ومؤشرات الالتزام.'],['لجنة القرارات','القرار الملزم في المعقد، ولا يُعدّل بعد صدوره، ويُسجّل مع أسبابه.']].map((o,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${esc(o[0])}</h3><p class="mute small" style="margin:0">${esc(o[1])}</p></div>`).join('');
 $('#riskT tbody').innerHTML=[['مقدم الخدمة يتأخر أو لا يرد','شكاوى عالقة','مهل آلية، وانتقال تلقائي للدراسة، و"عدم استجابة" في مؤشره'],['مقدم خدمة غير قادر على الربط','استبعاده من المنظومة','تكامل هجين: بوابة ويب بنفس المنطق'],['تعطل نظام مقدم الخدمة','توقف تقديم الشكاوى','قبول الشكوى "بانتظار التحقق" مع إعادة محاولة ثم تحقق يدوي'],['تسريب بيانات المستفيد','مخالفة نظام حماية البيانات وفقد الثقة','أقل قدر من البيانات، وصلاحيات في الخادم، ومستوى ظهور لكل مرفق'],['تصنيف آلي خاطئ','توجيه خاطئ وتأخير','اقتراح فقط مع سببه، والموظف يعتمد، وتُقاس الدقة'],['إغلاق شكوى لم تُحل فعلاً','ثقة أقل في الهيئة','المستفيد هو من يقبل رد مقدم الخدمة أو يرفضه'],['مقاومة التغيير لدى الموظفين','نظام لا يُستخدم','مالك للخدمة، وتدريب، وقياس التبني لا التسليم فقط']].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="mute">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('#kpis').innerHTML=[['المخرجات','النظام يعمل وكل المسارات مغطاة','100%'],['التبني','حصة الشكاوى عبر مقدمين مرتبطين بالـ API','80%'],['النتائج','الحل في مرحلة الإحالة','60%'],['الأثر','انخفاض الشكاوى المتكررة خلال 6 أشهر بعد الإجراء','30%']].map(k=>`<div class="card lift"><span class="pill g">${esc(k[0])}</span><h3 style="margin-top:8px;font-size:16.5px">${esc(k[1])}</h3><div class="big gtext l">${esc(k[2])}</div></div>`).join('');
 
-/* ---------- scope ---------- */
-$('#scopeT tbody').innerHTML=[['البوابات الثلاث',1,''],['المسار الكامل: إحالة، دراسة، لجنة، تنفيذ',1,''],['التحقق الآلي من البلاغ (محاكاة مقدم خدمة تجريبي)',1,''],['صندوق الإحالات و API أساسي',1,''],['أحداث النظام تغذي الإشعارات',1,'طابور رسائل'],['لوحة المؤشرات: المتكرر والالتزام',1,'مستودع بيانات'],['اقتراح التصنيف بالكلمات المفتاحية',1,'تعلم الآلة'],['Webhooks، تطبيق جوال، تلخيص آلي',0,'المرحلة 2'],['ربط بقياسات الجودة، كشف الأعطال، بطاقات الأداء',0,'المرحلة 3']].map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]?'y':'mute'}">${r[1]?'نعم':'لا'}</td><td class="mute">${esc(r[2])}</td></tr>`).join('');
-
-/* ---------- KPIs ---------- */
-$('#kpis').innerHTML=[['المخرجات','النظام يعمل وكل المسارات مغطاة','100%'],['التبني','حصة الشكاوى عبر مقدمين مرتبطين بالـ API','80%'],['النتائج','الحل في مرحلة الإحالة','60%'],['الأثر','انخفاض الشكاوى المتكررة خلال 6 أشهر بعد الإجراء','30%']].map(k=>`<div class="card"><span class="pill g">${esc(k[0])}</span><h3 style="margin-top:8px">${esc(k[1])}</h3><div class="big gtext">${esc(k[2])}</div></div>`).join('');
+/* ---------- 14 scope ---------- */
+$('#scopeT tbody').innerHTML=[['البوابات الثلاث',1,''],['المسار الكامل: إحالة، دراسة، لجنة، تنفيذ',1,''],['التحقق الآلي من البلاغ (محاكاة مقدم خدمة تجريبي)',1,''],['صندوق الإحالات و API أساسي',1,''],['أحداث النظام تغذي الإشعارات',1,'طابور رسائل'],['لوحة المؤشرات: المتكرر والالتزام',1,'مستودع بيانات'],['اقتراح التصنيف بالكلمات المفتاحية',1,'تعلم الآلة'],['Webhooks، تطبيق جوال، تلخيص آلي',0,'المرحلة 2'],['ربط بقياسات الجودة، كشف الأعطال، بطاقات الأداء',0,'المرحلة 3'],['المحرك لجهات تنظيمية أخرى',0,'الأفق البعيد']].map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]?'y':'mute'}">${r[1]?'نعم':'لا'}</td><td class="mute">${esc(r[2])}</td></tr>`).join('');
+$('#dlv').innerHTML=[['قرار التقنية','لماذا Flask و SQLite',1],['وثيقة المتطلبات SRS','الحالات، والافتراضات A-01..A-38، والمتطلبات',1],['حالات الاستخدام','UC-01..UC-18 ومخططات التسلسل',1],['الرؤية المنظومية','هذه الصفحة ووثيقتها',1],['المقارنة المعيارية','8 معايير × 6 جهات',1],['تصميم الواجهات','46 شاشة ونظام تصميم وتبرير',1],['التصميم المعماري و ERD','المرحلة الثانية',0],['النظام المطوّر','المرحلة الثالثة',0],['الاختبار ودليل المستخدم','المرحلتان الرابعة والخامسة',0]].map(d=>`<li class="${d[2]?'ok':''}"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
 }
 </script>
 </body>
