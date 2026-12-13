@@ -5,7 +5,7 @@
 ## حالة المراحل
 | # | المرحلة | المخرجات | الحالة |
 |---|---|---|---|
-| 1 | التحليل والمتطلبات | [قرار التقنيات](docs/00-tech-decision.md) · [SRS v0.3](docs/01-SRS.md) · [حالات الاستخدام](docs/02-use-cases.md) · [الرؤية المنظومية](docs/03-ecosystem-vision.md) · [المقارنة المعيارية](docs/context/benchmark.md) | 🟡 للمراجعة |
+| 1 | التحليل والمتطلبات | [قرار التقنيات](docs/00-tech-decision.md) · [SRS v0.3](docs/01-SRS.md) · [حالات الاستخدام](docs/02-use-cases.md) · [الرؤية المنظومية](docs/03-ecosystem-vision.md) ([نسخة تفاعلية](docs/ecosystem-vision.html)) · [المقارنة المعيارية](docs/context/benchmark.md) | 🟡 للمراجعة |
 | 1 | تصميم الواجهات | Wireframes | ⏳ |
 | 2 | تصميم النظام | الهيكلية · ERD · مخططات التدفق · الصلاحيات | ⏳ |
 | 3 | التطوير | النظام العملي (Flask) | ⏳ |

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظومة شكاوى الاتصالات</title>
+<meta name="claude:search" content="رؤية منظومية تفاعلية لنظام إدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات، ضمن مشروع تدريبي. خريطة أطراف قابلة للنقر، ومحاكي لرحلة شكوى بخطوات وتفرعات، وحلقة من الشكوى الفردية إلى القرار التنظيمي، وطبقات التكامل، وقابلية التوسع، وخارطة تطور على ثلاث مراحل. صفحة عربية بأسلوب تقرير تقني أبيض مع لون أصفر للإبراز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4d5b66,#a9b5bf);--line:light-dark(#dfe4e8,#2a333b);--panel:light-dark(#f3f5f7,#182027);--slate:light-dark(#3d4f5c,#9fb3c2);--y:#ffd84a;--yink:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px}
+p{margin:0 0 .8em;max-width:70ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14.5px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel)}
+.note{display:inline-block;font-size:13.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 10px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+svg.map{width:100%;height:auto;display:block}
+.map .node{cursor:pointer}
+.map .node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.map .node.on rect{fill:var(--y);stroke:var(--yink)}
+.map .node.on text{fill:var(--yink)}
+.map .node:focus-visible rect{stroke:var(--ink);stroke-width:3}
+.map text{fill:currentColor;font-family:inherit}
+.map .edge{stroke:var(--line);stroke-width:2;fill:none}
+.map .edge.on{stroke:var(--ink);stroke-width:3}
+.map .elab{font-size:12.5px;fill:var(--mute)}
+.map .elab.on{fill:var(--ink);font-weight:700}
+.map .core rect{fill:var(--ink)}
+.map .core text{fill:var(--bg)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.card{background:var(--panel);border-radius:12px;padding:20px}
+.card h3{margin-bottom:6px}
+dl{margin:0}dt{font-weight:700;margin-top:12px;font-size:15px}dd{margin:2px 0 0}
+ul{margin:.3em 0;padding-inline-start:1.2em}
+.big{font:700 clamp(34px,5vw,56px)/1 Manrope,"IBM Plex Sans Arabic",sans-serif}
+.slab{background:var(--y);color:var(--yink);border-radius:12px;padding:22px}
+.slab p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:15.5px;min-height:44px;padding:8px 16px;border-radius:9px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+@media(max-width:860px){.journey{grid-template-columns:minmax(0,1fr)}}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;color:var(--mute)}
+ol.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-size:14px}
+ol.steps li.done{color:var(--ink)}
+ol.steps li.done::before{background:var(--panel);border-color:var(--slate)}
+ol.steps li.cur{color:var(--ink);font-weight:700}
+ol.steps li.cur::before{background:var(--y);color:var(--yink);border-color:var(--yink)}
+ol.steps li.skip{text-decoration:line-through;opacity:.5}
+.pill{display:inline-block;font-size:13.5px;padding:2px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);margin-inline-end:6px}
+.pill.y{background:var(--y);color:var(--yink);border-color:var(--yink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.rowbar{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:22px;background:var(--panel);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--slate);border-radius:6px}
+.bar i.hot{background:var(--y)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.layers{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--panel)}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}}
+.layer b{font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+.yes{font-weight:700}
+.stage{border-top:4px solid var(--line);padding-top:12px}
+.stage.now{border-top-color:var(--y)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="أقسام الصفحة">
+  <a href="#map">المنظومة</a><a href="#journey">رحلة الشكوى</a><a href="#loop">الحلقة المغلقة</a><a href="#ux">تجربة كل طرف</a><a href="#integration">التكامل</a><a href="#scale">التوسع</a><a href="#roadmap">خارطة التطور</a><a href="#scope">المبني والرؤية</a><a href="#kpi">مؤشرات الأثر</a>
+</nav>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <span class="note">مشروع تدريبي · رؤية مقترحة لنظام إدارة شكاوى المستفيدين</span>
+    <h1>الشكوى ليست طلباً يُغلق، بل إشارة عن جودة السوق</h1>
+    <p class="mute">كل شكوى نقطة بيانات عن خدمة مقدم خدمة مرخّص. النظام يربط المستفيد ومقدم الخدمة وإدارات الهيئة في مسار واحد، ثم يحوّل الشكاوى المتكررة إلى إجراء تنظيمي. اضغط أي طرف في الخريطة لترى ماذا يعطي المنظومة وماذا يأخذ منها.</p>
+    <div class="hero">
+      <figure>
+        <svg class="map" viewBox="0 0 760 500" role="img" aria-label="خريطة المنظومة: نواة النظام في الوسط تتصل بالمستفيدين ومقدمي الخدمات وموظفي الهيئة وقيادة الهيئة والجهات الحكومية" id="svgmap">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+          <g id="edges"></g>
+          <g id="nodes"></g>
+        </svg>
+        <figcaption>الخطوط الموصولة بالطرف المختار تظهر بخط غامق، وعليها نوع البيانات المتبادلة.</figcaption>
+      </figure>
+      <div class="card" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="journey" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>رحلة شكوى واحدة: أغلب الشكاوى لا تحتاج باحثاً</h2>
+    <p class="mute">أحمد جاءته فاتورة 500 ريال بدل 150، وبلّغ مقدم الخدمة قبل 8 أيام دون حل. اختر كيف يتصرف أحمد مع رد مقدم الخدمة، ثم تنقّل في الخطوات.</p>
+    <div class="btns" role="group" aria-label="قرار أحمد بعد رد مقدم الخدمة">
+      <button id="bAccept" aria-pressed="false">أحمد يقبل الرد</button>
+      <button id="bReject" aria-pressed="true">أحمد يرفض الرد</button>
+    </div>
+    <div class="journey">
+      <ol class="steps" id="steps"></ol>
+      <div>
+        <div class="card" style="background:var(--bg)" id="stepCard" aria-live="polite"></div>
+        <div class="btns">
+          <button id="prev">السابق</button>
+          <button id="next" class="pri">التالي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="loop">
+  <div class="wrap">
+    <h2>من الشكوى الفردية إلى القرار التنظيمي</h2>
+    <p class="mute">النظام يجمع الشكاوى حسب مقدم الخدمة والتصنيف. حرّك المؤشر لترى متى يتحول التكرار إلى نمط يستدعي إجراءً تنظيمياً.</p>
+    <div class="grid2">
+      <div>
+        <label for="vol" class="small">شكاوى "خدمات مفعّلة بدون طلب" ضد مقدم خدمة واحد هذا الشهر: <b id="volv"></b></label>
+        <input type="range" id="vol" min="10" max="400" step="10" value="300">
+        <div id="bars"></div>
+        <p class="small mute">المتوسط الشهري المعتاد 60 شكوى، وعتبة النمط ضعف المتوسط. الأرقام توضيحية.</p>
+      </div>
+      <div class="slab" id="verdict" aria-live="polite"></div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><h3>بدون رؤية منظومية</h3><p>300 باحث يحلّون 300 شكوى واحدة واحدة، والمشكلة تعود الشهر القادم.</p></div>
+      <div class="card"><h3>مع الرؤية المنظومية</h3><p>لوحة المؤشرات تكشف النمط، فتُحال لإدارة المنافسة وحماية المستخدم، ويُلزم مقدم الخدمة بتغيير آلية التفعيل، و<b>تنخفض الشكاوى من مصدرها</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ux" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>تجربة كل طرف: ما يتعبه اليوم وما يتغير</h2>
+    <div class="tabs" role="tablist" id="uxtabs"></div>
+    <div class="grid3" id="uxbody"></div>
+    <h3 style="margin-top:28px">مبادئ مشتركة لكل الواجهات</h3>
+    <div class="grid3" id="principles"></div>
+  </div>
+</section>
+
+<section class="band" id="integration">
+  <div class="wrap">
+    <h2>التكامل الهجين: طريقتان تكتبان في صندوق واحد</h2>
+    <p class="mute">مقدمو الخدمات الكبار يرتبطون بواجهة API، والأصغر يستخدمون بوابة الويب. المنطق واحد والنتيجة واحدة للباحث والمستفيد.</p>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 900 230" style="min-width:640px;width:100%;height:auto" role="img" aria-label="مقدم خدمة مرتبط بالـ API ومقدم خدمة عبر البوابة يكتبان في نفس صندوق الإحالات، والصندوق يغذي محرك المسار">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="700" y="20" width="180" height="62" rx="10"/>
+          <rect x="700" y="148" width="180" height="62" rx="10"/>
+          <rect x="390" y="84" width="200" height="62" rx="10" fill="#ffd84a" stroke="#101418"/>
+          <rect x="40" y="84" width="200" height="62" rx="10"/>
+          <path d="M700 51 C640 51 640 100 592 108" marker-end="url(#a2)"/>
+          <path d="M700 179 C640 179 640 130 592 122" marker-end="url(#a2)"/>
+          <path d="M390 115 L242 115" marker-end="url(#a2)"/>
+        </g>
+        <g fill="currentColor" font-size="15" text-anchor="middle">
+          <text x="790" y="47">مقدم خدمة كبير</text><text x="790" y="68" font-size="12.5">نظامه الداخلي</text>
+          <text x="790" y="175">مقدم خدمة أصغر</text><text x="790" y="196" font-size="12.5">موظف في البوابة</text>
+          <text x="490" y="111" fill="#101418" font-weight="700">صندوق الإحالات</text><text x="490" y="132" font-size="12.5" fill="#101418">منطق واحد للرد</text>
+          <text x="140" y="111">محرك المسار</text><text x="140" y="132" font-size="12.5">حالات · مهل · سجل</text>
+          <text x="645" y="36" font-size="12.5">API ‏/api/v1</text>
+          <text x="645" y="214" font-size="12.5">بوابة ويب</text>
+          <text x="316" y="106" font-size="12.5">حدث: ReferralAnswered</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption>إضافة مقدم خدمة جديد بالـ API لا تغيّر محرك المسار: يُضاف له محوّل (Adapter) فقط.</figcaption>
+    </figure>
+    <h3 style="margin-top:28px">طبقات النظام</h3>
+    <div class="layers" id="layers"></div>
+    <h3 style="margin-top:28px">قرارات تصميمية تخدم التطور</h3>
+    <div class="grid2" id="decisions"></div>
+  </div>
+</section>
+
+<section class="band" id="scale" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>يبدأ بسيطاً ويتوسع دون إعادة كتابة</h2>
+    <p class="mute">نبدأ بتطبيق واحد مقسم إلى وحدات (Modular Monolith): الهوية، والشكاوى، والتكامل، والتقارير. لا نفصل خدمات مصغّرة إلا عند حاجة فعلية.</p>
+    <div class="btns" role="group" aria-label="عرض قابلية التوسع">
+      <button id="sNow" aria-pressed="true">اليوم (المشروع)</button>
+      <button id="sGrow" aria-pressed="false">عند النمو</button>
+    </div>
+    <div class="scroll"><table class="stack" id="scaleT"><thead><tr><th>البعد</th><th id="scaleH">الوضع</th><th>ما يسمح بالانتقال</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="roadmap">
+  <div class="wrap">
+    <h2>ثلاث مراحل، من الأتمتة إلى التحول الرقمي</h2>
+    <div class="grid3" id="stages"></div>
+    <div class="slab" style="margin-top:22px"><p><b>قاعدة الذكاء الاصطناعي في كل المراحل:</b> يقترح ولا يقرر. كل اقتراح يظهر مع سببه، ويعتمده إنسان، وتُقاس دقته بعد الإطلاق.</p></div>
+  </div>
+</section>
+
+<section class="band" id="scope" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>ما يُبنى في المشروع وما هو رؤية</h2>
+    <p class="mute">الوثائق يجب أن تطابق النظام المبني فعلاً، لذلك الفصل هنا صريح.</p>
+    <div class="scroll"><table class="stack" id="scopeT"><thead><tr><th>العنصر</th><th>في المشروع</th><th>لاحقاً</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="kpi">
+  <div class="wrap">
+    <h2>كيف نعرف أنه نجح؟ أربعة مستويات للقياس</h2>
+    <div class="grid2" id="kpis"></div>
+    <p class="small mute" style="margin-top:12px">الأهداف المذكورة أمثلة مقترحة للنقاش، وليست أرقاماً فعلية.</p>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">مشروع تدريبي: تحليل وتصميم وتطوير نظام إلكتروني لإدارة شكاوى المستفيدين. مبني على وثائق المشروع: الرؤية المنظومية، والمتطلبات، والمقارنة المعيارية (هيئة الاتصالات والفضاء والتقنية، TIO، FCC، Ofcom، TDRA، ISO 10002).</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- ecosystem map ---------- */
+const N=[
+ {id:'core',x:380,y:250,w:180,h:76,t:'نظام إدارة الشكاوى',s:'المسار · المهل · السجل',core:1,
+  role:'نواة المنظومة: كل تغيير حالة يمر بمحرك واحد، ويُسجّل في سجل لا يُعدّل، ويولّد حدثاً تستمع له الإشعارات والتكامل والتحليل.',
+  give:['حالة الشكوى للجميع، كل طرف بصلاحياته','إشعارات ومهل وتصعيد آلي','بيانات موحدة للتحليل'],
+  take:['الشكاوى والمرفقات','ردود مقدمي الخدمات','قرارات اللجنة'],kpi:'كل المسارات مغطاة، وصفر تغيير حالة بدون سجل'},
+ {id:'ben',x:380,y:60,w:190,h:64,t:'المستفيدون',s:'مواطن · مقيم · زائر',
+  role:'يصعّد للهيئة بعد أن لم يحل مقدم الخدمة مشكلته، ويقرر بنفسه هل حُلّت بعد الإحالة.',
+  give:['الشكوى ورقم بلاغ مقدم الخدمة','المرفقات والاستكمال','قبول رد مقدم الخدمة أو رفضه'],
+  take:['إقرار فوري ورقم مرجعي','مسار زمني ظاهر بدون اتصال','القرار وتقييم الرضا'],kpi:'نسبة من لم يحتج للاتصال للسؤال عن شكواه'},
+ {id:'prov',x:100,y:250,w:180,h:64,t:'مقدمو الخدمات',s:'API أو بوابة',
+  role:'جهات مرخّصة تستلم الإحالات وطلبات الإفادة والقرارات في صندوق واحد، وترد من نظامها مباشرة أو من البوابة.',
+  give:['تأكيد صحة البلاغ وتاريخه','رد الإحالة والإفادات','دليل تنفيذ القرار'],
+  take:['صندوق موحد بصيغة واحدة','مهل واضحة لكل طلب','مؤشر التزامها مقارنة بالسوق'],kpi:'نسبة الرد في المهلة، ونسبة الحل من الإحالة'},
+ {id:'staff',x:660,y:250,w:180,h:64,t:'موظفو الهيئة',s:'فرز · باحث · لجنة',
+  role:'يتعاملون مع الشكاوى التي لم تُحل بالإحالة فقط، في ملف موحد لكل شكوى.',
+  give:['التصنيف والتعقيد والتوجيه','الدراسة والتوصية','القرار ومتابعة التنفيذ'],
+  take:['بلاغ موثّق آلياً','تصنيف مقترح مع سببه','قائمة عمل مرتبة بالمهل'],kpi:'نسبة وقت الباحث في التحليل والحكم مقابل المتابعة'},
+ {id:'lead',x:655,y:430,w:180,h:64,t:'قيادة الهيئة',s:'إدارات · مالك الخدمة',
+  role:'تستخدم بيانات الشكاوى لرؤية السوق، وتحوّل الأنماط المتكررة إلى إجراءات تنظيمية.',
+  give:['إجراءات تنظيمية: تدقيق، لوائح، غرامات','تعديل المهل والقواعد'],
+  take:['المشكلات المتكررة حسب مقدم الخدمة والتصنيف','التزام المشغلين','اتجاهات الرضا'],kpi:'انخفاض الشكاوى المتكررة بعد الإجراء'},
+ {id:'gov',x:105,y:430,w:180,h:64,t:'جهات حكومية',s:'نفاذ · الحكومة الرقمية',
+  role:'خدمات مشتركة تعتمد عليها المنظومة. في المشروع كلها محاكاة موثّقة.',
+  give:['التحقق من الهوية (نفاذ)','إطار قياس الخدمات الرقمية'],
+  take:['مؤشرات الخدمة الرقمية','توجيه البريد للهيئة العامة للنقل'],kpi:'نسبة الدخول بالهوية الموثّقة'}
+];
+const E=[
+ {a:'ben',b:'core',l:['شكوى · قبول أو رفض الرد'],lx:470,ly:160},
+ {a:'core',b:'prov',l:['تحقق API','إحالة · رد'],lx:238,ly:238},
+ {a:'core',b:'staff',l:['مهام','قرارات'],lx:522,ly:238},
+ {a:'core',b:'lead',l:['مؤشرات وأنماط'],lx:580,ly:360},
+ {a:'gov',b:'core',l:['هوية'],lx:245,ly:360}
+];
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+let sel='core';
+function drawMap(){
+  $('#edges').innerHTML=E.map((e,i)=>{const A=byId[e.a],B=byId[e.b];const on=sel===e.a||sel===e.b;
+    return `<line class="edge${on?' on':''}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>${e.l.map((t,j)=>`<text class="elab${on?' on':''}" x="${e.lx}" y="${e.ly+j*(e.l.length>1?36:0)}" text-anchor="middle">${esc(t)}</text>`).join('')}`}).join('');
+  $('#nodes').innerHTML=N.map(n=>`<g class="node${n.core?' core':''}${sel===n.id?' on':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x-n.w/2}" y="${n.y-n.h/2}" width="${n.w}" height="${n.h}" rx="12"/><text x="${n.x}" y="${n.y-3}" text-anchor="middle" font-size="17" font-weight="700">${esc(n.t)}</text><text x="${n.x}" y="${n.y+20}" text-anchor="middle" font-size="13">${esc(n.s)}</text></g>`).join('');
+  const n=byId[sel];
+  $('#detail').innerHTML=`<h3>${esc(n.t)}</h3><p>${esc(n.role)}</p><dl><dt>يعطي المنظومة</dt><dd><ul>${n.give.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd><dt>يأخذ منها</dt><dd><ul>${n.take.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd><dt>مؤشر نجاحه</dt><dd>${esc(n.kpi)}</dd></dl>`;
+}
+$('#svgmap').addEventListener('click',ev=>{const g=ev.target.closest('.node');if(g){sel=g.dataset.id;drawMap()}});
+$('#svgmap').addEventListener('keydown',ev=>{const g=ev.target.closest('.node');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();sel=g.dataset.id;drawMap();const f=document.querySelector(`.node[data-id="${sel}"]`);if(f)f.focus()}});
+drawMap();
+
+/* ---------- journey ---------- */
+const S=[
+ {k:'all',t:'التقديم',who:'المستفيد',st:'مقدمة',d:'يدخل أحمد مقدم الخدمة ورقم البلاغ ورقم الخدمة، ويرفق الفاتورة.',dim:'الخدمات'},
+ {k:'all',t:'تحقق آلي من البلاغ',who:'النظام ونظام مقدم الخدمة',st:'مقدمة',d:'النظام يسأل مقدم الخدمة عبر API: البلاغ موجود، وفُتح قبل 8 أيام، ومغلق بلا حل، فيتحقق شرط الأيام الخمسة دون تدخل بشري.',dim:'البيانات والتكامل'},
+ {k:'all',t:'إقرار فوري',who:'النظام',st:'مقدمة',d:'رقم مرجعي CMP-2026-00001 ورسالة تشرح الخطوة التالية ومتى.',dim:'الخدمات'},
+ {k:'all',t:'الفرز',who:'موظف الفرز',st:'قيد الفرز',d:'التصنيف المقترح "فوترة" مع سببه، فيعتمده الموظف ويحدد التعقيد "متوسطة".',dim:'الحوكمة'},
+ {k:'all',t:'الإحالة لمقدم الخدمة',who:'مقدم الخدمة',st:'محالة لمقدم الخدمة',d:'تنزل الإحالة في صندوقه بمهلة 5 أيام عمل، فيرد: "ألغينا الخدمة وأعدنا 200 ريال".',dim:'الإجراءات'},
+ {k:'all',t:'تقييم أحمد للرد',who:'المستفيد',st:'بانتظار تقييم المستفيد',d:'أحمد يقرر بنفسه هل حُلّت مشكلته.',dim:'الخدمات'},
+ {k:'acc',t:'إغلاق: حُلّت بالإحالة',who:'النظام',st:'مغلقة',d:'قبل أحمد الرد، فتُغلق الشكوى بدون باحث ويُعرض استبيان الرضا.',dim:'الأشخاص'},
+ {k:'rej',t:'الدراسة',who:'الباحث المختص',st:'قيد الدراسة',d:'أحمد رفض لأن المبلغ المستحق 350 وليس 200. الباحث يطلب إفادة ومستندات الفوترة من مقدم الخدمة.',dim:'الإجراءات'},
+ {k:'rej',t:'النتيجة والتوصية',who:'الباحث ورئيس الفريق',st:'لدى اللجنة',d:'نموذج منظم: الوقائع، والتحليل، والتوصية بإلزام مقدم الخدمة بإعادة 350 ريال. يعتمده رئيس الفريق ويرفعه.',dim:'الحوكمة'},
+ {k:'rej',t:'قرار اللجنة',who:'أمين اللجنة',st:'صدر القرار',d:'قرار ملزم بإعادة 350 ريال خلال 10 أيام، ويُخطَر الأطراف كلهم.',dim:'الحوكمة'},
+ {k:'rej',t:'متابعة التنفيذ',who:'مقدم الخدمة والباحث',st:'قيد متابعة التنفيذ',d:'مقدم الخدمة يرفع دليل التنفيذ في صندوقه، والباحث يتحقق ويقبل.',dim:'البيانات والتكامل'},
+ {k:'rej',t:'الإغلاق وقياس الرضا',who:'النظام',st:'مغلقة',d:'إشعار بالإغلاق واستبيان رضا، ثم تدخل الشكوى في تحليل المشكلات المتكررة.',dim:'الخدمات'}
+];
+let path='rej',cur=0;
+const vis=()=>S.filter(s=>s.k==='all'||s.k===path);
+function drawJ(){
+  const v=vis();if(cur>=v.length)cur=v.length-1;
+  $('#steps').innerHTML=S.map(s=>{const i=v.indexOf(s);const skip=i<0;const c=skip?'skip':i<cur?'done':i===cur?'cur':'';return `<li class="${c}">${esc(s.t)}</li>`}).join('');
+  const s=v[cur];
+  $('#stepCard').innerHTML=`<p class="small mute" style="margin-bottom:6px">الخطوة ${cur+1} من ${v.length}</p><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="pill y">الحالة: ${esc(s.st)}</span><span class="pill">من يتصرف: ${esc(s.who)}</span><span class="pill">البعد: ${esc(s.dim)}</span>`;
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===v.length-1;
+  $('#bAccept').setAttribute('aria-pressed',path==='acc');$('#bReject').setAttribute('aria-pressed',path==='rej');
+}
+$('#prev').onclick=()=>{cur--;drawJ()};
+$('#next').onclick=()=>{cur++;drawJ()};
+$('#bAccept').onclick=()=>{path='acc';drawJ()};
+$('#bReject').onclick=()=>{path='rej';drawJ()};
+drawJ();
+
+/* ---------- closed loop ---------- */
+const base=60,thr=120;
+function drawLoop(){
+  const v=+$('#vol').value;$('#volv').textContent=v;
+  const max=400;
+  const rows=[['المتوسط المعتاد',base,false],['عتبة النمط',thr,false],['هذا الشهر',v,v>=thr]];
+  $('#bars').innerHTML=rows.map(r=>`<div class="rowbar"><span>${r[0]}</span><div class="bar"><i class="${r[2]?'hot':''}" style="width:${Math.round(r[1]/max*100)}%"></i></div><b>${r[1]}</b></div>`).join('');
+  const ratio=(v/base).toFixed(1);
+  $('#verdict').innerHTML=v>=thr
+   ?`<div class="big">${ratio}×</div><p style="margin-top:10px"><b>نمط متكرر.</b> تُرفع تلقائياً في لوحة المؤشرات لمالك الخدمة (المنافسة وحماية المستخدم) لدراسة إجراء تنظيمي على مستوى مقدم الخدمة، بدل معالجة ${v} شكوى كلاً على حدة.</p>`
+   :`<div class="big">${ratio}×</div><p style="margin-top:10px"><b>ضمن المعتاد.</b> تُعالج الشكاوى في مسارها الفردي، ويستمر الرصد.</p>`;
+}
+$('#vol').addEventListener('input',drawLoop);drawLoop();
+
+/* ---------- UX ---------- */
+const U=[
+ {t:'المستفيد',pain:'لا يعرف أين شكواه، ويتصل ويتابع ويعيد شرح المشكلة.',gain:'تقديم بخطوات، وتحقق فوري من البلاغ، ومسار زمني ظاهر، وهو يقرر هل حُلّت.',m:'زمن الحل · الرضا · نسبة من لم يحتج للاتصال'},
+ {t:'موظف الفرز',pain:'شكاوى ناقصة، وأرقام بلاغات غير موثوقة.',gain:'بلاغ موثّق آلياً، وتصنيف مقترح مع سببه، وقائمة بالأولوية والمهل.',m:'زمن الفرز · دقة التصنيف المقترح'},
+ {t:'الباحث',pain:'مطاردة إيميلات، وملفات متفرقة، ونسخ يدوي.',gain:'ملف موحد، وطلبات إفادة بمهل وتنبيهات، وشكاوى معقدة فقط.',m:'نسبة الوقت في التحليل والحكم'},
+ {t:'اللجنة',pain:'ملفات غير موحدة الشكل.',gain:'نتيجة وتوصية بنموذج ثابت مع الأدلة.',m:'زمن اتخاذ القرار'},
+ {t:'قيادة الهيئة',pain:'لا رؤية للسوق من الشكاوى.',gain:'المتكرر، والتزام المشغلين، والاتجاهات.',m:'قرارات تنظيمية مبنية على البيانات'},
+ {t:'مقدم الخدمة',pain:'طلبات بقنوات وصيغ مختلفة.',gain:'صندوق واحد، وصيغة موحدة، وربط مباشر بنظامه.',m:'الرد في المهلة · الحل من الإحالة'}
+];
+let ut=0;
+function drawUX(){
+  $('#uxtabs').innerHTML=U.map((u,i)=>`<button role="tab" id="ux${i}" aria-selected="${i===ut}" aria-pressed="${i===ut}" data-i="${i}">${esc(u.t)}</button>`).join('');
+  const u=U[ut];
+  $('#uxbody').innerHTML=`<div class="card" style="background:var(--bg)"><h3>اليوم</h3><p>${esc(u.pain)}</p></div><div class="card" style="background:var(--bg)"><h3>مع النظام</h3><p>${esc(u.gain)}</p></div><div class="slab"><h3>نقيس النجاح بـ</h3><p>${esc(u.m)}</p></div>`;
+}
+$('#uxtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ut=+b.dataset.i;drawUX();$('#ux'+ut).focus()}});
+drawUX();
+const P=[['مصدر واحد للحقيقة','كل الأطراف ترى نفس الشكوى، كل طرف بصلاحياته.'],['الحالة ظاهرة دائماً','لا أحد يحتاج أن يسأل: وين وصلت؟'],['الخطوة التالية واضحة','كل شاشة تقول ماذا ينتظر منك ومتى.'],['النظام يتولى الروتين','التحقق والتذكير والتصعيد آلية، والحكم للإنسان.'],['منع الخطأ قبل وقوعه','بلاغ غير صالح يُرفض فوراً، لا بعد أسبوع.'],['الخصوصية في التصميم','مقدم الخدمة لا يرى هوية المستفيد ولا عنوانه.']];
+$('#principles').innerHTML=P.map(p=>`<div class="card" style="background:var(--bg)"><h3>${esc(p[0])}</h3><p class="mute" style="margin:0">${esc(p[1])}</p></div>`).join('');
+
+/* ---------- layers & decisions ---------- */
+const L=[['القنوات',['بوابة المستفيد','بوابة مقدم الخدمة','البوابة الداخلية']],['التطبيق',['محرك المسار (State Machine)','قواعد قابلة للإعداد','سجل الإجراءات','أحداث النظام']],['التكامل',['API ‏/api/v1','محوّل لكل مقدم خدمة','إشعارات: بريد · SMS · داخلي']],['البيانات',['القاعدة التشغيلية','المرفقات','بيانات التحليل']]];
+$('#layers').innerHTML=L.map(l=>`<div class="layer"><b>${esc(l[0])}</b><div class="chips">${l[1].map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`).join('');
+const D=[['كل تغيير حالة يولّد حدثاً','الإشعارات والتكامل والتحليل تستمع للأحداث، فإضافة مستهلك جديد لا تمس منطق المسار.'],['محوّل لكل مقدم خدمة','لكل مقدم نظام مختلف، والمحوّل يترجم، والنواة لا تتغير.'],['القواعد في البيانات لا في الكود','تغيير مهلة أو إضافة تصنيف أو قطاع لا يحتاج مبرمجاً.'],['API بإصدار','تطوير النظام لا يكسر أنظمة مقدمي الخدمات.']];
+$('#decisions').innerHTML=D.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p class="mute" style="margin:0">${esc(d[1])}</p></div>`).join('');
+
+/* ---------- scale ---------- */
+const SC=[['الحجم','SQLite، وآلاف الشكاوى','PostgreSQL، وملايين السجلات','ORM يجعل التبديل إعداداً'],['المستخدمون','خادم واحد','عدة خوادم خلف موزع حمل','التطبيق بلا حالة (Stateless)'],['المرفقات','مجلد محلي','تخزين كائنات','طبقة تخزين مجرّدة'],['التكامل','طلبات مباشرة','طابور رسائل مع إعادة محاولة','الأحداث مفصولة عن المسار'],['مقدمو الخدمات','واحد محاكى + بوابة','عشرات المرتبطين','محوّل لكل مقدم + معيار API'],['القطاعات','اتصالات · فضاء · تقنية','قطاعات جديدة','القطاع والتصنيف بيانات'],['التحليل','استعلامات مباشرة','مستودع بيانات منفصل','الأحداث تغذي التحليل']];
+let grow=false;
+function drawScale(){
+  $('#scaleH').textContent=grow?'عند النمو':'اليوم (المشروع)';
+  $('#scaleT tbody').innerHTML=SC.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(grow?r[2]:r[1])}</td><td class="mute">${esc(r[3])}</td></tr>`).join('');
+  $('#sNow').setAttribute('aria-pressed',!grow);$('#sGrow').setAttribute('aria-pressed',grow);
+}
+$('#sNow').onclick=()=>{grow=false;drawScale()};$('#sGrow').onclick=()=>{grow=true;drawScale()};drawScale();
+
+/* ---------- roadmap ---------- */
+const R=[
+ {t:'المرحلة 1: هذا المشروع',lvl:'رقمنة + أتمتة',now:1,items:['تقديم ومتابعة إلكترونية','تحقق آلي من البلاغ','إحالة وصناديق لمقدمي الخدمات','مهل وتصعيد','لوحة مؤشرات أساسية'],ai:'اقتراح تصنيف بالكلمات المفتاحية، والإنسان يعتمد'},
+ {t:'المرحلة 2: التكامل الكامل',lvl:'أتمتة متقدمة',items:['Webhooks فورية لمقدمي الخدمات','معيار API موحد لكل المرخصين','تطبيق جوال','بيئة اختبار لمقدمي الخدمات قبل الربط'],ai:'تنبؤي: تصنيف بتعلم الآلة تُقاس دقته · توليدي: ملخص للشكوى مع مراجعه'},
+ {t:'المرحلة 3: تحول رقمي',lvl:'تحول رقمي',items:['ربط الشكاوى بقياسات الجودة الميدانية','كشف الأعطال من تجمّع الشكاوى جغرافياً','بطاقات أداء علنية لمقدمي الخدمات','إجراء استباقي قبل أن يشتكي الناس'],ai:'وكيلي: يجمع ويطابق ويقترح، قراءة فقط، وأي إجراء بموافقة بشرية'}
+];
+$('#stages').innerHTML=R.map(r=>`<div class="stage${r.now?' now':''}"><span class="pill${r.now?' y':''}">${esc(r.lvl)}</span><h3 style="margin-top:8px">${esc(r.t)}</h3><ul>${r.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p class="small"><b>الذكاء الاصطناعي:</b> ${esc(r.ai)}</p></div>`).join('');
+
+/* ---------- scope ---------- */
+const SP=[['البوابات الثلاث',1,''],['المسار الكامل: إحالة، دراسة، لجنة، تنفيذ',1,''],['التحقق الآلي من البلاغ (محاكاة مقدم خدمة تجريبي)',1,''],['صندوق الإحالات و API أساسي',1,''],['أحداث النظام تغذي الإشعارات',1,'طابور رسائل'],['لوحة المؤشرات: المتكرر والالتزام',1,'مستودع بيانات'],['اقتراح التصنيف بالكلمات المفتاحية',1,'تعلم الآلة'],['Webhooks، تطبيق جوال، تلخيص آلي',0,'المرحلة 2'],['ربط بقياسات الجودة، كشف الأعطال، بطاقات الأداء',0,'المرحلة 3']];
+$('#scopeT tbody').innerHTML=SP.map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]?'yes':'mute'}">${r[1]?'نعم':'لا'}</td><td class="mute">${esc(r[2])}</td></tr>`).join('');
+
+/* ---------- KPIs ---------- */
+const K=[['المخرجات','النظام يعمل وكل المسارات مغطاة','100% من المتطلبات الإلزامية'],['التبني','حصة الشكاوى عبر مقدمين مرتبطين بالـ API','80%'],['النتائج','الحل في مرحلة الإحالة · زمن الإغلاق','60% · أقل من 15 يوم عمل'],['الأثر','انخفاض الشكاوى المتكررة بعد الإجراء','30% خلال 6 أشهر']];
+$('#kpis').innerHTML=K.map(k=>`<div class="card"><span class="pill">${esc(k[0])}</span><h3 style="margin-top:8px">${esc(k[1])}</h3><div class="big">${esc(k[2])}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
