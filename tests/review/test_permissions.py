@@ -141,3 +141,32 @@ def test_ai_suggests_only(m):
             if to.get("informational") or m.roles.get(to["to"], {}).get("read_only"):
                 problems.append(f"{s.id}: AI suggestion goes to a recipient who cannot act")
     assert not problems, "; ".join(problems)
+
+
+@pytest.mark.check(id="P-11", angle="permissions", severity="critical",
+                   title="delegated decisions: no violation referrals and no deciding one's own case (A-50)")
+def test_delegate_limits(m):
+    ts = [t for t in m.transitions if t.actor == "delegate" and t.action == "record_decision"]
+    if not ts:
+        pytest.skip("no delegation in this model")
+    for t in ts:
+        g = m.guards.get(t.guard or "", "")
+        assert "not violation_referral" in g, f"{t.id}: delegate may issue a violation referral"
+        assert "author" in g and "approver" in g, f"{t.id}: delegate may decide a case they prepared or approved"
+
+
+@pytest.mark.check(id="P-12", angle="permissions", severity="major",
+                   title="the provider acts only while an inbox item is open; late replies are refused (A-51)")
+def test_provider_inbox_items(m):
+    items = m.raw.get("inbox_items") or {}
+    assert items, "inbox item lifecycle is not modelled"
+    open_states = {}
+    for it in items.values():
+        for a in it["provider_actions"]:
+            open_states.setdefault(a, set()).update(it["open_in"])
+    bad = []
+    for s in m.states:
+        for a in m.actions_for("provider", s):
+            if s not in open_states.get(a, set()):
+                bad.append(f"{a} in {s}")
+    assert not bad, f"provider actions outside an open inbox item: {bad}"

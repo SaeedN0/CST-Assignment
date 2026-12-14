@@ -90,6 +90,7 @@ ROLES = {
     "provider": {"label": "مقدم الخدمة", "user": ("ريم السبيعي", "مدى للاتصالات · مسؤولة الشكاوى", "رس")},
     "dept": {"label": "الإدارة الداخلية", "user": ("عمر الحربي", "إدارة الترخيص والالتزام", "عح")},
     "committee": {"label": "أمين اللجنة", "user": ("فهد الزهراني", "أمين لجنة النظر في الشكاوى", "فز")},
+    "delegate": {"label": "عضو لجنة مفوّض", "user": ("سلمان الدوسري", "عضو لجنة النظر في الشكاوى · مفوّض", "سد")},
     "manager": {"label": "مدير الإدارة", "user": ("منيرة القرني", "مديرة إدارة حماية المستخدم", "مق")},
     "exec": {"label": "الإدارة العليا", "user": ("د. هند المطيري", "الإدارة العليا · قراءة فقط", "هم")},
     "admin": {"label": "مدير النظام", "user": ("ماجد السالم", "مدير النظام", "مس")},
@@ -116,6 +117,7 @@ NAV = {
     "dept": [("requests", "طلبات الإيضاح", "d-01-clarifications.html", "message", "2", True)],
     "committee": [("sessions", "جلسات اللجنة", "c-01-session.html", "calendar", None, False),
                   ("queue", "الشكاوى المرفوعة", "c-01-session.html", "scale", "6", False)],
+    "delegate": [("delegated", "القرارات المفوّضة", "c-03-delegated.html", "scale", "5", True)],
     "manager": [("escalations", "الشكاوى المصعّدة", "e-01-escalations.html", "alert", "2", True),
                 ("dashboard", "مؤشرات الإدارة", "m-01-dashboard.html", "chart", None, False)],
     "exec": [("dashboard", "لوحة المؤشرات", "m-01-dashboard.html", "chart", None, False)],
@@ -125,7 +127,7 @@ NAV = {
               ("providers", "مقدمو الخدمات والتكامل", "a-04-providers.html", "link", None, False)],
 }
 
-ROLE_ORDER = ["beneficiary", "triage", "lead", "researcher", "provider", "dept", "committee", "manager", "exec", "admin", "system"]
+ROLE_ORDER = ["beneficiary", "triage", "lead", "researcher", "provider", "dept", "committee", "delegate", "manager", "exec", "admin", "system"]
 
 # Ahmed's journey (index + "next" links in the prototype bar)
 JOURNEY = [
@@ -262,7 +264,7 @@ def sidebar(meta):
         c = f'<span class="count{" count--alert" if alert else ""}">{count}</span>' if count else ""
         items.append(f'<li><a href="{h}"{cur}>{icon(ic)}{lbl}{c}</a></li>')
     extra = ""
-    if meta["role"] in ("triage", "lead", "researcher", "dept", "committee", "manager"):
+    if meta["role"] in ("triage", "lead", "researcher", "dept", "committee", "delegate", "manager"):
         extra = f'<li class="side-nav__label">عام</li><li><a href="n-01-notifications.html">{icon("bell")}الإشعارات</a></li><li><a href="#">{icon("search")}بحث في الشكاوى</a></li>'
     return f'<aside class="sidebar"><nav aria-label="قائمة {ROLES[meta["role"]]["label"]}"><ul class="side-nav"><li class="side-nav__label">{ROLES[meta["role"]]["label"]}</li>{"".join(items)}{extra}</ul></nav></aside>'
 
@@ -323,7 +325,7 @@ def build_index(metas, hj):
 <div class="index-hero"><div class="index-hero__inner">
   <p class="caption">المرحلة الأولى · تصميم الواجهات (UI-01..UI-15)</p>
   <h1>النموذج الأولي القابل للنقر</h1>
-  <p class="muted" style="max-width:760px">{len(metas)} شاشة لكل الأدوار العشرة. كل شاشة تخدم حالة استخدام وحالة محددة من مسار الشكوى (SRS §3)، وتعرض الإجراءات المسموحة في تلك الحالة فقط. البيانات تجريبية ومتسقة: شكوى أحمد <span class="ref">CMP-2026-00417</span> ضد مشغّل تجريبي (مدى للاتصالات) بسبب فاتورة 500 ر.س بدل 150 ر.س.</p>
+  <p class="muted" style="max-width:760px">{len(metas)} شاشة لكل الأدوار الأحد عشر. كل شاشة تخدم حالة استخدام وحالة محددة من مسار الشكوى (SRS §3)، وتعرض الإجراءات المسموحة في تلك الحالة فقط. البيانات تجريبية ومتسقة: شكوى أحمد <span class="ref">CMP-2026-00417</span> ضد مشغّل تجريبي (مدى للاتصالات) بسبب فاتورة 500 ر.س بدل 150 ر.س.</p>
   <div class="alert alert--neutral" style="max-width:760px"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS['info']}</svg><div class="alert__body">الشريط الأسود المتقطع أعلى كل شاشة خاص بالنموذج الأولي: رقم الشاشة، وتاريخ اللقطة، والانتقال للخطوة التالية في الرحلة. التبرير الكامل في <a href="../04-wireframes.md">docs/04-wireframes.md</a>.</div></div>
 </div></div>
 <div class="container">

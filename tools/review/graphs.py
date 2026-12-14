@@ -33,14 +33,15 @@ ACTION_AR = {
     "accept_response": "يقبل الرد", "reject_response": "يرفض الرد", "evaluation_timeout": "لا تقييم: قبول ضمني",
     "assign_researcher": "يسند لباحث", "start_study": "الباحث يبدأ", "open_request": "يطلب إفادة/إيضاحاً",
     "respond_request": "يرد على الطلب", "request_timeout": "انتهاء مهلة الطلب", "submit_result": "يرفع النتيجة",
-    "approve_result": "يعتمد ويرفع للجنة", "return_result": "يعيد للباحث", "return_for_study": "يطلب دراسة إضافية",
+    "approve_result": "يعتمد النتيجة", "return_result": "يعيد للباحث", "return_for_study": "يطلب دراسة إضافية",
     "record_decision": "يسجل القرار", "start_implementation": "قرار بإجراء", "close_no_action": "قرار بلا إجراء",
     "close_implemented": "يتحقق ويغلق", "close_non_compliance": "إغلاق لعدم الالتزام",
+    "refer_to_committee": "يرفعها للجنة",
 }
 LANES = [("beneficiary", "المستفيد"), ("system", "النظام والآلة"), ("triage", "موظف الفرز"),
          ("lead", "رئيس الفريق"), ("researcher", "الباحث"), ("dept", "الإدارة الداخلية"),
          ("provider", "مقدم الخدمة"), ("committee", "اللجنة")]
-LANE_OF = {"ai": "system", "system": "system"}
+LANE_OF = {"ai": "system", "system": "system", "delegate": "committee", "manager": "lead"}
 
 # Design tokens (docs/04-wireframes/assets/cms.css)
 INK, INK2, MUTED, BORDER, CANVAS = "#17212B", "#3D4955", "#5A6672", "#CBD3DA", "#F5F6FA"
@@ -197,7 +198,7 @@ def journey(m):
 STATE_POS = {  # layout grid (col from right, row) - edges come from the model
     "draft": (0, 0), "submitted": (1, 0), "triage": (2, 0), "referred": (3, 0), "awaiting_evaluation": (4, 0),
     "withdrawn": (1, 1), "awaiting_completion": (2, 1), "assigned": (4, 1),
-    "closed": (2, 2), "in_study": (4, 2), "awaiting_info": (5, 1.3),
+    "closed": (2, 2), "in_study": (4, 2), "awaiting_info": (5, 1.3), "at_delegate": (3, 2.1),
     "implementation": (1, 3), "decision_issued": (2, 3), "at_committee": (3, 3), "pending_approval": (4, 3),
 }
 
@@ -300,7 +301,7 @@ def state_machine(m):
 
 
 # ----------------------------------------------------------------------------- 3. permissions heatmap
-ROLE_ORDER = ["beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee", "manager", "exec", "admin", "ai", "system"]
+ROLE_ORDER = ["beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee", "delegate", "manager", "exec", "admin", "ai", "system"]
 
 
 def permissions(m):
@@ -487,6 +488,54 @@ def traceability(m, srs_reqs):
     return "\n".join(lines), "\n".join(md)
 
 
+def catalogue(m):
+    """7. One row per state: the full logic of the flow, generated from the model (for the manual review)."""
+    clock_ar = {"triage": "الفرز", "completion": "الاستكمال", "referral": "الإحالة", "evaluation": "التقييم", "assignment": "الإسناد",
+                "study": "الدراسة", "approval": "الاعتماد", "delegate": "القرار المفوّض", "committee": "اللجنة", "implementation": "التنفيذ"}
+    out = ["# دليل الحالات: المنطق والتدفق لكل حالة (مولّد من النموذج)", "",
+           "> لكل حالة: من يملكها، ومهلتها، وكيف تدخلها الشكوى ومن يُشعَر، وكيف تخرج، وماذا يحدث عند انتهاء المهلة، وماذا يرى المستفيد، ومن يفعل ماذا وهي فيها. لا يُعدّل يدوياً: `python3 tools/review/graphs.py`.", ""]
+    for s in m.states.values():
+        out.append(f"## {s.label} (`{s.id}`)")
+        if s.terminal:
+            out.append("حالة نهائية. " + "أسباب الإغلاق: " + "، ".join(sorted({t.raw.get('reason') or '—' for t in m.into(s.id)})))
+            out.append("")
+            continue
+        out.append(f"- **المالك المسؤول:** {owner_ar(m, s) or '—'}" + (f" · **ينتظر:** {'، '.join(m.roles[w]['label'] for w in s.raw.get('waiting_on', []))}" if s.raw.get('waiting_on') else ""))
+        out.append(f"- **المهلة:** {sla_text(s) or '—'}" + (f" (ساعة {clock_ar.get(s.sla['clock'], s.sla['clock'])})" if s.sla else "") + (" · حالة عابرة تُحسم فوراً" if s.transient else ""))
+        to = s.on_timeout or {}
+        if to.get("type") == "transition":
+            tt = next(t for t in m.transitions if t.id == to["transition"])
+            out.append(f"- **عند انتهاء المهلة:** تلقائياً {ACTION_AR.get(tt.action, tt.action)} ← {m.states[tt.dst].label}" + (" (تذكير قبلها بيوم)" if to.get("reminder") else ""))
+        elif to.get("type") == "escalate":
+            out.append(f"- **عند انتهاء المهلة:** تنبيه 80% للمالك، ثم تصعيد لـ{m.roles[to['to']]['label']}" + (" مع اقتراح آلي" if to.get("ai") else "")
+                       + (f"، ثم {m.roles[to['then']['to']]['label']} بعد {to['then']['after_days']} يوم" if to.get("then") else ""))
+        b = s.beneficiary
+        if b:
+            out.append(f"- **يرى المستفيد:** مرحلة «{m.raw['stages'].get(b.get('stage'), '—')}»، والخطوة التالية «{b.get('next_step', '—')}»" + (" · **مطلوب منه إجراء**" if b.get("action_required") is True else (" · مطلوب منه إن كان الطلب موجهاً له" if b.get("action_required") else "")))
+        ins = m.into(s.id)
+        if ins:
+            out.append("- **تدخلها من:**")
+            for t in ins:
+                n = "، ".join(sorted({m.roles[x['to']]['label'] for x in t.notify})) or "لا أحد"
+                out.append(f"  - {m.states[t.src].label} ← {ACTION_AR.get(t.action, t.action)} ({m.roles[t.actor]['label']}"
+                           + (f"، بشرط `{t.guard}`" if t.guard else "") + f") · الحدث `{t.event}` · يُشعَر: {n}")
+        outs = [t for t in m.out(s.id) if t.dst != s.id]
+        if outs:
+            out.append("- **تخرج إلى:**")
+            for t in outs:
+                out.append(f"  - {m.states[t.dst].label} ← {ACTION_AR.get(t.action, t.action)} ({m.roles[t.actor]['label']}"
+                           + (f"، بشرط `{t.guard}`" if t.guard else "") + (f"، حد {t.limit['max']}" if t.limit else "") + ")")
+        acts = []
+        for r in ROLE_ORDER:
+            a = sorted(x["action"] for x in m.actions if x["actor"] == r and s.id in x.get("states", []))
+            if a:
+                acts.append(f"{m.roles[r]['label']}: " + "، ".join(f"`{x}`" for x in a))
+        if acts:
+            out.append("- **إجراءات داخل الحالة:** " + " · ".join(acts))
+        out.append("")
+    return "\n".join(out)
+
+
 def main():
     m = cmsmodel.load()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -501,6 +550,7 @@ def main():
     files = {"1-journey.mmd": j_mmd, "1-journey.svg": j_svg, "2-state-machine.mmd": s_mmd, "2-state-machine.svg": s_svg,
              "3-permissions.svg": p_svg, "3-permissions.md": "# مصفوفة الصلاحيات الكاملة (مولّدة)\n\n" + p_md + "\n",
              "4-escalation.mmd": e_mmd, "4-escalation.svg": e_svg, "5-navigation.mmd": n_mmd,
+             "7-state-catalogue.md": catalogue(m),
              "6-traceability.mmd": t_mmd, "6-traceability.md": "# مصفوفة التتبع: المتطلب ← الشاشة ← الانتقال (مولّدة)\n\n" + t_md + "\n"}
     for name, content in files.items():
         (OUT / name).write_text(content + ("\n" if not content.endswith("\n") else ""), encoding="utf-8")

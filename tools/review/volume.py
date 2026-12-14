@@ -46,34 +46,53 @@ def estimate():
     return out
 
 
-def run(m, lam, researchers, triage_staff, calibrated=False, seed=7):
-    if calibrated:   # ~70% of referred complaints resolved at referral (TIO, Jul-Sep 2024: ~30% returned unresolved)
-        simulate.PARAMS["p_accept"] = {"resolved": 0.95, "partial": 0.6, "no_fault": 0.3}
-    s = simulate.Sim(m, "base", seed=seed, n=int(lam * 50), researchers=researchers, triage_staff=triage_staff)
-    decisions = Counter()
-    orig = s.fire
+def run(m, lam, researchers, triage_staff, calibrated=True, delegation=True, seed=7):
+    """calibrated=False uses the pre-calibration referral acceptance; delegation=False sends every decision
+    to the committee (what the system did before A-50)."""
+    saved = dict(simulate.PARAMS["p_accept"])
+    if not calibrated:
+        simulate.PARAMS["p_accept"] = {"resolved": 0.85, "partial": 0.40, "no_fault": 0.15}
+    mm = m
+    if not delegation:
+        import copy
+        mm = copy.deepcopy(m)
+        mm.guards = dict(m.guards)
+        for t in mm.transitions:
+            if t.id == "T19d":
+                t.src = "__disabled__"
+        sim_guards = simulate._Guards.__getitem__
 
-    def fire(c, a, actor, day, **k):
-        if a == "record_decision":
-            decisions[day] += 1
-        return orig(c, a, actor, day, **k)
-    s.fire = fire
-    r = s.run()
-    sessions = [v for d, v in decisions.items() if 10 <= d < 60]
-    simulate.PARAMS["p_accept"] = {"resolved": 0.85, "partial": 0.40, "no_fault": 0.15}
-    return {"per_day": lam, "researchers": researchers, "triage_staff": triage_staff, "calibrated_referral": calibrated,
+        def all_to_committee(self, name):
+            if name == "committee_required":
+                return lambda ctx: True
+            return sim_guards(self, name)
+        simulate._Guards.__getitem__ = all_to_committee
+    try:
+        s = simulate.Sim(mm, "base", seed=seed, n=int(lam * 50), researchers=researchers, triage_staff=triage_staff)
+        r = s.run()
+    finally:
+        simulate.PARAMS["p_accept"] = saved
+        if not delegation:
+            simulate._Guards.__getitem__ = sim_guards
+    d = r["decisions"]
+    return {"per_day": lam, "researchers": researchers, "triage_staff": triage_staff,
+            "calibrated_referral": calibrated, "delegation": delegation,
             "utilisation": r["researcher_workload"]["utilisation"],
             "study_breach": {k.split("_")[1]: v["breach_rate"] for k, v in r["sla_breach"].items() if k.startswith("study_")},
             "studied_share": r["studied_share"], "resolution_by_referral": r["resolution_by_referral_rate"],
-            "committee_decisions_per_session": {"mean": round(sum(sessions) / max(len(sessions), 1)), "max": max(sessions or [0])},
+            "committee_per_session": d["committee_per_session"], "delegated_per_day": d["delegated_per_day"],
             "stuck_open": r["stuck_open"], "e2e_days": r["e2e_days"]}
 
 
 def main():
     m = cmsmodel.load()
     est = estimate()
-    runs = [run(m, 20, 14, 3), run(m, 35, 24, 4), run(m, 146, 98, 15),
-            run(m, 146, 98, 15, calibrated=True), run(m, 146, 80, 15, calibrated=True)]
+    runs = [run(m, 20, 14, 3, calibrated=False, delegation=False),     # the old assumption
+            run(m, 38, 26, 4),                                          # low scenario
+            run(m, 150, 100, 15, calibrated=False, delegation=False),   # real volume, before A-49/A-50
+            run(m, 150, 100, 15, delegation=False),                     # + calibrated referral
+            run(m, 150, 100, 15),                                       # + delegation (A-50) = adopted baseline
+            run(m, 150, 85, 15)]                                        # fewer researchers
     res = {"estimate": est, "runs": runs}
     out = simulate.OUT / "volume.json"
     out.parent.mkdir(parents=True, exist_ok=True)

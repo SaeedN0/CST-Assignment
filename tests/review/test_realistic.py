@@ -8,7 +8,7 @@ SCEN = simulate.SCENARIOS
 
 @pytest.fixture(scope="session")
 def sim(m):
-    return simulate.run_all(m, n=1000, seed=7)
+    return simulate.run_all(m, seed=7)
 
 
 @pytest.mark.check(id="S-01", angle="realistic", severity="critical",
@@ -38,7 +38,7 @@ def test_no_orphan_replies(sim):
                    title="each internal SLA is met in at least 85% of cases at base load")
 def test_sla_realistic(sim):
     br = sim["scenarios"]["base"]["sla_breach"]
-    internal = ("triage", "assignment", "study_simple", "study_medium", "study_complex", "approval", "committee")
+    internal = ("triage", "assignment", "study_simple", "study_medium", "study_complex", "approval", "delegate", "committee")
     bad = {k: v["breach_rate"] for k, v in br.items() if k in internal and v["n"] >= 20 and v["breach_rate"] > 0.15}
     assert not bad, f"SLAs breached in more than 15% of cases: {bad}"
 

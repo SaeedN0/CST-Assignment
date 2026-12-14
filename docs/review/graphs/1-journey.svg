@@ -105,8 +105,8 @@
 <text x="724.0" y="452.0" font-size="9" fill="#5A6672" text-anchor="middle">→ بانتظار اعتماد رئيس الفريق</text></g>
 <text x="724.0" y="104" font-size="10" fill="#5A6672" text-anchor="middle">13</text>
 <path d="M666.0,441.0 C654.0,441.0 666.0,367.0 654.0,367.0" fill="none" stroke="#5E1AD5" stroke-width="2" marker-end="url(#arrv)"/>
-<g><title>T19: يعتمد ويرفع للجنة → لدى اللجنة · الحدث ResultApproved · المالك أمين اللجنة · المهلة 10 يوم عمل</title><rect x="538.0" y="342.0" width="116" height="50" rx="8" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.5"/>
-<text x="596.0" y="361.0" font-size="11.5" font-weight="700" fill="#17212B" text-anchor="middle">يعتمد ويرفع للجنة</text>
+<g><title>T19: يعتمد النتيجة → لدى اللجنة · الحدث ResultApproved · المالك أمين اللجنة · المهلة 10 يوم عمل</title><rect x="538.0" y="342.0" width="116" height="50" rx="8" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.5"/>
+<text x="596.0" y="361.0" font-size="11.5" font-weight="700" fill="#17212B" text-anchor="middle">يعتمد النتيجة</text>
 <text x="596.0" y="378.0" font-size="10.5" fill="#5A6672" text-anchor="middle">→ لدى اللجنة</text></g>
 <text x="596.0" y="104" font-size="10" fill="#5A6672" text-anchor="middle">14</text>
 <g><title>إشعار للمستفيد: at_committee</title><circle cx="636.0" cy="120" r="8" fill="#FFF3D6" stroke="#7A4F00"/><text x="636.0" y="124" font-size="10" fill="#7A4F00" text-anchor="middle">🔔</text></g>
@@ -127,5 +127,5 @@
 <text x="212.0" y="452.0" font-size="10.5" fill="#5A6672" text-anchor="middle">→ مغلقة</text></g>
 <text x="212.0" y="104" font-size="10" fill="#5A6672" text-anchor="middle">17</text>
 <g><title>إشعار للمستفيد: closed_survey</title><circle cx="252.0" cy="120" r="8" fill="#FFF3D6" stroke="#7A4F00"/><text x="252.0" y="124" font-size="10" fill="#7A4F00" text-anchor="middle">🔔</text></g>
-<text x="2454" y="736" font-size="12" fill="#3D4955" text-anchor="start">المسار الرئيسي 17 انتقالاً بالبنفسجي. المسارات البديلة (19 انتقالاً: سحب، إغلاق مسبب، قبول، لا رد، إعادة، عدم التزام...) في مخطط Mermaid المرافق ⁦1-journey.mmd⁩</text>
+<text x="2454" y="736" font-size="12" fill="#3D4955" text-anchor="start">المسار الرئيسي 17 انتقالاً بالبنفسجي. المسارات البديلة (22 انتقالاً: سحب، إغلاق مسبب، قبول، لا رد، إعادة، عدم التزام...) في مخطط Mermaid المرافق ⁦1-journey.mmd⁩</text>
 </svg>

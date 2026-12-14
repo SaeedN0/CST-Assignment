@@ -6,7 +6,7 @@ import pytest
 
 import cmsmodel
 
-HUMAN = {"beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee"}
+HUMAN = {"beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee", "delegate", "manager"}
 
 
 @pytest.mark.check(id="G-01", angle="programmatic", severity="critical",

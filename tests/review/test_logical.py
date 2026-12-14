@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-HUMAN_INTERNAL = {"triage", "lead", "researcher", "dept", "committee"}
+HUMAN_INTERNAL = {"triage", "lead", "researcher", "dept", "committee", "delegate", "manager"}
 COMMISSION_SIDE = HUMAN_INTERNAL | {"system"}
 
 
@@ -123,3 +123,16 @@ def test_srs_status_names_exist(m, srs_text):
     named = {n.split(":")[0].strip() for n in named} - {"بانتظار", "قيد"}
     missing = sorted(n for n in named if n not in labels)
     assert not missing, f"status names used in the SRS but not modelled: {missing}"
+
+
+@pytest.mark.check(id="L-11", angle="logical", severity="critical",
+                   title="what the committee has seen never goes back to a delegate (A-50)")
+def test_committee_stickiness(m):
+    if "at_delegate" not in m.states:
+        pytest.skip("no delegation in this model")
+    into_committee = [t for t in m.into("at_committee")]
+    unmarked = [t.id for t in into_committee if "seen_by_committee" not in (t.raw.get("sets") or [])]
+    assert not unmarked, f"enter the committee without marking seen_by_committee: {unmarked}"
+    for t in m.into("at_delegate"):
+        g = m.guards.get(t.guard or "", "")
+        assert "not seen_by_committee" in g, f"{t.id}: a case the committee saw could be routed to a delegate"

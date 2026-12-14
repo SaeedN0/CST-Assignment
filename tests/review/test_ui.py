@@ -107,7 +107,7 @@ def test_every_action_has_screen(m):
     have |= {(sc["role"], a) for sc in m.screens.values() for a in (sc.get("locked") or {}) if a in guarded}
     need = set()
     for t in m.transitions:
-        if t.trigger == "action" and t.actor in ("beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee"):
+        if t.trigger == "action" and t.actor in ("beneficiary", "provider", "triage", "lead", "researcher", "dept", "committee", "delegate", "manager"):
             need.add((t.actor, t.action))
     for a in m.actions:
         if a["actor"] not in ("ai", "system") and not a.get("no_ui"):

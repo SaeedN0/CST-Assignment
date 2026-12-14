@@ -24,10 +24,13 @@
 | FR-CMP-08 | S | B-14, B-15 | T09, T09b, T09c |
 | FR-CMP-09 | S | B-12, T-01, T-03 | — |
 | FR-COM-01 | M | R-05 | T18 |
-| FR-COM-02 | M | L-02 | T19, T20 |
+| FR-COM-02 | M | L-02 | T19, T19d, T20 |
 | FR-COM-03 | S | C-01 | — |
 | FR-COM-04 | M | C-02 | T22 |
 | FR-COM-05 | S | C-02 | T21 |
+| FR-COM-06 | M | C-03 | T19, T19d |
+| FR-COM-07 | M | C-03 | T27, T28 |
+| FR-COM-08 | S | C-01 | `review_delegated_sample` |
 | FR-DEP-01 | M | D-01 | — |
 | FR-DEP-02 | M | D-01 | T17b, T17bs |
 | FR-DOC-01 | M | R-02 | كل الانتقالات (audit) |
@@ -47,6 +50,7 @@
 | FR-INT-06 | S | B-09, B-09d | — |
 | FR-INT-07 | M | A-04, B-09 | — |
 | FR-INT-08 | M | A-04 | — |
+| FR-INT-09 | M | — | — |
 | FR-INV-01 | M | R-02, R-03 | T16, T16s |
 | FR-INV-02 | M | R-02, R-03 | T16 |
 | FR-INV-03 | S | B-14, R-02, R-04 | T16, T17c |

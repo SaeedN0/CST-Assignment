@@ -11,6 +11,7 @@ stateDiagram-v2
   state "بانتظار إفادة<br/>الباحث المختص · 7/10/15 يوم" as awaiting_info
   state "بانتظار اعتماد رئيس الفريق<br/>رئيس الفريق · 2 يوم عمل" as pending_approval
   state "لدى اللجنة<br/>أمين اللجنة · 10 يوم عمل" as at_committee
+  state "لدى عضو مفوّض<br/>عضو لجنة مفوّض · 3 يوم عمل" as at_delegate
   state "صدر القرار<br/>عابرة" as decision_issued
   state "قيد متابعة التنفيذ<br/>الباحث المختص · حسب القرار" as implementation
   state "مغلقة" as closed
@@ -39,7 +40,10 @@ stateDiagram-v2
   awaiting_info --> in_study: يرد على الطلب
   awaiting_info --> in_study: ⏱ انتهاء مهلة الطلب
   in_study --> pending_approval: يرفع النتيجة
-  pending_approval --> at_committee: يعتمد ويرفع للجنة
+  pending_approval --> at_committee: يعتمد النتيجة
+  pending_approval --> at_delegate: يعتمد النتيجة
+  at_delegate --> decision_issued: يسجل القرار
+  at_delegate --> at_committee: يرفعها للجنة
   pending_approval --> in_study: يعيد للباحث (≤2)
   at_committee --> in_study: يطلب دراسة إضافية (≤1)
   at_committee --> decision_issued: يسجل القرار

@@ -33,7 +33,8 @@ flowchart RL
   subgraph L_lead["رئيس الفريق"]
     direction RL
     T15(["يسند لباحث<br/><small>→ قيد الدراسة</small>"])
-    T19(["يعتمد ويرفع للجنة<br/><small>→ لدى اللجنة</small>"])
+    T19(["يعتمد النتيجة<br/><small>→ لدى اللجنة</small>"])
+    T19d["يعتمد النتيجة<br/><small>→ لدى عضو مفوّض</small>"]
     T20["يعيد للباحث<br/><small>→ قيد الدراسة</small>"]
   end
   subgraph L_researcher["الباحث"]
@@ -57,6 +58,8 @@ flowchart RL
   end
   subgraph L_committee["اللجنة"]
     direction RL
+    T27["يسجل القرار<br/><small>→ صدر القرار</small>"]
+    T28["يرفعها للجنة<br/><small>→ لدى اللجنة</small>"]
     T21["يطلب دراسة إضافية<br/><small>→ قيد الدراسة</small>"]
     T22(["يسجل القرار<br/><small>→ صدر القرار</small>"])
   end
@@ -92,6 +95,7 @@ flowchart RL
   T16 -.-> T17cs
   T16 -.-> T17t
   T16 -.-> T17ts
+  T18 -.-> T19d
   T18 -.-> T20
   T19 -.-> T21
   T22 -.-> T24

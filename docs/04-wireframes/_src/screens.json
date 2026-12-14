@@ -189,6 +189,13 @@
   "mobile": false
  },
  {
+  "file": "c-03-delegated.html",
+  "id": "C-03",
+  "title": "القرارات المفوّضة",
+  "role": "delegate",
+  "mobile": false
+ },
+ {
   "file": "d-01-clarifications.html",
   "id": "D-01",
   "title": "صندوق طلبات الإيضاح الداخلية",

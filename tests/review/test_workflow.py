@@ -112,3 +112,24 @@ def test_deadline_clock_started(m):
             if clock not in running and m.states[t.src].beneficiary.get("deadline") != clock:
                 bad.append(f"{t.id} into {s.id} does not start '{clock}'")
     assert not bad, "; ".join(bad)
+
+
+@pytest.mark.check(id="W-08", angle="workflow", severity="major",
+                   title="a reassignment notifies the new and the previous owner (A-51)")
+def test_reassignment_notifies(m):
+    bad = []
+    for a in m.actions:
+        if "reassign" in a["action"] and not a["action"].startswith("suggest"):
+            n = set(a.get("notify") or [])
+            if not a.get("changes_owner") or not {"new_owner", "previous_owner"} <= n:
+                bad.append(a["action"])
+    assert not bad, f"silent reassignments: {bad}"
+
+
+@pytest.mark.check(id="W-09", angle="workflow", severity="major",
+                   title="every in-state action that affects another party notifies them (A-51)")
+def test_in_state_actions_notify(m):
+    ai = {r for r, d in m.roles.items() if d.get("kind") == "ai"}
+    bad = [a["action"] for a in m.actions
+           if a["actor"] not in ai and not a.get("self_only") and not a.get("notify")]
+    assert not bad, f"actions that change someone else's work or deadline silently: {sorted(set(bad))}"

@@ -42,7 +42,8 @@ flowchart RL
   subgraph L_lead["رئيس الفريق"]
     direction RL
     T15(["يسند لباحث<br/><small>→ قيد الدراسة</small>"])
-    T19(["يعتمد ويرفع للجنة<br/><small>→ لدى اللجنة</small>"])
+    T19(["يعتمد النتيجة<br/><small>→ لدى اللجنة</small>"])
+    T19d["يعتمد النتيجة<br/><small>→ لدى عضو مفوّض</small>"]
     T20["يعيد للباحث<br/><small>→ قيد الدراسة</small>"]
   end
   subgraph L_researcher["الباحث"]
@@ -66,6 +67,8 @@ flowchart RL
   end
   subgraph L_committee["اللجنة"]
     direction RL
+    T27["يسجل القرار<br/><small>→ صدر القرار</small>"]
+    T28["يرفعها للجنة<br/><small>→ لدى اللجنة</small>"]
     T21["يطلب دراسة إضافية<br/><small>→ قيد الدراسة</small>"]
     T22(["يسجل القرار<br/><small>→ صدر القرار</small>"])
   end
@@ -101,6 +104,7 @@ flowchart RL
   T16 -.-> T17cs
   T16 -.-> T17t
   T16 -.-> T17ts
+  T18 -.-> T19d
   T18 -.-> T20
   T19 -.-> T21
   T22 -.-> T24
@@ -129,6 +133,7 @@ stateDiagram-v2
   state "بانتظار إفادة<br/>الباحث المختص · 7/10/15 يوم" as awaiting_info
   state "بانتظار اعتماد رئيس الفريق<br/>رئيس الفريق · 2 يوم عمل" as pending_approval
   state "لدى اللجنة<br/>أمين اللجنة · 10 يوم عمل" as at_committee
+  state "لدى عضو مفوّض<br/>عضو لجنة مفوّض · 3 يوم عمل" as at_delegate
   state "صدر القرار<br/>عابرة" as decision_issued
   state "قيد متابعة التنفيذ<br/>الباحث المختص · حسب القرار" as implementation
   state "مغلقة" as closed
@@ -157,7 +162,10 @@ stateDiagram-v2
   awaiting_info --> in_study: يرد على الطلب
   awaiting_info --> in_study: ⏱ انتهاء مهلة الطلب
   in_study --> pending_approval: يرفع النتيجة
-  pending_approval --> at_committee: يعتمد ويرفع للجنة
+  pending_approval --> at_committee: يعتمد النتيجة
+  pending_approval --> at_delegate: يعتمد النتيجة
+  at_delegate --> decision_issued: يسجل القرار
+  at_delegate --> at_committee: يرفعها للجنة
   pending_approval --> in_study: يعيد للباحث (≤2)
   at_committee --> in_study: يطلب دراسة إضافية (≤1)
   at_committee --> decision_issued: يسجل القرار
@@ -195,6 +203,8 @@ flowchart RL
   pending_approval_80 --> pending_approval_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> pending_approval_then["يتدخل: يعتمد اقتراح الآلة ويعيد الإسناد · بعد 1 يوم: الإدارة العليا"]
   at_committee["لدى اللجنة<br/><small>أمين اللجنة · 10 يوم عمل</small>"] --> at_committee_80(["80%: تنبيه أمين اللجنة"])
   at_committee_80 --> at_committee_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> at_committee_then["يتدخل: متابعة مع رئيس اللجنة (بلا سحب) · بعد 1 يوم: الإدارة العليا"]
+  at_delegate["لدى عضو مفوّض<br/><small>عضو لجنة مفوّض · 3 يوم عمل</small>"] --> at_delegate_80(["80%: تنبيه عضو لجنة مفوّض"])
+  at_delegate_80 --> at_delegate_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> at_delegate_then["يتدخل: يعتمد اقتراح الآلة ويعيد الإسناد · بعد 1 يوم: الإدارة العليا"]
   implementation["قيد متابعة التنفيذ<br/><small>الباحث المختص · حسب القرار</small>"] --> implementation_80(["80%: تنبيه الباحث المختص"])
   implementation_80 --> implementation_100{{"100%: رئيس الفريق"}} --> implementation_then["يتدخل: إعادة إسناد أو متابعة · يتاح الإغلاق لعدم الالتزام"]
 ```
@@ -459,8 +469,10 @@ flowchart LR
   S_R_05 --> T_T18
   FR_COM_02(["FR-COM-02"])
   FR_COM_02 --> S_L_02[L-02]
-  T_T19["T19: يعتمد ويرفع للجنة"]
+  T_T19["T19: يعتمد النتيجة"]
   S_L_02 --> T_T19
+  T_T19d["T19d: يعتمد النتيجة"]
+  S_L_02 --> T_T19d
   T_T20["T20: يعيد للباحث"]
   S_L_02 --> T_T20
   FR_COM_04(["FR-COM-04"])
@@ -471,6 +483,18 @@ flowchart LR
   FR_COM_05 --> S_C_02[C-02]
   T_T21["T21: يطلب دراسة إضافية"]
   S_C_02 --> T_T21
+  FR_COM_06(["FR-COM-06"])
+  FR_COM_06 --> S_C_03[C-03]
+  T_T19["T19: يعتمد النتيجة"]
+  FR_COM_06 -.-> T_T19
+  T_T19d["T19d: يعتمد النتيجة"]
+  FR_COM_06 -.-> T_T19d
+  FR_COM_07(["FR-COM-07"])
+  FR_COM_07 --> S_C_03[C-03]
+  T_T27["T27: يسجل القرار"]
+  S_C_03 --> T_T27
+  T_T28["T28: يرفعها للجنة"]
+  S_C_03 --> T_T28
   FR_DEP_02(["FR-DEP-02"])
   FR_DEP_02 --> S_D_01[D-01]
   T_T17b["T17b: يرد على الطلب"]
@@ -583,6 +607,6 @@ flowchart LR
 ## إحصاءات التنقل
 
 - عدد الروابط بين الشاشات (داخل المحتوى، بلا الترويسة والقائمة): **147**
-- شاشات لا يصلها رابط من محتوى شاشة أخرى (تُفتح من القائمة أو الفهرس): A-01, A-02, A-03, A-04, E-01, P-03, X-403
-- شاشات بلا رابط خارج منها في المحتوى: A-01, A-02, A-03, A-04, M-01
+- شاشات لا يصلها رابط من محتوى شاشة أخرى (تُفتح من القائمة أو الفهرس): A-01, A-02, A-03, A-04, C-03, E-01, P-03, X-403
+- شاشات بلا رابط خارج منها في المحتوى: A-01, A-02, A-03, A-04, C-03, M-01
 - روابط تعبر بين أدوار (في النموذج الأولي فقط لمتابعة الرحلة): 20

@@ -1,0 +1,39 @@
+<!--
+id: C-03
+title: القرارات المفوّضة
+role: delegate
+nav: delegated
+snapshot: 2026-11-05
+desc: UI-17 · UC-20 · FR-COM-06/07 · A-50 · قرار بتفويض من اللجنة، أو رفعها للجنة
+-->
+<nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="#">القرارات المفوّضة</a></li><li><span class="ref">CMP-2026-00433</span></li></ol></nav>
+<div class="page-head"><div class="page-head__text"><h1>انقطاع متكرر للإنترنت المنزلي</h1>
+  <div class="page-head__meta"><span class="status status--primary">{{i:scale}} لدى عضو مفوّض · أنت</span><span>أفق للاتصالات · متوسطة · بلا إحالة مخالفة</span><span>اعتمدها خالد العتيبي {{g:2026-11-04}}</span></div></div>
+  <div class="sla sla--ok" style="min-width:220px"><span class="sla__text">{{i:clock}} متبقٍ يوما عمل</span><span class="sla__bar"><span style="width:66%"></span></span><span class="sla__date">حتى {{dw:2026-11-09}}</span></div>
+</div>
+<div class="alert alert--info">{{i:info}}<div class="alert__body text-sm">تقرر هنا بتفويض مكتوب من لجنة النظر في الشكاوى (قرار التفويض 2026/3) للشكاوى البسيطة والمتوسطة <strong>بلا إحالة مخالفة</strong>. لا تقرر في شكوى أعددتها أو اعتمدتها. إن رأيتها غير مسبوقة فارفعها للجنة (A-50).</div></div>
+<div class="split split--wide-aside">
+  <div>
+    <section class="card"><h2>النتيجة والتوصية المعتمدة</h2>
+      <dl class="summary">
+        <div class="summary__row"><dt>الملخص</dt><dd>انقطاع الإنترنت المنزلي 9 أيام خلال أكتوبر، والشركة أقرت بعطل في الكابل الرئيسي للحي دون تعويض.</dd></div>
+        <div class="summary__row"><dt>الوقائع</dt><dd>سجل الأعطال لدى الشركة (إفادة 30 أكتوبر)، وتقرير قياس الجودة الداخلي.</dd></div>
+        <div class="summary__row"><dt>التوصية</dt><dd><strong>قبول مع تعويض:</strong> خصم قيمة 9 أيام من فاتورة نوفمبر خلال 5 أيام عمل.</dd></div>
+      </dl></section>
+    <section class="card"><h2>سوابق مشابهة (قرارات اللجنة)</h2>
+      <ul class="file-list text-sm"><li class="file"><span class="file__body"><strong>CMP-2026-00187</strong> · انقطاع 7 أيام · قبول مع تعويض نسبي</span></li>
+      <li class="file"><span class="file__body"><strong>CMP-2026-00214</strong> · انقطاع 12 يوماً · قبول مع تعويض نسبي</span></li></ul></section>
+  </div>
+  <aside class="sticky">
+    <form class="card card--action actions-panel" aria-labelledby="dd"><h2 id="dd">القرار</h2>
+      <div class="field"><label class="label" for="dt">نوع القرار</label><select class="select" id="dt"><option>قبول مع تعويض</option><option>قبول وإلزام بإجراء</option><option>تسوية ودية</option><option>رفض الشكوى</option></select>
+        <span class="hint">"إحالة مخالفة" غير متاحة بالتفويض، وتُرفع للجنة</span></div>
+      <div class="field"><label class="label" for="act">الإجراء المطلوب ومهلته</label><textarea class="textarea" id="act" style="min-height:70px">خصم قيمة 9 أيام من فاتورة نوفمبر · 5 أيام عمل</textarea></div>
+      <a class="btn btn--block" href="#">{{i:check}} إصدار القرار المفوّض</a>
+      <p class="text-sm muted" style="margin:var(--s-3) 0 0">نهائي بعد الإصدار، ويُخطر المستفيد والشركة والباحث، ويدخل عينة المراجعة الشهرية.</p>
+      <hr>
+      <div class="field"><label class="label" for="why">أو ارفعها للجنة</label><span class="hint">السبب إلزامي (مثلاً: لا سابقة، أو أثر على مستفيدين كثيرين). لا تعود لعضو مفوّض بعد اللجنة</span><textarea class="textarea" id="why" style="min-height:60px"></textarea></div>
+      <button class="btn btn--secondary btn--block" type="button">{{i:send}} رفع للجنة</button>
+    </form>
+  </aside>
+</div>
