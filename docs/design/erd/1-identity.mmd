@@ -1,0 +1,99 @@
+erDiagram
+    users {
+        integer id PK
+        text kind
+        text full_name
+        text email UK
+        text mobile UK
+        text password_hash
+        integer team_id FK
+        integer provider_id FK
+        integer is_active
+        integer failed_logins
+        text locked_until
+        text created_at
+    }
+    user_roles {
+        integer user_id PK,FK
+        text role PK
+    }
+    beneficiary_profiles {
+        integer user_id PK,FK
+        text beneficiary_type
+        text id_type
+        text id_number
+        text nationality
+        text verified_via
+    }
+    teams {
+        integer id PK
+        text name UK
+        text kind
+        integer lead_user_id FK
+        integer is_active
+    }
+    staff_leaves {
+        integer id PK
+        integer user_id FK
+        text starts_on
+        text ends_on
+    }
+    otp_codes {
+        integer id PK
+        integer user_id FK
+        text destination
+        text code_hash
+        text purpose
+        text expires_at
+        integer attempts
+        text used_at
+    }
+    providers {
+        integer id PK
+        text name UK
+        text sector
+        text integration_mode
+        text verify_endpoint
+        integer is_active
+    }
+    provider_api_keys {
+        integer id PK
+        integer provider_id FK
+        text key_prefix
+        text key_hash UK
+        text created_at
+        text revoked_at
+    }
+    users ||--o{ teams : "lead_user_id"
+    providers ||--o{ users : "provider_id"
+    teams ||--o{ users : "team_id"
+    users ||--o{ user_roles : "user_id"
+    users ||--o{ beneficiary_profiles : "user_id"
+    users ||--o{ staff_leaves : "user_id"
+    users ||--o{ otp_codes : "user_id"
+    providers ||--o{ provider_api_keys : "provider_id"
+    teams ||--o{ categories : "default_team_id"
+    users ||--o{ complaints : "delegate_id"
+    users ||--o{ complaints : "researcher_id"
+    teams ||--o{ complaints : "team_id"
+    providers ||--o{ complaints : "provider_id"
+    users ||--o{ complaints : "beneficiary_id"
+    users ||--o{ requests : "created_by"
+    teams ||--o{ requests : "target_team_id"
+    providers ||--o{ requests : "target_provider_id"
+    providers ||--o{ inbox_items : "provider_id"
+    users ||--o{ referral_responses : "responded_by"
+    users ||--o{ classification_suggestions : "decided_by"
+    teams ||--o{ classification_suggestions : "suggested_team_id"
+    users ||--o{ results : "reviewed_by"
+    users ||--o{ results : "author_id"
+    users ||--o{ decisions : "issued_by"
+    users ||--o{ evidence : "verified_by"
+    users ||--o{ escalations : "decided_by"
+    users ||--o{ escalations : "recipient_id"
+    users ||--o{ attachments : "uploaded_by"
+    users ||--o{ messages : "author_id"
+    users ||--o{ audit_log : "actor_user_id"
+    users ||--o{ notifications : "user_id"
+    providers ||--o{ integration_log : "provider_id"
+    providers ||--o{ mock_provider_tickets : "provider_id"

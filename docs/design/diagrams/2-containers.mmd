@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph CH["1. القنوات · Flask Blueprints"]
+        direction LR
+        W1["بوابة المستفيد<br/>/"] ~~~ W2["البوابة الداخلية<br/>/staff"] ~~~ W3["بوابة مقدم الخدمة<br/>/provider"] ~~~ API["API مقدمي الخدمات<br/>/api/v1"]
+    end
+    subgraph APP["2. التطبيق · services"]
+        direction LR
+        AUTHZ["الصلاحيات<br/>دور · نطاق السجل · الحقول"] ~~~ SVC["خدمات المراحل<br/>intake · triage · referral · study<br/>committee · followup · admin"]
+    end
+    subgraph CORE["3. نواة المجال · Python خالص بلا Flask"]
+        direction LR
+        SM["آلة الحالات<br/>StateMachine.fire"] ~~~ RULES["القواعد<br/>توجيه · حدود الحلقات · فصل المهام"] ~~~ SLA["محرك المهل<br/>تقويم أيام العمل"] ~~~ SUG["الاقتراح الآلي<br/>تصنيف · بديل التصعيد"]
+    end
+    subgraph INFRA["4. البنية والتكامل"]
+        direction LR
+        REPO["المستودعات<br/>SQLAlchemy"] ~~~ OUT["موزّع الأحداث<br/>Outbox"] ~~~ SCH["المؤقت<br/>flask sla tick"] ~~~ ADP["محوّلات المقدمين"] ~~~ NTF["الإشعارات<br/>SMS والبريد محاكاة"] ~~~ FS["تخزين المرفقات"]
+    end
+    subgraph DATA["5. البيانات"]
+        direction LR
+        DB[("قاعدة البيانات<br/>SQLite ← PostgreSQL")] ~~~ FILES[("ملفات المرفقات")]
+    end
+    CH -->|"كل طلب يمر بالصلاحيات"| APP
+    APP -->|"كل تغيير حالة عبر fire"| CORE
+    CORE -->|"حالة + سجل + حدث في معاملة واحدة"| INFRA
+    INFRA --> DATA

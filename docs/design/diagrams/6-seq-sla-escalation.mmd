@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant CR as المؤقت (flask sla tick كل 15 دقيقة)
+    participant SLA as محرك المهل
+    participant DB as قاعدة البيانات
+    participant SM as StateMachine
+    participant AI as الاقتراح الآلي
+    actor MG as مدير الإدارة
+    CR->>SLA: tick(now)
+    SLA->>DB: الساعات الجارية حيث due_at أو نقطة 80% <= الآن
+    loop كل ساعة مستحقة
+        alt بلغت 80% ولم يُنبَّه
+            SLA->>DB: warned_at + SlaWarned → إشعار للمالك
+        else انتهت المهلة وحالتها لها انتقال مؤقت (مثل T11، T14، T17t)
+            SLA->>SM: fire(state, "*_timeout", "system")
+            SM-->>SLA: الانتقال + الحدث (في معاملة كالمعتاد)
+        else انتهت والمعالجة تصعيد
+            SLA->>DB: breached_at + SlaBreached + escalations(level=manager)
+            SLA->>AI: اقترح بديلاً (ملخص · بديل وسببه · مسودة رسالة)
+            AI-->>DB: escalations.ai_suggestion (قراءة فقط)
+        end
+    end
+    MG->>DB: E-01: يعتمد أو يعدّل أو يرفض
+    Note over AI,MG: الآلة لا تعيد إسناداً ولا تغير حالة (A-48). الاعتماد إجراء بشري يُسجّل
+    CR->>DB: بعد يوم عمل بلا قرار: escalations(level=exec) → لوحة M-01

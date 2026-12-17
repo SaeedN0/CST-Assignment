@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant N as نظام مدى
+    participant API as /api/v1
+    participant K as التحقق من المفتاح
+    participant S as ProviderService
+    participant DB as قاعدة البيانات
+    N->>API: GET /api/v1/inbox?status=open (Bearer key)
+    API->>K: hash(key) موجود وغير ملغى؟
+    K-->>API: provider_id = مدى
+    API->>DB: inbox_items + v_provider_complaints حيث provider_id = مدى
+    API-->>N: العناصر المفتوحة (بلا اسم ولا هوية ولا عنوان)
+    API->>DB: pulled_at + integration_log
+    N->>API: POST /api/v1/referrals/417/response {outcome, refunded_amount, body}
+    API->>S: respond_referral(... channel="api")
+    S->>DB: نفس مسار البوابة: T10 + referral_responses + audit + event
+    API-->>N: 201
+    Note over API,S: البوابة والـ API يستدعيان نفس الخدمة (FR-INT-05). عنصر يخص مقدماً آخر = 404 لا 403 (لا يكشف وجوده)

@@ -1,0 +1,151 @@
+erDiagram
+    complaints {
+        integer id PK
+        text ref_no UK
+        integer beneficiary_id FK
+        integer provider_id FK
+        text sector
+        integer category_id FK
+        integer beneficiary_category_id FK
+        text subject
+        text description
+        text service_number
+        numeric billed_amount
+        numeric expected_amount
+        text billing_period
+        text address_city
+        text address_district
+        text report_no
+        text report_opened_on
+        text report_opened_on_claimed
+        text report_status
+        text report_verification
+        text complexity
+        integer sensitive
+        integer recomplaint_after_silence
+        integer team_id FK
+        integer researcher_id FK
+        integer delegate_id FK
+        text state
+        text closure_reason
+        text triage_reject_reason
+        integer seen_by_committee
+        integer completion_count
+        integer lead_return_count
+        integer committee_return_count
+        integer version
+        text created_at
+        text submitted_at
+        text closed_at
+    }
+    sla_clocks {
+        integer id PK
+        integer complaint_id FK
+        integer request_id FK
+        text clock
+        text started_at
+        text due_at
+        text paused_at
+        text warned_at
+        text breached_at
+        text stopped_at
+    }
+    requests {
+        integer id PK
+        text ref_no UK
+        integer complaint_id FK
+        text kind
+        text target
+        integer target_provider_id FK
+        integer target_team_id FK
+        integer created_by FK
+        text status
+        integer extended
+        text channel
+        text sent_at
+        text answered_at
+    }
+    request_questions {
+        integer id PK
+        integer request_id FK
+        integer seq
+        text question
+        text answer
+    }
+    inbox_items {
+        integer id PK
+        integer provider_id FK
+        integer complaint_id FK
+        text kind
+        integer request_id FK
+        integer decision_id FK
+        text status
+        text pulled_at
+        text created_at
+    }
+    referral_responses {
+        integer id PK
+        integer complaint_id FK,UK
+        text outcome
+        numeric refunded_amount
+        text body
+        text channel
+        integer responded_by FK
+        text responded_at
+    }
+    evaluations {
+        integer id PK
+        integer complaint_id FK,UK
+        text verdict
+        text reasons
+        text explanation
+        text evaluated_at
+    }
+    classification_suggestions {
+        integer id PK
+        integer complaint_id FK
+        integer suggested_category_id FK
+        integer suggested_team_id FK
+        text matched_keywords
+        text outcome
+        integer decided_by FK
+        text decided_at
+        text created_at
+    }
+    users ||--o{ complaints : "delegate_id"
+    users ||--o{ complaints : "researcher_id"
+    teams ||--o{ complaints : "team_id"
+    categories ||--o{ complaints : "beneficiary_category_id"
+    categories ||--o{ complaints : "category_id"
+    providers ||--o{ complaints : "provider_id"
+    users ||--o{ complaints : "beneficiary_id"
+    requests ||--o{ sla_clocks : "request_id"
+    complaints ||--o{ sla_clocks : "complaint_id"
+    users ||--o{ requests : "created_by"
+    teams ||--o{ requests : "target_team_id"
+    providers ||--o{ requests : "target_provider_id"
+    complaints ||--o{ requests : "complaint_id"
+    requests ||--o{ request_questions : "request_id"
+    decisions ||--o{ inbox_items : "decision_id"
+    requests ||--o{ inbox_items : "request_id"
+    complaints ||--o{ inbox_items : "complaint_id"
+    providers ||--o{ inbox_items : "provider_id"
+    users ||--o{ referral_responses : "responded_by"
+    complaints ||--o{ referral_responses : "complaint_id"
+    complaints ||--o{ evaluations : "complaint_id"
+    users ||--o{ classification_suggestions : "decided_by"
+    teams ||--o{ classification_suggestions : "suggested_team_id"
+    categories ||--o{ classification_suggestions : "suggested_category_id"
+    complaints ||--o{ classification_suggestions : "complaint_id"
+    complaints ||--o{ results : "complaint_id"
+    complaints ||--o{ agenda_items : "complaint_id"
+    complaints ||--o{ decisions : "complaint_id"
+    sla_clocks ||--o{ escalations : "clock_id"
+    complaints ||--o{ escalations : "complaint_id"
+    complaints ||--o{ surveys : "complaint_id"
+    complaints ||--o{ attachments : "complaint_id"
+    complaints ||--o{ messages : "complaint_id"
+    complaints ||--o{ audit_log : "complaint_id"
+    complaints ||--o{ domain_events : "complaint_id"
+    complaints ||--o{ notifications : "complaint_id"
+    complaints ||--o{ integration_log : "complaint_id"

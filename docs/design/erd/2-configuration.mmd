@@ -1,0 +1,33 @@
+erDiagram
+    categories {
+        integer id PK
+        text name UK
+        text public_label
+        text sectors
+        integer default_team_id FK
+        integer always_sensitive
+        text out_of_scope_to
+        integer is_active
+    }
+    category_keywords {
+        integer id PK
+        integer category_id FK
+        text keyword
+    }
+    sla_policies {
+        integer id PK
+        text clock
+        text complexity
+        integer workdays
+        real warn_ratio
+        text valid_from
+    }
+    holidays {
+        text day PK
+        text name
+    }
+    teams ||--o{ categories : "default_team_id"
+    categories ||--o{ category_keywords : "category_id"
+    categories ||--o{ complaints : "beneficiary_category_id"
+    categories ||--o{ complaints : "category_id"
+    categories ||--o{ classification_suggestions : "suggested_category_id"

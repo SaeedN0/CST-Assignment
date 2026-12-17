@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor B as المستفيد
+    participant W as بوابة المستفيد
+    participant I as IntakeService
+    participant A as محوّل مدى (Adapter)
+    participant P as نظام مدى (محاكاة)
+    participant DB as قاعدة البيانات
+    B->>W: رقم البلاغ + رقم الخدمة (B-09)
+    W->>I: verify_report(provider, report_no, service_no)
+    I->>A: verify(report_no, service_no) بلا بيانات هوية (NFR-16)
+    A->>P: GET /tickets/MD-7781240?service=...  (مهلة 5 ثوان)
+    alt نجاح
+        P-->>A: موجود · مطابق · فُتح 2026-10-05 · مغلق
+        A-->>I: verified_api
+        I->>I: 7 أيام عمل ≥ 5 (تقويم العطل)
+        I-->>W: ✓ B-09a
+    else غير موجود
+        P-->>A: 404
+        I-->>W: B-09b لا يمكن المتابعة
+    else لم تمر 5 أيام
+        I-->>W: B-09c التاريخ المسموح + تذكير
+    else مهلة أو خطأ
+        A-->>I: timeout
+        I-->>W: B-09d المتابعة "بانتظار التحقق" (A-25)
+    end
+    A->>DB: INSERT integration_log (كل محاولة)
+    B->>W: إرسال (B-12)
+    W->>I: submit(draft)
+    I->>DB: T01 في معاملة: ref_no + audit + ComplaintSubmitted
+    Note over I,DB: "بانتظار التحقق": المؤقت يعيد المحاولة 3 مرات ثم تحقق يدوي في الفرز

@@ -1,0 +1,97 @@
+erDiagram
+    attachments {
+        integer id PK
+        integer complaint_id FK
+        integer uploaded_by FK
+        text source
+        text original_name
+        text stored_name UK
+        text mime_type
+        integer size_bytes
+        text sha256
+        text visibility
+        text created_at
+    }
+    messages {
+        integer id PK
+        integer complaint_id FK
+        integer author_id FK
+        text kind
+        text visibility
+        text body
+        text created_at
+    }
+    audit_log {
+        integer id PK
+        integer complaint_id FK
+        integer actor_user_id FK
+        text actor_role
+        text action
+        text transition_id
+        text from_state
+        text to_state
+        text details
+        text prev_hash
+        text row_hash
+        text created_at
+    }
+    domain_events {
+        integer id PK
+        integer complaint_id FK
+        text name
+        text payload
+        text created_at
+    }
+    event_deliveries {
+        integer event_id PK,FK
+        text consumer PK
+        text status
+        integer attempts
+        text last_error
+        text processed_at
+    }
+    notifications {
+        integer id PK
+        integer user_id FK
+        integer complaint_id FK
+        integer event_id FK
+        text template
+        text channel
+        text body
+        text created_at
+        text read_at
+    }
+    integration_log {
+        integer id PK
+        integer provider_id FK
+        text direction
+        text operation
+        integer complaint_id FK
+        text status
+        integer http_status
+        integer latency_ms
+        integer attempt
+        text created_at
+    }
+    mock_provider_tickets {
+        integer provider_id PK,FK
+        text report_no PK
+        text service_number
+        text opened_on
+        text status
+    }
+    attachments ||--o{ evidence : "attachment_id"
+    users ||--o{ attachments : "uploaded_by"
+    complaints ||--o{ attachments : "complaint_id"
+    users ||--o{ messages : "author_id"
+    complaints ||--o{ messages : "complaint_id"
+    users ||--o{ audit_log : "actor_user_id"
+    complaints ||--o{ audit_log : "complaint_id"
+    complaints ||--o{ domain_events : "complaint_id"
+    domain_events ||--o{ event_deliveries : "event_id"
+    domain_events ||--o{ notifications : "event_id"
+    complaints ||--o{ notifications : "complaint_id"
+    users ||--o{ notifications : "user_id"
+    complaints ||--o{ integration_log : "complaint_id"
+    providers ||--o{ integration_log : "provider_id"
+    providers ||--o{ mock_provider_tickets : "provider_id"

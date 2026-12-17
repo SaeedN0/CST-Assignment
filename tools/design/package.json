@@ -1,0 +1,6 @@
+{
+  "name": "cms-design-tools",
+  "private": true,
+  "description": "Renders the Mermaid diagrams of docs/05-design.md and docs/06-database.md to SVG (Playwright is pre-installed globally).",
+  "dependencies": { "mermaid": "10.9.1" }
+}

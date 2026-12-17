@@ -34,6 +34,12 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - `tools/review/cmsmodel.py` (`StateMachine.fire`) هو مرجع `state_machine.py` في Flask. الفحوصات في `tests/review/` يجب أن تبقى ناجحة.
 - جولة فحص جديدة تُسجَّل بـ `python3 tools/review/run_rounds.py --round N --note "..."`.
 
+## التصميم وقاعدة البيانات (من `docs/05-design.md` و`docs/06-database.md`)
+- `docs/design/schema.sql` هو مرجع قاعدة البيانات: نماذج SQLAlchemy في المرحلة الثالثة تطابقه. أي تغيير: SRS ← النموذج ← `schema.sql` ← `python3 tools/design/erd.py` ← `node tools/design/render.js` (بعد `npm install` في `tools/design`) ← `.venv/bin/python -m pytest tests/design`.
+- قوائم القيم في الـ DDL (الحالات، والأدوار، والأحداث، والساعات، وأسباب الإغلاق) يجب أن تطابق `model.yaml`، والاختبارات تفشل إن اختلفت.
+- هيكل Flask في `05-design.md` §2.3: النواة `app/domain/` بلا Flask، وكل تغيير حالة عبر `services/transitions.apply()` في معاملة واحدة مع السجل والمهلة والحدث (Outbox).
+- مقدم الخدمة يقرأ الشكاوى عبر `v_provider_complaints` فقط. السجل والقرارات لا تُعدّل (Triggers).
+
 ## قواعد الواجهة (من `docs/04-wireframes.md`)
 - الـ Design Tokens في `docs/04-wireframes/assets/cms.css`. في Flask: Bootstrap 5 RTL أساساً + هذه الـ tokens (الجدول في §2.7)، ومكونات المجال (`sla`، `status`، `timeline`، `actions-panel`، `vis`) كـ Jinja macros.
 - ألوان وتدرجات هوية الهيئة (`#5E1AD5` رئيسي) **بلا شعارها** ومع وسم "نموذج تدريبي" (A-31). التدرج في الشعار والشريط العلوي فقط. السماوي واللافندر للزخرفة فقط (تباين ضعيف).
@@ -42,4 +48,4 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - النموذج الأولي يُبنى بـ `python3 docs/04-wireframes/_src/build.py` ثم `node docs/04-wireframes/_src/screenshots.js` ثم `python3 docs/04-wireframes/_src/optimize_screenshots.py`.
 
 ## هيكل الوثائق
-`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · `context/volume-baseline.md` (خط أساس الحجم من أرقام السوق السعودي) · `04-wireframes.md` + `04-wireframes/` (النموذج الأولي) · `09-system-review.md` + `review/` (النموذج الموحد `model.yaml` والمخططات المولّدة وسجل جولات الفحص) · (قادم) `05-design.md` · `06-database.md` · `07-testing.md` · `08-user-manual.md`
+`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · `context/volume-baseline.md` (خط أساس الحجم من أرقام السوق السعودي) · `04-wireframes.md` + `04-wireframes/` (النموذج الأولي) · `09-system-review.md` + `review/` (النموذج الموحد `model.yaml` والمخططات المولّدة وسجل جولات الفحص) · `05-design.md` (الهيكلية والصلاحيات) · `06-database.md` + `design/` (الـ DDL والـ ERD وقاموس البيانات والرسومات) · (قادم) `07-testing.md` · `08-user-manual.md`

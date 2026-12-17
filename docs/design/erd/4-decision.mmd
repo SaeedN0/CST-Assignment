@@ -1,0 +1,103 @@
+erDiagram
+    results {
+        integer id PK
+        integer complaint_id FK
+        integer author_id FK
+        text summary
+        text facts
+        text analysis
+        text recommendation
+        text proposed_type
+        integer violation_referral
+        text status
+        integer reviewed_by FK
+        text review_notes
+        text submitted_at
+        text reviewed_at
+    }
+    committee_divisions {
+        integer id PK
+        text name UK
+        text weekdays
+    }
+    committee_sessions {
+        integer id PK
+        integer division_id FK
+        text held_on
+        text status
+    }
+    agenda_items {
+        integer session_id PK,FK
+        integer complaint_id PK,FK
+        integer seq
+    }
+    decisions {
+        integer id PK
+        integer complaint_id FK,UK
+        text decision_type
+        text body
+        text issued_via
+        integer issued_by FK
+        integer session_id FK
+        integer implementation_workdays
+        text implementation_due
+        integer violation_referral
+        integer sampled_for_review
+        text issued_at
+    }
+    decision_actions {
+        integer id PK
+        integer decision_id FK
+        integer seq
+        text description
+        text status
+        integer reject_count
+    }
+    evidence {
+        integer id PK
+        integer decision_action_id FK
+        integer attachment_id FK
+        text note
+        text verdict
+        text verdict_reason
+        integer verified_by FK
+        text uploaded_at
+    }
+    escalations {
+        integer id PK
+        integer complaint_id FK
+        integer clock_id FK
+        text level
+        integer recipient_id FK
+        text ai_suggestion
+        text outcome
+        integer decided_by FK
+        text created_at
+        text decided_at
+    }
+    surveys {
+        integer complaint_id PK,FK
+        integer rating
+        integer needed_to_call
+        text comment
+        text answered_at
+    }
+    decisions ||--o{ inbox_items : "decision_id"
+    users ||--o{ results : "reviewed_by"
+    users ||--o{ results : "author_id"
+    complaints ||--o{ results : "complaint_id"
+    committee_divisions ||--o{ committee_sessions : "division_id"
+    complaints ||--o{ agenda_items : "complaint_id"
+    committee_sessions ||--o{ agenda_items : "session_id"
+    committee_sessions ||--o{ decisions : "session_id"
+    users ||--o{ decisions : "issued_by"
+    complaints ||--o{ decisions : "complaint_id"
+    decisions ||--o{ decision_actions : "decision_id"
+    users ||--o{ evidence : "verified_by"
+    attachments ||--o{ evidence : "attachment_id"
+    decision_actions ||--o{ evidence : "decision_action_id"
+    users ||--o{ escalations : "decided_by"
+    users ||--o{ escalations : "recipient_id"
+    sla_clocks ||--o{ escalations : "clock_id"
+    complaints ||--o{ escalations : "complaint_id"
+    complaints ||--o{ surveys : "complaint_id"

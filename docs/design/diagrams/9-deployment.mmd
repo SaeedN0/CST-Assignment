@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph DEMO["العرض (هذا المشروع)"]
+        direction TB
+        D1["flask run<br/>عملية واحدة"]
+        D2["flask sla tick<br/>و flask outbox run<br/>(cron أو خيط خلفي)"]
+        D3[("SQLite<br/>ملف واحد")]
+        D4["uploads/ محلي"]
+        D5["محاكيات: نفاذ · SMS · مدى"]
+        D1 --- D3
+        D2 --- D3
+        D1 --- D4
+        D1 --- D5
+    end
+    subgraph PROD["الإنتاج (رؤية، §8 في الرؤية المنظومية)"]
+        direction TB
+        P0["موزع حمل + WAF"]
+        P1["Gunicorn × N<br/>بلا حالة"]
+        P2["عامل الخلفية<br/>المؤقت + الموزّع"]
+        P3[("PostgreSQL<br/>+ نسخة قراءة للتحليل")]
+        P4["تخزين كائنات"]
+        P5["نفاذ · بوابة SMS · mTLS للمقدمين"]
+        P0 --> P1 --> P3
+        P2 --> P3
+        P1 --> P4
+        P1 --> P5
+    end
+    DEMO -.->|"إعدادات فقط:<br/>DATABASE_URL · STORAGE"| PROD

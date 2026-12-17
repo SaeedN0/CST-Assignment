@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor U as المستخدم (الباحث مثلاً)
+    participant V as Blueprint (route)
+    participant Z as الصلاحيات
+    participant S as Service
+    participant SM as StateMachine
+    participant DB as قاعدة البيانات
+    participant O as Outbox dispatcher
+    U->>V: POST /staff/complaints/417/actions/submit_result
+    V->>Z: الدور + نطاق السجل (مسندة لي؟)
+    Z-->>V: مسموح (أو 403 + سجل محاولة)
+    V->>S: submit_result(complaint, form)
+    S->>DB: BEGIN · SELECT ... version
+    S->>SM: fire(state, "submit_result", "researcher", ctx)
+    SM-->>S: T18 · ResultSubmitted · sla{stop: study, start: approval} · notify
+    S->>DB: UPDATE complaints SET state, version+1 WHERE version = n
+    S->>DB: INSERT audit_log (hash السابق + الحالي)
+    S->>DB: UPDATE/INSERT sla_clocks
+    S->>DB: INSERT domain_events + event_deliveries
+    S->>DB: COMMIT
+    Note over S,DB: كلها أو لا شيء (NFR-10). تعارض version = 409 "تغيرت الشكوى، أعد التحميل"
+    O->>DB: يقرأ التسليمات المعلقة
+    O->>O: إشعارات · محوّل مقدم الخدمة · التحليل (كل مستهلك مستقل)
