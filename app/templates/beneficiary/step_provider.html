@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}شكوى جديدة{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('beneficiary.dashboard') }}">{{ icon("arrow-right") }} شكاواي</a>
+{% set c = None %}{% include "beneficiary/_steps.html" %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<fieldset><legend><h1 style="margin:0">ما نوع الخدمة التي تشتكي منها؟</h1></legend>
+  <div class="choice-cards">
+  {% for k, label, hint in [("telecom","الاتصالات","الجوال، والإنترنت، والهاتف الثابت"),("space","الفضاء","الإنترنت الفضائي"),("tech","التقنية","الحوسبة السحابية، ومراكز البيانات")] %}
+    <label class="choice choice-card"><input type="radio" name="sector" value="{{ k }}" required {% if loop.first %}checked{% endif %}><span class="choice__text"><strong>{{ label }}</strong><span class="hint">{{ hint }}</span></span></label>
+  {% endfor %}
+    <label class="choice choice-card is-disabled"><input type="radio" name="sector" value="postal"><span class="choice__text"><strong>البريد والطرود</strong><span class="hint">ليست من اختصاص المنصة، وتتبع الهيئة العامة للنقل</span></span></label>
+  </div></fieldset>
+<div class="field"><label class="label" for="provider_id">مقدم الخدمة</label><span class="hint">مقدمو الخدمات المرخّصون في القطاع المختار</span>
+  <select class="select" id="provider_id" name="provider_id">{% for p in providers %}<option value="{{ p.id }}" data-sector="{{ p.sector }}">{{ p.name }} ({{ labels.SECTORS[p.sector] }})</option>{% endfor %}</select></div>
+<div class="btn-group"><button class="btn" type="submit">متابعة</button></div>
+</form>
+{% endblock %}

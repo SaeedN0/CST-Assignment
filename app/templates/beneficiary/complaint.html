@@ -1,0 +1,101 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip, stages, timeline, file_list %}
+{% block title %}{{ c.ref_no }}{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('beneficiary.dashboard') }}">{{ icon("arrow-right") }} شكاواي</a>
+<div class="page-head"><div class="page-head__text">
+  <span class="caption"><span class="ref">{{ c.ref_no }}</span> · {{ c.provider.name }}{% if c.beneficiary_category %} · {{ c.beneficiary_category.name }}{% endif %}</span>
+  <h1>{{ c.subject }}</h1>
+  <div class="page-head__meta">{{ status(c.state) }}<span>قُدّمت {{ c.submitted_at|fulldate }}</span>{% if c.closed_at %}<span>أُغلقت {{ c.closed_at|greg }}</span>{% endif %}</div></div></div>
+<div class="card">{{ stages(c.state, MACHINE) }}</div>
+
+<div class="split">
+<div>
+  <div class="next-step"><span class="next-step__icon">{{ icon("alert-circle" if ns.action_required else "clock") }}</span><div><span class="next-step__label">{{ "مطلوب منك" if ns.action_required else "الخطوة التالية" }}</span>
+    <strong>{{ ns.text }}</strong>{% if ns.clock and c.state not in ('closed','withdrawn') %}<div style="margin-top:var(--s-2)">{{ sla_chip(ns.clock) }}</div>{% endif %}</div></div>
+
+  {# ---------- evaluation of the provider's response (UC-17) ---------- #}
+  {% if c.referral_response and c.state == 'awaiting_evaluation' %}
+  <div class="message"><div class="message__head"><span class="avatar">{{ icon("building") }}</span><span><span class="message__from">{{ c.provider.name }}</span><br><span class="text-sm muted">{{ c.referral_response.responded_at|greg }} · {{ "عبر الربط الآلي" if c.referral_response.channel == 'api' else "عبر البوابة" }}</span></span>
+    <span class="spacer"></span><span class="tag">{{ labels.OUTCOMES[c.referral_response.outcome] }}{% if c.referral_response.refunded_amount %} · أُرجع {{ c.referral_response.refunded_amount|int }} ر.س{% endif %}</span></div>
+    <div class="message__body"><p class="text-pre">{{ c.referral_response.body }}</p></div></div>
+  <section class="card card--action"><h2>هل حُلّت مشكلتك؟</h2>
+    <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='accept_response') }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn--success" type="submit">{{ icon("check") }} نعم، حُلّت مشكلتي</button><span class="hint" style="display:inline">تُغلق الشكوى ونسألك عن رضاك</span></form>
+    <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='reject_response') }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <fieldset><legend class="label">لا، لم تُحل: لماذا؟</legend>
+        {% for k, v in labels.REJECT_REASONS.items() %}<label class="choice"><input type="checkbox" name="reasons" value="{{ k }}"><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
+      <div class="field"><label class="label" for="explanation">وضّح للباحث <span class="optional">(اختياري)</span></label><span class="hint">يُرفق بملف الشكوى كما هو، ولا يظهر للشركة (A-47)</span><textarea class="textarea" id="explanation" name="explanation" style="min-height:90px"></textarea></div>
+      <button class="btn btn--danger-outline" type="submit">{{ icon("x") }} لا، لم تُحل: أرسلها للدراسة</button></form>
+  </section>
+  {% endif %}
+
+  {# ---------- completion request (UC-04) ---------- #}
+  {% if 'provide_completion' in available %}
+  {% for r in c.requests if r.kind == 'completion' and r.status == 'open' %}
+  <section class="card card--action"><h2>مطلوب منك استكمال الشكوى</h2>
+    <p class="quote">{{ r.questions[0].question if r.questions else "" }}</p>
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('beneficiary.act', cid=c.id, action='provide_completion') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field"><label class="label" for="cfiles">المرفقات المطلوبة</label><span class="hint">PDF أو JPG أو PNG، حتى 5MB</span><input class="form-control" id="cfiles" type="file" name="files" multiple></div>
+      <label class="choice"><input type="checkbox" name="share" value="1" checked><span class="choice__text text-sm">يمكن مشاركتها مع {{ c.provider.name }}</span></label>
+      <div class="field"><label class="label" for="cnote">ملاحظة <span class="optional">(اختياري)</span></label><textarea class="textarea" id="cnote" name="note" style="min-height:80px"></textarea></div>
+      <button class="btn" type="submit">{{ icon("send") }} إرسال الاستكمال</button></form></section>
+  {% endfor %}
+  {% endif %}
+
+  {# ---------- information requested from the beneficiary during study ---------- #}
+  {% for r in my_requests if r.kind == 'info' %}
+  <section class="card card--action"><h2>طلب معلومة من الباحث</h2>
+    <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='respond_request') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="request_id" value="{{ r.id }}">
+      {% for q in r.questions %}<div class="field field--wide"><label class="label" for="a{{ q.seq }}">{{ q.seq }}. {{ q.question }}</label><textarea class="textarea" id="a{{ q.seq }}" name="answer_{{ q.seq }}" style="min-height:80px" required></textarea></div>{% endfor %}
+      <button class="btn" type="submit">{{ icon("send") }} إرسال الرد</button></form></section>
+  {% endfor %}
+
+  {# ---------- decision ---------- #}
+  {% if c.decision %}
+  <section class="card card--accent"><h2>القرار</h2>
+    <p>صدر {{ c.decision.issued_at|fulldate(True) }}: <strong>{{ c.decision.decision_type|decision_label }}</strong>{% if c.decision.issued_via == 'delegate' %} <span class="tag">قرار مفوّض من اللجنة</span>{% endif %}</p>
+    <p class="text-pre">{{ c.decision.body }}</p>
+    {% if c.decision.actions %}<h3 style="font-size:var(--fs-md)">المطلوب من {{ c.provider.name }}{% if c.decision.implementation_due %} قبل {{ c.decision.implementation_due|fulldate }}{% endif %}</h3>
+    <ol>{% for a in c.decision.actions %}<li>{{ a.description }} <span class="tag{% if a.status == 'accepted' %} tag--success{% endif %}">{{ {"pending":"بانتظار التنفيذ","submitted":"رُفع الدليل","accepted":"نُفّذ وتحققت الهيئة","rejected":"الدليل غير كافٍ"}[a.status] }}</span></li>{% endfor %}</ol>{% endif %}
+  </section>
+  {% endif %}
+
+  {# ---------- survey (A-17) ---------- #}
+  {% if c.state == 'closed' and not c.survey and c.closure_reason not in ('triage_rejected','incomplete') %}
+  <form class="card card--action" method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='rate_satisfaction') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>كيف كانت تجربتك؟</h2><p class="muted text-sm">3 أسئلة، أقل من دقيقة.</p>
+    <fieldset><legend class="label">ما مدى رضاك عن معالجة شكواك؟</legend><div class="rating">
+      {% for n, t in [(1,"غير راضٍ أبداً"),(2,"غير راضٍ"),(3,"محايد"),(4,"راضٍ"),(5,"راضٍ جداً")] %}<label><input type="radio" name="rating" value="{{ n }}" required><span><strong>{{ n }}</strong>{{ t }}</span></label>{% endfor %}</div></fieldset>
+    <fieldset><legend class="label">هل احتجت للاتصال بالهيئة لمعرفة حالة شكواك؟</legend><div class="row"><label class="choice"><input type="radio" name="needed_to_call" value="0" checked><span class="choice__text">لا</span></label><label class="choice"><input type="radio" name="needed_to_call" value="1"><span class="choice__text">نعم</span></label></div></fieldset>
+    <div class="field"><label class="label" for="comment">ما الذي يمكن تحسينه؟ <span class="optional">(اختياري)</span></label><textarea class="textarea" id="comment" name="comment" style="min-height:70px"></textarea></div>
+    <button class="btn" type="submit">إرسال التقييم</button></form>
+  {% elif c.survey %}<div class="alert alert--success">{{ icon("check") }}<div class="alert__body">شكراً لتقييمك ({{ c.survey.rating }} من 5).</div></div>{% endif %}
+
+  <section class="card"><h2>المسار الزمني</h2>{{ timeline(rows, "beneficiary") }}</section>
+</div>
+
+<aside class="stack sticky">
+  <section class="card"><h2 style="font-size:var(--fs-lg)">ملخص الشكوى</h2>
+    <dl class="kv"><dt>الرقم المرجعي</dt><dd class="ref">{{ c.ref_no }}</dd><dt>رقم البلاغ</dt><dd class="ltr">{{ c.report_no }}</dd><dt>رقم الخدمة</dt><dd class="ltr">{{ c.service_number }}</dd>
+    {% if c.billed_amount %}<dt>المبلغ</dt><dd>{{ c.billed_amount|int }} ر.س بدل {{ (c.expected_amount or 0)|int }} ر.س</dd>{% endif %}</dl>
+    <details class="details" style="margin:var(--s-3) 0 0"><summary>الوصف كما قدّمته</summary><div class="details__body text-sm text-pre">{{ c.description }}</div></details></section>
+  <section class="card"><h2 style="font-size:var(--fs-lg)">المرفقات</h2>{{ file_list(atts, url_for) }}</section>
+  {% if msgs %}<section class="card"><h2 style="font-size:var(--fs-lg)">المراسلات</h2>{% for m in msgs %}<p class="text-sm"><strong>{{ m.author.full_name if m.author and m.author.kind == 'beneficiary' else "الهيئة" }}:</strong> {{ m.body }}</p>{% endfor %}</section>{% endif %}
+  <section class="card"><h2 style="font-size:var(--fs-lg)">إجراءات</h2>
+    {% if 'add_info' in available %}
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('beneficiary.act', cid=c.id, action='add_info') }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="label" for="info">إضافة معلومة أو مرفق</label><textarea class="textarea" id="info" name="note" style="min-height:70px"></textarea>
+      <input class="form-control" type="file" name="files" style="margin-top:var(--s-2)" aria-label="مرفق">
+      <label class="choice"><input type="checkbox" name="share" value="1" checked><span class="choice__text text-sm">يمكن مشاركته مع الشركة</span></label>
+      <button class="btn btn--secondary btn--sm" type="submit">{{ icon("clip") }} إرسال</button></form>
+    {% endif %}
+    {% if 'withdraw' in available %}
+    <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='withdraw') }}" class="action-form" onsubmit="return confirm('سحب الشكوى نهائي. متأكد؟')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn--danger-outline btn--sm btn--block" type="submit">{{ icon("x") }} سحب الشكوى</button></form>
+    {% elif c.state not in ('closed','withdrawn') %}
+    <p class="locked">{{ icon("lock") }} <span>سحب الشكوى غير متاح بعد إحالتها أو بدء دراستها (A-32). إن حُلّت المشكلة، اختر "حُلّت" عند تقييم رد الشركة.</span></p>
+    {% endif %}
+  </section>
+</aside>
+</div>
+{% endblock %}

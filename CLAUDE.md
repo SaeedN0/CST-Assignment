@@ -40,6 +40,15 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - هيكل Flask في `05-design.md` §2.3: النواة `app/domain/` بلا Flask، وكل تغيير حالة عبر `services/transitions.apply()` في معاملة واحدة مع السجل والمهلة والحدث (Outbox).
 - مقدم الخدمة يقرأ الشكاوى عبر `v_provider_complaints` فقط. السجل والقرارات لا تُعدّل (Triggers).
 
+## النظام (المرحلة الثالثة، `app/`)
+- التشغيل: `FLASK_APP=app .venv/bin/flask init-db --force && .venv/bin/flask seed && .venv/bin/flask run`. الحسابات في README (`/demo`، وكلمة المرور `Demo@1234`).
+- `app/domain/model.yaml` نسخة مطابقة لـ `docs/review/model.yaml`: عند تغيير النموذج انسخه، وإلا يفشل `tests/unit/test_state_machine.py`.
+- أي تغيير حالة يمر بـ `services/transitions.apply()`، وأي إجراء داخل الحالة بـ `services/actions.perform()`. الأزرار كلها عبر `blueprints/common.run_action`.
+- شاشات مقدم الخدمة والـ API تقرأ من الـ Views فقط (`provider.masked()`).
+- "الآن" من `domain/clock` (يُثبَّت بـ `CMS_TODAY`)، لا من `datetime.now()`.
+- الاختبارات: `.venv/bin/python -m pytest` (يعدّل `docs/review/out/a11y.json`: أرجعه بـ `git checkout` قبل الـ commit). بعد تعديل القوالب أعد تشغيل `flask run`.
+- ما بعد التعديل: ابحث عن أخطاء بزحف كل الصفحات لكل دور، وراجع لقطات الشاشات بصرياً.
+
 ## قواعد الواجهة (من `docs/04-wireframes.md`)
 - الـ Design Tokens في `docs/04-wireframes/assets/cms.css`. في Flask: Bootstrap 5 RTL أساساً + هذه الـ tokens (الجدول في §2.7)، ومكونات المجال (`sla`، `status`، `timeline`، `actions-panel`، `vis`) كـ Jinja macros.
 - ألوان وتدرجات هوية الهيئة (`#5E1AD5` رئيسي) **بلا شعارها** ومع وسم "نموذج تدريبي" (A-31). التدرج في الشعار والشريط العلوي فقط. السماوي واللافندر للزخرفة فقط (تباين ضعيف).
@@ -48,4 +57,4 @@ Python 3 + Flask + Flask-SQLAlchemy + Flask-Login + Flask-WTF + SQLite، وال�
 - النموذج الأولي يُبنى بـ `python3 docs/04-wireframes/_src/build.py` ثم `node docs/04-wireframes/_src/screenshots.js` ثم `python3 docs/04-wireframes/_src/optimize_screenshots.py`.
 
 ## هيكل الوثائق
-`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · `context/volume-baseline.md` (خط أساس الحجم من أرقام السوق السعودي) · `04-wireframes.md` + `04-wireframes/` (النموذج الأولي) · `09-system-review.md` + `review/` (النموذج الموحد `model.yaml` والمخططات المولّدة وسجل جولات الفحص) · `05-design.md` (الهيكلية والصلاحيات) · `06-database.md` + `design/` (الـ DDL والـ ERD وقاموس البيانات والرسومات) · (قادم) `07-testing.md` · `08-user-manual.md`
+`docs/00-tech-decision.md` · `01-SRS.md` · `02-use-cases.md` · `03-ecosystem-vision.md` (الصورة الكبرى، والتكامل، والتوسع، والقسم 8 يفصل المبني عن الرؤية) · `context/benchmark.md` (المقارنة المعيارية) · `context/volume-baseline.md` (خط أساس الحجم من أرقام السوق السعودي) · `04-wireframes.md` + `04-wireframes/` (النموذج الأولي) · `09-system-review.md` + `review/` (النموذج الموحد `model.yaml` والمخططات المولّدة وسجل جولات الفحص) · `05-design.md` (الهيكلية والصلاحيات) · `06-database.md` + `design/` (الـ DDL والـ ERD وقاموس البيانات والرسومات) · (قادم) `07-testing.md` · `08-user-manual.md`. الكود: `app/` (هيكله في `05-design.md` §2.3، وقرارات التنفيذ في §10)

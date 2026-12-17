@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}تفاصيل الشكوى{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('beneficiary.step', cid=c.id, name='report') }}">{{ icon("arrow-right") }} رجوع</a>
+{% include "beneficiary/_steps.html" %}
+<h1>ما المشكلة؟</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<fieldset><legend class="label">نوع المشكلة</legend><span class="hint">اختر الأقرب. موظف الهيئة سيتأكد من التصنيف.</span>
+  {% for k in categories %}<label class="choice"><input type="radio" name="beneficiary_category_id" value="{{ k.id }}" {% if c.beneficiary_category_id == k.id or (not c.beneficiary_category_id and loop.first) %}checked{% endif %}><span class="choice__text"><strong>{{ k.name }}</strong><span class="hint">{{ k.public_label }}</span></span></label>{% endfor %}
+</fieldset>
+<div class="grid grid-2">
+  <div class="field"><label class="label" for="billed_amount">المبلغ في الفاتورة <span class="optional">(للفوترة)</span></label><div class="input-affix"><input class="input ltr" id="billed_amount" name="billed_amount" inputmode="decimal" value="{{ c.billed_amount|int if c.billed_amount else '' }}"><span class="input-affix__tag">ر.س</span></div></div>
+  <div class="field"><label class="label" for="expected_amount">المبلغ المتوقع <span class="optional">(للفوترة)</span></label><div class="input-affix"><input class="input ltr" id="expected_amount" name="expected_amount" inputmode="decimal" value="{{ c.expected_amount|int if c.expected_amount is not none else '' }}"><span class="input-affix__tag">ر.س</span></div></div>
+</div>
+<div class="field"><label class="label" for="subject">عنوان مختصر للشكوى</label><input class="input" id="subject" name="subject" maxlength="80" value="{{ c.subject }}" required></div>
+<div class="field"><label class="label" for="description">اشرح ما حدث</label><span class="hint" id="d-hint">ماذا حدث، ومتى، وماذا قالت لك الشركة. لا تكتب رقم هويتك أو كلمات مرور. 30 حرفاً على الأقل.</span>
+  <textarea class="textarea" id="description" name="description" aria-describedby="d-hint" required minlength="30">{{ c.description }}</textarea></div>
+<fieldset><legend class="label">عنوانك <span class="optional">(لا يظهر لمقدم الخدمة)</span></legend><div class="grid grid-2">
+  <div class="field"><label class="label" for="address_city">المدينة</label><input class="input" id="address_city" name="address_city" value="{{ c.address_city or '' }}"></div>
+  <div class="field"><label class="label" for="address_district">الحي</label><input class="input" id="address_district" name="address_district" value="{{ c.address_district or '' }}"></div></div></fieldset>
+<div class="btn-group"><button class="btn" type="submit">متابعة</button></div>
+</form>
+{% endblock %}

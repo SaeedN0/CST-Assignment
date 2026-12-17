@@ -1,0 +1,48 @@
+"""SLA timer (A-06, A-48): warnings, timeouts through the state machine, escalation to the manager."""
+from datetime import timedelta
+
+from app.extensions import db
+from app.models import AuditLog, Complaint, Escalation, Notification, SlaClock
+from app.services.records import verify_chain
+from app.services.timer import tick
+
+
+def test_referral_timeout_moves_to_assigned_through_t11(app):
+    k = SlaClock.query.filter_by(clock="referral", stopped_at=None).first()
+    c = k.complaint
+    assert c.state == "referred"
+    stats = tick(k.due_at + timedelta(minutes=1))
+    assert stats["timeouts"] >= 1
+    assert db.session.get(Complaint, c.id).state == "assigned"
+    last = AuditLog.query.filter_by(complaint_id=c.id).order_by(AuditLog.id.desc()).first()
+    assert last.transition_id == "T11" and last.actor_user_id is None          # the system acted, and it is recorded
+    assert verify_chain(c.id)
+
+
+def test_warning_at_80_percent_once(app):
+    from app.services import sla
+    k = next(k for k in SlaClock.query.filter_by(clock="study", stopped_at=None, paused_at=None, warned_at=None)
+             if k.complaint.state == "in_study")
+    at = sla.due_soon_threshold(k) + timedelta(minutes=1)
+    assert at < k.due_at
+    from app.models import DomainEvent
+    warned = lambda: DomainEvent.query.filter_by(complaint_id=k.complaint_id, name="SlaWarned").count()  # noqa: E731
+    mine = lambda: Notification.query.filter_by(user_id=k.complaint.researcher_id).count()            # noqa: E731
+    before = mine()
+    tick(at)
+    assert db.session.get(SlaClock, k.id).warned_at is not None
+    assert warned() == 1 and mine() > before                     # the researcher is told
+    tick(at + timedelta(minutes=5))
+    assert warned() == 1                                          # once per clock
+
+
+def test_study_overdue_escalates_to_manager_not_reassigned(app):
+    k = next(k for k in SlaClock.query.filter_by(clock="study", stopped_at=None, paused_at=None)
+             if k.complaint.state == "in_study")
+    c = k.complaint
+    researcher = c.researcher_id
+    tick(k.due_at + timedelta(minutes=1))
+    e = Escalation.query.filter_by(complaint_id=c.id, level="manager").first()
+    assert e is not None and e.outcome is None
+    c = db.session.get(Complaint, c.id)
+    assert c.researcher_id == researcher                   # the machine suggests, never reassigns (A-48)

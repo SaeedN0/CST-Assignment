@@ -1,0 +1,217 @@
+"""In-state actions (model.yaml `actions:`): they change records, never the state.
+
+Same rules as transitions: the role must hold the action in the current state, the actor must be
+inside the record scope (checked by the caller), and every action is audited in its transaction.
+"""
+from ..domain import clock as clk
+from ..domain.state_machine import MACHINE, TransitionError
+from ..extensions import db
+from ..models import (Attachment, ClassificationSuggestion, DecisionAction, Escalation, Evidence, Message,
+                      Request, Result, SlaClock, Survey, User)
+from . import files, sla
+from .outbox import drain, notify
+from .records import audit
+
+
+def _allowed(c, action, role) -> bool:
+    return any(a["action"] == action and a["actor"] == role and c.state in a["states"]
+               for a in MACHINE.raw.get("actions", []))
+
+
+def perform(c, action: str, user: User, role: str, form: dict, uploads=None) -> None:
+    if not _allowed(c, action, role):
+        raise TransitionError(f"'{role}' may not '{action}' in state '{c.state}'")
+    now = clk.now()
+    fn = globals().get(f"do_{action}")
+    if fn is None:
+        raise TransitionError("إجراء غير مدعوم في هذا الإصدار", code="unsupported")
+    try:
+        details = fn(c, user, form, uploads or [], now) or {}
+        audit(c.id, user.id if user else None, role, action, details=details)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+    drain()
+
+
+# ---------------------------------------------------------------- beneficiary
+def do_add_info(c, user, form, uploads, now):
+    if form.get("note", "").strip():
+        db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="message", visibility="all", body=form["note"].strip()))
+    for f in uploads:
+        files.save(c, f, user=user, source="beneficiary", visibility="all" if form.get("share") else "beneficiary")
+
+
+def do_rate_satisfaction(c, user, form, uploads, now):
+    if c.survey:
+        raise TransitionError("سبق تقييم هذه الشكوى", code="form")
+    rating = int(form.get("rating") or 0)
+    if not 1 <= rating <= 5:
+        raise TransitionError("اختر تقييماً من 1 إلى 5", code="form")
+    db.session.add(Survey(complaint_id=c.id, rating=rating, needed_to_call=form.get("needed_to_call") == "1",
+                          comment=(form.get("comment") or "").strip() or None))
+    return {"rating": rating}
+
+
+# ---------------------------------------------------------------- triage
+def do_accept_ai_suggestion(c, user, form, uploads, now):
+    s = ClassificationSuggestion.query.filter_by(complaint_id=c.id, outcome=None).first()
+    if s:
+        c.category_id = s.suggested_category_id
+    return {"suggestion": s.id if s else None}
+
+
+def do_verify_report_manually(c, user, form, uploads, now):
+    from datetime import date
+    c.report_verification = "verified_manual"
+    c.report_opened_on = date.fromisoformat(form["opened_on"]) if form.get("opened_on") else c.report_opened_on_claimed
+    return {"opened_on": str(c.report_opened_on)}
+
+
+# ---------------------------------------------------------------- lead / manager
+def _reassign(c, new_id: int, now):
+    u = db.session.get(User, new_id)
+    if not u or not u.has_role("researcher") or u.on_leave(now.date()) or not u.is_active:
+        raise TransitionError("الباحث غير متاح (إجازة أو حساب معطّل)", code="guard")
+    old = c.researcher
+    c.researcher_id = u.id
+    notify(c, "assigned_to_you", [u], {})
+    return {"from": old.id if old else None, "to": u.id}
+
+
+def do_reassign(c, user, form, uploads, now):
+    return _reassign(c, int(form["researcher_id"]), now)
+
+
+def do_reassign_escalated(c, user, form, uploads, now):
+    e = Escalation.query.filter_by(id=int(form["escalation_id"]), complaint_id=c.id).one()
+    suggested = (e.ai_suggestion or {}).get("user_id")
+    chosen = int(form.get("researcher_id") or suggested or 0)
+    details = {}
+    if chosen and c.state in ("in_study", "awaiting_info", "assigned"):
+        details = _reassign(c, chosen, now) if c.state != "assigned" else {}
+        if c.state == "assigned":                 # assignment itself is the lead's transition; record the choice
+            db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
+                                   body=f"مدير الإدارة يوجّه بالإسناد إلى {db.session.get(User, chosen).full_name}"))
+    for x in Escalation.query.filter_by(complaint_id=c.id, clock_id=e.clock_id, outcome=None):
+        x.outcome = "approved" if chosen == suggested else "modified"
+        x.decided_by, x.decided_at = user.id, now
+    return {"escalation": e.id, "outcome": "approved" if chosen == suggested else "modified", **details}
+
+
+def do_follow_up_committee(c, user, form, uploads, now):
+    for x in Escalation.query.filter_by(complaint_id=c.id, outcome=None):
+        x.outcome, x.decided_by, x.decided_at = "approved", user.id, now
+    db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
+                           body="متابعة مدير الإدارة مع اللجنة: " + (form.get("note") or "").strip()))
+
+
+# ---------------------------------------------------------------- researcher
+def do_add_note(c, user, form, uploads, now):
+    if not form.get("note", "").strip():
+        raise TransitionError("اكتب نص الملاحظة", code="form")
+    db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
+                           body=form["note"].strip()))
+
+
+def do_add_document(c, user, form, uploads, now):
+    if not uploads:
+        raise TransitionError("اختر ملفاً", code="form")
+    for f in uploads:
+        files.save(c, f, user=user, source="staff", visibility=form.get("visibility") or "internal")
+
+
+def do_set_visibility(c, user, form, uploads, now):
+    a = Attachment.query.filter_by(id=int(form["attachment_id"]), complaint_id=c.id).one()
+    if a.source == "dept":
+        raise TransitionError("مرفقات الإدارات الداخلية داخلية دائماً (A-30)", code="guard")
+    old, a.visibility = a.visibility, form["visibility"]
+    return {"attachment": a.id, "from": old, "to": a.visibility}
+
+
+def do_save_result_draft(c, user, form, uploads, now):
+    r = Result.query.filter_by(complaint_id=c.id, status="draft", author_id=user.id).first()
+    if r is None:
+        r = Result(complaint_id=c.id, author_id=user.id, summary="", facts="", analysis="", recommendation="",
+                   proposed_type=form.get("proposed_type") or "accept_action")
+        db.session.add(r)
+    for f in ("summary", "facts", "analysis", "recommendation", "proposed_type"):
+        if f in form:
+            setattr(r, f, form[f])
+    r.violation_referral = bool(form.get("violation_referral"))
+
+
+def do_extend_request(c, user, form, uploads, now):
+    r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open").one()
+    if r.extended:
+        raise TransitionError("سبق تمديد هذا الطلب مرة (FR-INV-05)", code="limit")
+    k = SlaClock.query.filter_by(request_id=r.id, stopped_at=None).one()
+    k.due_at = sla.calendar().deadline_at(k.due_at, int(form.get("days") or 3))
+    r.extended = True
+    return {"request": r.id, "reason": form.get("reason", "")}
+
+
+def _action_of(c, form) -> DecisionAction:
+    return DecisionAction.query.filter_by(id=int(form["action_id"]), decision_id=c.decision.id).one()
+
+
+def do_accept_evidence(c, user, form, uploads, now):
+    a = _action_of(c, form)
+    ev = a.evidence[-1] if a.evidence else None
+    if ev is None:
+        raise TransitionError("لم يُرفع دليل لهذا الإجراء بعد", code="guard")
+    ev.verdict, ev.verified_by = "accepted", user.id
+    a.status = "accepted"
+    return {"action": a.id}
+
+
+def do_reject_evidence(c, user, form, uploads, now):
+    a = _action_of(c, form)
+    ev = a.evidence[-1] if a.evidence else None
+    if ev is None or not form.get("reason", "").strip():
+        raise TransitionError("اكتب سبب رفض الدليل", code="form")
+    ev.verdict, ev.verdict_reason, ev.verified_by = "rejected", form["reason"].strip(), user.id
+    a.status, a.reject_count = "rejected", a.reject_count + 1
+    notify(c, "evidence_rejected", User.query.filter_by(provider_id=c.provider_id).all(), {})
+    return {"action": a.id, "reject_count": a.reject_count}
+
+
+# ---------------------------------------------------------------- provider / dept / committee
+def do_request_extension(c, user, form, uploads, now):
+    r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open").one()
+    db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="message", visibility="internal",
+                           body=f"طلب {user.provider.name} تمديد مهلة {r.ref_no}: {form.get('reason', '').strip()}"))
+    notify(c, "info_received", [c.researcher] if c.researcher else [], {})
+
+
+def do_upload_evidence(c, user, form, uploads, now):
+    a = _action_of(c, form)
+    if not uploads:
+        raise TransitionError("أرفق ملف الدليل", code="form")
+    for f in uploads:
+        att = files.save(c, f, user=user, source="provider", visibility="internal")
+        db.session.add(Evidence(decision_action_id=a.id, attachment_id=att.id, note=form.get("note")))
+    a.status = "submitted"
+    notify(c, "info_received", [c.researcher] if c.researcher else [], {})
+    return {"action": a.id}
+
+
+def do_forward_request(c, user, form, uploads, now):
+    r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open", target="dept").one()
+    old, r.target_team_id = r.target_team_id, int(form["team_id"])
+    return {"request": r.id, "from_team": old, "to_team": r.target_team_id}
+
+
+def do_schedule_session(c, user, form, uploads, now):
+    from .transitions import _schedule
+    _schedule(c, now)
+
+
+def do_review_delegated_sample(c, user, form, uploads, now):
+    db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
+                           body="مراجعة عينة اللجنة: " + (form.get("note") or "تمت المراجعة دون ملاحظات")))
+
+
+def do_download_decision(c, user, form, uploads, now):
+    return {}

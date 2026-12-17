@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}المستخدمون والأدوار{% endblock %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><h1>المستخدمون والأدوار</h1><div class="page-head__meta"><span>{{ users|length }} حساباً داخلياً ولمقدمي الخدمات</span><span>الحساب يُعطّل ولا يُحذف (FR-DOC-03)</span></div></div></div>
+<div class="card card--flush table-wrap"><table class="table">
+  <caption class="visually-hidden">المستخدمون وأدوارهم</caption>
+  <thead><tr><th scope="col">المستخدم</th><th scope="col">الأدوار</th><th scope="col">الفريق أو الجهة</th><th scope="col">الحالة</th><th scope="col"><span class="visually-hidden">إجراء</span></th></tr></thead>
+  <tbody>{% for u in users %}<tr class="{% if not u.is_active %}is-muted{% endif %}">
+    <td class="cell-main">{{ u.full_name }}<span class="cell-sub ltr">{{ u.email or u.mobile or "" }}</span></td>
+    <td>{% for r in u.roles|sort %}<span class="tag">{{ r|role_label }}</span> {% endfor %}</td>
+    <td>{{ u.provider.name if u.provider else (u.team.name if u.team else "—") }}</td>
+    <td>{% if not u.is_active %}<span class="status">{{ icon("x") }} معطّل</span>{% elif u.on_leave(today) %}<span class="status status--warning">{{ icon("calendar") }} في إجازة</span>{% elif u.locked_until %}<span class="status status--danger">{{ icon("lock") }} مقفل مؤقتاً</span>{% else %}<span class="status status--success">{{ icon("check") }} نشط</span>{% endif %}</td>
+    <td>{% if u.id != current_user.id %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user_id" value="{{ u.id }}"><button class="btn btn--quiet btn--sm">{{ "تعطيل" if u.is_active else "تفعيل" }}</button></form>{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+<p class="text-sm muted">الباحث في إجازة لا يُسند إليه (A-43)، والشكاوى المسندة إليه تظهر لرئيس الفريق لإعادة الإسناد.</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import file_list %}
+{% block title %}المرفقات{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('beneficiary.step', cid=c.id, name='details') }}">{{ icon("arrow-right") }} رجوع</a>
+{% include "beneficiary/_steps.html" %}
+<h1>أرفق ما يدعم شكواك</h1><p class="muted">اختيارية. PDF أو JPG أو PNG، حتى 5MB للملف.</p>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="dropzone"><label class="label" for="files">اختر الملفات</label><input class="form-control" id="files" type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png"></div>
+  <label class="choice"><input type="checkbox" name="share" value="1" checked><span class="choice__text">يمكن مشاركة الملفات مع {{ c.provider.name }} <span class="hint">موظفو الهيئة يرون كل المرفقات. الشركة ترى ما تسمح به فقط، ولا ترى هويتك ولا عنوانك أبداً (A-30)</span></span></label>
+  <div class="btn-group"><button class="btn btn--secondary" type="submit" name="do" value="upload">{{ icon("upload") }} رفع</button><button class="btn" type="submit" name="do" value="next">متابعة</button></div>
+</form>
+<h2 style="font-size:var(--fs-lg);margin-top:var(--s-5)">الملفات المرفوعة</h2>
+{{ file_list(c.attachments, url_for) }}
+{% endblock %}

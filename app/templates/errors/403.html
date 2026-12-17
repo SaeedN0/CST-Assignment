@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}لا تملك صلاحية{% endblock %}
+{% macro body() %}<div class="empty" style="text-align:start;max-width:620px;margin:var(--s-6) auto"><div class="empty__icon" style="margin:0 0 var(--s-3);background:var(--c-danger-tint);color:var(--c-danger)">{{ icon("lock") }}</div>
+<h1>لا يمكنك فتح هذه الصفحة</h1><p>هذه الشكوى أو الصفحة ليست ضمن صلاحياتك. إن كنت تحتاجها، اطلب من رئيس الفريق إعادة إسنادها.</p><p class="text-sm muted">رمز الخطأ: 403 · سُجّلت محاولة الوصول.</p><a class="btn" href="{{ url_for('auth.home') }}">العودة</a></div>{% endmacro %}
+{% block content %}{{ body() }}{% endblock %}{% block public %}{{ body() }}{% endblock %}

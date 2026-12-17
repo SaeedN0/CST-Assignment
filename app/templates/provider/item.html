@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip %}
+{% block title %}{{ c.ref_no }}{% endblock %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% block content %}
+<nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="{{ url_for('provider.inbox') }}">الصندوق</a></li><li><span class="ref">{{ c.ref_no }}</span></li></ol></nav>
+<div class="page-head"><div class="page-head__text"><span class="caption"><span class="ref">{{ c.ref_no }}</span>{% if category %} · {{ category.name }}{% endif %}</span>
+  <h1>{{ c.subject }}</h1><div class="page-head__meta">{{ status(c.state) }}<span>رقم الخدمة <span class="ltr">{{ c.service_number }}</span></span><span>بلاغكم <span class="ltr">{{ c.report_no }}</span></span></div></div>
+  {% if referral_clock %}{{ sla_chip(referral_clock, True) }}{% endif %}</div>
+
+<div class="split split--wide-aside"><div>
+  <section class="card"><h2 style="font-size:var(--fs-lg)">الشكوى</h2><p class="text-pre">{{ c.description }}</p>
+    <dl class="kv">{% if c.billed_amount %}<dt>المبلغ</dt><dd>{{ c.billed_amount|int }} ر.س بدل {{ (c.expected_amount or 0)|int }} ر.س{% if c.billing_period %} · {{ c.billing_period }}{% endif %}</dd>{% endif %}
+      <dt>البلاغ لديكم</dt><dd><span class="ltr">{{ c.report_no }}</span>{% if c.report_opened_on %} · فُتح {{ c.report_opened_on|fulldate }}{% endif %}</dd>
+      <dt>المستفيد</dt><dd><span class="tag">{{ icon("eye-off") }} البيانات الشخصية محجوبة (A-11)</span></dd></dl></section>
+
+  {% if reasons %}<section class="card"><h2 style="font-size:var(--fs-lg)">سبب رفض المستفيد لردكم</h2>
+    <p>{% for r in reasons %}<span class="tag tag--danger">{{ labels.REJECT_REASONS.get(r, r) }}</span> {% endfor %}</p>
+    <p class="text-sm muted">تُشارك الأسباب المحددة فقط. تفاصيل المستفيد المكتوبة لا تُشارك (A-47). الشكوى الآن لدى فريق الدراسة في الهيئة.</p></section>{% endif %}
+
+  <section class="card"><h2 style="font-size:var(--fs-lg)">المرفقات المشاركة</h2>
+    {% if atts %}<ul class="file-list">{% for a in atts %}<li class="file-item">{{ icon("file") }}<span class="file-item__name"><a class="ltr" href="{{ url_for('beneficiary.download', att_id=a.id) }}">{{ a.original_name }}</a></span><span class="file-item__meta">{{ (a.size_bytes / 1024)|round|int }} KB</span></li>{% endfor %}</ul>
+    {% else %}<p class="muted text-sm">لا توجد مرفقات مشاركة معكم.</p>{% endif %}</section>
+
+  {% if response %}<section class="card"><h2 style="font-size:var(--fs-lg)">ردكم على الإحالة <span class="tag">{{ "API" if response.channel == 'api' else "البوابة" }}</span></h2>
+    <p><span class="tag">{{ labels.OUTCOMES[response.outcome] }}</span>{% if response.refunded_amount %} · {{ response.refunded_amount|int }} ر.س{% endif %} · {{ response.responded_at|greg }}</p><p class="quote text-pre">{{ response.body }}</p></section>{% endif %}
+
+  {% for r in answered %}<section class="card card--muted"><h2 style="font-size:var(--fs-base)">{{ r.ref_no }} · {{ "أُجيب" if r.status == 'answered' else "سُجّل عدم استجابة" }}{% if r.channel == 'api' %} · API{% endif %}</h2>
+    {% for q in r.questions %}<p class="text-sm"><strong>{{ q.seq }}. {{ q.question }}</strong>{% if q.answer %}<br>{{ q.answer }}{% endif %}</p>{% endfor %}</section>{% endfor %}
+
+  {% if decision %}<section class="card card--accent"><h2 style="font-size:var(--fs-lg)">قرار الهيئة: {{ decision.decision_type|decision_label }}</h2>
+    <p class="text-pre">{{ decision.body }}</p>{% if decision.implementation_due %}<p class="text-sm"><strong>مهلة التنفيذ:</strong> حتى {{ decision.implementation_due|fulldate }}</p>{% endif %}
+    <p class="text-sm muted">الهيئة تتابع التنفيذ. ارفعوا دليلاً مستقلاً لكل إجراء (A-34).</p></section>{% endif %}
+</div>
+
+<aside class="sticky"><section class="card card--action actions-panel"><h2>الإجراء المطلوب منكم</h2>
+  {% if state == 'referred' %}
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('provider.act', cid=c.id, action='respond_referral') }}">{{ csrf() }}
+    <fieldset><legend class="label">نتيجة المعالجة</legend>{% for k, v in labels.OUTCOMES.items() %}<label class="choice"><input type="radio" name="outcome" value="{{ k }}" required {% if loop.first %}checked{% endif %}><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
+    <div class="field"><label class="label" for="refunded_amount">المبلغ المُرجع <span class="optional">(إن وجد)</span></label><div class="input-affix" style="max-width:200px"><input class="input ltr" id="refunded_amount" name="refunded_amount" inputmode="decimal"><span class="input-affix__tag">ر.س</span></div></div>
+    <div class="field"><label class="label" for="body">الرد</label><span class="hint">يصل للمستفيد كما هو ليقيّمه خلال 5 أيام عمل</span><textarea class="textarea" id="body" name="body" style="min-height:120px" required></textarea></div>
+    <div class="field"><label class="label" for="files">مرفق <span class="optional">(اختياري)</span></label><input class="form-control" type="file" id="files" name="files"></div>
+    <button class="btn btn--block" type="submit">{{ icon("send") }} إرسال الرد</button></form>
+  {% elif reqs %}
+  {% for r in reqs %}<form method="post" action="{{ url_for('provider.act', cid=c.id, action='respond_request') }}" class="action-form">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}">
+    <p class="row"><span class="tag tag--warning">طلب إفادة</span><span class="ref">{{ r.ref_no }}</span></p>{% if r.clock %}{{ sla_chip(r.clock) }}{% endif %}
+    {% for q in r.questions %}<div class="field"><label class="label" for="a{{ r.id }}_{{ q.seq }}">{{ q.seq }}. {{ q.question }}</label><textarea class="textarea" id="a{{ r.id }}_{{ q.seq }}" name="answer_{{ q.seq }}" style="min-height:70px" required></textarea></div>{% endfor %}
+    <button class="btn btn--block" type="submit">{{ icon("send") }} إرسال الإفادة</button></form>
+    {% if not extended[r.id] %}<details class="action action-form"><summary><span class="btn btn--quiet btn--sm btn--block">طلب تمديد المهلة</span></summary>
+      <form method="post" action="{{ url_for('provider.act', cid=c.id, action='request_extension') }}">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}"><textarea class="textarea" name="reason" aria-label="السبب" style="min-height:60px" required></textarea><p class="text-sm muted">يصل للباحث، وهو من يقرر (مرة واحدة)</p><button class="btn btn--secondary btn--sm">إرسال</button></form></details>{% endif %}
+  {% endfor %}
+  {% elif decision and state == 'implementation' %}
+  {% for a in decision.actions %}<div class="action-form"><p><strong>{{ a.seq }}. {{ a.description }}</strong></p>
+    <span class="status status--{{ {'pending':'warning','submitted':'info','accepted':'success','rejected':'danger'}[a.status] }}">{{ {"pending":"بانتظار دليلكم","submitted":"قيد تحقق الهيئة","accepted":"قُبل","rejected":"رُفض، أعيدوا الرفع"}[a.status] }}</span>
+    {% for ev in a.evidence if ev.verdict == 'rejected' %}{% if loop.last %}<p class="text-sm">سبب الرفض: {{ ev.verdict_reason }}</p>{% endif %}{% endfor %}
+    {% if a.status in ('pending', 'rejected') %}<form method="post" enctype="multipart/form-data" action="{{ url_for('provider.act', cid=c.id, action='upload_evidence') }}">{{ csrf() }}<input type="hidden" name="action_id" value="{{ a.id }}">
+      <input class="form-control" type="file" name="files" aria-label="ملف الدليل" required><input class="input" name="note" placeholder="ملاحظة (اختياري)" aria-label="ملاحظة" style="margin-top:var(--s-2)"><button class="btn btn--sm" style="margin-top:var(--s-2)">{{ icon("upload") }} إرسال الدليل</button></form>{% endif %}</div>{% endfor %}
+  {% else %}<p class="locked">{{ icon("lock") }} <span>لا إجراء مطلوب منكم الآن. الشكوى في حالة "{{ state|state_label }}".</span></p>{% endif %}
+</section></aside></div>
+{% endblock %}

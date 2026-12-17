@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}مقدمو الخدمات والتكامل{% endblock %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><h1>مقدمو الخدمات والتكامل</h1><div class="page-head__meta"><span>أسماء خيالية · أنظمة مقدمي الخدمات محاكاة (A-26)</span></div></div></div>
+{% if new_key %}<div class="alert alert--warning">{{ icon("lock") }}<div class="alert__body"><span class="alert__title">المفتاح الجديد (يُعرض الآن فقط)</span><code class="ltr" dir="ltr">{{ new_key }}</code></div></div>{% endif %}
+<div class="card card--flush table-wrap"><table class="table"><caption class="visually-hidden">مقدمو الخدمات</caption>
+  <thead><tr><th scope="col">مقدم الخدمة</th><th scope="col">القطاع</th><th scope="col">طريقة التكامل</th><th scope="col">التحقق من البلاغ</th><th scope="col">طلبات التكامل</th><th scope="col">مفتاح API</th></tr></thead>
+  <tbody>{% for p in providers %}{% set st = stats[p.id] %}<tr>
+    <td class="cell-main">{{ p.name }}</td><td>{{ labels.SECTORS[p.sector] }}</td>
+    <td><form method="post" class="row">{{ csrf() }}<input type="hidden" name="provider_id" value="{{ p.id }}"><input type="hidden" name="do" value="mode">
+      <select class="select select--sm" name="mode" aria-label="طريقة التكامل لـ {{ p.name }}" onchange="this.form.submit()"><option value="portal"{% if p.integration_mode == 'portal' %} selected{% endif %}>بوابة فقط</option><option value="api_portal"{% if p.integration_mode == 'api_portal' %} selected{% endif %}>API + بوابة</option></select>
+      <noscript><button class="btn btn--quiet btn--sm">حفظ</button></noscript></form></td>
+    <td>{% if p.verify_endpoint %}<span class="tag tag--primary">{{ icon("link") }} آلي</span>{% else %}<span class="text-sm muted">يدوي في الفرز</span>{% endif %}</td>
+    <td>{{ st[0] }}{% if st[0] %} <span class="status status--{{ 'danger' if st[1] > 10 else 'success' }}">{{ st[1] }}% أخطاء</span>{% endif %}</td>
+    <td>{% if keys[p.id] %}<span class="ltr text-sm">{{ keys[p.id].key_prefix }}</span>{% endif %}
+      {% if p.integration_mode == 'api_portal' %}<form method="post" class="row" style="margin-top:4px">{{ csrf() }}<input type="hidden" name="provider_id" value="{{ p.id }}">
+        <button class="btn btn--secondary btn--sm" name="do" value="new_key">{{ icon("key") }} {{ "تدوير" if keys[p.id] else "إصدار" }}</button>{% if keys[p.id] %}<button class="btn btn--danger-outline btn--sm" name="do" value="revoke">إلغاء</button>{% endif %}</form>{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+<section class="card" style="margin-top:var(--s-4)"><h2 style="font-size:var(--fs-lg)">سجل التكامل (FR-INT-07)</h2>
+  <div class="table-wrap"><table class="table table--compact"><caption class="visually-hidden">آخر طلبات التكامل</caption>
+    <thead><tr><th scope="col">الوقت</th><th scope="col">مقدم الخدمة</th><th scope="col">الاتجاه</th><th scope="col">العملية</th><th scope="col">النتيجة</th></tr></thead>
+    <tbody>{% for l in logs %}<tr><td class="ltr">{{ l.created_at.strftime("%Y-%m-%d %H:%M") }}</td><td>{{ (providers|selectattr("id", "eq", l.provider_id)|first).name }}</td><td>{{ "وارد" if l.direction == 'inbound' else "صادر" }}</td><td class="ltr">{{ l.operation }}</td>
+      <td><span class="status status--{{ {'ok':'success','not_found':'warning','rejected':'warning'}.get(l.status, 'danger') }}">{{ {"ok":"نجح","not_found":"غير موجود","error":"خطأ","timeout":"انتهت المهلة","rejected":"مرفوض"}[l.status] }}{% if l.http_status %} · {{ l.http_status }}{% endif %}</span></td></tr>
+    {% else %}<tr><td colspan="5" class="muted">لا طلبات بعد</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

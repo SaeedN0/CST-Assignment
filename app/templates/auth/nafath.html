@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}نفاذ (محاكاة){% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('auth.login') }}">{{ icon("arrow-right") }} تغيير وسيلة الدخول</a>
+<div class="alert alert--warning">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">بيئة محاكاة</span>محاكاة لخدمة نفاذ (A-26)، بلا اتصال فعلي.</div></div>
+<form class="card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>الدخول عبر نفاذ</h1>
+  <div class="field"><label class="label" for="national_id">رقم الهوية الوطنية أو الإقامة</label><span class="hint" id="nid-hint">10 أرقام، يبدأ بـ 1 للمواطن أو 2 للمقيم</span>
+    <input class="input input--w10 ltr" id="national_id" name="national_id" inputmode="numeric" value="{{ nid or '' }}" aria-describedby="nid-hint" required></div>
+  {% if number %}
+  <input type="hidden" name="confirmed" value="1">
+  <div class="card card--muted" style="text-align:center" aria-live="polite"><p class="muted">افتح تطبيق نفاذ واختر الرقم</p>
+    <p style="font-size:56px;font-weight:700;line-height:1;margin:0;color:var(--c-primary)" class="num">{{ number }}</p></div>
+  <div class="btn-group"><button class="btn" type="submit">تم التأكيد في نفاذ (محاكاة)</button></div>
+  {% else %}
+  <div class="btn-group"><button class="btn" type="submit">{{ icon("shield") }} متابعة</button></div>
+  {% endif %}
+</form>
+<details class="details"><summary>ما البيانات التي نستلمها من نفاذ؟</summary><div class="details__body text-sm">الاسم ورقم الهوية ونوعها فقط.</div></details>
+{% endblock %}

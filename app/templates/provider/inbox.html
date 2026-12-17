@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip %}
+{% block title %}الصندوق{% endblock %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><span class="caption">{{ current_user.provider.name }}</span><h1>صندوق الوارد من الهيئة</h1>
+  <div class="page-head__meta"><span>{{ counts.referral }} إحالة</span><span>{{ counts.info_request }} طلب إفادة</span><span>{{ counts.decision }} قرار للتنفيذ</span></div></div>
+  <div class="page-head__actions">{% if key %}<span class="tag tag--success">{{ icon("link") }} الربط الآلي مفعّل · {{ key.key_prefix }}</span>{% else %}<span class="tag">{{ icon("link") }} الرد عبر البوابة فقط</span>{% endif %}</div></div>
+<div class="alert alert--info text-sm">{{ icon("shield") }}<div class="alert__body">تظهر لك بيانات الشكوى اللازمة للمعالجة فقط. هوية المستفيد وعنوانه وبيانات تواصله لا تُشارك مع مقدم الخدمة (A-11). نفس العناصر تصلك عبر <span class="ltr">GET /api/v1/inbox</span> إن كان الربط مفعّلاً، والرد من أي قناة يغلق العنصر في الأخرى.</div></div>
+{% if rows %}
+<div class="card card--flush table-wrap"><table class="table">
+  <caption class="visually-hidden">عناصر الصندوق، المفتوحة أولاً</caption>
+  <thead><tr><th scope="col">المهلة</th><th scope="col">النوع</th><th scope="col">الشكوى</th><th scope="col">رقم الخدمة</th><th scope="col">الحالة</th></tr></thead>
+  <tbody>{% for r in rows %}{% set v = r.clock|sla %}
+  <tr class="{% if v and v.status == 'late' %}is-late{% elif r.it.status == 'open' %}is-highlight{% endif %}">
+    <td>{% if r.clock %}{{ sla_chip(r.clock) }}{% elif r.it.status == 'open' %}—{% else %}<span class="muted text-sm">{{ {"done":"منجز","expired":"انتهت المهلة"}.get(r.it.status, r.it.status) }}</span>{% endif %}</td>
+    <td><span class="tag {{ 'tag--primary' if r.it.kind == 'referral' else 'tag--warning' if r.it.kind == 'info_request' else 'tag--accent' }}">{{ r.kind }}</span>{% if r.it.pulled_at %}<span class="cell-sub">سُحب عبر API</span>{% endif %}</td>
+    <td class="cell-main"><a href="{{ url_for('provider.item', cid=r.c.id) }}">{{ r.c.subject }}</a><span class="cell-sub"><span class="ref">{{ r.c.ref_no }}</span>{% if r.it.request %} · {{ r.it.request.ref_no }}{% endif %}</span></td>
+    <td class="ltr">{{ r.c.service_number }}</td>
+    <td>{{ status(r.c.state) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+{% else %}<div class="empty"><div class="empty__icon">{{ icon("check") }}</div><h2>لا عناصر في الصندوق</h2></div>{% endif %}
+{% endblock %}

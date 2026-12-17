@@ -1,0 +1,78 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}لوحة المؤشرات{% endblock %}
+{% macro hbar(label, val, total, suffix="") -%}
+{%- set pct = (100 * val / total)|round|int if total else 0 -%}
+<div class="hbar"><span>{{ label }}</span><span class="hbar__track"><span class="hbar__fill" style="width:{{ pct }}%"></span></span><span class="hbar__val">{{ val if suffix == "n" else pct ~ "%" }}</span></div>
+{%- endmacro %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><h1>لوحة المؤشرات</h1>
+  <div class="page-head__meta"><span>آخر 30 يوماً حتى {{ today|fulldate }}</span><span>تُحسب مباشرة من قاعدة البيانات</span>{% if role == 'exec' %}<span>قراءة فقط</span>{% endif %}</div></div></div>
+
+<div class="grid grid-4" style="margin-bottom:var(--s-4)">
+  <div class="kpi"><span class="kpi__label">شكاوى جديدة</span><span class="kpi__value">{{ new30 }}</span><span class="kpi__note">آخر 30 يوماً</span></div>
+  <div class="kpi"><span class="kpi__label">حُلّت في مرحلة الإحالة</span><span class="kpi__value">{{ pct_referral }}%</span><span class="kpi__note">من المغلقة · المستهدف 60% · لم تحتج باحثاً</span><div class="meter"><span style="width:{{ pct_referral }}%"></span></div></div>
+  <div class="kpi"><span class="kpi__label">متوسط مدة الإغلاق</span><span class="kpi__value">{{ avg_close }} <small style="font-size:var(--fs-md)">يوم عمل</small></span><span class="kpi__note">من التقديم للإغلاق</span></div>
+  <div class="kpi"><span class="kpi__label">رضا المستفيدين</span><span class="kpi__value">{{ sat }} <small style="font-size:var(--fs-md)">من 5</small></span><span class="kpi__note">{{ no_call }}% لم يحتاجوا للاتصال</span></div>
+</div>
+
+{% if top and top[1] >= 3 %}{% set pid, cid = top[0] %}{% set before = prev.get(top[0], 0) %}
+{% set pname = (providers|selectattr("id", "eq", pid)|first).name %}{% set cname = (cats|selectattr("id", "eq", cid)|first).name if cats|selectattr("id", "eq", cid)|list else "" %}
+<div class="alert alert--{{ 'danger' if before and top[1] > before * 1.25 else 'info' }}">{{ icon("chart") }}<div class="alert__body"><span class="alert__title">أعلى تركّز: "{{ cname }}" ضد {{ pname }}</span>
+  {{ top[1] }} شكوى إجمالاً، منها {{ before }} في الثلاثين يوماً السابقة للفترة. الرقم للاطلاع: التحليل يقترح ولا يغيّر مسار أي شكوى.</div></div>{% endif %}
+{% if exec_esc %}<div class="alert alert--warning">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">{{ exec_esc }} شكوى متصاعدة لمستوى الإدارة العليا</span>تجاوزت مهلتها ولم يعالجها مدير الإدارة خلال يوم عمل (A-48).</div></div>{% endif %}
+
+  <section class="card"><div class="card__head"><h2 style="font-size:var(--fs-lg)">الشكاوى حسب مقدم الخدمة والتصنيف</h2><span class="legend"><span><i class="heat-1"></i>أقل</span><span><i class="heat-4"></i>أكثر</span></span></div>
+    <div class="table-wrap"><table class="table table--compact heat"><caption class="visually-hidden">عدد الشكاوى لكل مقدم خدمة وتصنيف</caption>
+      <thead><tr><th scope="col">مقدم الخدمة</th>{% for k in cats %}<th scope="col">{{ k.name }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for p in providers %}<tr><th scope="row">{{ p.name }}</th>{% for k in cats %}{% set n = heat.get((p.id, k.id), 0) %}
+        <td class="hc heat-{{ 0 if n == 0 else 1 if n <= 2 else 2 if n <= 4 else 3 if n <= 7 else 4 }}" title="{{ p.name }} · {{ k.name }}: {{ n }}">{{ n if n else "0" }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <p class="text-sm muted" style="margin:var(--s-2) 0 0">العدد مكتوب في كل خلية، فلا يُعتمد على اللون وحده. فئات اللون مضبوطة على حجم بيانات العرض التجريبية.</p></section>
+
+
+<div class="grid grid-2" style="margin-top:var(--s-4)">
+  <section class="card"><h2 style="font-size:var(--fs-lg)">أين تُحل الشكاوى؟</h2>{% set total = by_reason.values()|sum %}
+    {{ hbar("حُلّت بالإحالة (رد الشركة أو قبول ضمني)", by_reason.resolved_by_referral + by_reason.resolved_by_silence, total) }}
+    {{ hbar("بقرار (لجنة أو مفوّض)", by_reason.implemented + by_reason.decided_no_action + by_reason.non_compliance_referred, total) }}
+    {{ hbar("أُغلقت في الفرز", by_reason.triage_rejected, total) }}
+    {{ hbar("لم تُستكمل في المهلة", by_reason.incomplete, total) }}
+    <hr><h3 style="font-size:var(--fs-md)">الشكاوى المفتوحة الآن ({{ open_by_state.values()|sum }})</h3>{% set ot = open_by_state.values()|sum %}
+    {{ hbar("الاستلام والفرز", open_by_state.submitted + open_by_state.triage + open_by_state.awaiting_completion, ot, "n") }}
+    {{ hbar("لدى مقدمي الخدمات", open_by_state.referred, ot, "n") }}
+    {{ hbar("بانتظار المستفيد", open_by_state.awaiting_evaluation, ot, "n") }}
+    {{ hbar("الدراسة والطلبات", open_by_state.assigned + open_by_state.in_study + open_by_state.awaiting_info + open_by_state.pending_approval, ot, "n") }}
+    {{ hbar("اللجنة والتنفيذ", open_by_state.at_committee + open_by_state.at_delegate + open_by_state.decision_issued + open_by_state.implementation, ot, "n") }}
+    <p class="text-sm" style="margin:var(--s-2) 0 0">{% if overdue %}<span class="status status--danger">{{ icon("alert") }} {{ overdue }} متجاوزة للمهلة</span>{% else %}<span class="status status--success">{{ icon("check") }} لا شكوى متجاوزة للمهلة</span>{% endif %}</p></section>
+
+<section class="card"><h2 style="font-size:var(--fs-lg)">الوارد والمغلق أسبوعياً</h2>
+  <div style="position:relative;height:240px"><canvas id="weekly" role="img" aria-label="رسم الوارد والمغلق لآخر 8 أسابيع؛ الأرقام في الجدول التالي"></canvas></div>
+  <details class="text-sm"><summary>الأرقام كجدول</summary><table class="table table--compact"><thead><tr><th scope="col">الأسبوع حتى</th><th scope="col">وارد</th><th scope="col">مغلق</th></tr></thead>
+    <tbody>{% for w in weekly %}<tr><td>{{ w.label }}</td><td>{{ w.new }}</td><td>{{ w.closed }}</td></tr>{% endfor %}</tbody></table></details>
+  <p class="text-sm muted" style="margin:var(--s-2) 0 0">{{ icon("cpu") }} دقة اقتراح التصنيف الآلي: {{ ai_accuracy }}% من {{ ai_n }} اقتراحاً قرر فيها موظف الفرز (A-18).</p></section>
+</div>
+<section class="card" style="margin-top:var(--s-4)"><h2 style="font-size:var(--fs-lg)">التزام مقدمي الخدمات</h2>
+  <div class="table-wrap"><table class="table"><caption class="visually-hidden">مؤشرات التزام مقدمي الخدمات، الأضعف أولاً</caption>
+    <thead><tr><th scope="col">مقدم الخدمة</th><th scope="col">التكامل</th><th scope="col">إحالات</th><th scope="col">ردّ في المهلة</th><th scope="col">حُلّت بالإحالة</th><th scope="col">عدم استجابة</th></tr></thead>
+    <tbody>{% for x in compliance %}<tr><td>{{ x.p.name }}</td><td><span class="tag">{% if x.p.integration_mode == 'api_portal' %}{{ icon("link") }} API{% else %}بوابة{% endif %}</span></td><td>{{ x.referrals }}</td>
+      <td><span class="status status--{{ 'danger' if x.pct < 75 else 'warning' if x.pct < 90 else 'success' }}">{{ icon('alert' if x.pct < 75 else 'clock' if x.pct < 90 else 'check') }} {{ x.pct }}%</span></td><td>{{ x.resolved }}%</td><td>{{ x.timeouts }}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">لا إحالات بعد</td></tr>{% endfor %}</tbody></table></div>
+  <p class="text-sm muted" style="margin:var(--s-2) 0 0">المستهدف للرد في المهلة 90%. الأحمر أقل من 75%.</p></section>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script>
+(function () {
+  var el = document.getElementById("weekly"); if (!el || !window.Chart) return;
+  var css = getComputedStyle(document.documentElement);
+  var primary = css.getPropertyValue("--c-primary").trim() || "#5E1AD5";
+  var second = css.getPropertyValue("--c-info").trim() || "#0000FF";
+  var data = {{ weekly|tojson }};
+  Chart.defaults.font.family = css.getPropertyValue("--font-sans") || "inherit";
+  new Chart(el, {type: "bar", data: {labels: data.map(function (w) { return w.label; }),
+    datasets: [{label: "وارد", data: data.map(function (w) { return w.new; }), backgroundColor: primary, borderRadius: 4},
+               {label: "مغلق", data: data.map(function (w) { return w.closed; }), backgroundColor: second, borderRadius: 4}]},
+    options: {maintainAspectRatio: false, animation: false, scales: {x: {reverse: true, grid: {display: false}}, y: {beginAtZero: true, ticks: {precision: 0}}},
+      plugins: {legend: {position: "bottom", rtl: true}, tooltip: {rtl: true}}}});
+})();
+</script>
+{% endblock %}

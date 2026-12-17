@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><h1>{{ title }}</h1>
+  <div class="page-head__meta"><span>{{ items|length }} شكوى</span><span>{{ items|selectattr("acts")|list|length }} تحتاج إجراءً منك</span></div></div>
+  <div class="page-head__actions filter-chips" role="group" aria-label="تصفية">
+    <a class="filter-chip" aria-current="{{ 'true' if show == 'open' else 'false' }}" href="{{ url_for('staff.worklist', show='open') }}">المفتوحة</a>
+    <a class="filter-chip" aria-current="{{ 'true' if show == 'all' else 'false' }}" href="{{ url_for('staff.worklist', show='all') }}">الكل</a></div></div>
+{% if sessions %}
+<section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("calendar") }} جلسات اللجنة القادمة (دائرتان، A-53)</h2>
+  <div class="row">{% for s in sessions %}<span class="tag tag--primary">{{ s.division.name }} · {{ s.held_on|greg }} · {{ s.held_on|hijri }}</span>{% endfor %}</div></section>
+{% endif %}
+{% if items %}
+<div class="card card--flush table-wrap"><table class="table">
+  <caption class="visually-hidden">{{ title }} مرتبة بالمطلوب مني ثم المهلة</caption>
+  <thead><tr><th scope="col" class="th-sort">المهلة</th><th scope="col">الشكوى</th><th scope="col">مقدم الخدمة</th><th scope="col">الحالة</th><th scope="col">المطلوب منك الآن</th></tr></thead>
+  <tbody>
+  {% for it in items %}{% set c = it.c %}{% set v = it.clock|sla %}
+  <tr class="{% if v and v.status == 'late' %}is-late{% elif it.acts %}is-highlight{% endif %}">
+    <td>{% if it.clock %}{{ sla_chip(it.clock) }}{% else %}—{% endif %}</td>
+    <td class="cell-main"><a href="{{ url_for('staff.case', cid=c.id) }}">{{ c.subject }}</a><span class="cell-sub"><span class="ref">{{ c.ref_no }}</span>{% if role != 'dept' %} · {{ c.beneficiary.full_name }}{% endif %}{% if c.complexity %} · {{ c.complexity|complexity_label }}{% endif %}{% if c.sensitive %} · <span class="tag tag--danger">{{ icon("flag") }} حساسة</span>{% endif %}</span></td>
+    <td>{{ c.provider.name }}<span class="cell-sub">{{ labels.SECTORS[c.sector] }}{% if c.provider.integration_mode == 'api_portal' %} · API{% endif %}</span></td>
+    <td>{{ status(c.state) }}{% if c.report_verification == 'pending' and c.state in ('submitted','triage') %}<span class="cell-sub"><span class="tag tag--warning">{{ icon("refresh") }} بانتظار التحقق</span></span>{% endif %}</td>
+    <td>{% for a in it.acts[:3] %}<span class="tag tag--primary">{{ a.action|action_label }}</span> {% else %}<span class="muted text-sm">بانتظار طرف آخر</span>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div>
+{% else %}
+<div class="empty"><div class="empty__icon">{{ icon("check") }}</div><h2>لا توجد شكاوى هنا الآن</h2><p class="muted">كل ما يخصك منجز.</p></div>
+{% endif %}
+{% endblock %}

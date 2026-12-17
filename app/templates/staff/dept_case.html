@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import sla_chip %}
+{% block title %}طلب إيضاح {{ c.ref_no }}{% endblock %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% block content %}
+<nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="{{ url_for('staff.worklist') }}">طلبات الإيضاح</a></li><li><span class="ref">{{ c.ref_no }}</span></li></ol></nav>
+<div class="page-head"><div class="page-head__text"><span class="caption"><span class="ref">{{ c.ref_no }}</span> · {{ c.provider.name }}{% if c.category %} · {{ c.category.name }}{% endif %}</span>
+  <h1>طلب إيضاح من فريق الدراسة</h1><div class="page-head__meta">{% if c.researcher %}<span>الباحث: {{ c.researcher.full_name }}</span>{% endif %}<span>{{ current_user.team.name }}</span></div></div></div>
+<div class="alert alert--info text-sm">{{ icon("shield") }}<div class="alert__body">يظهر لإدارتكم السؤال وملخص الشكوى فقط، دون بيانات المستفيد (A-38). إفادتكم داخلية ولا تُعرض للمستفيد ولا للشركة.</div></div>
+<div class="split split--wide-aside"><div>
+  <section class="card"><h2 style="font-size:var(--fs-lg)">ملخص الشكوى</h2><p><strong>{{ c.subject }}</strong></p><p class="text-pre text-sm">{{ c.description|truncate(600) }}</p></section>
+  {% for r in answered %}<section class="card card--muted"><h2 style="font-size:var(--fs-base)">{{ r.ref_no }} · {{ "أُجيب" if r.status == 'answered' else "انتهت المهلة" }} {{ r.answered_at|greg if r.answered_at }}</h2>
+    {% for q in r.questions %}<p class="text-sm"><strong>{{ q.seq }}. {{ q.question }}</strong>{% if q.answer %}<br>{{ q.answer }}{% endif %}</p>{% endfor %}</section>{% endfor %}
+</div>
+<aside class="sticky"><section class="card card--action actions-panel"><h2>الإجراء المطلوب</h2>
+  {% for r in reqs %}
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('staff.act', cid=c.id, action='respond_request') }}" class="action-form">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}">
+    <p class="row"><span class="tag tag--warning">طلب إيضاح</span><span class="ref">{{ r.ref_no }}</span></p>{% if r.clock %}{{ sla_chip(r.clock) }}{% endif %}
+    {% for q in r.questions %}<div class="field"><label class="label" for="a{{ q.seq }}">{{ q.seq }}. {{ q.question }}</label><textarea class="textarea" id="a{{ q.seq }}" name="answer_{{ q.seq }}" style="min-height:80px" required></textarea></div>{% endfor %}
+    <div class="field"><label class="label" for="f{{ r.id }}">مرفق <span class="optional">(داخلي)</span></label><input class="form-control" type="file" id="f{{ r.id }}" name="files"></div>
+    <button class="btn btn--block" type="submit">{{ icon("send") }} إرسال الإفادة للباحث</button></form>
+  <details class="action action-form"><summary><span class="btn btn--quiet btn--sm btn--block">{{ icon("return") }} ليس من اختصاصنا: تحويل</span></summary>
+    <form method="post" action="{{ url_for('staff.act', cid=c.id, action='forward_request') }}">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}">
+      <select class="select" name="team_id" aria-label="الإدارة المختصة">{% for t in teams if t.id != current_user.team_id %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select>
+      <p class="text-sm muted">المهلة لا تتجدد بالتحويل، ويُبلّغ الباحث</p><button class="btn btn--secondary btn--sm">تحويل</button></form></details>
+  {% else %}<p class="locked">{{ icon("lock") }} <span>لا يوجد طلب مفتوح لإدارتكم في هذه الشكوى.</span></p>{% endfor %}
+</section></aside></div>
+{% endblock %}

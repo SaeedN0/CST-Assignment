@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}المهل وأيام العمل{% endblock %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><h1>المهل وأيام العمل</h1><div class="page-head__meta"><span>أيام العمل: الأحد إلى الخميس (A-33)</span><span>التغيير يسري على المراحل التي تبدأ بعده، والمهل الجارية تبقى كما هي</span></div></div></div>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="grid grid-2">
+<section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("clock") }} مهلة كل مرحلة</h2>
+  <div class="table-wrap"><table class="table table--compact"><caption class="visually-hidden">المهل بأيام العمل</caption>
+    <thead><tr><th scope="col">المرحلة</th><th scope="col">أيام العمل</th></tr></thead>
+    <tbody>{% for r in rows %}<tr><td>{{ r.label }}</td><td><label class="visually-hidden" for="d{{ loop.index }}">{{ r.label }}</label><input class="input input--w5 ltr" id="d{{ loop.index }}" name="days_{{ r.clock }}{% if r.cx %}__{{ r.cx }}{% endif %}" value="{{ r.days }}" inputmode="numeric"></td></tr>{% endfor %}</tbody></table></div>
+  <p class="text-sm muted">التنبيه عند 80% من المهلة، والتصعيد لمدير الإدارة عند تجاوزها (A-48).</p></section>
+<section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("calendar") }} العطل الرسمية</h2>
+  <ul class="list-plain">{% for h in holidays %}<li>{{ h.day|fulldate }} · {{ h.name }}</li>{% else %}<li class="muted">لا عطل مسجلة</li>{% endfor %}</ul>
+  <div class="row"><label class="visually-hidden" for="hd">التاريخ</label><input class="input input--w10" type="date" id="hd" name="holiday_day"><label class="visually-hidden" for="hn">الاسم</label><input class="input input--w20" id="hn" name="holiday_name" placeholder="اسم العطلة"></div></section>
+</div>
+<button class="btn" type="submit">حفظ</button></form>
+{% endblock %}

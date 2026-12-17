@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}رمز التحقق{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('auth.mobile') }}">{{ icon("arrow-right") }} تغيير رقم الجوال</a>
+<form class="card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>أدخل رمز التحقق</h1>
+  <p>أرسلنا رمزاً من 6 أرقام إلى <strong class="ltr">{{ user.mobile[:2] }}•• ••• {{ user.mobile[-4:] }}</strong>. صلاحيته 5 دقائق.</p>
+  <div class="field"><label class="label" for="code">رمز التحقق</label>
+    <input class="input input--w10 ltr" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
+  <div class="btn-group"><button class="btn" type="submit">تحقق ودخول</button></div>
+</form>
+{% endblock %}

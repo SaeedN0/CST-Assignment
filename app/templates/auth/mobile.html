@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}الدخول بالجوال{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('auth.login') }}">{{ icon("arrow-right") }} تغيير وسيلة الدخول</a>
+<form class="card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>الدخول برقم الجوال</h1>
+  <div class="field"><label class="label" for="mobile">رقم الجوال</label><span class="hint" id="m-hint">يبدأ بـ 05، 10 أرقام</span>
+    <input class="input input--w20 ltr" id="mobile" name="mobile" type="tel" autocomplete="tel" value="{{ mobile or '' }}" aria-describedby="m-hint" required></div>
+  <div class="btn-group"><button class="btn" type="submit">إرسال رمز التحقق</button></div>
+</form>
+{% endblock %}

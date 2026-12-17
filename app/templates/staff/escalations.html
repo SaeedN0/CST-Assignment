@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip %}
+{% block title %}الشكاوى المتصاعدة{% endblock %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><h1>الشكاوى المتصاعدة</h1>
+  <p class="muted" style="margin:0">تجاوزت مهلتها عند رئيس فريق أو لجنة. مع كل واحدة اقتراح آلي <strong>لا يُطبَّق إلا باعتمادك</strong> (A-48). إن لم تتخذ قراراً خلال يوم عمل تظهر في لوحة الإدارة العليا.</p></div></div>
+{% for e in open_ %}{% set c = e.complaint %}{% set s = e.ai_suggestion or {} %}
+<section class="card card--action">
+  <div class="card__head"><div><span class="caption"><span class="ref">{{ c.ref_no }}</span> · {{ c.provider.name }} · {{ c.team.name if c.team else "" }}</span>
+    <h2 style="margin:0"><a href="{{ url_for('staff.case', cid=c.id) }}">{{ c.subject }}</a></h2></div>
+    <div class="row">{{ status(c.state) }}{{ sla_chip(e.clock) }}</div></div>
+  <div class="card card--ai" style="padding:var(--s-4)">
+    <p class="row" style="margin-bottom:var(--s-2)"><span class="tag tag--accent">{{ icon("cpu") }} اقتراح آلي</span><span class="text-sm muted">قراءة فقط، يحتاج قرارك</span></p>
+    <dl class="kv"><dt>الملخص</dt><dd>{{ s.summary }}</dd><dt>البديل وسببه</dt><dd>{{ s.reason }}</dd><dt>مسودة رسالة</dt><dd>{{ s.draft_message }}</dd></dl>
+  </div>
+  {% if c.state in ('assigned','pending_approval','at_delegate','in_study','awaiting_info') %}
+  <form method="post" action="{{ url_for('staff.act', cid=c.id, action='reassign_escalated') }}" style="margin-top:var(--s-4)">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="escalation_id" value="{{ e.id }}"><input type="hidden" name="back" value="escalations">
+    {% if team_people.get(e.id) %}<div class="field"><label class="label" for="r{{ e.id }}">الباحث</label>
+      <select class="select" id="r{{ e.id }}" name="researcher_id">{% for u in team_people[e.id] %}<option value="{{ u.id }}"{% if u.id == s.user_id %} selected{% endif %}>{{ u.full_name }}{% if u.id == s.user_id %} (المقترح){% endif %}</option>{% endfor %}</select></div>{% endif %}
+    <button class="btn" type="submit">{{ icon("check") }} اعتماد التوجيه</button></form>
+  {% elif c.state == 'at_committee' %}
+  <form method="post" action="{{ url_for('staff.act', cid=c.id, action='follow_up_committee') }}" style="margin-top:var(--s-4)">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="escalations">
+    <div class="field"><label class="label" for="n{{ e.id }}">ملاحظة المتابعة</label><textarea class="textarea" id="n{{ e.id }}" name="note" style="min-height:70px">{{ s.draft_message }}</textarea></div>
+    <button class="btn" type="submit">متابعة مع اللجنة</button></form>
+  {% endif %}
+</section>
+{% else %}
+<div class="empty"><div class="empty__icon">{{ icon("check") }}</div><h2>لا توجد شكاوى متصاعدة</h2><p class="muted">كل المهل ضمن الحد.</p></div>
+{% endfor %}
+{% if done %}<h2 style="font-size:var(--fs-lg);margin-top:var(--s-5)">آخر القرارات</h2>
+<div class="card card--flush"><table class="table table--compact"><thead><tr><th scope="col">الشكوى</th><th scope="col">القرار</th><th scope="col">التاريخ</th></tr></thead><tbody>
+{% for e in done %}<tr><td class="ref">{{ e.complaint.ref_no }}</td><td>{{ {"approved":"اعتُمد الاقتراح","modified":"عُدّل","dismissed":"رُفض"}[e.outcome] }}</td><td>{{ e.decided_at|greg }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+/* Bridges between Bootstrap 5 RTL (base) and the prototype tokens (cms.css). Kept small on purpose. */
+body { font-family: var(--font); background: var(--c-canvas); color: var(--c-ink); }
+.container-cms { max-width: var(--content-max); margin: 0 auto; padding: var(--s-5) var(--s-4) var(--s-8); }
+.container-cms.narrow { max-width: 780px; }
+.demo-bar { background: #20262D; color: #E9EDF1; font-size: var(--fs-xs); padding: 6px var(--s-4); }
+.demo-bar a { color: #FFE08A; }
+.btn { --bs-btn-padding-y: var(--s-2); }               /* cms .btn wins; neutralise Bootstrap's focus ring */
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.card { display: block; }                               /* Bootstrap .card is flex */
+.alert { border-width: 0; border-inline-start-width: 5px; border-style: solid; border-color: var(--a); color: var(--c-ink); }
+.table { --bs-table-bg: var(--c-surface); margin: 0; }
+.select--sm { min-height: 36px; padding-top: 2px; padding-bottom: 2px; font-size: var(--fs-sm); width: auto; }
+.role-switch { margin: 0; }
+.inline-form { display: inline; }
+.action-form { border-top: 1px solid var(--c-border); padding-top: var(--s-3); margin-top: var(--s-3); }
+.action-form:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.chart-box { position: relative; height: 260px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin-bottom: var(--s-4); }
+@media (max-width: 900px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+details.action > summary { list-style: none; }
+details.action > summary::-webkit-details-marker { display: none; }
+details.action[open] > summary .btn { background: var(--c-primary-strong); }
+.text-pre { white-space: pre-line; }

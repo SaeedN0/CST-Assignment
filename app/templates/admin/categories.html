@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}التصنيفات والتوجيه{% endblock %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><h1>التصنيفات والتوجيه</h1><div class="page-head__meta"><span>الكلمات المفتاحية تغذي اقتراح التصنيف الآلي، والموظف يعتمد دائماً (A-18)</span></div></div></div>
+{% for k in cats %}{% set st = stats.get(k.id, (0, 0)) %}
+<section class="card"><div class="card__head"><h2 style="font-size:var(--fs-lg)">{{ k.name }}{% if k.always_sensitive %} <span class="tag tag--danger">{{ icon("flag") }} حساسة دائماً</span>{% endif %}{% if k.out_of_scope_to %} <span class="tag">خارج الاختصاص: {{ k.out_of_scope_to }}</span>{% endif %}</h2>
+  <span class="text-sm muted">{% if st[0] %}{{ icon("cpu") }} الاقتراح صحيح في {{ (100 * st[1] / st[0])|round|int }}% من {{ st[0] }}{% else %}لا اقتراحات بعد{% endif %}</span></div>
+  <p class="text-sm muted">يظهر للمستفيد: "{{ k.public_label }}" · القطاعات: {{ k.sectors|map("replace", "telecom", "اتصالات")|map("replace", "space", "فضاء")|map("replace", "tech", "تقنية")|join("، ") }}</p>
+  {% if not k.out_of_scope_to %}
+  <form method="post" class="grid grid-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="category_id" value="{{ k.id }}">
+    <div class="field"><label class="label" for="t{{ k.id }}">الفريق الافتراضي</label><select class="select" id="t{{ k.id }}" name="team_id"><option value="">—</option>{% for t in teams %}<option value="{{ t.id }}"{% if t.id == k.default_team_id %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+    <div class="field"><label class="label" for="kw{{ k.id }}">الكلمات المفتاحية</label><span class="hint">مفصولة بفاصلة</span><input class="input" id="kw{{ k.id }}" name="keywords" value="{{ k.keywords|map(attribute='keyword')|sort|join('، ') }}"></div>
+    <div><button class="btn btn--secondary btn--sm">حفظ</button></div></form>{% endif %}
+</section>{% endfor %}
+{% endblock %}

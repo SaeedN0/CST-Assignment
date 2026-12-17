@@ -47,46 +47,41 @@
 
 **قاعدة الاعتماد:** كل طبقة تعتمد على التي تحتها فقط، والنواة لا تعتمد على أحد. **لماذا؟** يمكن اختبار النواة وحدها، وتبديل SQLite أو بوابة SMS دون لمس قواعد المسار.
 
-### 2.3 هيكل المشروع (Flask)
+### 2.3 هيكل المشروع (Flask): كما بُني في المرحلة الثالثة
 ```
 app/
-├── __init__.py            create_app(config): Blueprints + extensions
-├── config.py              DATABASE_URL, STORAGE_DIR, SLA_TICK_MINUTES...
+├── __init__.py            create_app(config): ينشئ القاعدة من docs/design/schema.sql (SQLite) ويسجل الـ Blueprints
+├── config.py              DATABASE_URL · UPLOAD_DIR · CMS_TODAY (تثبيت التاريخ للعرض والاختبار) · CMS_DEMO
 ├── domain/                ← النواة: Python خالص، بلا Flask ولا SQLAlchemy
-│   ├── model.yaml         نسخة من docs/review/model.yaml (اختبار في المرحلة الثالثة يتحقق أنهما متطابقان)
-│   ├── state_machine.py   StateMachine.fire() ← tools/review/cmsmodel.py
-│   ├── guards.py          تنفيذ الشروط (routing_referral, delegable, last_open_request...)
-│   ├── calendar.py        أيام العمل والعطل (A-33): add_workdays, workdays_between
-│   ├── sla.py             فتح وإيقاف وإيقاف مؤقت للساعات، ونقطة 80%
-│   ├── routing.py         التوجيه حسب التعقيد والحساسية والتفويض (A-19, A-22, A-50)
+│   ├── model.yaml         نسخة مطابقة لـ docs/review/model.yaml (tests/unit/test_state_machine.py يفشل إن اختلفت)
+│   ├── state_machine.py   MACHINE.fire() / available(): نفس منطق tools/review/cmsmodel.py
+│   ├── guards.py          الشروط الـ 22 من النموذج + سبب القفل بالعربي لكل شرط
+│   ├── calendar.py        أيام العمل والعطل (A-33)
+│   ├── clock.py           مصدر واحد لـ "الآن" (يُثبَّت بـ CMS_TODAY)
+│   ├── labels.py          النصوص العربية: الإجراءات، والأدوار، وقوالب الإشعارات
 │   └── suggest.py         الاقتراح بالكلمات المفتاحية + بديل التصعيد (قراءة فقط)
-├── services/              ← طبقة التطبيق: حالة استخدام لكل دالة
-│   ├── transitions.py     apply(complaint, action, actor, form): المعاملة الواحدة (§3.1)
-│   ├── intake.py          المسودة، والتحقق من البلاغ، والتقديم (UC-02, UC-18)
-│   ├── triage.py · referral.py · study.py · committee.py · followup.py · escalation.py
-│   └── admin.py           التصنيفات والمهل والمقدمون والمفاتيح
-├── authz/                 ← الصلاحيات (§5)
-│   ├── decorators.py      @requires_role
-│   ├── scopes.py          scope_query(user): الشكاوى التي يحق له رؤيتها
-│   └── fields.py          ما يظهر من الحقول لكل دور (field_access)
-├── models/                SQLAlchemy: يطابق docs/design/schema.sql
-├── integration/
-│   ├── adapters/          base.py (ProviderAdapter) · mada_mock.py · portal_only.py
-│   ├── nafath_mock.py · sms_mock.py · email_mock.py
-│   └── outbox.py          موزّع الأحداث على المستهلكين
-├── blueprints/
-│   ├── public/            الدخول (B-01..B-04)
-│   ├── beneficiary/       B-05..B-17, N-01
-│   ├── staff/             T-*, L-*, R-*, D-01, C-*, E-01, M-01, A-*
-│   ├── provider/          P-01..P-04
-│   └── api_v1/            /api/v1/inbox, /referrals/<id>/response, ... (FR-INT-04)
-├── templates/             Jinja2: base.html + macros (sla, status, timeline, actions_panel, vis)
-├── static/                cms.css (tokens النموذج الأولي) فوق Bootstrap 5 RTL
-└── cli.py                 flask seed · flask sla tick · flask outbox run · flask verify-retry
+├── models.py              37 نموذج SQLAlchemy تطابق schema.sql (tests/unit/test_models_ddl.py)
+├── services/              ← طبقة التطبيق
+│   ├── transitions.py     apply(): المعاملة الواحدة (§3.1) + معالج لكل انتقال + التوجيه والتفويض
+│   ├── actions.py         الإجراءات داخل الحالة (ملاحظة، مرفق، دليل، تمديد...): تُسجَّل ولا تغيّر الحالة
+│   ├── sla.py · timer.py  الساعات، ونقطة 80%، والمهلة، والتصعيد بمستويين (A-48)
+│   ├── access.py          active_role · scope_query · get_complaint_or_deny (404/403 + تسجيل المحاولة)
+│   ├── records.py         السجل بسلسلة SHA-256 لكل شكوى + الأحداث (Outbox)
+│   ├── outbox.py          توزيع الأحداث: الإشعارات · مقدم الخدمة · التحليل
+│   ├── intake.py · files.py · views.py   التقديم، والملفات (فحص النوع الحقيقي)، والمسار الزمني لكل جمهور
+├── integration/provider_adapter.py      التحقق من البلاغ (محاكاة مدى/أفق) مع سجل التكامل
+├── blueprints/            auth · beneficiary · staff · provider · api (+ common: run_action الموحد)
+├── templates/             base + _macros (status, sla_chip, stages, timeline, vis) + قالب لكل شاشة
+├── static/                cms.css (tokens النموذج الأولي) + app.css + vendor (Bootstrap 5 RTL, Chart.js)
+├── seed.py                بيانات العرض: تُبنى بالانتقالات الحقيقية بتاريخ مُرجَع للخلف
+└── cli.py                 flask init-db · seed · sla tick · outbox run
 tests/
-├── review/  design/       (موجودة)
-└── unit/  integration/    (المرحلة الثالثة)
+├── review/  design/       (المرحلتان 1 و2)
+├── unit/                  التقويم، والـ state machine مقابل النموذج والمرجع، وتطابق النماذج مع الـ DDL
+└── integration/           رحلة أحمد كاملة عبر HTTP، والصلاحيات والحجب، والـ API، والمؤقت
 ```
+**لماذا بُسّط الهيكل عن المخطط الأول؟** المخطط الأول قسّم الخدمات لكل مرحلة (`triage.py`, `study.py`...) والصلاحيات لحزمة مستقلة. عند البناء صار كل انتقال "معالجاً" صغيراً في `transitions.py` يُستدعى من نفس المعاملة، فتقسيمه لملفات كان سيفرّق منطقاً واحداً. والصلاحيات طبقاتها الأربع موجودة كما في §5.1: `requires_role` (الدور)، و`scope_query` (السجل)، والـ state machine (الحالة)، و`v_provider_complaints` مع القوالب (الحقل).
+
 **لماذا `domain/model.yaml` نسخة لا رابط؟** التطبيق يُنشر وحده دون مجلد `docs`. واختبار التطابق يمنع أن تختلف النسخة عن المعتمدة.
 
 ---
@@ -143,13 +138,14 @@ class ProviderAdapter(Protocol):              # integration/adapters/base.py
 | `GET /api/v1/inbox?status=open` | الإحالات وطلبات الإفادة والقرارات المفتوحة | FR-INT-03/04 |
 | `GET /api/v1/complaints/{ref}` | من `v_provider_complaints` فقط | A-11 |
 | `POST /api/v1/referrals/{ref}/response` | `{outcome, refunded_amount, body}` | A-35 |
-| `POST /api/v1/requests/{ref}/response` | `{answers: [{seq, answer}]}` | FR-PRV-02 |
+| `POST /api/v1/requests/{ref}/response` | `{answers: {"1": "..."}}` (إجابة لكل سؤال برقمه) | FR-PRV-02 |
 | `POST /api/v1/decisions/{ref}/actions/{seq}/evidence` | multipart: ملف + ملاحظة | A-34 |
 
 - **المصادقة:** `Authorization: Bearer <key>`، ويُخزن الـ hash فقط (NFR-15).
 - **الأخطاء:** عنصر يخص مقدماً آخر يعيد **404 لا 403**، حتى لا يكشف وجود شكوى عند منافس.
 - **الإصدار:** `/v1/` (NFR-18).
-- **الوثيقة:** OpenAPI تُولّد في المرحلة الثالثة.
+- **الوثيقة:** صفحة "الربط التقني" في بوابة مقدم الخدمة (`/p/api`) تشرح النقاط والأخطاء (401 · 404 · 409 · 422). ملف OpenAPI لم يُولَّد بعد.
+- **من يُسجَّل كفاعل؟** طلب الـ API لا يمثل موظفاً بعينه، فيُسجَّل في السجل بدور `provider` وبلا مستخدم، ومع `channel=api` في الرد نفسه، وكل استدعاء في `integration_log`.
 
 ### 3.5 الإشعارات
 - المستهلك `notifications` يحوّل كل حدث إلى رسائل حسب `notify` في الانتقال (المستلم والقالب)، وقنوات كل مستخدم (داخل النظام، SMS، بريد).
@@ -321,3 +317,15 @@ class ProviderAdapter(Protocol):              # integration/adapters/base.py
 | `tests/review/` (64) | المسار والصلاحيات والإشعارات والواجهة متسقة ومنطقية | `.venv/bin/python -m pytest tests/review` |
 | `tests/design/` (18) | الـ DDL يطابق النموذج (الحالات، والأدوار، والأحداث، والساعات، وأسباب الإغلاق)، والقيود تمنع ما يجب منعه، ورحلة أحمد تُحفظ بمعاملة واحدة مع السجل والأحداث | `.venv/bin/python -m pytest tests/design` |
 | `tools/design/erd.py` | الـ ERD وقاموس البيانات مولّدان من الـ DDL، فلا يختلفان عنه | `python3 tools/design/erd.py` |
+
+
+## 10. ملاحظات التنفيذ (المرحلة الثالثة)
+| القرار | السبب |
+|---|---|
+| القاعدة تُنشأ بتنفيذ `schema.sql` نفسه لا بـ `create_all()` | ليعمل في النظام ما صُمّم بالضبط: القيود والـ Triggers (منع تعديل السجل والقرار) والـ Views |
+| شاشات مقدم الخدمة تقرأ من `v_provider_complaints` و`v_provider_attachments` بـ SQL مباشر | الحجب (A-11) يُفرض في القاعدة، فلا يكفي خطأ في قالب لكشف هوية المستفيد |
+| كل زر يمر بـ `run_action` واحد: انتقال ← `transitions.apply`، أو إجراء داخل الحالة ← `actions.perform` | نفس الرسائل ونفس معالجة التعارض (`version_id_col`: "سبقك إجراء آخر") في كل البوابات |
+| أوقات الصفوف تأتي من `clock.now()` لا من ساعة الجهاز | بيانات العرض تُبنى بتاريخ مُرجَع للخلف، فيجب أن يظهر المسار الزمني بتواريخه الحقيقية |
+| رابط إشعار لشكوى خرجت من نطاق مقدم الخدمة يحوّل للصندوق برسالة بدل 404 | الشكوى انتقلت للهيئة (مثلاً بعد رفض المستفيد)، والـ 404 الصامت يربك المستخدم |
+| رمز OTP يظهر في رسالة على الشاشة في وضع العرض فقط (`CMS_DEMO=1`) | خدمة SMS محاكاة، ولا بد أن يكمل المقيّم الدخول |
+| لوحة المؤشرات: رسم واحد فقط بـ Chart.js (الوارد والمغلق أسبوعياً) مع جدول بديل | بقية المؤشرات أرقام وأشرطة مكتوبة القيم كما في النموذج الأولي، والرسم وحده لا يكفي لقارئ الشاشة |

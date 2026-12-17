@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}البلاغ لدى مقدم الخدمة{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('beneficiary.new') }}">{{ icon("arrow-right") }} تغيير مقدم الخدمة</a>
+{% include "beneficiary/_steps.html" %}
+<h1>بلاغك لدى {{ c.provider.name }}</h1>
+<p class="muted">{% if c.provider.integration_mode == "api_portal" %}سنتحقق من البلاغ مباشرة لدى الشركة. لا نرسل لها اسمك ولا رقم هويتك، فقط رقم البلاغ ورقم الخدمة.{% else %}هذه الشركة غير مرتبطة آلياً، فسيتحقق موظف الهيئة من البلاغ.{% endif %}</p>
+{% set v = verification %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field{% if v and v.status == 'not_found' %} field--error{% elif c.report_verification == 'verified_api' %} field--valid{% endif %}">
+    <label class="label" for="report_no">رقم البلاغ لدى الشركة</label><span class="hint">تجده في رسالة الشركة أو تطبيقها</span>
+    {% if v and v.status == 'not_found' %}<p class="error-msg" role="alert">{{ icon("alert-circle") }} لم تجد الشركة بلاغاً بهذا الرقم مرتبطاً برقم الخدمة. تأكد من الرقمين.</p>{% endif %}
+    <input class="input input--w10 ltr" id="report_no" name="report_no" value="{{ c.report_no }}" required></div>
+  <div class="field"><label class="label" for="service_number">رقم الخدمة</label><span class="hint">رقم الجوال أو الحساب المرتبط بالمشكلة</span>
+    <input class="input input--w10 ltr" id="service_number" name="service_number" inputmode="numeric" value="{{ c.service_number }}" required></div>
+  {% if v and v.status == 'ok' %}
+  <div class="alert alert--success" role="status">{{ icon("shield") }}<div class="alert__body"><span class="alert__title">تم التحقق من بلاغك لدى {{ c.provider.name }}</span>
+    <dl class="kv" style="margin-top:var(--s-2)"><dt>تاريخ فتح البلاغ</dt><dd>{{ v.opened_on|fulldate(True) }}</dd><dt>حالته لدى الشركة</dt><dd>{{ v.ticket_status }}</dd><dt>مضى عليه</dt><dd>{{ v.workdays }} أيام عمل (الحد الأدنى 5)</dd></dl>
+    <p class="text-sm muted" style="margin:var(--s-2) 0 0">بيانات صادرة من نظام الشركة وتُرفق بشكواك.</p></div></div>
+  {% elif v and v.status == 'too_early' %}
+  <div class="alert alert--warning" role="status">{{ icon("clock") }}<div class="alert__body"><span class="alert__title">امنح {{ c.provider.name }} فرصة لحل المشكلة</span>
+    بلاغك فُتح {{ v.opened_on|fulldate(True) }} ومضى عليه {{ v.workdays }} أيام عمل من 5. يمكنك التقديم ابتداءً من <strong>{{ v.eligible_on|fulldate(True) }}</strong>. حُفظت المسودة.</div></div>
+  {% elif v and v.status in ('unavailable','no_api') or (c.report_verification == 'pending' and c.provider.integration_mode != 'api_portal') %}
+  <div class="alert alert--info" role="status">{{ icon("refresh") }}<div class="alert__body">
+    <span class="alert__title">{{ "تعذّر الوصول لنظام الشركة الآن" if v and v.status == 'unavailable' else "سيتحقق موظف الهيئة من البلاغ" }}</span>
+    هذا ليس خطأ منك. يمكنك متابعة التقديم (A-25).</div></div>
+  <div class="field"><label class="label" for="report_opened_on_claimed">تاريخ فتح البلاغ كما تعرفه</label><span class="hint">يُستخدم مؤقتاً، ويُستبدل بالتاريخ الرسمي عند التحقق (A-27)</span>
+    <input class="input input--w10" type="date" id="report_opened_on_claimed" name="report_opened_on_claimed" value="{{ c.report_opened_on_claimed or '' }}"></div>
+  {% endif %}
+  <div class="btn-group">
+    {% if c.report_verification == 'verified_api' and (not v or v.status == 'ok') %}<button class="btn" type="submit" name="do" value="next">متابعة</button>
+    {% elif v and v.status in ('unavailable','no_api') or c.provider.integration_mode != 'api_portal' %}<button class="btn" type="submit" name="do" value="next">متابعة</button>
+    {% else %}<button class="btn" type="submit" name="do" value="verify">{{ icon("shield") }} تحقق من البلاغ</button>{% endif %}
+    <a class="btn btn--quiet" href="{{ url_for('beneficiary.dashboard') }}">حفظ والعودة لاحقاً</a></div>
+</form>
+{% endblock %}

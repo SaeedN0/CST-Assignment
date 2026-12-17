@@ -1,0 +1,78 @@
+{% from "_icons.html" import icon %}
+
+{# State badge: colour + icon + text (never colour alone, WCAG 1.4.1) #}
+{% macro status(state) -%}
+{%- set m = {"draft":("", "edit"), "submitted":("primary","list"), "triage":("primary","list"),
+  "awaiting_completion":("warning","alert-circle"), "referred":("info","building"),
+  "awaiting_evaluation":("warning","message"), "assigned":("info","users"), "in_study":("primary","user"),
+  "awaiting_info":("warning","message"), "pending_approval":("primary","check"), "at_committee":("info","scale"),
+  "at_delegate":("info","scale"), "decision_issued":("success","scale"), "implementation":("warning","scale"),
+  "closed":("success","check"), "withdrawn":("","x")} -%}
+{%- set s = m.get(state, ("", "info")) -%}
+<span class="status {% if s[0] %}status--{{ s[0] }}{% endif %}">{{ icon(s[1]) }} {{ state|state_label }}</span>
+{%- endmacro %}
+
+{% macro sla_chip(clock, big=False) -%}
+{%- set v = clock|sla -%}
+{%- if v -%}
+<div class="sla sla--{{ v.status }}{% if big %} sla--big{% endif %}">
+  <span class="sla__text">{{ icon(v.icon) }} {{ v.text }}</span>
+  <span class="sla__bar"><span style="width:{{ v.pct }}%"></span></span>
+  <span class="sla__date">حتى {{ v.due|fulldate(True) }}</span>
+</div>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro stages(state, MACHINE) -%}
+{%- set cur = MACHINE.stage(state) -%}
+{%- set names = {"received":"الاستلام والمراجعة","provider":"لدى مقدم الخدمة","evaluation":"تقييمك للرد","study":"الدراسة والقرار","closed":"الإغلاق"} -%}
+{%- set order = ["received","provider","evaluation","study","closed"] -%}
+{%- set idx = order.index(cur) if cur in order else -1 -%}
+<ol class="stages" aria-label="مراحل الشكوى">
+{%- for s in order %}
+  <li class="{% if loop.index0 < idx %}is-done{% elif loop.index0 == idx %}is-current{% endif %}"{% if loop.index0 == idx %} aria-current="step"{% endif %}>{{ names[s] }}</li>
+{%- endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro vis(v) -%}
+{%- set m = {"internal":("internal","lock"),"beneficiary":("beneficiary","user"),"provider":("provider","building"),"all":("all","users")} -%}
+<span class="vis vis--{{ m[v][0] }}">{{ icon(m[v][1]) }} {{ v|vis_label }}</span>
+{%- endmacro %}
+
+{% macro file_list(files, url_for, show_vis=True) -%}
+{% if files %}
+<ul class="file-list">
+{% for a in files %}
+  <li class="file"><span class="file__icon">{{ a.mime_type.split("/")[-1][:4]|upper }}</span>
+    <span class="file__body"><span class="file__name">{{ a.original_name }}</span>
+    <span class="file__meta">{{ (a.size_bytes / 1024)|round|int }}KB · {{ a.created_at|greg }}</span></span>
+    {% if show_vis %}{{ vis(a.visibility) }}{% endif %}
+    <a class="btn btn--quiet btn--sm" href="{{ url_for('beneficiary.download', att_id=a.id) }}">{{ icon("download") }} تنزيل</a></li>
+{% endfor %}
+</ul>
+{% else %}<p class="muted text-sm">لا توجد مرفقات.</p>{% endif %}
+{%- endmacro %}
+
+{% macro timeline(rows, audience="staff") -%}
+<ol class="timeline">
+{% for r in rows %}
+  <li><span class="tl-dot {{ 'tl-dot--current' if loop.first else ('tl-dot--danger' if r.to_state == 'closed' and False else 'tl-dot--done') }}">{{ icon("check" if not loop.first else "clock") }}</span>
+    <span class="tl-title">{{ r.title }}</span>
+    <span class="tl-meta">{{ r.at|fulldate }}{% if r.who %} · {{ r.who }}{% endif %}{% if r.change and audience == 'staff' %} · {{ r.change }}{% endif %}</span>
+    {% if r.body %}<div class="tl-body"><p>{{ r.body }}</p></div>{% endif %}</li>
+{% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro field(name, label, hint=None, value="", type="text", required=False, extra="", ltr=False) -%}
+<div class="field">
+  <label class="label" for="{{ name }}">{{ label }}{% if not required %} <span class="optional">(اختياري)</span>{% endif %}</label>
+  {% if hint %}<span class="hint" id="{{ name }}-hint">{{ hint }}</span>{% endif %}
+  {% if type == "textarea" %}
+  <textarea class="textarea" id="{{ name }}" name="{{ name }}" {% if hint %}aria-describedby="{{ name }}-hint"{% endif %} {% if required %}required{% endif %} {{ extra|safe }}>{{ value or "" }}</textarea>
+  {% else %}
+  <input class="input{% if ltr %} ltr{% endif %}" type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ value or '' }}" {% if hint %}aria-describedby="{{ name }}-hint"{% endif %} {% if required %}required{% endif %} {{ extra|safe }}>
+  {% endif %}
+</div>
+{%- endmacro %}

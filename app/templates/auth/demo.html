@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}المستخدمون التجريبيون{% endblock %}
+{% block public %}
+<h1>الدخول التجريبي</h1>
+<p class="muted">لأغراض العرض فقط (يُعطَّل بـ CMS_DEMO=0). كلمة مرور كل الحسابات: <code>Demo@1234</code>. أحمد الشهري هو مستفيد القصة المرجعية: رقم بلاغه <span class="ltr">MD-7781240</span> ورقم خدمته <span class="ltr">0551284821</span>.</p>
+<div class="grid grid-3">
+{% for u in users %}
+  <form method="post" class="card" style="margin:0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="user_id" value="{{ u.id }}">
+    <div class="row"><span class="avatar">{{ u.initials }}</span><div><strong>{{ u.full_name }}</strong><br>
+      <span class="text-sm muted">{% for r in u.roles|sort %}{{ r|role_label }}{% if not loop.last %} · {% endif %}{% endfor %}{% if u.provider %} · {{ u.provider.name }}{% elif u.team %} · {{ u.team.name }}{% endif %}</span></div></div>
+    <button class="btn btn--secondary btn--sm btn--block" type="submit" style="margin-top:var(--s-3)">دخول</button>
+  </form>
+{% endfor %}
+</div>
+{% endblock %}

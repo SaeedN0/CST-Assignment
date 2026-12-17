@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}تم استلام الشكوى{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<div class="panel-confirm" role="status"><h1>تم استلام شكواك</h1><p style="margin:0">رقمك المرجعي</p><span class="panel-confirm__ref">{{ c.ref_no }}</span></div>
+<p>أرسلنا الرقم المرجعي إلى جوالك (محاكاة). ستصلك رسالة عند كل تغيير في شكواك.</p>
+<h2>ماذا يحدث الآن؟</h2>
+<ol class="timeline">
+  <li><span class="tl-dot tl-dot--done">{{ icon("check") }}</span><span class="tl-title">استلمنا الشكوى{% if c.report_verification == 'verified_api' %} وتحققنا من البلاغ{% endif %}</span><span class="tl-meta">{{ c.submitted_at|fulldate(True) }}</span></li>
+  <li><span class="tl-dot tl-dot--current">{{ icon("list") }}</span><span class="tl-title">يراجعها موظف الهيئة</span><span class="tl-meta">{% if ns.clock %}قبل نهاية {{ ns.clock.due_at|fulldate(True) }}{% endif %}</span></li>
+  <li class="is-future"><span class="tl-dot tl-dot--future">{{ icon("building") }}</span><span class="tl-title">تُحال لمقدم الخدمة للرد خلال 5 أيام عمل، أو يدرسها باحث مختص</span></li>
+  <li class="is-future"><span class="tl-dot tl-dot--future">{{ icon("user") }}</span><span class="tl-title">تقرر أنت: هل حُلّت مشكلتك؟</span></li>
+</ol>
+<div class="btn-group"><a class="btn" href="{{ url_for('beneficiary.complaint', cid=c.id) }}">متابعة الشكوى</a><a class="btn btn--secondary" href="{{ url_for('beneficiary.dashboard') }}">العودة لشكاواي</a></div>
+{% endblock %}

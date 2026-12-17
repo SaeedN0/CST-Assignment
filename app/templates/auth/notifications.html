@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}الإشعارات{% endblock %}
+{% macro body() %}
+<div class="page-head"><div class="page-head__text"><h1>الإشعارات</h1><p class="muted" style="margin:0">{{ unread }} غير مقروءة</p></div>
+  <div class="page-head__actions"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn--quiet btn--sm">تعليم الكل كمقروء</button></form></div></div>
+{% if items %}
+<div class="card card--flush">
+{% for n in items %}
+  <div class="notif{% if not n.read_at %} notif--unread{% endif %}"><span class="notif__icon">{{ icon("bell") }}</span>
+    <div class="notif__body"><strong>{{ n.body }}</strong>
+      {% if n.complaint %}<div class="row text-sm" style="margin-top:4px"><a href="{{ url_for('auth.open_complaint', cid=n.complaint_id) }}">فتح الشكوى <span class="ref">{{ n.complaint.ref_no }}</span></a></div>{% endif %}</div>
+    <span class="notif__time">{{ n.created_at|greg }}</span></div>
+{% endfor %}
+</div>
+{% else %}<div class="empty"><div class="empty__icon">{{ icon("bell") }}</div><h2>لا توجد إشعارات</h2></div>{% endif %}
+{% if sms %}<details class="details" style="margin-top:var(--s-4)"><summary>آخر الرسائل النصية والبريد (محاكاة، A-10)</summary><div class="details__body"><ul class="text-sm">{% for n in sms %}<li><span class="tag">{{ n.channel|upper }}</span> {{ n.body }}</li>{% endfor %}</ul></div></details>{% endif %}
+{% endmacro %}
+{% block content %}{{ body() }}{% endblock %}
+{% block public %}{{ body() }}{% endblock %}

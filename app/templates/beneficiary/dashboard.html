@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip %}
+{% block title %}شكاواي{% endblock %}
+{% block public %}
+<div class="page-head"><div class="page-head__text"><h1>شكاواي</h1><p class="muted" style="margin:0">{{ action_needed|length + others|length }} شكوى{% if action_needed %} · {{ action_needed|length }} تحتاج إجراءً منك{% endif %}</p></div>
+  <div class="page-head__actions"><a class="btn" href="{{ url_for('beneficiary.new') }}">{{ icon("plus") }} شكوى جديدة</a></div></div>
+{% if not action_needed and not others %}
+<div class="empty"><div class="empty__icon">{{ icon("inbox") }}</div><h2>لا توجد لديك شكاوى بعد</h2>
+  <p class="muted" style="max-width:520px;margin-inline:auto">إذا لم تُحل مشكلتك مع مقدم الخدمة خلال 5 أيام عمل من بلاغك لديه، قدّم شكواك هنا. يستغرق التقديم حوالي 5 دقائق.</p>
+  <a class="btn" href="{{ url_for('beneficiary.new') }}">{{ icon("plus") }} تقديم شكوى جديدة</a></div>
+{% endif %}
+{% if action_needed %}<h2 style="font-size:var(--fs-lg)">{{ icon("alert-circle") }} مطلوب منك</h2>{% endif %}
+{% for c in action_needed %}{% set ns = next_step(c) %}
+<article class="case-card case-card--action">
+  <div><h3 class="case-card__title"><a href="{{ url_for('beneficiary.complaint', cid=c.id) }}">{{ c.subject or "مسودة بلا عنوان" }}</a></h3>
+    <div class="case-card__meta">{% if c.ref_no %}<span class="ref">{{ c.ref_no }}</span>{% endif %}<span>{{ c.provider.name }}</span>{% if c.submitted_at %}<span>قُدّمت {{ c.submitted_at|greg }}</span>{% endif %}</div></div>
+  <div>{{ status(c.state) }}</div>
+  <div class="case-card__foot">{% if ns.clock %}{{ sla_chip(ns.clock) }}{% else %}<span class="text-sm">{{ ns.text }}</span>{% endif %}
+    <a class="btn" href="{{ url_for('beneficiary.complaint', cid=c.id) }}">{{ "شاركنا رأيك" if c.state == "closed" else ("أكمل التقديم" if c.state == "draft" else "افتح الشكوى") }} {{ icon("arrow-left") }}</a></div>
+</article>
+{% endfor %}
+{% if others %}<h2 style="font-size:var(--fs-lg);margin-top:var(--s-6)">{{ "شكاوى أخرى" if action_needed else "كل الشكاوى" }}</h2>{% endif %}
+{% for c in others %}{% set ns = next_step(c) %}
+<article class="case-card">
+  <div><h3 class="case-card__title"><a href="{{ url_for('beneficiary.complaint', cid=c.id) }}">{{ c.subject or "مسودة بلا عنوان" }}</a></h3>
+    <div class="case-card__meta">{% if c.ref_no %}<span class="ref">{{ c.ref_no }}</span>{% else %}<span>مسودة · لم تُرسل</span>{% endif %}<span>{{ c.provider.name }}</span>{% if c.closed_at %}<span>أُغلقت {{ c.closed_at|greg }}</span>{% elif c.submitted_at %}<span>قُدّمت {{ c.submitted_at|greg }}</span>{% endif %}</div></div>
+  <div>{{ status(c.state) }}</div>
+  {% if c.state not in ("closed","withdrawn","draft") %}<div class="case-card__foot"><span class="text-sm">{{ ns.text }}</span>{% if ns.clock %}{{ sla_chip(ns.clock) }}{% endif %}</div>{% endif %}
+</article>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}الربط التقني{% endblock %}
+{% block content %}
+<div class="page-head"><div class="page-head__text"><span class="caption">{{ provider.name }}</span><h1>الربط التقني (API v1)</h1>
+  <div class="page-head__meta"><span>نفس الصندوق ونفس القواعد كالبوابة: يختلف المسار فقط (A-23)</span></div></div></div>
+<section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("link") }} حالة المفتاح</h2>
+  {% if key %}<p><span class="tag tag--success">مفعّل</span> <span class="ltr">{{ key.key_prefix }}</span> · أُنشئ {{ key.created_at|greg }}</p>
+  {% elif provider.integration_mode != 'api_portal' %}<p><span class="tag">غير مفعّل</span> مقدم الخدمة على البوابة فقط. يفعّل مدير النظام الربط ويصدر المفتاح.</p>
+  {% else %}<p><span class="tag tag--warning">لا يوجد مفتاح فعّال</span> اطلبه من مدير النظام.</p>{% endif %}
+  <p class="text-sm muted">المفتاح يُعرض مرة واحدة عند إصداره ويُحفظ مُجزّأً (SHA-256). كل استدعاء يُسجل في سجل التكامل.</p></section>
+<section class="card"><h2 style="font-size:var(--fs-lg)">نقاط النهاية</h2>
+<div class="table-wrap"><table class="table table--compact"><thead><tr><th scope="col">الطلب</th><th scope="col">الغرض</th></tr></thead><tbody>
+  <tr><td class="ltr">GET /api/v1/inbox</td><td>العناصر المفتوحة (إحالات، طلبات إفادة، قرارات للتنفيذ)</td></tr>
+  <tr><td class="ltr">GET /api/v1/complaints/{ref}</td><td>تفاصيل الشكوى بدون البيانات الشخصية للمستفيد</td></tr>
+  <tr><td class="ltr">POST /api/v1/referrals/{ref}/response</td><td>الرد على الإحالة: <span class="ltr">{"outcome": "resolved|partially_resolved|no_fault", "body": "...", "refunded_amount": 0}</span></td></tr>
+  <tr><td class="ltr">POST /api/v1/requests/{ref}/response</td><td>الإجابة على طلب إفادة: <span class="ltr">{"answers": {"1": "..."}}</span></td></tr>
+  <tr><td class="ltr">POST /api/v1/decisions/{ref}/actions/{seq}/evidence</td><td>دليل التنفيذ: <span class="ltr">multipart file (+note)</span></td></tr>
+</tbody></table></div>
+<pre class="code ltr" dir="ltr">curl -H "Authorization: Bearer $KEY" {{ url_for('api.inbox', _external=True) }}</pre>
+<p class="text-sm muted">الأخطاء: 401 مفتاح غير صالح · 404 شكوى غير موجودة أو لمقدم آخر · 409 الإجراء لا يناسب حالة الشكوى · 422 بيانات ناقصة.</p></section>
+{% endblock %}
