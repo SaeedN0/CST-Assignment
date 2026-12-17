@@ -37,6 +37,7 @@
    "triage_staff": 3,
    "calibrated_referral": false,
    "delegation": false,
+   "divisions": false,
    "utilisation": 0.86,
    "study_breach": {
     "complex": 0.048,
@@ -67,28 +68,29 @@
    "triage_staff": 4,
    "calibrated_referral": true,
    "delegation": true,
-   "utilisation": 0.761,
+   "divisions": true,
+   "utilisation": 0.788,
    "study_breach": {
-    "complex": 0.004,
-    "medium": 0.012,
-    "simple": 0.069
+    "complex": 0.022,
+    "medium": 0.014,
+    "simple": 0.072
    },
-   "studied_share": 0.396,
-   "resolution_by_referral": 0.464,
+   "studied_share": 0.388,
+   "resolution_by_referral": 0.478,
    "committee_per_session": {
-    "mean": 16,
-    "max": 26
+    "mean": 8,
+    "max": 18
    },
    "delegated_per_day": {
     "mean": 7,
     "max": 12,
-    "per_delegate_mean": 1.4
+    "per_delegate_mean": 1.3
    },
    "stuck_open": 0,
    "e2e_days": {
     "median": 8.0,
     "p90": 23,
-    "max": 34
+    "max": 32
    }
   },
   {
@@ -97,6 +99,7 @@
    "triage_staff": 15,
    "calibrated_referral": false,
    "delegation": false,
+   "divisions": false,
    "utilisation": 0.869,
    "study_breach": {
     "complex": 0.048,
@@ -127,6 +130,7 @@
    "triage_staff": 15,
    "calibrated_referral": true,
    "delegation": false,
+   "divisions": false,
    "utilisation": 0.815,
    "study_breach": {
     "complex": 0.012,
@@ -157,6 +161,7 @@
    "triage_staff": 15,
    "calibrated_referral": true,
    "delegation": true,
+   "divisions": false,
    "utilisation": 0.825,
    "study_breach": {
     "complex": 0.021,
@@ -183,32 +188,64 @@
   },
   {
    "per_day": 150,
-   "researchers": 85,
+   "researchers": 100,
    "triage_staff": 15,
    "calibrated_referral": true,
    "delegation": true,
-   "utilisation": 0.926,
+   "divisions": true,
+   "utilisation": 0.829,
    "study_breach": {
-    "complex": 0.094,
-    "medium": 0.089,
-    "simple": 0.19
+    "complex": 0.037,
+    "medium": 0.022,
+    "simple": 0.097
    },
-   "studied_share": 0.389,
-   "resolution_by_referral": 0.471,
+   "studied_share": 0.399,
+   "resolution_by_referral": 0.463,
    "committee_per_session": {
-    "mean": 57,
-    "max": 79
+    "mean": 31,
+    "max": 52
    },
    "delegated_per_day": {
-    "mean": 27,
+    "mean": 29,
     "max": 40,
-    "per_delegate_mean": 5.5
+    "per_delegate_mean": 5.8
    },
    "stuck_open": 0,
    "e2e_days": {
     "median": 8.0,
-    "p90": 24,
-    "max": 40
+    "p90": 23,
+    "max": 42
+   }
+  },
+  {
+   "per_day": 150,
+   "researchers": 85,
+   "triage_staff": 15,
+   "calibrated_referral": true,
+   "delegation": true,
+   "divisions": true,
+   "utilisation": 0.955,
+   "study_breach": {
+    "complex": 0.172,
+    "medium": 0.103,
+    "simple": 0.249
+   },
+   "studied_share": 0.396,
+   "resolution_by_referral": 0.471,
+   "committee_per_session": {
+    "mean": 28,
+    "max": 53
+   },
+   "delegated_per_day": {
+    "mean": 27,
+    "max": 39,
+    "per_delegate_mean": 5.4
+   },
+   "stuck_open": 0,
+   "e2e_days": {
+    "median": 8.0,
+    "p90": 25,
+    "max": 46
    }
   }
  ]

@@ -46,16 +46,20 @@ def estimate():
     return out
 
 
-def run(m, lam, researchers, triage_staff, calibrated=True, delegation=True, seed=7):
+def run(m, lam, researchers, triage_staff, calibrated=True, delegation=True, divisions=True, seed=7):
     """calibrated=False uses the pre-calibration referral acceptance; delegation=False sends every decision
     to the committee (what the system did before A-50)."""
     saved = dict(simulate.PARAMS["p_accept"])
     if not calibrated:
         simulate.PARAMS["p_accept"] = {"resolved": 0.85, "partial": 0.40, "no_fault": 0.15}
     mm = m
-    if not delegation:
+    if not divisions:            # one committee instead of the two divisions of A-53
         import copy
         mm = copy.deepcopy(m)
+        mm.raw.pop("committee", None)
+    if not delegation:
+        import copy
+        mm = copy.deepcopy(mm)
         mm.guards = dict(m.guards)
         for t in mm.transitions:
             if t.id == "T19d":
@@ -76,7 +80,7 @@ def run(m, lam, researchers, triage_staff, calibrated=True, delegation=True, see
             simulate._Guards.__getitem__ = sim_guards
     d = r["decisions"]
     return {"per_day": lam, "researchers": researchers, "triage_staff": triage_staff,
-            "calibrated_referral": calibrated, "delegation": delegation,
+            "calibrated_referral": calibrated, "delegation": delegation, "divisions": divisions,
             "utilisation": r["researcher_workload"]["utilisation"],
             "study_breach": {k.split("_")[1]: v["breach_rate"] for k, v in r["sla_breach"].items() if k.startswith("study_")},
             "studied_share": r["studied_share"], "resolution_by_referral": r["resolution_by_referral_rate"],
@@ -87,12 +91,13 @@ def run(m, lam, researchers, triage_staff, calibrated=True, delegation=True, see
 def main():
     m = cmsmodel.load()
     est = estimate()
-    runs = [run(m, 20, 14, 3, calibrated=False, delegation=False),     # the old assumption
-            run(m, 38, 26, 4),                                          # low scenario
-            run(m, 150, 100, 15, calibrated=False, delegation=False),   # real volume, before A-49/A-50
-            run(m, 150, 100, 15, delegation=False),                     # + calibrated referral
-            run(m, 150, 100, 15),                                       # + delegation (A-50) = adopted baseline
-            run(m, 150, 85, 15)]                                        # fewer researchers
+    runs = [run(m, 20, 14, 3, calibrated=False, delegation=False, divisions=False),     # the old assumption
+            run(m, 38, 26, 4),                                                          # low scenario (adopted design)
+            run(m, 150, 100, 15, calibrated=False, delegation=False, divisions=False),   # real volume, before A-49/A-50
+            run(m, 150, 100, 15, delegation=False, divisions=False),                     # + calibrated referral
+            run(m, 150, 100, 15, divisions=False),                                       # + delegation (A-50)
+            run(m, 150, 100, 15),                                                        # + two divisions (A-53) = adopted
+            run(m, 150, 85, 15)]                                                         # fewer researchers
     res = {"estimate": est, "runs": runs}
     out = simulate.OUT / "volume.json"
     out.parent.mkdir(parents=True, exist_ok=True)

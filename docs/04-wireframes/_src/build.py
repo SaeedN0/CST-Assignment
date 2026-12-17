@@ -320,18 +320,33 @@ def build_index(metas, hj):
                       f'<span class="sdesc">{m.get("desc", "")}</span></a></li>' for m in items)
         label = ROLES[role]["label"] if role != "system" else "شاشات مشتركة"
         groups.append(f'<section class="card"><h2>{label} <span class="muted text-sm">({len(items)})</span></h2><ul class="screen-list">{lis}</ul></section>')
-    jour = "".join(f'<li><span><a href="{f}">{lbl}</a><span class="who">{who}</span></span></li>' for f, lbl, who in JOURNEY)
+    phases = [("التقديم", 1, 11), ("الفرز والاستكمال", 12, 15), ("الإحالة لمقدم الخدمة", 16, 20),
+              ("الدراسة والقرار", 21, 31), ("التنفيذ والأثر", 32, 36)]
+    actors = []
+    for _, _, who in JOURNEY:
+        if who not in actors:
+            actors.append(who)
+    head = '<div class="lh">الطرف</div>' + "".join(
+        f'<div class="lh">{n}<small>الخطوات {a}–{b}</small></div>' for n, a, b in phases)
+    rows = ""
+    for who in actors:
+        rows += f'<div class="lr">{who}</div>'
+        for _, a, b in phases:
+            chips = "".join(f'<a href="{f}"><b>{i}</b>{lbl}</a>' for i, (f, lbl, w) in enumerate(JOURNEY, 1)
+                            if w == who and a <= i <= b)
+            rows += f'<div class="lc">{chips}</div>'
     body = f"""
-<div class="index-hero"><div class="index-hero__inner">
-  <p class="caption">المرحلة الأولى · تصميم الواجهات (UI-01..UI-15)</p>
-  <h1>النموذج الأولي القابل للنقر</h1>
-  <p class="muted" style="max-width:760px">{len(metas)} شاشة لكل الأدوار الأحد عشر. كل شاشة تخدم حالة استخدام وحالة محددة من مسار الشكوى (SRS §3)، وتعرض الإجراءات المسموحة في تلك الحالة فقط. البيانات تجريبية ومتسقة: شكوى أحمد <span class="ref">CMP-2026-00417</span> ضد مشغّل تجريبي (مدى للاتصالات) بسبب فاتورة 500 ر.س بدل 150 ر.س.</p>
-  <div class="alert alert--neutral" style="max-width:760px"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS['info']}</svg><div class="alert__body">الشريط الأسود المتقطع أعلى كل شاشة خاص بالنموذج الأولي: رقم الشاشة، وتاريخ اللقطة، والانتقال للخطوة التالية في الرحلة. التبرير الكامل في <a href="../04-wireframes.md">docs/04-wireframes.md</a>.</div></div>
+<div class="ix-hero"><div class="ix-hero__inner">
+  <p class="caption">نموذج تدريبي · المرحلة الأولى: تصميم الواجهات (UI-01..UI-15)</p>
+  <h1>شكوى واحدة، أحد عشر طرفاً، <em>ومسار واحد يراه الجميع</em></h1>
+  <p>نموذج أولي قابل للنقر يتبع شكوى أحمد <span class="ref" style="color:#fff">CMP-2026-00417</span> ضد مشغّل تجريبي (مدى للاتصالات): فاتورة 500 ر.س بدل 150 ر.س. كل شاشة تخدم حالة استخدام وحالة محددة من مسار الشكوى، وتعرض الإجراءات المسموحة في تلك الحالة فقط.</p>
+  <ul class="ix-stats"><li><b>{len(metas)}</b><span>شاشة</span></li><li><b>11</b><span>دوراً</span></li><li><b>{len(JOURNEY)}</b><span>خطوة في رحلة أحمد</span></li><li><b>3</b><span>بوابات بنظام تصميم واحد</span></li></ul>
+  <div class="ix-cta"><a class="pri" href="{JOURNEY[0][0]}">ابدأ رحلة أحمد</a><a class="sec" href="../ecosystem-vision.html">المقترح والرؤية المنظومية</a></div>
 </div></div>
 <div class="container">
-  <section class="card"><h2>رحلة أحمد من البداية للإغلاق ({len(JOURNEY)} خطوة)</h2>
-  <p class="muted">ابدأ من الخطوة 1 واتبع رابط "التالي في الرحلة" في الشريط العلوي.</p>
-  <ol class="journey">{jour}</ol></section>
+  <section class="card"><h2>خريطة الرحلة: من يتصرف، ومتى</h2>
+  <p class="muted">كل صف طرف، وكل عمود مرحلة. الأرقام ترتيب الخطوات، واضغط أي خطوة لفتح شاشتها، ثم اتبع "التالي في الرحلة" في الشريط العلوي. التبرير الكامل في <a href="../04-wireframes.md">docs/04-wireframes.md</a>.</p>
+  <div class="lane-wrap"><div class="lanes">{head}{rows}</div></div></section>
   {''.join(groups)}
 </div>"""
     meta = {"id": "INDEX", "title": "فهرس الشاشات", "role": "public", "layout": "public", "file": "index.html", "body": body}

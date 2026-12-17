@@ -5,13 +5,14 @@
 #
 # Round history: docs/review/rounds/ (model-r1.yaml = SRS v0.4 as written, the baseline).
 # Every change after round 1 is backed by an assumption A-39..A-48 in SRS v0.7 (fix ids in comments).
-# Student decisions: D-1 (A-48 escalation ladder), D-2 (simple study = 7), D-3 (A-50 delegation from the committee), D-4 (A-47).
+# Student decisions: D-1 (A-48 escalation ladder), D-2 (simple study = 7), D-3 (A-50 delegation from the committee), D-4 (A-47),
+# D-5 (A-53 two committee divisions), D-6 (settlement during study keeps the full path: no fast lane).
 # Volume baseline A-49: ~150 escalated complaints per business day (docs/context/volume-baseline.md).
 
 meta:
   name: CMS complaint lifecycle
-  model_round: 8
-  srs_version: "0.8"
+  model_round: 9
+  srs_version: "0.9"
   story: CMP-2026-00417 (Ahmed vs Mada Telecom, fictional)
 
 calendar:
@@ -137,6 +138,14 @@ inbox_items:
   referral: {open_in: [referred], provider_actions: [respond_referral]}
   info_request: {open_in: [awaiting_info], provider_actions: [respond_request, request_extension, save_response_draft]}
   decision: {open_in: [implementation, closed], provider_actions: [upload_evidence, download_decision]}
+
+# A-53 (D-5): the committee works as two divisions, each meeting twice a week; cases alternate between them
+committee:
+  divisions:
+    - {name: الدائرة الأولى, weekdays: [sun, tue]}
+    - {name: الدائرة الثانية, weekdays: [mon, wed]}
+  assignment: round_robin
+  shared_precedents: true
 
 # The same action name is legitimately used by several roles
 shared_actions: [respond_request, download_decision, record_decision]

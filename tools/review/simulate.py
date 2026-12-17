@@ -58,7 +58,7 @@ PARAMS = {
     "provider_request_days": (2, 4, 7), "dept_request_days": (1, 3, 6),
     "p_request_extension": 0.10,
     "lead_days": (0, 1, 2), "p_lead_return": 0.15,
-    "committee_weekdays": (6, 1),  # A-50: two sessions a week, Sunday and Tuesday (Python weekday: Mon=0)
+    "committee_weekdays": (6, 1),  # single committee: Sunday and Tuesday (Python weekday: Mon=0); A-53 divisions come from the model
     "p_violation_referral": 0.10,  # share of study results recommending a violation referral (go to the committee)
     "delegate_days": (0, 1, 3), "p_delegate_refers": 0.05,
     "agenda_lead_days": 2, "p_committee_return": 0.05,
@@ -101,6 +101,9 @@ class Sim:
         self.workload_series = []
         self.orphans = 0
         self.decision_days = Counter()
+        wd = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+        self.divisions = [tuple(wd[x] for x in dv["weekdays"]) for dv in (model.raw.get("committee") or {}).get("divisions", [])]
+        self.next_division = 0
         self.has = {(t.src, t.action) for t in model.transitions}
         self.limits = {a["action"]: a.get("limit") for a in model.actions}
         self._scenario_setup()
@@ -438,8 +441,14 @@ class Sim:
     def _committee(self, c, day):
         p, rng = self.p, self.rng
         if "session" not in c["due"]:
+            # A-53: cases alternate between the committee's divisions, each with its own session days
+            days = p["committee_weekdays"]
+            if self.divisions:
+                c["division"] = self.next_division % len(self.divisions)
+                self.next_division += 1
+                days = self.divisions[c["division"]]
             d = c["entered"] + p["agenda_lead_days"]
-            while self.cal.weekday(d) not in p["committee_weekdays"]:
+            while self.cal.weekday(d) not in days:
                 d += 1
             c["due"]["session"] = d
         if day >= c["due"]["session"]:
@@ -457,7 +466,8 @@ class Sim:
         p, rng = self.p, self.rng
         c["decision"] = {"actions": rng.random() < p["p_decision_action"]}
         self.metrics[f"decisions:{actor}"] += 1
-        self.decision_days[(actor, day)] += 1
+        who = actor if actor != "committee" or c.get("division") is None else f"committee:{c['division']}"
+        self.decision_days[(who, day)] += 1
         self.fire(c, "record_decision", actor, day)
         if c["state"] == "implementation":
                 r = rng.random()
@@ -543,7 +553,7 @@ class Sim:
 
     def _decision_load(self):
         """Committee decisions per session and delegated decisions per delegate-day (steady window)."""
-        sess = [v for (who, d), v in self.decision_days.items() if who == "committee" and 10 <= d < self.p["arrival_days"] + 10]
+        sess = [v for (who, d), v in self.decision_days.items() if who.startswith("committee") and 10 <= d < self.p["arrival_days"] + 10]
         dele = [v for (who, d), v in self.decision_days.items() if who == "delegate" and 10 <= d < self.p["arrival_days"] + 10]
         return {"committee_total": self.metrics.get("decisions:committee", 0), "delegate_total": self.metrics.get("decisions:delegate", 0),
                 "committee_per_session": {"mean": round(sum(sess) / len(sess)) if sess else 0, "max": max(sess or [0])},
