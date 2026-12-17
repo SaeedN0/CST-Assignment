@@ -1,0 +1,55 @@
+stateDiagram-v2
+  direction LR
+  state "مسودة" as draft
+  state "مقدمة<br/>موظف الفرز · 2 يوم عمل" as submitted
+  state "قيد الفرز<br/>موظف الفرز · 2 يوم عمل" as triage
+  state "بانتظار استكمال المستفيد<br/>المستفيد · 5 يوم عمل" as awaiting_completion
+  state "محالة لمقدم الخدمة<br/>مقدم الخدمة · 5 يوم عمل" as referred
+  state "بانتظار تقييم المستفيد<br/>المستفيد · 5 يوم عمل" as awaiting_evaluation
+  state "مسندة للفريق<br/>رئيس الفريق · 1 يوم عمل" as assigned
+  state "قيد الدراسة<br/>الباحث المختص · 7/10/15 يوم" as in_study
+  state "بانتظار إفادة<br/>الباحث المختص · 7/10/15 يوم" as awaiting_info
+  state "بانتظار اعتماد رئيس الفريق<br/>رئيس الفريق · 2 يوم عمل" as pending_approval
+  state "لدى اللجنة<br/>أمين اللجنة · 10 يوم عمل" as at_committee
+  state "لدى عضو مفوّض<br/>عضو لجنة مفوّض · 3 يوم عمل" as at_delegate
+  state "صدر القرار<br/>عابرة" as decision_issued
+  state "قيد متابعة التنفيذ<br/>الباحث المختص · حسب القرار" as implementation
+  state "مغلقة" as closed
+  state "مسحوبة" as withdrawn
+  [*] --> draft
+  draft --> submitted: يرسل الشكوى
+  submitted --> triage: يفتحها للفرز
+  triage --> awaiting_completion: يطلب استكمالاً (≤2)
+  awaiting_completion --> triage: يستكمل
+  awaiting_completion --> closed: ⏱ انتهاء مهلة الاستكمال
+  triage --> closed: إغلاق مسبب
+  triage --> referred: يحيل لمقدم الخدمة
+  triage --> assigned: إسناد مباشر للفريق
+  submitted --> withdrawn: يسحب
+  triage --> withdrawn: يسحب
+  awaiting_completion --> withdrawn: يسحب
+  referred --> awaiting_evaluation: يرد على الإحالة
+  referred --> assigned: ⏱ لا رد خلال 5 أيام
+  awaiting_evaluation --> closed: يقبل الرد
+  awaiting_evaluation --> assigned: يرفض الرد
+  awaiting_evaluation --> closed: ⏱ لا تقييم: قبول ضمني
+  assigned --> in_study: يسند لباحث
+  in_study --> awaiting_info: يطلب إفادة/إيضاحاً
+  awaiting_info --> in_study: يرد على الطلب
+  awaiting_info --> in_study: يرد على الطلب
+  awaiting_info --> in_study: يرد على الطلب
+  awaiting_info --> in_study: ⏱ انتهاء مهلة الطلب
+  in_study --> pending_approval: يرفع النتيجة
+  pending_approval --> at_committee: يعتمد النتيجة
+  pending_approval --> at_delegate: يعتمد النتيجة
+  at_delegate --> decision_issued: يسجل القرار
+  at_delegate --> at_committee: يرفعها للجنة
+  pending_approval --> in_study: يعيد للباحث (≤2)
+  at_committee --> in_study: يطلب دراسة إضافية (≤1)
+  at_committee --> decision_issued: يسجل القرار
+  decision_issued --> implementation: قرار بإجراء
+  decision_issued --> closed: قرار بلا إجراء
+  implementation --> closed: يتحقق ويغلق
+  implementation --> closed: إغلاق لعدم الالتزام
+  closed --> [*]
+  withdrawn --> [*]

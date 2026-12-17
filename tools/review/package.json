@@ -1,0 +1,6 @@
+{
+  "name": "cms-review-tools",
+  "private": true,
+  "description": "Optional: axe-core for tools/review/a11y.js (Playwright is pre-installed globally).",
+  "dependencies": { "axe-core": "4.10.2" }
+}

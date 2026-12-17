@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1632 820" width="1632" height="820" font-family="'Plex Arabic','Noto Sans Arabic',Tahoma,sans-serif" direction="rtl" role="img" aria-label="آلة حالات الشكوى مع المالك والمهلة وانتقالات انتهاء المهلة">
+<title>آلة حالات الشكوى مع المالك والمهلة وانتقالات انتهاء المهلة</title>
+<rect width="1632" height="820" fill="#FFFFFF"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3D4955"/></marker><marker id="arrv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E1AD5"/></marker></defs>
+<text x="1612" y="30" font-size="17" font-weight="700" fill="#17212B" text-anchor="start">آلة حالات الشكوى (مولّدة من النموذج)</text>
+<text x="1612" y="50" font-size="12" fill="#5A6672" text-anchor="start">الخط المتصل = إجراء بشري · المتقطع الأحمر = انتهاء مهلة (مؤقت) · المنقّط الرمادي = تلقائي · (≤n) = حد الحلقة · الانتقالات داخل الحالة نفسها غير مرسومة</text>
+<g><title>T01 المستفيد: يرسل الشكوى (ComplaintSubmitted)</title><path d="M1381,165 Q1340,147 1299,165" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="1340" y="144" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يرسل الشكوى</text></g>
+<g><title>T02 موظف الفرز: يفتحها للفرز (TriageStarted)</title><path d="M1119,165 Q1078,147 1037,165" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="1078" y="144" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يفتحها للفرز</text></g>
+<g><title>T03 موظف الفرز: يطلب استكمالاً (CompletionRequested)</title><path d="M947,200 Q965,250 947,300" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="956" y="254" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يطلب استكمالاً ≤2</text></g>
+<g><title>T04 المستفيد: يستكمل (CompletionProvided)</title><path d="M947,300 Q987,250 947,200" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="967" y="254" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يستكمل</text></g>
+<g><title>T05 النظام (مؤقتات وقواعد): انتهاء مهلة الاستكمال (ComplaintClosed)</title><path d="M947,370 Q929,420 947,470" fill="none" stroke="#B3261E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/><text x="938" y="424" font-size="10" fill="#B3261E" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">انتهاء مهلة الاستكمال</text></g>
+<g><title>T06 موظف الفرز: إغلاق مسبب (ComplaintClosed)</title><path d="M947,200 Q965,335 947,470" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="956" y="339" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">إغلاق مسبب</text></g>
+<g><title>T07 موظف الفرز: يحيل لمقدم الخدمة (ComplaintReferred)</title><path d="M857,165 Q816,183 775,165" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="816" y="196" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يحيل لمقدم الخدمة</text></g>
+<g><title>T08 موظف الفرز: إسناد مباشر للفريق (ComplaintAssigned)</title><path d="M857,194 Q691,267 513,306" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="688" y="263" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">إسناد مباشر للفريق</text></g>
+<g><title>T09 المستفيد: يسحب (ComplaintWithdrawn)</title><path d="M1209,200 Q1191,250 1209,300" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="1200" y="254" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يسحب</text></g>
+<g><title>T09b المستفيد: يسحب (ComplaintWithdrawn)</title><path d="M1001,200 Q1068,265 1155,300" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="1073" y="262" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يسحب</text></g>
+<g><title>T09c المستفيد: يسحب (ComplaintWithdrawn)</title><path d="M1037,335 Q1078,353 1119,335" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="1078" y="332" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يسحب</text></g>
+<g><title>T10 مقدم الخدمة: يرد على الإحالة (ProviderResponded)</title><path d="M595,165 Q554,183 513,165" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="554" y="196" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يرد على الإحالة</text></g>
+<g><title>T11 النظام (مؤقتات وقواعد): لا رد خلال 5 أيام (ProviderNoResponse)</title><path d="M631,200 Q564,265 477,300" fill="none" stroke="#B3261E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/><text x="559" y="262" font-size="10" fill="#B3261E" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">لا رد خلال 5 أيام</text></g>
+<g><title>T12 المستفيد: يقبل الرد (ResolutionAccepted)</title><path d="M477,200 Q675,350 893,470" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="680" y="347" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يقبل الرد</text></g>
+<g><title>T13 المستفيد: يرفض الرد (ResolutionRejected)</title><path d="M423,200 Q441,250 423,300" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="432" y="254" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يرفض الرد</text></g>
+<g><title>T14 النظام (مؤقتات وقواعد): لا تقييم: قبول ضمني (ResolutionDeemedAccepted)</title><path d="M477,200 Q663,369 893,470" fill="none" stroke="#B3261E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/><text x="674" y="356" font-size="10" fill="#B3261E" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">لا تقييم: قبول ضمني</text></g>
+<g><title>T15 رئيس الفريق: يسند لباحث (ResearcherAssigned)</title><path d="M423,370 Q405,420 423,470" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="414" y="424" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يسند لباحث</text></g>
+<g><title>T16 الباحث المختص: يطلب إفادة/إيضاحاً (InfoRequested)</title><path d="M346,470 Q285,462 238,421" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="288" y="458" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يطلب إفادة/إيضاحاً</text></g>
+<g><title>T17 مقدم الخدمة: يرد على الطلب (InfoReceived) | T17b الإدارة الداخلية: يرد على الطلب (InfoReceived) | T17c المستفيد: يرد على الطلب (InfoReceived)</title><path d="M238,421 Q275,482 346,470" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="284" y="468" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يرد على الطلب</text></g>
+<g><title>T17t النظام (مؤقتات وقواعد): انتهاء مهلة الطلب (InfoNoResponse)</title><path d="M238,421 Q266,502 346,470" fill="none" stroke="#B3261E" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arr)"/><text x="279" y="478" font-size="10" fill="#B3261E" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">انتهاء مهلة الطلب</text></g>
+<g><title>T18 الباحث المختص: يرفع النتيجة (ResultSubmitted)</title><path d="M423,540 Q405,590 423,640" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="414" y="594" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يرفع النتيجة</text></g>
+<g><title>T19 رئيس الفريق: يعتمد النتيجة (ResultApproved)</title><path d="M513,675 Q554,657 595,675" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="554" y="688" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يعتمد النتيجة</text></g>
+<g><title>T19d رئيس الفريق: يعتمد النتيجة (ResultApproved)</title><path d="M483,640 Q545,583 625,557" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="549" y="595" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يعتمد النتيجة</text></g>
+<g><title>T27 عضو لجنة مفوّض: يسجل القرار (DecisionIssued)</title><path d="M745,557 Q807,614 887,640" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="811" y="610" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يسجل القرار</text></g>
+<g><title>T28 عضو لجنة مفوّض: يرفعها للجنة (ReferredToCommittee)</title><path d="M685,557 Q703,598 685,640" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="694" y="602" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يرفعها للجنة</text></g>
+<g><title>T20 رئيس الفريق: يعيد للباحث (ResultReturned)</title><path d="M423,640 Q383,590 423,540" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="403" y="594" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يعيد للباحث ≤2</text></g>
+<g><title>T21 أمين اللجنة: يطلب دراسة إضافية (FurtherStudyRequested)</title><path d="M631,640 Q564,575 477,540" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="559" y="586" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يطلب دراسة إضافية ≤1</text></g>
+<g><title>T22 أمين اللجنة: يسجل القرار (DecisionIssued)</title><path d="M775,675 Q816,693 857,675" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="816" y="672" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يسجل القرار</text></g>
+<g><title>T23 النظام (مؤقتات وقواعد): قرار بإجراء (ImplementationStarted)</title><path d="M1037,675 Q1078,693 1119,675" fill="none" stroke="#5A6672" stroke-width="1.3" stroke-dasharray="2 3" marker-end="url(#arr)"/><text x="1078" y="672" font-size="10" fill="#5A6672" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">قرار بإجراء</text></g>
+<g><title>T24 النظام (مؤقتات وقواعد): قرار بلا إجراء (ComplaintClosed)</title><path d="M947,640 Q929,590 947,540" fill="none" stroke="#5A6672" stroke-width="1.3" stroke-dasharray="2 3" marker-end="url(#arr)"/><text x="938" y="594" font-size="10" fill="#5A6672" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">قرار بلا إجراء</text></g>
+<g><title>T25 الباحث المختص: يتحقق ويغلق (ComplaintClosed) | T26 الباحث المختص: إغلاق لعدم الالتزام (ViolationReferred)</title><path d="M1155,640 Q1068,605 1001,540" fill="none" stroke="#3D4955" stroke-width="1.3" marker-end="url(#arr)"/><text x="1073" y="602" font-size="10" fill="#3D4955" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">يتحقق ويغلق / إغلاق لعدم الالتزام</text></g>
+<g><title>مسودة · المالك المستفيد · المهلة — · عند الانتهاء —</title><rect x="1385.0" y="134.0" width="172" height="62" rx="10" fill="#FFF3D6" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="1471.0" y="159.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">مسودة</text>
+<text x="1471.0" y="179.0" font-size="10.5" fill="#5A6672" text-anchor="middle">المستفيد</text>
+</g>
+<g><title>مقدمة · المالك موظف الفرز · المهلة 2 يوم عمل · عند الانتهاء escalate</title><rect x="1123.0" y="134.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="1209.0" y="159.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">مقدمة</text>
+<text x="1209.0" y="179.0" font-size="10.5" fill="#5A6672" text-anchor="middle">موظف الفرز · 2 يوم عمل</text>
+</g>
+<g><title>قيد الفرز · المالك موظف الفرز · المهلة 2 يوم عمل · عند الانتهاء escalate</title><rect x="861.0" y="134.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="947.0" y="159.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">قيد الفرز</text>
+<text x="947.0" y="179.0" font-size="10.5" fill="#5A6672" text-anchor="middle">موظف الفرز · 2 يوم عمل</text>
+</g>
+<g><title>بانتظار استكمال المستفيد · المالك المستفيد · المهلة 5 يوم عمل · عند الانتهاء transition</title><rect x="861.0" y="304.0" width="172" height="62" rx="10" fill="#FFF3D6" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="947.0" y="329.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">بانتظار استكمال المستفيد</text>
+<text x="947.0" y="349.0" font-size="10.5" fill="#5A6672" text-anchor="middle">المستفيد · 5 يوم عمل</text>
+</g>
+<g><title>محالة لمقدم الخدمة · المالك مقدم الخدمة · المهلة 5 يوم عمل · عند الانتهاء transition</title><rect x="599.0" y="134.0" width="172" height="62" rx="10" fill="#FFF3D6" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="685.0" y="159.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">محالة لمقدم الخدمة</text>
+<text x="685.0" y="179.0" font-size="10.5" fill="#5A6672" text-anchor="middle">مقدم الخدمة · 5 يوم عمل</text>
+</g>
+<g><title>بانتظار تقييم المستفيد · المالك المستفيد · المهلة 5 يوم عمل · عند الانتهاء transition</title><rect x="337.0" y="134.0" width="172" height="62" rx="10" fill="#FFF3D6" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="423.0" y="159.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">بانتظار تقييم المستفيد</text>
+<text x="423.0" y="179.0" font-size="10.5" fill="#5A6672" text-anchor="middle">المستفيد · 5 يوم عمل</text>
+</g>
+<g><title>مسندة للفريق · المالك رئيس الفريق · المهلة 1 يوم عمل · عند الانتهاء escalate</title><rect x="337.0" y="304.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="423.0" y="329.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">مسندة للفريق</text>
+<text x="423.0" y="349.0" font-size="10.5" fill="#5A6672" text-anchor="middle">رئيس الفريق · 1 يوم عمل</text>
+</g>
+<g><title>قيد الدراسة · المالك الباحث المختص · المهلة 7/10/15 يوم · عند الانتهاء escalate</title><rect x="337.0" y="474.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="423.0" y="499.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">قيد الدراسة</text>
+<text x="423.0" y="519.0" font-size="10.5" fill="#5A6672" text-anchor="middle">الباحث المختص · 7/10/15 يوم</text>
+</g>
+<g><title>بانتظار إفادة · المالك الباحث المختص · المهلة 7/10/15 يوم · عند الانتهاء escalate</title><rect x="75.0" y="355.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="161.0" y="380.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">بانتظار إفادة</text>
+<text x="161.0" y="400.0" font-size="10.5" fill="#5A6672" text-anchor="middle">الباحث المختص · 7/10/15 يوم</text>
+</g>
+<g><title>بانتظار اعتماد رئيس الفريق · المالك رئيس الفريق · المهلة 2 يوم عمل · عند الانتهاء escalate</title><rect x="337.0" y="644.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="423.0" y="669.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">بانتظار اعتماد رئيس الفريق</text>
+<text x="423.0" y="689.0" font-size="10.5" fill="#5A6672" text-anchor="middle">رئيس الفريق · 2 يوم عمل</text>
+</g>
+<g><title>لدى اللجنة · المالك أمين اللجنة · المهلة 10 يوم عمل · عند الانتهاء escalate</title><rect x="599.0" y="644.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="685.0" y="669.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">لدى اللجنة</text>
+<text x="685.0" y="689.0" font-size="10.5" fill="#5A6672" text-anchor="middle">أمين اللجنة · 10 يوم عمل</text>
+</g>
+<g><title>لدى عضو مفوّض · المالك عضو لجنة مفوّض · المهلة 3 يوم عمل · عند الانتهاء escalate</title><rect x="599.0" y="491.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="685.0" y="516.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">لدى عضو مفوّض</text>
+<text x="685.0" y="536.0" font-size="10.5" fill="#5A6672" text-anchor="middle">عضو لجنة مفوّض · 3 يوم عمل</text>
+</g>
+<g><title>صدر القرار · المالك النظام (مؤقتات وقواعد) · المهلة — · عند الانتهاء —</title><rect x="861.0" y="644.0" width="172" height="62" rx="10" fill="#F5F6FA" stroke="#5A6672" stroke-width="1.6"/>
+<text x="947.0" y="669.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">صدر القرار</text>
+<text x="947.0" y="689.0" font-size="10.5" fill="#5A6672" text-anchor="middle">النظام (مؤقتات وقواعد)</text>
+</g>
+<g><title>قيد متابعة التنفيذ · المالك الباحث المختص · المهلة حسب القرار · عند الانتهاء escalate</title><rect x="1123.0" y="644.0" width="172" height="62" rx="10" fill="#FFFFFF" stroke="#5E1AD5" stroke-width="1.6"/>
+<text x="1209.0" y="669.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">قيد متابعة التنفيذ</text>
+<text x="1209.0" y="689.0" font-size="10.5" fill="#5A6672" text-anchor="middle">الباحث المختص · حسب القرار</text>
+</g>
+<g><title>مغلقة · المالك — · المهلة — · عند الانتهاء —</title><rect x="861.0" y="474.0" width="172" height="62" rx="10" fill="#E6F3EB" stroke="#1B6E3F" stroke-width="1.6"/>
+<text x="947.0" y="499.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">مغلقة</text>
+</g>
+<g><title>مسحوبة · المالك — · المهلة — · عند الانتهاء —</title><rect x="1123.0" y="304.0" width="172" height="62" rx="10" fill="#E6F3EB" stroke="#1B6E3F" stroke-width="1.6"/>
+<text x="1209.0" y="329.0" font-size="13" font-weight="700" fill="#17212B" text-anchor="middle">مسحوبة</text>
+</g>
+<text x="1612" y="802" font-size="11" fill="#5A6672" text-anchor="start">الخلفية الكهرمانية = الحالة بيد طرف خارجي (المستفيد أو مقدم الخدمة) · الخضراء = نهائية</text>
+</svg>

@@ -90,6 +90,8 @@ ROLES = {
     "provider": {"label": "مقدم الخدمة", "user": ("ريم السبيعي", "مدى للاتصالات · مسؤولة الشكاوى", "رس")},
     "dept": {"label": "الإدارة الداخلية", "user": ("عمر الحربي", "إدارة الترخيص والالتزام", "عح")},
     "committee": {"label": "أمين اللجنة", "user": ("فهد الزهراني", "أمين لجنة النظر في الشكاوى", "فز")},
+    "delegate": {"label": "عضو لجنة مفوّض", "user": ("سلمان الدوسري", "عضو لجنة النظر في الشكاوى · مفوّض", "سد")},
+    "manager": {"label": "مدير الإدارة", "user": ("منيرة القرني", "مديرة إدارة حماية المستخدم", "مق")},
     "exec": {"label": "الإدارة العليا", "user": ("د. هند المطيري", "الإدارة العليا · قراءة فقط", "هم")},
     "admin": {"label": "مدير النظام", "user": ("ماجد السالم", "مدير النظام", "مس")},
     "system": {"label": "عام", "user": ("سارة القحطاني", "باحثة مختصة", "سق")},
@@ -115,6 +117,9 @@ NAV = {
     "dept": [("requests", "طلبات الإيضاح", "d-01-clarifications.html", "message", "2", True)],
     "committee": [("sessions", "جلسات اللجنة", "c-01-session.html", "calendar", None, False),
                   ("queue", "الشكاوى المرفوعة", "c-01-session.html", "scale", "6", False)],
+    "delegate": [("delegated", "القرارات المفوّضة", "c-03-delegated.html", "scale", "5", True)],
+    "manager": [("escalations", "الشكاوى المصعّدة", "e-01-escalations.html", "alert", "2", True),
+                ("dashboard", "مؤشرات الإدارة", "m-01-dashboard.html", "chart", None, False)],
     "exec": [("dashboard", "لوحة المؤشرات", "m-01-dashboard.html", "chart", None, False)],
     "admin": [("users", "المستخدمون والأدوار", "a-01-users.html", "users", None, False),
               ("categories", "التصنيفات والتوجيه", "a-02-categories.html", "list", None, False),
@@ -122,7 +127,7 @@ NAV = {
               ("providers", "مقدمو الخدمات والتكامل", "a-04-providers.html", "link", None, False)],
 }
 
-ROLE_ORDER = ["beneficiary", "triage", "lead", "researcher", "provider", "dept", "committee", "exec", "admin", "system"]
+ROLE_ORDER = ["beneficiary", "triage", "lead", "researcher", "provider", "dept", "committee", "delegate", "manager", "exec", "admin", "system"]
 
 # Ahmed's journey (index + "next" links in the prototype bar)
 JOURNEY = [
@@ -259,7 +264,7 @@ def sidebar(meta):
         c = f'<span class="count{" count--alert" if alert else ""}">{count}</span>' if count else ""
         items.append(f'<li><a href="{h}"{cur}>{icon(ic)}{lbl}{c}</a></li>')
     extra = ""
-    if meta["role"] in ("triage", "lead", "researcher", "dept", "committee"):
+    if meta["role"] in ("triage", "lead", "researcher", "dept", "committee", "delegate", "manager"):
         extra = f'<li class="side-nav__label">عام</li><li><a href="n-01-notifications.html">{icon("bell")}الإشعارات</a></li><li><a href="#">{icon("search")}بحث في الشكاوى</a></li>'
     return f'<aside class="sidebar"><nav aria-label="قائمة {ROLES[meta["role"]]["label"]}"><ul class="side-nav"><li class="side-nav__label">{ROLES[meta["role"]]["label"]}</li>{"".join(items)}{extra}</ul></nav></aside>'
 
@@ -333,9 +338,9 @@ def build_index(metas, hj):
     body = f"""
 <div class="ix-hero"><div class="ix-hero__inner">
   <p class="caption">نموذج تدريبي · المرحلة الأولى: تصميم الواجهات (UI-01..UI-15)</p>
-  <h1>شكوى واحدة، تسعة أطراف، <em>ومسار واحد يراه الجميع</em></h1>
+  <h1>شكوى واحدة، أحد عشر طرفاً، <em>ومسار واحد يراه الجميع</em></h1>
   <p>نموذج أولي قابل للنقر يتبع شكوى أحمد <span class="ref" style="color:#fff">CMP-2026-00417</span> ضد مشغّل تجريبي (مدى للاتصالات): فاتورة 500 ر.س بدل 150 ر.س. كل شاشة تخدم حالة استخدام وحالة محددة من مسار الشكوى، وتعرض الإجراءات المسموحة في تلك الحالة فقط.</p>
-  <ul class="ix-stats"><li><b>{len(metas)}</b><span>شاشة</span></li><li><b>9</b><span>أدوار</span></li><li><b>{len(JOURNEY)}</b><span>خطوة في رحلة أحمد</span></li><li><b>3</b><span>بوابات بنظام تصميم واحد</span></li></ul>
+  <ul class="ix-stats"><li><b>{len(metas)}</b><span>شاشة</span></li><li><b>11</b><span>دوراً</span></li><li><b>{len(JOURNEY)}</b><span>خطوة في رحلة أحمد</span></li><li><b>3</b><span>بوابات بنظام تصميم واحد</span></li></ul>
   <div class="ix-cta"><a class="pri" href="{JOURNEY[0][0]}">ابدأ رحلة أحمد</a><a class="sec" href="../ecosystem-vision.html">المقترح والرؤية المنظومية</a></div>
 </div></div>
 <div class="container">

@@ -367,7 +367,7 @@ legend.label--lg { font-size: var(--fs-xl); }
 .toolbar .input, .toolbar .select { min-height: 40px; }
 .filter-chips { display: flex; gap: var(--s-2); flex-wrap: wrap; }
 .filter-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--s-3); border: 1px solid var(--c-border-strong); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-ink-2); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; }
-.filter-chip[aria-pressed="true"] { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
+.filter-chip[aria-current="true"] { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
 .filter-chip .count { font-weight: 700; }
 
 /* ---------- 16. Lists: complaint cards, files, messages ---------- */

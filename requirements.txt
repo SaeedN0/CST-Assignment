@@ -6,3 +6,4 @@ email-validator==2.*
 python-dotenv==1.*
 pytest==8.*
 pytest-cov==6.*
+PyYAML==6.*

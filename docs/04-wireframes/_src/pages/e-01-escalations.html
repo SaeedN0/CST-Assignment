@@ -1,0 +1,44 @@
+<!--
+id: E-01
+title: الشكاوى المصعّدة مع الاقتراح الآلي
+role: manager
+nav: escalations
+snapshot: 2026-11-06
+desc: UI-16 · UC-19 · FR-TRG-09/10 · A-48 · الآلة تقترح البديل، والمدير يعتمد
+-->
+<div class="page-head"><div class="page-head__text"><h1>الشكاوى المصعّدة</h1>
+  <p class="muted" style="margin:0">تجاوزت مهلتها لدى رئيس فريق أو أمين اللجنة. إن لم تتصرف خلال يوم عمل تظهر في لوحة الإدارة العليا (A-48).</p></div></div>
+<div class="split split--wide-aside">
+  <div>
+    <div class="card card--flush table-wrap"><table class="table">
+      <caption class="visually-hidden">شكاوى مصعّدة</caption>
+      <thead><tr><th scope="col">الشكوى</th><th scope="col">الحالة والمالك</th><th scope="col" class="th-sort">متأخرة منذ</th></tr></thead>
+      <tbody>
+        <tr class="is-highlight"><td class="cell-main"><a href="#">انقطاع متكرر للإنترنت المنزلي</a><span class="cell-sub"><span class="ref">CMP-2026-00433</span> · أفق للاتصالات · متوسطة</span></td>
+          <td><span class="status status--danger">{{i:alert}} بانتظار اعتماد رئيس الفريق</span><span class="cell-sub">بدر الحارثي · فريق الجودة والتغطية</span></td><td>يوم عمل</td></tr>
+        <tr><td class="cell-main"><a href="#">رسوم تجوال رغم إيقافه</a><span class="cell-sub"><span class="ref">CMP-2026-00405</span> · أفق للاتصالات · متوسطة</span></td>
+          <td><span class="status status--danger">{{i:alert}} لدى اللجنة</span><span class="cell-sub">أمين اللجنة · فهد الزهراني</span></td><td>يوم عمل</td></tr>
+      </tbody></table></div>
+
+    <section class="card" style="margin-top:var(--s-4)"><div class="card__head"><h2>لدى اللجنة: <span class="ref">CMP-2026-00405</span></h2></div>
+      <p class="text-sm">تجاوزت مهلة اللجنة (10 أيام عمل) لأن جلسة 10 نوفمبر اكتمل جدولها. <strong>لا تُسحب من اللجنة لاستقلالها</strong>، بل تُسجَّل متابعة مع رئيسها بموعد متوقع.</p>
+      <div class="field"><label class="label" for="fu">المتابعة والموعد المتوقع</label><textarea class="textarea" id="fu" style="min-height:70px">أُدرجت في جلسة 17 نوفمبر بعد التواصل مع رئيس اللجنة.</textarea></div>
+      <button class="btn btn--secondary btn--sm" type="button">{{i:calendar}} تسجيل متابعة مع رئيس اللجنة</button></section>
+  </div>
+
+  <aside class="sticky">
+    <form class="card card--action actions-panel" aria-labelledby="eh"><h2 id="eh">قرارك: <span class="ref">CMP-2026-00433</span></h2>
+      <p class="state-line text-sm">في حالة <span class="status status--primary">بانتظار اعتماد رئيس الفريق</span> منذ {{g:2026-11-02}}</p>
+      <div class="card card--ai" style="padding:var(--s-4)">
+        <p class="row" style="margin-bottom:var(--s-2)"><span class="tag tag--accent">{{i:cpu}} اقتراح آلي</span><span class="text-sm muted">لا يغيّر شيئاً حتى تعتمده (A-48)</span></p>
+        <dl class="kv"><dt>الملخص</dt><dd>نتيجة جاهزة منذ 2 نوفمبر: "قبول وإلزام بإصلاح الخدمة". لم تُراجع لأن رئيس الفريق في دورة تدريبية حتى 9 نوفمبر.</dd>
+          <dt>البديل المقترح</dt><dd><strong>خالد العتيبي</strong> (رئيس فريق الفوترة والأسعار)</dd>
+          <dt>السبب</dt><dd>متاح، و2 بانتظار اعتماده (الأقل بين رؤساء الفرق)، واعتمد 6 شكاوى "انقطاع خدمة" سابقاً. ليس معدّ النتيجة (فصل المهام)</dd>
+          <dt>مسودة رسالة</dt><dd>"أُعيد إسناد اعتماد CMP-2026-00433 لخالد العتيبي لتجاوز المهلة أثناء غيابك. لا إجراء مطلوب منك."</dd></dl>
+        <div class="row" style="margin-top:var(--s-3)"><label class="choice" style="min-height:auto"><input type="radio" name="ai" checked><span class="choice__text text-sm"><strong>اعتماد الاقتراح</strong></span></label><label class="choice" style="min-height:auto"><input type="radio" name="ai"><span class="choice__text text-sm"><strong>تعديل</strong></span></label></div>
+      </div>
+      <a class="btn btn--block" href="l-02-approve.html" style="margin-top:var(--s-4)">{{i:users}} اعتماد الاقتراح وإعادة الإسناد</a>
+      <p class="text-sm muted" style="margin:var(--s-3) 0 0">المهلة لا تبدأ من جديد. يُشعر رئيسا الفريق، ويُسجَّل في السجل "قُبل الاقتراح" أو "عُدّل" لقياس دقته.</p>
+    </form>
+  </aside>
+</div>

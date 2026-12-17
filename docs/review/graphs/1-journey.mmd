@@ -1,0 +1,106 @@
+flowchart RL
+  subgraph L_beneficiary["المستفيد"]
+    direction RL
+    T01(["يرسل الشكوى<br/><small>→ مقدمة</small>"])
+    T04(["يستكمل<br/><small>→ قيد الفرز</small>"])
+    T09["يسحب<br/><small>→ مسحوبة</small>"]
+    T09b["يسحب<br/><small>→ مسحوبة</small>"]
+    T09c["يسحب<br/><small>→ مسحوبة</small>"]
+    T12["يقبل الرد<br/><small>→ مغلقة</small>"]
+    T13(["يرفض الرد<br/><small>→ مسندة للفريق</small>"])
+    T17c["يرد على الطلب<br/><small>→ قيد الدراسة</small>"]
+    T17cs["يرد على الطلب<br/><small>→ بانتظار إفادة</small>"]
+  end
+  subgraph L_system["النظام والآلة"]
+    direction RL
+    T05["انتهاء مهلة الاستكمال<br/><small>→ مغلقة</small>"]
+    T11["لا رد خلال 5 أيام<br/><small>→ مسندة للفريق</small>"]
+    T14["لا تقييم: قبول ضمني<br/><small>→ مغلقة</small>"]
+    T17t["انتهاء مهلة الطلب<br/><small>→ قيد الدراسة</small>"]
+    T17ts["انتهاء مهلة الطلب<br/><small>→ بانتظار إفادة</small>"]
+    T23(["قرار بإجراء<br/><small>→ قيد متابعة التنفيذ</small>"])
+    T24["قرار بلا إجراء<br/><small>→ مغلقة</small>"]
+    AI{{"اقتراح التصنيف (آلي)<br/><small>لا يغيّر الحالة · يحتاج موافقة A-18</small>"}}
+  end
+  subgraph L_triage["موظف الفرز"]
+    direction RL
+    T02(["يفتحها للفرز<br/><small>→ قيد الفرز</small>"])
+    T03(["يطلب استكمالاً<br/><small>→ بانتظار استكمال المستفيد</small>"])
+    T06["إغلاق مسبب<br/><small>→ مغلقة</small>"]
+    T07(["يحيل لمقدم الخدمة<br/><small>→ محالة لمقدم الخدمة</small>"])
+    T08["إسناد مباشر للفريق<br/><small>→ مسندة للفريق</small>"]
+  end
+  subgraph L_lead["رئيس الفريق"]
+    direction RL
+    T15(["يسند لباحث<br/><small>→ قيد الدراسة</small>"])
+    T19(["يعتمد النتيجة<br/><small>→ لدى اللجنة</small>"])
+    T19d["يعتمد النتيجة<br/><small>→ لدى عضو مفوّض</small>"]
+    T20["يعيد للباحث<br/><small>→ قيد الدراسة</small>"]
+  end
+  subgraph L_researcher["الباحث"]
+    direction RL
+    T16(["يطلب إفادة/إيضاحاً<br/><small>→ بانتظار إفادة</small>"])
+    T16s(["يطلب إفادة/إيضاحاً<br/><small>→ بانتظار إفادة</small>"])
+    T18(["يرفع النتيجة<br/><small>→ بانتظار اعتماد رئيس الفريق</small>"])
+    T25(["يتحقق ويغلق<br/><small>→ مغلقة</small>"])
+    T26["إغلاق لعدم الالتزام<br/><small>→ مغلقة</small>"]
+  end
+  subgraph L_dept["الإدارة الداخلية"]
+    direction RL
+    T17b(["يرد على الطلب<br/><small>→ قيد الدراسة</small>"])
+    T17bs["يرد على الطلب<br/><small>→ بانتظار إفادة</small>"]
+  end
+  subgraph L_provider["مقدم الخدمة"]
+    direction RL
+    T10(["يرد على الإحالة<br/><small>→ بانتظار تقييم المستفيد</small>"])
+    T17["يرد على الطلب<br/><small>→ قيد الدراسة</small>"]
+    T17s(["يرد على الطلب<br/><small>→ بانتظار إفادة</small>"])
+  end
+  subgraph L_committee["اللجنة"]
+    direction RL
+    T27["يسجل القرار<br/><small>→ صدر القرار</small>"]
+    T28["يرفعها للجنة<br/><small>→ لدى اللجنة</small>"]
+    T21["يطلب دراسة إضافية<br/><small>→ قيد الدراسة</small>"]
+    T22(["يسجل القرار<br/><small>→ صدر القرار</small>"])
+  end
+  T01 ==> T02
+  T02 ==> T03
+  T03 ==> T04
+  T04 ==> T07
+  T07 ==> T10
+  T10 ==> T13
+  T13 ==> T15
+  T15 ==> T16
+  T16 ==> T16s
+  T16s ==> T17s
+  T17s ==> T17b
+  T17b ==> T18
+  T18 ==> T19
+  T19 ==> T22
+  T22 ==> T23
+  T23 ==> T25
+  AI -.-> T07
+  T03 -.-> T05
+  T02 -.-> T06
+  T02 -.-> T08
+  T01 -.-> T09
+  T02 -.-> T09b
+  T03 -.-> T09c
+  T07 -.-> T11
+  T10 -.-> T12
+  T10 -.-> T14
+  T16 -.-> T17
+  T16 -.-> T17bs
+  T16 -.-> T17c
+  T16 -.-> T17cs
+  T16 -.-> T17t
+  T16 -.-> T17ts
+  T18 -.-> T19d
+  T18 -.-> T20
+  T19 -.-> T21
+  T22 -.-> T24
+  T23 -.-> T26
+  classDef main fill:#F0EAFC,stroke:#5E1AD5,color:#17212B
+  classDef ai fill:#E3F3F4,stroke:#0A6B75,stroke-dasharray:4,color:#17212B
+  class T01,T02,T03,T04,T07,T10,T13,T15,T16,T16s,T17s,T17b,T18,T19,T22,T23,T25 main
+  class AI ai

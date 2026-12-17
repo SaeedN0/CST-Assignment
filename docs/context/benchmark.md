@@ -73,6 +73,12 @@ flowchart TD
 | **عدم رد المشغّل في المهلة** يرفعها مباشرة للدراسة ويُحتسب في مؤشره | FCC، CST | ضغط على الالتزام |
 | **التحليل المنهجي** بعد الإغلاق | ISO 10002 البند 8 | التحول من "إغلاق شكاوى" إلى "تحسين القطاع" |
 
+## 6. التصعيد الداخلي وتوزيع صلاحية القرار (D-1، D-3)
+الدراسة المقارنة الكاملة في **[escalation-benchmark.md](escalation-benchmark.md)**: الجهات التنظيمية وأمناء المظالم، وشركات الاتصالات، وأنظمة إدارة الحالات، وتطبيقها على قراري التصعيد وحمل اللجنة. **ما اعتُمد منها:**
+- **D-1 ← A-48:** نمط "المدير المباشر": تصعيد حالات رئيس الفريق وأمين اللجنة لـ**مدير الإدارة** مع اقتراح آلي يعتمده، ثم لوحة الإدارة العليا بعد يوم.
+- **D-3 ← A-50:** **تفويض من اللجنة** (نمط AFCA): عضو لجنة مفوّض للبسيطة والمتوسطة، واللجنة للمعقدة والحساسة وإحالات المخالفة وما سبق أن نظرته، مع مراجعة عينة 10%.
+- **D-5 ← A-53:** اللجنة **دائرتان** كل منهما جلستان أسبوعياً (نمط لجان AFCA)، لأن الحجم الحقيقي ترك اللجنة عند 60 قراراً في الجلسة بعد التفويض.
+
 ## 5. ما يجب التحقق منه
 - صفحات الهيئة الرسمية (خدمة تصعيد شكاوى الاتصالات) لم تُقرأ مباشرة بسبب قيود الشبكة، والمعلومات من ملخصات نتائج البحث.
 - دليل Commonwealth Ombudsman 2023 (8 مبادئ و8 خطوات) لم يُقرأ لنفس السبب.
@@ -87,3 +93,6 @@ flowchart TD
 - [Ofcom: Making a complaint and using ADR schemes](https://www.ofcom.org.uk/phones-and-broadband/service-quality/adr-schemes)
 - [Al Tamimi: Resolving complaints relating to telecoms in the UAE](https://www.tamimi.com/law-update-articles/resolving-complaints-relating-to-telecoms-in-the-uae) · [UAE Expert Hub: TDRA complaint](https://www.uaeexperthub.com/telecom-complaint-tdra-uae/)
 - [Commonwealth Ombudsman: Better Practice Complaint Handling Guide 2023](https://www.ombudsman.gov.au/__data/assets/pdf_file/0025/290365/Better-Practice-Complaint-Handling-Guide-2023.pdf)
+- [Telstra: Complaint handling process](https://www.Telstra.Com.Au/content/dam/tcom/personal/help/pdf/telstra-complaint-handling-process.pdf) · [ACMA: How to complain to your telco](https://www.acma.gov.au/complain-your-telco)
+- [ServiceNow: SLA Workflow – Notify Assignment Group Manager](https://www.servicenow.com/community/workflow-automation-forum/sla-workflow-notify-assignment-group-manager/m-p/2860259) · [UMD: ServiceNow SLA thresholds](https://train.umd.edu/data/service-now/itsupport﹖id=kb_article_view&sysparm_article=KB0016228.html)
+- [Salesforce Trailhead: Create an Escalation Rule](https://trailhead.salesforce.com/content/learn/projects/create-a-process-for-managing-support-cases/create-an-escalation-rule)
