@@ -89,6 +89,7 @@ def run_action(c: Complaint, action: str, role: str) -> bool:
     form = parse_form()
     uploads = [u for u in request.files.getlist("files") if u and u.filename]
     is_transition = bool(MACHINE.candidates(c.state, action, role))
+    saved = []
     try:
         if is_transition:
             if uploads:
@@ -97,7 +98,7 @@ def run_action(c: Complaint, action: str, role: str) -> bool:
                 if role == "beneficiary" and action == "provide_completion" and not form.get("share"):
                     visibility = "beneficiary"
                 for u in uploads:
-                    files.save(c, u, user=current_user, source=src, visibility=visibility)
+                    saved.append(files.save(c, u, user=current_user, source=src, visibility=visibility))
             transitions.apply(c, action, current_user, role, form)
         else:
             in_state.perform(c, action, current_user, role, form, uploads)
@@ -105,14 +106,26 @@ def run_action(c: Complaint, action: str, role: str) -> bool:
         return True
     except (TransitionError, files.FileRejected) as e:
         db.session.rollback()
+        _discard(saved)
         flash(str(e), "error")
     except StaleDataError:
         db.session.rollback()
+        _discard(saved)
         flash("تغيّرت الشكوى أثناء عملك (إجراء آخر سبقك). راجع الحالة الحالية وأعد المحاولة.", "warning")
     except KeyError as e:
         db.session.rollback()
+        _discard(saved)
         flash(f"حقل مطلوب ناقص: {e}", "error")
     return False
+
+
+def _discard(saved):
+    """A failed transition rolls back the attachment rows; remove their files too (no orphans on disk)."""
+    for a in saved:
+        try:
+            files.path_of(a).unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def _label(action):

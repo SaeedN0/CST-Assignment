@@ -68,6 +68,34 @@ def _public(row, atts=()):
     return out
 
 
+def _payload():
+    """JSON, or multipart with the same fields plus `files` (FR-INT-04/05: same as the portal, with attachments)."""
+    if request.mimetype == "multipart/form-data":
+        data = {k: v for k, v in request.form.items()}
+        if "answers" in data:
+            import json
+            data["answers"] = json.loads(data["answers"] or "{}")
+        return data, [u for u in request.files.getlist("files") if u and u.filename]
+    return request.get_json(silent=True) or {}, []
+
+
+def _with_files(c, uploads, visibility, fn):
+    """Attachments and the transition in one transaction; files on disk are removed if it fails."""
+    def run():
+        for u in uploads:
+            saved.append(files.save(c, u, user=None, source="provider", visibility=visibility))
+        fn()
+    saved = []
+    def wrapped():
+        try:
+            run()
+        except Exception:
+            for a in saved:
+                files.path_of(a).unlink(missing_ok=True)
+            raise
+    return wrapped
+
+
 def _run(fn, op, cid):
     try:
         fn()
@@ -130,10 +158,11 @@ def referral_response(ref):
     c, row = _complaint(ref)
     if row is None:
         return reply(dict(error="not_found"), 404, "POST /referrals/response")
-    data = request.get_json(silent=True) or {}
+    data, uploads = _payload()
     form = dict(outcome=data.get("outcome", ""), body=data.get("body", ""), refunded_amount=data.get("refunded_amount") or 0,
                 channel="api")
-    err = _run(lambda: transitions.apply(c, "respond_referral", None, "provider", form), "POST /referrals/response", c.id)
+    err = _run(_with_files(c, uploads, "all", lambda: transitions.apply(c, "respond_referral", None, "provider", form)),
+               "POST /referrals/response", c.id)
     return err or reply(dict(ok=True, complaint=c.ref_no, state=c.state), 200, "POST /referrals/response", c.id)
 
 
@@ -145,14 +174,15 @@ def request_response(ref):
     c, row = _complaint(r.complaint.ref_no) if r else (None, None)
     if row is None:
         return reply(dict(error="not_found"), 404, "POST /requests/response")
-    data = request.get_json(silent=True) or {}
+    data, uploads = _payload()
     answers = {str(k): str(v) for k, v in (data.get("answers") or {}).items()}
     if r.status != "open":
         return reply(dict(error="closed", message="الطلب مغلق"), 409, "POST /requests/response", c.id)
     if any(not answers.get(str(q.seq), "").strip() for q in r.questions):
         return reply(dict(error="invalid", message="أجب عن كل سؤال (seq)"), 422, "POST /requests/response", c.id)
     form = dict(request_id=r.id, answers=answers, channel="api")
-    err = _run(lambda: transitions.apply(c, "respond_request", None, "provider", form), "POST /requests/response", c.id)
+    err = _run(_with_files(c, uploads, "internal", lambda: transitions.apply(c, "respond_request", None, "provider", form)),
+               "POST /requests/response", c.id)
     return err or reply(dict(ok=True, request=r.ref_no, complaint_state=c.state), 200, "POST /requests/response", c.id)
 
 

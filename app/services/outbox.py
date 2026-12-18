@@ -8,6 +8,7 @@ from datetime import datetime
 
 from ..domain import labels
 from ..domain.state_machine import MACHINE
+from ..domain import clock as clk
 from ..extensions import db
 from ..models import Complaint, EventDelivery, IntegrationLog, Notification, Request, User, UserRole
 from ..web.filters import greg
@@ -102,7 +103,7 @@ def drain(limit: int = 500) -> int:
     for d in EventDelivery.query.filter_by(status="pending").limit(limit).all():
         try:
             CONSUMER_FN[d.consumer](d.event)
-            d.status, d.processed_at = "done", datetime.now()
+            d.status, d.processed_at = "done", clk.now()
             db.session.commit()
         except Exception as exc:                            # isolate the failure to this delivery
             db.session.rollback()

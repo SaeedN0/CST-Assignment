@@ -9,7 +9,7 @@ from sqlalchemy import exists, or_
 
 from ..domain.state_machine import MACHINE
 from ..extensions import db
-from ..models import Complaint, Request, User, UserRole
+from ..models import Complaint, Escalation, InboxItem, Request, User, UserRole
 
 ACCESS = MACHINE.raw["access"]
 STAFF_ROLES = ["triage", "lead", "researcher", "dept", "committee", "delegate", "manager", "exec", "admin"]
@@ -41,10 +41,14 @@ def scope_query(user: User, role: str):
     if role == "beneficiary":
         return q.filter(Complaint.beneficiary_id == user.id)
     if role == "provider":
-        return q.filter(Complaint.provider_id == user.provider_id, Complaint.state.in_(states))
+        # own_inbox_items: only complaints that reached this provider's inbox (referral, request or decision)
+        return q.filter(Complaint.provider_id == user.provider_id, Complaint.state.in_(states),
+                        exists().where((InboxItem.complaint_id == Complaint.id) & (InboxItem.provider_id == user.provider_id)))
     if role == "dept":
-        return q.filter(exists().where((Request.complaint_id == Complaint.id) & (Request.target == "dept")
-                                       & (Request.target_team_id == user.team_id)))
+        # own_requests: only while a request to this department is open (states: awaiting_info)
+        return q.filter(Complaint.state.in_(states),
+                        exists().where((Request.complaint_id == Complaint.id) & (Request.target == "dept")
+                                       & (Request.target_team_id == user.team_id) & (Request.status == "open")))
     if role == "triage":
         return q.filter(Complaint.state.in_(states))
     if role == "lead":
@@ -58,8 +62,9 @@ def scope_query(user: User, role: str):
         return q.filter(or_(Complaint.state.in_(["at_committee"]), Complaint.seen_by_committee.is_(True)))
     if role == "delegate":
         return q.filter(Complaint.delegate_id == user.id)
-    if role == "manager":
-        return q.filter(Complaint.state.in_(states))
+    if role == "manager":                             # escalated_in_department (A-48, A-58)
+        return q.filter(Complaint.state.in_(states),
+                        exists().where((Escalation.complaint_id == Complaint.id) & (Escalation.level == "manager")))
     return q.filter(db.false())                       # exec, admin: no complaint records
 
 

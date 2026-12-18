@@ -2,6 +2,29 @@
 {% block title %}المستخدمون والأدوار{% endblock %}
 {% block content %}
 <div class="page-head"><div class="page-head__text"><h1>المستخدمون والأدوار</h1><div class="page-head__meta"><span>{{ users|length }} حساباً داخلياً ولمقدمي الخدمات</span><span>الحساب يُعطّل ولا يُحذف (FR-DOC-03)</span></div></div></div>
+<section class="card" id="user-form" style="margin-bottom:var(--s-4)">
+  <h2 style="font-size:var(--fs-lg)">{{ "تعديل حساب: " ~ edit.full_name if edit else "إضافة مستخدم" }}</h2>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="op" value="{{ 'edit' if edit else 'create' }}">{% if edit %}<input type="hidden" name="user_id" value="{{ edit.id }}">{% endif %}
+    <div class="grid grid-2">
+      <div class="field"><label class="label" for="full_name">الاسم</label><input class="input" id="full_name" name="full_name" value="{{ edit.full_name if edit else '' }}" required></div>
+      <div class="field"><label class="label" for="email">البريد الإلكتروني</label><input class="input ltr" id="email" name="email" type="email" value="{{ edit.email or '' if edit else '' }}" required></div>
+    </div>
+    <fieldset class="field"><legend class="label">نوع الحساب</legend>
+      <label class="choice"><input type="radio" name="kind" value="staff"{% if not edit or edit.kind != 'provider' %} checked{% endif %}><span class="choice__text">موظف في الهيئة</span></label>
+      <label class="choice"><input type="radio" name="kind" value="provider"{% if edit and edit.kind == 'provider' %} checked{% endif %}><span class="choice__text">مستخدم بوابة مقدم خدمة</span></label></fieldset>
+    <fieldset class="field"><legend class="label">الأدوار (للموظف)</legend><div class="row" style="flex-wrap:wrap">
+      {% for r in staff_roles %}<label class="choice"><input type="checkbox" name="roles" value="{{ r }}"{% if edit and r in edit.roles %} checked{% endif %}><span class="choice__text">{{ r|role_label }}</span></label>{% endfor %}</div></fieldset>
+    <div class="grid grid-2">
+      <div class="field"><label class="label" for="team_id">الفريق (للفرز ورئيس الفريق والباحث والإدارة الداخلية)</label>
+        <select class="select" id="team_id" name="team_id"><option value="">—</option>{% for t in teams %}<option value="{{ t.id }}"{% if edit and edit.team_id == t.id %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+      <div class="field"><label class="label" for="provider_id">مقدم الخدمة (لحساب البوابة)</label>
+        <select class="select" id="provider_id" name="provider_id"><option value="">—</option>{% for p in providers %}<option value="{{ p.id }}"{% if edit and edit.provider_id == p.id %} selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="btn-group"><button class="btn" type="submit">{{ "حفظ التعديل" if edit else "إنشاء الحساب" }}</button>{% if edit %}<a class="btn btn--ghost" href="{{ url_for('staff.admin_users') }}">إلغاء</a>{% endif %}</div>
+  </form>
+  <p class="text-sm muted" style="margin:var(--s-3) 0 0">الحساب الجديد يأخذ كلمة مرور مؤقتة تظهر مرة واحدة، ويغيّرها صاحبه من "نسيت كلمة المرور" (FR-ADM-01، FR-AUTH-07). حسابات المستفيدين لا تُنشأ هنا، بل بالتسجيل أو نفاذ.</p>
+</section>
 <div class="card card--flush table-wrap"><table class="table">
   <caption class="visually-hidden">المستخدمون وأدوارهم</caption>
   <thead><tr><th scope="col">المستخدم</th><th scope="col">الأدوار</th><th scope="col">الفريق أو الجهة</th><th scope="col">الحالة</th><th scope="col"><span class="visually-hidden">إجراء</span></th></tr></thead>
@@ -10,7 +33,7 @@
     <td>{% for r in u.roles|sort %}<span class="tag">{{ r|role_label }}</span> {% endfor %}</td>
     <td>{{ u.provider.name if u.provider else (u.team.name if u.team else "—") }}</td>
     <td>{% if not u.is_active %}<span class="status">{{ icon("x") }} معطّل</span>{% elif u.on_leave(today) %}<span class="status status--warning">{{ icon("calendar") }} في إجازة</span>{% elif u.locked_until %}<span class="status status--danger">{{ icon("lock") }} مقفل مؤقتاً</span>{% else %}<span class="status status--success">{{ icon("check") }} نشط</span>{% endif %}</td>
-    <td>{% if u.id != current_user.id %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user_id" value="{{ u.id }}"><button class="btn btn--quiet btn--sm">{{ "تعطيل" if u.is_active else "تفعيل" }}</button></form>{% endif %}</td></tr>{% endfor %}
+    <td><div class="row"><a class="btn btn--quiet btn--sm" href="{{ url_for('staff.admin_users', edit=u.id) }}#user-form">تعديل</a>{% if u.id != current_user.id %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="op" value="toggle"><input type="hidden" name="user_id" value="{{ u.id }}"><button class="btn btn--quiet btn--sm">{{ "تعطيل" if u.is_active else "تفعيل" }}</button></form>{% endif %}</div></td></tr>{% endfor %}
   </tbody></table></div>
 <p class="text-sm muted">الباحث في إجازة لا يُسند إليه (A-43)، والشكاوى المسندة إليه تظهر لرئيس الفريق لإعادة الإسناد.</p>
 {% endblock %}

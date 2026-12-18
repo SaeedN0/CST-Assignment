@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}إنشاء حساب{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('auth.login') }}">{{ icon("arrow-right") }} وسائل الدخول</a>
+<form class="card" method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>إنشاء حساب مستفيد</h1>
+  <p class="muted text-sm">للمواطن والمقيم والزائر. نفعّل الحساب برمز يصلك على الجوال (FR-AUTH-01). المواطن والمقيم يستطيعان الدخول عبر نفاذ مباشرة بدل التسجيل.</p>
+  <div class="field"><label class="label" for="full_name">الاسم الكامل</label><input class="input" id="full_name" name="full_name" autocomplete="name" value="{{ f.full_name }}" required></div>
+  <fieldset class="field"><legend class="label">أنت</legend>
+    {% for v, t in [("citizen","مواطن"),("resident","مقيم"),("visitor","زائر")] %}
+    <label class="choice"><input type="radio" name="beneficiary_type" value="{{ v }}"{% if f.beneficiary_type == v or (not f.beneficiary_type and v == "visitor") %} checked{% endif %}><span class="choice__text">{{ t }}</span></label>{% endfor %}
+  </fieldset>
+  <div class="field"><label class="label" for="id_number">رقم الهوية أو الإقامة أو الجواز</label><input class="input input--w20 ltr" id="id_number" name="id_number" value="{{ f.id_number }}" required>
+    <p class="hint text-sm muted">الهوية تبدأ بـ 1، والإقامة بـ 2، والجواز من 6 إلى 12 حرفاً ورقماً.</p></div>
+  <div class="field"><label class="label" for="nationality">الجنسية (للزائر)</label><input class="input input--w20" id="nationality" name="nationality" value="{{ f.nationality }}"></div>
+  <div class="field"><label class="label" for="mobile">رقم الجوال</label><input class="input input--w20 ltr" id="mobile" name="mobile" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" value="{{ f.mobile }}" required></div>
+  <div class="field"><label class="label" for="email">البريد الإلكتروني</label><input class="input ltr" id="email" name="email" type="email" autocomplete="email" value="{{ f.email }}" required></div>
+  <div class="field"><label class="label" for="password">كلمة المرور</label><input class="input input--w20" id="password" name="password" type="password" autocomplete="new-password" required>
+    <p class="hint text-sm muted">8 أحرف على الأقل، فيها حرف ورقم.</p></div>
+  <div class="field"><label class="label" for="password2">تأكيد كلمة المرور</label><input class="input input--w20" id="password2" name="password2" type="password" autocomplete="new-password" required></div>
+  <div class="btn-group"><button class="btn" type="submit">إنشاء الحساب وإرسال الرمز</button></div>
+</form>
+{% endblock %}

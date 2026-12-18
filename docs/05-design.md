@@ -137,8 +137,8 @@ class ProviderAdapter(Protocol):              # integration/adapters/base.py
 |---|---|---|
 | `GET /api/v1/inbox?status=open` | الإحالات وطلبات الإفادة والقرارات المفتوحة | FR-INT-03/04 |
 | `GET /api/v1/complaints/{ref}` | من `v_provider_complaints` فقط | A-11 |
-| `POST /api/v1/referrals/{ref}/response` | `{outcome, refunded_amount, body}` | A-35 |
-| `POST /api/v1/requests/{ref}/response` | `{answers: {"1": "..."}}` (إجابة لكل سؤال برقمه) | FR-PRV-02 |
+| `POST /api/v1/referrals/{ref}/response` | `{outcome, refunded_amount, body}`، أو multipart بنفس الحقول مع `files` (مرفقات ظاهرة للمستفيد) | A-35 |
+| `POST /api/v1/requests/{ref}/response` | `{answers: {"1": "..."}}` (إجابة لكل سؤال برقمه)، أو multipart مع `files` (مرفقات داخلية، A-30) | FR-PRV-02 |
 | `POST /api/v1/decisions/{ref}/actions/{seq}/evidence` | multipart: ملف + ملاحظة | A-34 |
 
 - **المصادقة:** `Authorization: Bearer <key>`، ويُخزن الـ hash فقط (NFR-15).

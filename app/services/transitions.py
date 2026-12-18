@@ -183,6 +183,16 @@ def _close_request(c, form, now, status):
 
 
 def h_respond_request(c, user, form, t, now):
+    """Only the party the request is addressed to may answer it (defect D-02)."""
+    r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open").first()
+    party = t.actor
+    ok = r is not None and r.target == party and (
+        (party == "provider" and r.target_provider_id in (None, c.provider_id)
+         and (user is None or user.provider_id == c.provider_id))
+        or (party == "dept" and user is not None and r.target_team_id == user.team_id)
+        or (party == "beneficiary" and user is not None and c.beneficiary_id == user.id))
+    if not ok:
+        raise TransitionError("هذا الطلب ليس موجهاً لك")
     return _close_request(c, form, now, "answered")
 
 

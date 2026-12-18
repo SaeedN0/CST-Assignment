@@ -81,9 +81,10 @@ def case(cid):
     dup = Complaint.query.filter(Complaint.beneficiary_id == c.beneficiary_id, Complaint.provider_id == c.provider_id,
                                  Complaint.service_number == c.service_number, Complaint.id != c.id,
                                  Complaint.state.notin_(["closed", "withdrawn", "draft"])).all()
+    visible = {x.id for x in scope_query(current_user, role).filter(Complaint.id.in_([d.id for d in dup]))} if dup else set()
     return render_template("staff/case.html", c=c, avail=avail, avail_names={a.action for a in avail if a.enabled},
                            rows=timeline(c, "staff"), clock=clock_for_state(c), researchers=researchers,
-                           suggestion=suggestion, similar=similar, duplicates=dup,
+                           suggestion=suggestion, similar=similar, duplicates=dup, dup_visible=visible,
                            categories=Category.query.filter_by(is_active=True).filter(Category.out_of_scope_to.is_(None)).all(),
                            depts=Team.query.filter_by(kind="internal_dept").all(),
                            notes=Message.query.filter_by(complaint_id=c.id).order_by(Message.id).all(),
@@ -113,10 +114,39 @@ def escalations():
     team_people = {}
     for e in open_:
         c = e.complaint
-        if c.team_id:
+        if c.state == "at_delegate":
+            team_people[e.id] = [u for u in User.query.join(UserRole).filter(UserRole.role == "delegate", User.is_active.is_(True))
+                                 if u.id != c.delegate_id and not u.on_leave(clk.today())]
+        elif c.team_id:
             team_people[e.id] = [u for u in User.query.join(UserRole).filter(UserRole.role == "researcher", User.team_id == c.team_id)
                                  if not u.on_leave(clk.today())]
     return render_template("staff/escalations.html", open_=open_, done=done, team_people=team_people, sla_clock=clock_for_state)
+
+
+# ---------------------------------------------------------------- CSV export (FR-RPT-04)
+@bp.get("/export.csv")
+@requires_role("exec", "lead", "manager")
+def export_csv():
+    """Aggregate-safe list: no beneficiary identity (exec sees aggregates only, A-11); UTF-8 BOM for Excel."""
+    import csv
+    import io
+    from flask import Response
+    from ..domain.labels import CLOSURE
+    role = active_role()
+    q = Complaint.query.filter(Complaint.state != "draft")
+    if role == "lead":
+        q = scope_query(current_user, role)
+    buf = io.StringIO()
+    buf.write("\ufeff")
+    w = csv.writer(buf)
+    w.writerow(["الرقم المرجعي", "مقدم الخدمة", "التصنيف", "التعقيد", "حساسة", "الحالة", "سبب الإغلاق", "تاريخ التقديم", "تاريخ الإغلاق"])
+    for c in q.order_by(Complaint.id):
+        w.writerow([c.ref_no or "", c.provider.name if c.provider else "", c.category.name if c.category else "",
+                    c.complexity or "", "نعم" if c.sensitive else "", MACHINE.label(c.state),
+                    CLOSURE.get(c.closure_reason or "", c.closure_reason or ""),
+                    c.submitted_at.date().isoformat() if c.submitted_at else "", c.closed_at.date().isoformat() if c.closed_at else ""])
+    return Response(buf.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=complaints.csv"})
 
 
 # ---------------------------------------------------------------- dashboard (M-01)
@@ -180,17 +210,73 @@ def dashboard():
 @bp.route("/admin/users", methods=["GET", "POST"])
 @requires_role("admin")
 def admin_users():
+    """FR-ADM-01: create internal and provider accounts, set roles and team; disable, never delete (FR-DOC-03)."""
     if request.method == "POST":
-        u = db.session.get(User, int(request.form["user_id"])) or abort(404)
-        if u.id == current_user.id:
-            flash("لا يمكنك تعطيل حسابك", "error")
-        else:
-            u.is_active = not u.is_active          # disabled, never deleted (FR-DOC-03)
-            db.session.commit()
-            flash(("فُعّل" if u.is_active else "عُطّل") + f" حساب {u.full_name}", "success")
+        op = request.form.get("op", "toggle")
+        if op == "toggle":
+            u = db.session.get(User, int(request.form["user_id"])) or abort(404)
+            if u.id == current_user.id:
+                flash("لا يمكنك تعطيل حسابك", "error")
+            else:
+                u.is_active = not u.is_active
+                db.session.commit()
+                flash(("فُعّل" if u.is_active else "عُطّل") + f" حساب {u.full_name}", "success")
+            return redirect(url_for("staff.admin_users"))
+        u = db.session.get(User, int(request.form["user_id"])) if op == "edit" else None
+        if op == "edit" and u is None:
+            abort(404)
+        err = _save_user(u)
+        if err:
+            flash(err, "error")
+            return redirect(url_for("staff.admin_users", edit=request.form.get("user_id")) + "#user-form")
         return redirect(url_for("staff.admin_users"))
     users = User.query.filter(User.kind != "beneficiary").order_by(User.kind, User.id).all()
-    return render_template("admin/users.html", users=users, today=clk.today())
+    edit = db.session.get(User, int(request.args["edit"])) if request.args.get("edit", "").isdigit() else None
+    return render_template("admin/users.html", users=users, today=clk.today(), edit=edit, staff_roles=STAFF_ROLE_CHOICES,
+                           teams=Team.query.order_by(Team.id).all(), providers=Provider.query.order_by(Provider.id).all())
+
+
+STAFF_ROLE_CHOICES = ["triage", "lead", "researcher", "dept", "committee", "delegate", "manager", "exec", "admin"]
+TEAM_ROLES = {"triage", "lead", "researcher", "dept"}
+
+
+def _save_user(u):
+    import re
+    import secrets
+    from werkzeug.security import generate_password_hash
+    f = request.form
+    name, email = (f.get("full_name") or "").strip(), (f.get("email") or "").strip().lower()
+    kind = "provider" if f.get("kind") == "provider" else "staff"
+    roles = ["provider"] if kind == "provider" else [r for r in f.getlist("roles") if r in STAFF_ROLE_CHOICES]
+    team_id = int(f["team_id"]) if f.get("team_id", "").isdigit() and kind == "staff" else None
+    provider_id = int(f["provider_id"]) if f.get("provider_id", "").isdigit() and kind == "provider" else None
+    if len(name) < 3 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return "أدخل الاسم والبريد الإلكتروني بشكل صحيح"
+    if not roles:
+        return "اختر دوراً واحداً على الأقل"
+    if kind == "provider" and not provider_id:
+        return "اختر مقدم الخدمة لحساب البوابة"
+    if TEAM_ROLES & set(roles) and not team_id:
+        return "أدوار الفرز ورئيس الفريق والباحث والإدارة الداخلية تحتاج فريقاً"
+    clash = User.query.filter(db.func.lower(User.email) == email).first()
+    if clash and (u is None or clash.id != u.id):
+        return "البريد مستخدم لحساب آخر"
+    temp = None
+    if u is None:
+        temp = "Cms@" + secrets.token_hex(3)
+        u = User(kind=kind, password_hash=generate_password_hash(temp))
+        db.session.add(u)
+    u.full_name, u.email, u.team_id, u.provider_id = name, email, team_id, provider_id
+    db.session.flush()
+    UserRole.query.filter_by(user_id=u.id).delete()
+    for r in roles:
+        db.session.add(UserRole(user_id=u.id, role=r))
+    db.session.commit()
+    if temp:
+        flash(f"أُنشئ حساب {name}. كلمة مرور مؤقتة: {temp} (يغيّرها من \"نسيت كلمة المرور\")", "success")
+    else:
+        flash(f"حُدّث حساب {name}", "success")
+    return None
 
 
 @bp.route("/admin/categories", methods=["GET", "POST"])

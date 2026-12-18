@@ -13,7 +13,7 @@
 
 <div class="split split--wide-aside">
 <div>
-  {% for e in escalations if e.outcome is none %}{% if loop.first %}<div class="alert alert--danger">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">تجاوزت الشكوى مهلتها وصُعّدت</span>للمعالجة لدى مدير الإدارة{% if e.level == 'exec' %}، وظهرت في لوحة الإدارة العليا{% endif %}.</div></div>{% endif %}{% endfor %}
+  {% for e in escalations if e.outcome is none %}{% if loop.first %}<div class="alert alert--danger">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">تجاوزت الشكوى مهلتها وصُعّدت</span>{{ "للمعالجة لدى رئيس الفريق" if e.level == "lead" else "للمعالجة لدى مدير الإدارة" }}{% if e.level == "exec" %}، وظهرت في لوحة الإدارة العليا{% endif %}.</div></div>{% endif %}{% endfor %}
 
   <section class="card"><h2>الشكوى</h2>
     <p class="text-pre">{{ c.description }}</p>
@@ -34,7 +34,7 @@
         <button class="btn btn--secondary btn--sm" type="submit">تحقق يدوي من البلاغ</button></form>{% endif %}
     </section>
     <section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("search") }} شكاوى مشابهة</h2>
-      {% if duplicates %}<p class="text-sm"><span class="tag tag--warning">مكررة محتملة</span> {% for d in duplicates %}<a href="{{ url_for('staff.case', cid=d.id) }}" class="ref">{{ d.ref_no }}</a> {% endfor %}(FR-CMP-09)</p>
+      {% if duplicates %}<p class="text-sm"><span class="tag tag--warning">مكررة محتملة</span> {% for d in duplicates %}{% if d.id in dup_visible %}<a href="{{ url_for('staff.case', cid=d.id) }}" class="ref">{{ d.ref_no }}</a>{% else %}<span class="ref" title="خارج قائمتك">{{ d.ref_no }}</span>{% endif %} {% endfor %}(FR-CMP-09)</p>
       {% else %}<p class="text-sm">لا توجد شكوى مفتوحة لنفس المستفيد ضد {{ c.provider.name }} على نفس رقم الخدمة (FR-CMP-09).</p>{% endif %}
       <p class="text-sm" style="margin:0"><strong>للاطلاع:</strong> {{ similar }} شكوى بنفس التصنيف ضد {{ c.provider.name }} خلال 30 يوماً.</p></section>
   </div>

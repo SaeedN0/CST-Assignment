@@ -36,13 +36,20 @@ def test_warning_at_80_percent_once(app):
     assert warned() == 1                                          # once per clock
 
 
-def test_study_overdue_escalates_to_manager_not_reassigned(app):
+def test_study_overdue_escalates_lead_then_manager_not_reassigned(app):
     k = next(k for k in SlaClock.query.filter_by(clock="study", stopped_at=None, paused_at=None)
              if k.complaint.state == "in_study")
     c = k.complaint
     researcher = c.researcher_id
     tick(k.due_at + timedelta(minutes=1))
+    # first rung: the team lead only (A-06/A-43); nothing reaches the manager yet
+    assert Escalation.query.filter_by(complaint_id=c.id, level="lead").first() is not None
+    assert Escalation.query.filter_by(complaint_id=c.id, level="manager").first() is None
+    # second rung after one workday without action (A-58), with a suggestion; never the executive level
+    tick(k.due_at + timedelta(days=4))
     e = Escalation.query.filter_by(complaint_id=c.id, level="manager").first()
-    assert e is not None and e.outcome is None
+    assert e is not None and e.outcome is None and e.ai_suggestion
+    tick(k.due_at + timedelta(days=8))
+    assert Escalation.query.filter_by(complaint_id=c.id, level="exec").first() is None
     c = db.session.get(Complaint, c.id)
     assert c.researcher_id == researcher                   # the machine suggests, never reassigns (A-48)

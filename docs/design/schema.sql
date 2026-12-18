@@ -535,7 +535,8 @@ SELECT c.id, c.ref_no, c.provider_id, c.subject, c.description, c.service_number
        e.verdict AS evaluation_verdict, e.reasons AS rejection_reasons
 FROM complaints c
 LEFT JOIN evaluations e ON e.complaint_id = c.id
-WHERE c.state IN ('referred', 'awaiting_evaluation', 'awaiting_info', 'decision_issued', 'implementation', 'closed');
+WHERE c.state IN ('referred', 'awaiting_evaluation', 'awaiting_info', 'decision_issued', 'implementation', 'closed')
+  AND EXISTS (SELECT 1 FROM inbox_items i WHERE i.complaint_id = c.id AND i.provider_id = c.provider_id);   -- own_inbox_items
 
 CREATE VIEW v_provider_attachments AS
 SELECT a.id, a.complaint_id, a.original_name, a.mime_type, a.size_bytes, a.created_at

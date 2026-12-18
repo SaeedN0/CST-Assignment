@@ -6,7 +6,8 @@
 {%- endmacro %}
 {% block content %}
 <div class="page-head"><div class="page-head__text"><h1>لوحة المؤشرات</h1>
-  <div class="page-head__meta"><span>آخر 30 يوماً حتى {{ today|fulldate }}</span><span>تُحسب مباشرة من قاعدة البيانات</span>{% if role == 'exec' %}<span>قراءة فقط</span>{% endif %}</div></div></div>
+  <div class="page-head__meta"><span>آخر 30 يوماً حتى {{ today|fulldate }}</span><span>تُحسب مباشرة من قاعدة البيانات</span>{% if role == 'exec' %}<span>قراءة فقط</span>{% endif %}</div></div>
+  <div class="page-head__actions"><a class="btn btn--secondary btn--sm" href="{{ url_for('staff.export_csv') }}">{{ icon("download") }} تصدير CSV</a></div></div>
 
 <div class="grid grid-4" style="margin-bottom:var(--s-4)">
   <div class="kpi"><span class="kpi__label">شكاوى جديدة</span><span class="kpi__value">{{ new30 }}</span><span class="kpi__note">آخر 30 يوماً</span></div>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}استعادة كلمة المرور{% endblock %}{% block width %}narrow{% endblock %}
+{% block public %}
+<a class="back-link" href="{{ url_for('auth.password') }}">{{ icon("arrow-right") }} الدخول بالبريد</a>
+<form class="card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1>استعادة كلمة المرور</h1>
+  {% if step == "confirm" %}
+  <input type="hidden" name="step" value="confirm">
+  <p class="text-sm">أدخل الرمز الذي وصلك على البريد، ثم كلمة المرور الجديدة.</p>
+  <div class="field"><label class="label" for="code">رمز التحقق</label><input class="input input--w10 ltr" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
+  <div class="field"><label class="label" for="password">كلمة المرور الجديدة</label><input class="input input--w20" id="password" name="password" type="password" autocomplete="new-password" required>
+    <p class="hint text-sm muted">8 أحرف على الأقل، فيها حرف ورقم.</p></div>
+  <div class="btn-group"><button class="btn" type="submit">حفظ كلمة المرور</button></div>
+  {% else %}
+  <div class="field"><label class="label" for="email">البريد الإلكتروني للحساب</label><input class="input ltr" id="email" name="email" type="email" autocomplete="email" required></div>
+  <div class="btn-group"><button class="btn" type="submit">إرسال رمز الاستعادة</button></div>
+  {% endif %}
+</form>
+{% endblock %}

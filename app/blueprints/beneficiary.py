@@ -161,7 +161,8 @@ def download(att_id):
     a = db.session.get(Attachment, att_id) or abort(404)
     role = active_role()
     c = get_complaint_or_deny(a.complaint_id, current_user, role)
-    allowed = {"beneficiary": ("beneficiary", "all"), "provider": ("provider", "all"), "dept": ("internal", "all")}.get(role)
-    if allowed and a.visibility not in allowed and not (role == "provider" and a.source == "provider"):
+    allowed = {"beneficiary": ("beneficiary", "all"), "provider": ("provider", "all"), "dept": ()}.get(role)
+    own = (role == "provider" and a.source == "provider") or (role == "dept" and a.source == "dept")
+    if allowed is not None and a.visibility not in allowed and not own:   # dept: only its own files (A-38, D-04)
         abort(404 if role == "provider" else 403)
     return send_file(files.path_of(a), mimetype=a.mime_type, as_attachment=True, download_name=a.original_name)

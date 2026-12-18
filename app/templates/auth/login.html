@@ -11,7 +11,9 @@
       <span class="method__body"><strong>الدخول برقم الجوال</strong><span>رمز تحقق من 6 أرقام برسالة نصية.</span></span></a>
     <a class="method" href="{{ url_for('auth.password') }}"><span class="method__icon">{{ icon("mail") }}</span>
       <span class="method__body"><strong>البريد الإلكتروني وكلمة المرور</strong><span>للمستفيدين وموظفي الهيئة ومقدمي الخدمات.</span></span></a>
-    <div class="alert alert--info">{{ icon("info") }}<div class="alert__body"><span class="alert__title">زائر للمملكة؟</span>نفاذ غير متاح للزوار. استخدم الجوال أو البريد.</div></div>
+    <a class="method" href="{{ url_for('auth.register') }}"><span class="method__icon">{{ icon("users") }}</span>
+      <span class="method__body"><strong>إنشاء حساب جديد</strong><span>بالجوال والبريد، ويشمل الزوار بجواز السفر.</span></span></a>
+    <div class="alert alert--info">{{ icon("info") }}<div class="alert__body"><span class="alert__title">زائر للمملكة؟</span>نفاذ غير متاح للزوار. <a href="{{ url_for('auth.register') }}">أنشئ حساباً</a> مرة واحدة، ثم ادخل بالجوال أو البريد.</div></div>
   </div>
   <aside class="stack">
     <div class="card card--muted"><h2 style="font-size:var(--fs-lg)">قبل أن تشتكي</h2>

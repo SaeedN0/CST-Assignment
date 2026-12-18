@@ -7,5 +7,6 @@
   <div class="field"><label class="label" for="mobile">رقم الجوال</label><span class="hint" id="m-hint">يبدأ بـ 05، 10 أرقام</span>
     <input class="input input--w20 ltr" id="mobile" name="mobile" type="tel" autocomplete="tel" value="{{ mobile or '' }}" aria-describedby="m-hint" required></div>
   <div class="btn-group"><button class="btn" type="submit">إرسال رمز التحقق</button></div>
+  <p class="text-sm" style="margin-top:var(--s-3)">ليس لديك حساب؟ <a href="{{ url_for('auth.register') }}">أنشئ حساباً</a> (للزوار أيضاً)</p>
 </form>
 {% endblock %}

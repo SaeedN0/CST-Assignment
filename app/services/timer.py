@@ -20,32 +20,67 @@ def _users(role):
 
 
 def _escalate(c: Complaint, k: SlaClock, now: datetime, spec: dict):
+    """One rung of the ladder in model.yaml (A-06, A-43, A-48, A-58): `to` is the level that receives it."""
     to = spec.get("to")
     if to == "manager":
         cands = []
-        if c.state in ("assigned", "in_study", "awaiting_info") and c.team_id:
+        if c.state in ("assigned", "in_study", "awaiting_info", "at_delegate") and c.team_id:
             today = now.date()
-            for u in User.query.filter_by(team_id=c.team_id, is_active=True):
-                if u.has_role("researcher") and not u.on_leave(today):
-                    load = Complaint.query.filter(Complaint.researcher_id == u.id,
-                                                  Complaint.state.in_(["in_study", "awaiting_info"])).count()
+            role = "delegate" if c.state == "at_delegate" else "researcher"
+            busy = ["at_delegate"] if role == "delegate" else ["in_study", "awaiting_info"]
+            pool = _users("delegate") if role == "delegate" else User.query.filter_by(team_id=c.team_id, is_active=True)
+            for u in pool:
+                if u.has_role(role) and not u.on_leave(today) and u.id not in (c.delegate_id, c.researcher_id):
+                    col = Complaint.delegate_id if role == "delegate" else Complaint.researcher_id
+                    load = Complaint.query.filter(col == u.id, Complaint.state.in_(busy)).count()
                     cands.append((u.id, u.full_name, load))
         late = sla.calendar().workdays_between(k.due_at.date(), now.date())
         s = suggest_reassignment(c.ref_no, MACHINE.label(c.state), late, cands)
         sug = s.__dict__ if s else {"summary": f"الشكوى {c.ref_no} متأخرة في \"{MACHINE.label(c.state)}\".",
-                                    "reason": "لا يوجد بديل متاح في الفريق: متابعة مع المالك الحالي.",
+                                    "reason": "لا يوجد بديل متاح: متابعة مع المالك الحالي.",
                                     "draft_message": f"نأمل متابعة الشكوى {c.ref_no} بشكل عاجل.", "user_id": None}
-        for m in _users("manager"):
-            db.session.add(Escalation(complaint_id=c.id, clock_id=k.id, level="manager", recipient_id=m.id,
-                                      ai_suggestion=sug))
-        recips = [u.id for u in _users("manager")]
-    else:
+        recips = [m.id for m in _users("manager")]
+        for uid in recips:
+            db.session.add(Escalation(complaint_id=c.id, clock_id=k.id, level="manager", recipient_id=uid,
+                                      ai_suggestion=sug, created_at=now))
+    else:                                                # to == "lead": the team lead (A-43), never the manager directly
         lead = db.session.get(User, c.team.lead_user_id) if c.team and c.team.lead_user_id else None
         recips = [lead.id] if lead else [u.id for u in _users("lead")]
         for uid in recips:
-            db.session.add(Escalation(complaint_id=c.id, clock_id=k.id, level="manager", recipient_id=uid))
+            db.session.add(Escalation(complaint_id=c.id, clock_id=k.id, level="lead", recipient_id=uid, created_at=now))
+        if spec.get("also") == "researcher" and c.researcher_id:
+            recips = recips + [c.researcher_id]
+    if spec.get("record") == "non_compliance":          # implementation deadline missed (A-42)
+        audit(c.id, None, "system", "non_compliance_recorded", details={"due": k.due_at.isoformat()})
     audit(c.id, None, "system", "sla_breached", details={"clock": k.clock, "to": to})
     emit(c.id, "SlaBreached", {"ref": c.ref_no, "clock": k.clock, "template": "escalated", "user_ids": recips})
+
+
+def _next_rungs(now: datetime, stats: dict):
+    """Second and third rungs: an unanswered escalation moves up after `then.after_days` workdays,
+    only while the complaint is still late in the same state (A-48, A-58)."""
+    cal = sla.calendar()
+    for e in Escalation.query.filter(Escalation.outcome.is_(None), Escalation.level.in_(["lead", "manager"])).all():
+        c, k = e.complaint, e.clock
+        if c is None or k is None or k.stopped_at is not None or c.state in ("closed", "withdrawn"):
+            continue
+        spec = MACHINE.states[c.state].get("on_timeout") or {}
+        if (MACHINE.states[c.state].get("sla") or {}).get("clock") != k.clock:
+            continue
+        then = spec.get("then") or {}
+        if spec.get("to") != e.level or not then:
+            continue
+        if cal.workdays_between(e.created_at.date(), now.date()) < then.get("after_days", 1):
+            continue
+        if Escalation.query.filter_by(complaint_id=c.id, clock_id=k.id, level=then["to"]).first():
+            continue
+        if then["to"] == "exec":                         # informational: shown on the executive dashboard
+            db.session.add(Escalation(complaint_id=c.id, clock_id=k.id, level="exec", created_at=now))
+            stats["exec"] += 1
+        else:
+            _escalate(c, k, now, {"to": then["to"]})
+            stats["escalated"] += 1
+        db.session.commit()
 
 
 def tick(now: datetime | None = None) -> dict:
@@ -62,6 +97,9 @@ def tick(now: datetime | None = None) -> dict:
             owner = c.researcher if c.state in ("in_study", "awaiting_info", "implementation") else None
             if c.state in ("awaiting_completion", "awaiting_evaluation"):
                 owner = c.beneficiary
+            if k.request_id:                             # a request clock: remind the party it is addressed to (A-44)
+                r = db.session.get(Request, k.request_id)
+                owner = c.beneficiary if r and r.target == "beneficiary" else owner
             emit(c.id, "SlaWarned", {"ref": c.ref_no, "clock": k.clock, "template": "sla_warn",
                                      "deadline": k.due_at.isoformat(), "user_ids": [owner.id] if owner else []})
             db.session.commit()
@@ -96,13 +134,6 @@ def tick(now: datetime | None = None) -> dict:
             _escalate(c, k, now, spec)
             db.session.commit()
             stats["escalated"] += 1
-    # level 3: unanswered manager escalations go to the executive dashboard after 1 workday (A-48)
-    cal = sla.calendar()
-    for e in Escalation.query.filter_by(level="manager", outcome=None).all():
-        if cal.workdays_between(e.created_at.date(), now.date()) >= 1 and not Escalation.query.filter_by(
-                complaint_id=e.complaint_id, clock_id=e.clock_id, level="exec").first():
-            db.session.add(Escalation(complaint_id=e.complaint_id, clock_id=e.clock_id, level="exec"))
-            db.session.commit()
-            stats["exec"] += 1
+    _next_rungs(now, stats)
     drain()
     return stats

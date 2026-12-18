@@ -81,7 +81,10 @@ def _reassign(c, new_id: int, now):
 
 
 def do_reassign(c, user, form, uploads, now):
-    return _reassign(c, int(form["researcher_id"]), now)
+    out = _reassign(c, int(form["researcher_id"]), now)
+    for x in Escalation.query.filter_by(complaint_id=c.id, level="lead", outcome=None):   # the lead acted (A-58)
+        x.outcome, x.decided_by, x.decided_at = "approved", user.id, now
+    return out
 
 
 def do_reassign_escalated(c, user, form, uploads, now):
@@ -91,6 +94,11 @@ def do_reassign_escalated(c, user, form, uploads, now):
     details = {}
     if chosen and c.state in ("in_study", "awaiting_info", "assigned"):
         details = _reassign(c, chosen, now) if c.state != "assigned" else {}
+    if chosen and c.state == "at_delegate":
+        details = {}
+        if c.state == "at_delegate" and chosen != c.delegate_id:   # A-50: another delegate takes the case
+            details = {"from_delegate": c.delegate_id, "to_delegate": chosen}
+            c.delegate_id = chosen
         if c.state == "assigned":                 # assignment itself is the lead's transition; record the choice
             db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
                                    body=f"مدير الإدارة يوجّه بالإسناد إلى {db.session.get(User, chosen).full_name}"))
@@ -105,6 +113,13 @@ def do_follow_up_committee(c, user, form, uploads, now):
         x.outcome, x.decided_by, x.decided_at = "approved", user.id, now
     db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
                            body="متابعة مدير الإدارة مع اللجنة: " + (form.get("note") or "").strip()))
+
+
+def do_follow_up_escalated(c, user, form, uploads, now):   # A-58: the manager follows up, the lead reassigns
+    for x in Escalation.query.filter_by(complaint_id=c.id, outcome=None):
+        x.outcome, x.decided_by, x.decided_at = "approved", user.id, now
+    db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
+                           body="متابعة مدير الإدارة للتأخير: " + (form.get("note") or "").strip()))
 
 
 # ---------------------------------------------------------------- researcher
@@ -183,6 +198,14 @@ def do_request_extension(c, user, form, uploads, now):
     db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="message", visibility="internal",
                            body=f"طلب {user.provider.name} تمديد مهلة {r.ref_no}: {form.get('reason', '').strip()}"))
     notify(c, "info_received", [c.researcher] if c.researcher else [], {})
+
+
+def do_save_response_draft(c, user, form, uploads, now):   # provider saves answers without sending (P-04)
+    r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open", target="provider").one()
+    for q in r.questions:
+        if str(q.seq) in (form.get("answers") or {}):
+            q.answer = form["answers"][str(q.seq)]
+    return {"request_id": r.id, "draft": True}
 
 
 def do_upload_evidence(c, user, form, uploads, now):

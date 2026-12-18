@@ -2,7 +2,7 @@
 {% block title %}الشكاوى المتصاعدة{% endblock %}
 {% block content %}
 <div class="page-head"><div class="page-head__text"><h1>الشكاوى المتصاعدة</h1>
-  <p class="muted" style="margin:0">تجاوزت مهلتها عند رئيس فريق أو لجنة. مع كل واحدة اقتراح آلي <strong>لا يُطبَّق إلا باعتمادك</strong> (A-48). إن لم تتخذ قراراً خلال يوم عمل تظهر في لوحة الإدارة العليا.</p></div></div>
+  <p class="muted" style="margin:0">تجاوزت مهلتها عند رئيس فريق أو عضو مفوّض أو لجنة (A-48)، أو صُعّدت لرئيس الفريق ولم يتصرف خلال يوم عمل (A-58). مع كل واحدة اقتراح آلي <strong>لا يُطبَّق إلا باعتمادك</strong>.</p></div></div>
 {% for e in open_ %}{% set c = e.complaint %}{% set s = e.ai_suggestion or {} %}
 <section class="card card--action">
   <div class="card__head"><div><span class="caption"><span class="ref">{{ c.ref_no }}</span> · {{ c.provider.name }} · {{ c.team.name if c.team else "" }}</span>
@@ -12,10 +12,10 @@
     <p class="row" style="margin-bottom:var(--s-2)"><span class="tag tag--accent">{{ icon("cpu") }} اقتراح آلي</span><span class="text-sm muted">قراءة فقط، يحتاج قرارك</span></p>
     <dl class="kv"><dt>الملخص</dt><dd>{{ s.summary }}</dd><dt>البديل وسببه</dt><dd>{{ s.reason }}</dd><dt>مسودة رسالة</dt><dd>{{ s.draft_message }}</dd></dl>
   </div>
-  {% if c.state in ('assigned','pending_approval','at_delegate','in_study','awaiting_info') %}
+  {% if c.state in ('assigned','pending_approval','at_delegate') %}
   <form method="post" action="{{ url_for('staff.act', cid=c.id, action='reassign_escalated') }}" style="margin-top:var(--s-4)">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="escalation_id" value="{{ e.id }}"><input type="hidden" name="back" value="escalations">
-    {% if team_people.get(e.id) %}<div class="field"><label class="label" for="r{{ e.id }}">الباحث</label>
+    {% if team_people.get(e.id) %}<div class="field"><label class="label" for="r{{ e.id }}">{{ "العضو المفوّض البديل" if c.state == "at_delegate" else "الباحث" }}</label>
       <select class="select" id="r{{ e.id }}" name="researcher_id">{% for u in team_people[e.id] %}<option value="{{ u.id }}"{% if u.id == s.user_id %} selected{% endif %}>{{ u.full_name }}{% if u.id == s.user_id %} (المقترح){% endif %}</option>{% endfor %}</select></div>{% endif %}
     <button class="btn" type="submit">{{ icon("check") }} اعتماد التوجيه</button></form>
   {% elif c.state == 'at_committee' %}
@@ -23,6 +23,12 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="escalations">
     <div class="field"><label class="label" for="n{{ e.id }}">ملاحظة المتابعة</label><textarea class="textarea" id="n{{ e.id }}" name="note" style="min-height:70px">{{ s.draft_message }}</textarea></div>
     <button class="btn" type="submit">متابعة مع اللجنة</button></form>
+  {% else %}
+  <form method="post" action="{{ url_for('staff.act', cid=c.id, action='follow_up_escalated') }}" style="margin-top:var(--s-4)">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="escalations">
+    <p class="text-sm muted">إعادة الإسناد هنا بيد رئيس الفريق (A-58). سجّل متابعتك معه ومع المالك الحالي.</p>
+    <div class="field"><label class="label" for="n{{ e.id }}">المتابعة</label><textarea class="textarea" id="n{{ e.id }}" name="note" style="min-height:70px">{{ s.draft_message }}</textarea></div>
+    <button class="btn" type="submit">تسجيل متابعة التأخير</button></form>
   {% endif %}
 </section>
 {% else %}

@@ -32,7 +32,16 @@ def _login(user):
     db.session.commit()
     login_user(user)
     session["role"] = sorted(user.roles, key=lambda r: ["beneficiary", "provider"].index(r) if r in ("beneficiary", "provider") else 9)[0]
-    return redirect(request.args.get("next") if (request.args.get("next") or "").startswith("/") else url_for(_landing(user)))
+    return redirect(_safe_next(request.args.get("next")) or url_for(_landing(user)))
+
+
+def _safe_next(target: str | None) -> str | None:
+    """Only same-site relative paths (defect D-07: "//host" and "/\\host" were followed off-site)."""
+    if not target or not target.startswith("/") or target.startswith("//") or "\\" in target:
+        return None
+    from urllib.parse import urlparse
+    u = urlparse(target)
+    return target if not u.scheme and not u.netloc else None
 
 
 def _locked(user) -> bool:
@@ -70,7 +79,9 @@ def nafath():
         if request.form.get("confirmed"):
             prof = BeneficiaryProfile.query.filter_by(id_number=nid).first()
             if prof is None:                     # first login creates the account (UC-01 1a)
-                u = User(kind="beneficiary", full_name="مستفيد عبر نفاذ " + nid[-4:])
+                from ..services import nafath_mock
+                person = nafath_mock.lookup(nid)                     # FR-AUTH-03: name and ID from (simulated) Nafath
+                u = User(kind="beneficiary", full_name=person["full_name"])
                 db.session.add(u)
                 db.session.flush()
                 db.session.add(UserRole(user_id=u.id, role="beneficiary"))
@@ -90,9 +101,9 @@ def mobile():
     if request.method == "POST":
         m = (request.form.get("mobile") or "").strip().replace(" ", "")
         user = User.query.filter_by(mobile=m).first()
-        if user is None:
-            flash("لا يوجد حساب بهذا الرقم. سجّل الدخول عبر نفاذ أولاً، أو أنشئ حساباً", "error")
-            return render_template("auth/mobile.html", mobile=m), 400
+        if user is None or not user.is_active:
+            flash("تعذّر إرسال الرمز لهذا الرقم. إن لم يكن لديك حساب فأنشئ حساباً جديداً", "error")
+            return render_template("auth/mobile.html", mobile=m, show_register=True), 400
         if _locked(user):
             flash("أوقف الدخول مؤقتاً بعد 5 محاولات فاشلة. حاول بعد 15 دقيقة", "error")
             return render_template("auth/mobile.html", mobile=m), 423
@@ -116,7 +127,8 @@ def otp():
         return redirect(url_for("auth.mobile"))
     if request.method == "POST":
         code = "".join(request.form.get(f"d{i}", "") for i in range(1, 7)) or (request.form.get("code") or "").strip()
-        row = OtpCode.query.filter_by(user_id=user.id, used_at=None).order_by(OtpCode.id.desc()).first()
+        purpose = session.get("otp_purpose", "login")
+        row = OtpCode.query.filter_by(user_id=user.id, used_at=None, purpose=purpose).order_by(OtpCode.id.desc()).first()
         if _locked(user):
             flash("أوقف الدخول مؤقتاً بعد 5 محاولات فاشلة. حاول بعد 15 دقيقة", "error")
         elif row is None or row.expires_at < clk.now():
@@ -129,9 +141,118 @@ def otp():
         else:
             row.used_at = clk.now()
             session.pop("otp_user", None)
+            if session.pop("otp_purpose", "login") == "activate":     # FR-AUTH-01: the account becomes active
+                user.is_active = True
+                db.session.commit()
+                flash("تم تفعيل حسابك", "success")
             return _login(user)
         return render_template("auth/otp.html", user=user), 400
-    return render_template("auth/otp.html", user=user)
+    return render_template("auth/otp.html", user=user, purpose=session.get("otp_purpose", "login"))
+
+
+# ---- Sign-up (FR-AUTH-01, FR-AUTH-04): for everyone, and the only way in for visitors without Nafath
+ID_RULES = {"citizen": ("national_id", r"1\d{9}"), "resident": ("iqama", r"2\d{9}"), "visitor": ("passport", r"[A-Za-z0-9]{6,12}")}
+
+
+def _send_otp(user, destination, purpose, channel="sms"):
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    db.session.add(OtpCode(user_id=user.id, destination=destination, code_hash=generate_password_hash(code), purpose=purpose,
+                           expires_at=clk.now() + timedelta(minutes=OTP_MINUTES)))
+    db.session.add(Notification(user_id=user.id, template="otp", channel=channel, body=f"رمز التحقق: {code}"))
+    if current_app.config["DEMO_MODE"]:
+        flash(f"محاكاة {'SMS' if channel == 'sms' else 'البريد'}: رمز التحقق {code} (A-10)", "info")
+
+
+def _strong(pw: str) -> bool:
+    return len(pw) >= 8 and any(ch.isdigit() for ch in pw) and any(ch.isalpha() for ch in pw)
+
+
+@bp.route("/register", methods=["GET", "POST"])
+def register():
+    import re
+    f = {k: (request.form.get(k) or "").strip() for k in ("full_name", "beneficiary_type", "id_number", "nationality",
+                                                          "mobile", "email")}
+    if request.method == "POST":
+        errors = []
+        f["email"] = f["email"].lower()
+        f["mobile"] = f["mobile"].replace(" ", "")
+        rule = ID_RULES.get(f["beneficiary_type"])
+        if len(f["full_name"]) < 3:
+            errors.append("أدخل الاسم الكامل")
+        if rule is None:
+            errors.append("اختر نوع المستفيد")
+        elif not re.fullmatch(rule[1], f["id_number"]):
+            errors.append({"citizen": "رقم الهوية 10 أرقام يبدأ بـ 1", "resident": "رقم الإقامة 10 أرقام يبدأ بـ 2",
+                           "visitor": "رقم الجواز من 6 إلى 12 حرفاً ورقماً"}[f["beneficiary_type"]])
+        if f["beneficiary_type"] == "visitor" and not f["nationality"]:
+            errors.append("أدخل الجنسية")
+        if not re.fullmatch(r"05\d{8}", f["mobile"]):
+            errors.append("رقم الجوال 10 أرقام يبدأ بـ 05")
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", f["email"]):
+            errors.append("أدخل بريداً إلكترونياً صحيحاً")
+        pw = request.form.get("password") or ""
+        if not _strong(pw):
+            errors.append("كلمة المرور 8 أحرف على الأقل، فيها حرف ورقم")
+        elif pw != (request.form.get("password2") or ""):
+            errors.append("كلمتا المرور غير متطابقتين")
+        if not errors and (User.query.filter(db.or_(db.func.lower(User.email) == f["email"], User.mobile == f["mobile"])).first()
+                           or (rule and BeneficiaryProfile.query.filter_by(id_type=rule[0], id_number=f["id_number"]).first())):
+            errors.append("يوجد حساب بهذه البيانات. ادخل إليه، أو استعد كلمة المرور")
+        if errors:
+            for e in errors:
+                flash(e, "error")
+            return render_template("auth/register.html", f=f), 400
+        u = User(kind="beneficiary", full_name=f["full_name"], email=f["email"], mobile=f["mobile"],
+                 password_hash=generate_password_hash(pw), is_active=False)      # active after the OTP (FR-AUTH-01)
+        db.session.add(u)
+        db.session.flush()
+        db.session.add(UserRole(user_id=u.id, role="beneficiary"))
+        db.session.add(BeneficiaryProfile(user_id=u.id, beneficiary_type=f["beneficiary_type"], id_type=rule[0],
+                                          id_number=f["id_number"], nationality=f["nationality"] or None,
+                                          verified_via="mobile_otp"))
+        _send_otp(u, f["mobile"], "activate")
+        db.session.commit()
+        session["otp_user"], session["otp_purpose"] = u.id, "activate"
+        return redirect(url_for("auth.otp"))
+    return render_template("auth/register.html", f=f)
+
+
+# ---- Password recovery by e-mail (FR-AUTH-07, simulated mail A-10)
+@bp.route("/reset", methods=["GET", "POST"])
+def reset():
+    if request.method == "POST" and request.form.get("step") != "confirm":
+        email = (request.form.get("email") or "").strip().lower()
+        user = User.query.filter(db.func.lower(User.email) == email).first()
+        if user and user.is_active:
+            _send_otp(user, email, "reset", channel="email")
+            db.session.commit()
+            session["reset_user"] = user.id
+        flash("إن كان البريد مسجلاً فسيصله رمز من 6 أرقام صالح 5 دقائق", "info")   # no account probing
+        return render_template("auth/reset.html", step="confirm", email=email)
+    if request.method == "POST":
+        user = db.session.get(User, session.get("reset_user") or 0)
+        code, pw = (request.form.get("code") or "").strip(), request.form.get("password") or ""
+        row = OtpCode.query.filter_by(user_id=user.id, purpose="reset", used_at=None).order_by(OtpCode.id.desc()).first() \
+            if user else None
+        if row is None or row.expires_at < clk.now() or row.attempts >= MAX_ATTEMPTS:
+            flash("انتهت صلاحية الرمز. اطلب رمزاً جديداً", "error")
+            return render_template("auth/reset.html", step="email"), 400
+        if not check_password_hash(row.code_hash, code):
+            row.attempts += 1
+            db.session.commit()
+            flash("الرمز غير صحيح", "error")
+            return render_template("auth/reset.html", step="confirm"), 400
+        if not _strong(pw):
+            flash("كلمة المرور 8 أحرف على الأقل، فيها حرف ورقم", "error")
+            return render_template("auth/reset.html", step="confirm"), 400
+        row.used_at = clk.now()
+        user.password_hash = generate_password_hash(pw)
+        user.failed_logins, user.locked_until = 0, None
+        db.session.commit()
+        session.pop("reset_user", None)
+        flash("تم تغيير كلمة المرور. ادخل بها الآن", "success")
+        return redirect(url_for("auth.password"))
+    return render_template("auth/reset.html", step="email")
 
 
 # ---- Email + password (beneficiaries, staff, providers)
@@ -200,8 +321,11 @@ def open_complaint(cid):
     """Notification links: open the complaint in the portal of the current role."""
     role = active_role()
     target = {"beneficiary": "beneficiary.complaint", "provider": "provider.item"}.get(role, "staff.case")
-    if role == "provider" and not scope_query(current_user, role).filter(Complaint.id == cid).first():
-        # e.g. "resolution rejected": the complaint left the provider's view; say so instead of a bare 404
-        flash("الشكوى الآن لدى الهيئة للدراسة، وسيصلكم أي طلب أو قرار في الصندوق", "info")
-        return redirect(url_for("provider.inbox"))
+    if not scope_query(current_user, role).filter(Complaint.id == cid).first():
+        # the complaint moved on and left this role's scope: say so instead of a bare 403/404 (D-09)
+        if role == "provider":
+            flash("الشكوى الآن لدى الهيئة للدراسة، وسيصلكم أي طلب أو قرار في الصندوق", "info")
+            return redirect(url_for("provider.inbox"))
+        flash("انتقلت هذه الشكوى إلى مرحلة لا تتطلب منك إجراءً، فلم تعد في قائمتك", "info")
+        return redirect(url_for(_landing(current_user)))
     return redirect(url_for(target, cid=cid))
