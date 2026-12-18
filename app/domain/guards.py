@@ -83,7 +83,9 @@ def delegable(c):
 
 
 def delegated_decision_complete(c):                     # A-50: no violation referral, not own case
-    return (c.form.get("decision_type") in DECISION_TYPES and c.form.get("decision_type") != "reject"   # A-55
+    t = c.form.get("decision_type")
+    return (t in DECISION_TYPES and t != "reject"                                       # A-55
+            and (t == "settlement" or bool(c.form.get("actions")))                     # same rule as the committee
             and not c.form.get("violation_referral")
             and c.actor_id not in (c.result_author_id, c.result_approver_id))
 

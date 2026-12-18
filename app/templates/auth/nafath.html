@@ -2,7 +2,7 @@
 {% block title %}نفاذ (محاكاة){% endblock %}{% block width %}narrow{% endblock %}
 {% block public %}
 <a class="back-link" href="{{ url_for('auth.login') }}">{{ icon("arrow-right") }} تغيير وسيلة الدخول</a>
-<div class="alert alert--warning">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">بيئة محاكاة</span>محاكاة لخدمة نفاذ (A-26)، بلا اتصال فعلي.</div></div>
+<div class="alert alert--warning">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">بيئة محاكاة</span>محاكاة لخدمة نفاذ، بلا اتصال فعلي.</div></div>
 <form class="card" method="post">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <h1>الدخول عبر نفاذ</h1>

@@ -15,7 +15,8 @@
     <div class="case-card__meta">{% if c.ref_no %}<span class="ref">{{ c.ref_no }}</span>{% endif %}<span>{{ c.provider.name }}</span>{% if c.submitted_at %}<span>قُدّمت {{ c.submitted_at|greg }}</span>{% endif %}</div></div>
   <div>{{ status(c.state) }}</div>
   <div class="case-card__foot">{% if ns.clock %}{{ sla_chip(ns.clock) }}{% else %}<span class="text-sm">{{ ns.text }}</span>{% endif %}
-    <a class="btn" href="{{ url_for('beneficiary.complaint', cid=c.id) }}">{{ "شاركنا رأيك" if c.state == "closed" else ("أكمل التقديم" if c.state == "draft" else "افتح الشكوى") }} {{ icon("arrow-left") }}</a></div>
+    <a class="btn" href="{{ url_for('beneficiary.complaint', cid=c.id) }}">{{ "شاركنا رأيك" if c.state == "closed" else ("أكمل التقديم" if c.state == "draft" else "افتح الشكوى") }} {{ icon("arrow-left") }}</a>
+    {% if c.state == "draft" %}<form method="post" action="{{ url_for('beneficiary.delete_draft', cid=c.id) }}" class="inline-form" onsubmit="return confirm('حذف المسودة نهائياً مع مرفقاتها؟')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn--quiet btn--sm" type="submit">{{ icon("x") }} حذف المسودة</button></form>{% endif %}</div>
 </article>
 {% endfor %}
 {% if others %}<h2 style="font-size:var(--fs-lg);margin-top:var(--s-6)">{{ "شكاوى أخرى" if action_needed else "كل الشكاوى" }}</h2>{% endif %}

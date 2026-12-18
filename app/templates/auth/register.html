@@ -4,7 +4,7 @@
 <a class="back-link" href="{{ url_for('auth.login') }}">{{ icon("arrow-right") }} وسائل الدخول</a>
 <form class="card" method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <h1>إنشاء حساب مستفيد</h1>
-  <p class="muted text-sm">للمواطن والمقيم والزائر. نفعّل الحساب برمز يصلك على الجوال (FR-AUTH-01). المواطن والمقيم يستطيعان الدخول عبر نفاذ مباشرة بدل التسجيل.</p>
+  <p class="muted text-sm">للمواطن والمقيم والزائر. نفعّل الحساب برمز يصلك على الجوال. المواطن والمقيم يستطيعان الدخول عبر نفاذ مباشرة بدل التسجيل.</p>
   <div class="field"><label class="label" for="full_name">الاسم الكامل</label><input class="input" id="full_name" name="full_name" autocomplete="name" value="{{ f.full_name }}" required></div>
   <fieldset class="field"><legend class="label">أنت</legend>
     {% for v, t in [("citizen","مواطن"),("resident","مقيم"),("visitor","زائر")] %}

@@ -79,7 +79,8 @@ def apply_effects(complaint, effects: dict, now: datetime) -> SlaClock | None:
     """Apply a transition's `sla:` block. Order matters: stop/pause before start/resume."""
     started = None
     if "stop" in effects:
-        stop(complaint, effects["stop"], now)
+        for clk in effects["stop"] if isinstance(effects["stop"], list) else [effects["stop"]]:
+            stop(complaint, clk, now)
     if "pause" in effects:
         pause(complaint, effects["pause"], now)
     if "resume" in effects:

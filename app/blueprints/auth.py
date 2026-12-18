@@ -110,11 +110,11 @@ def mobile():
         code = f"{secrets.randbelow(1_000_000):06d}"
         db.session.add(OtpCode(user_id=user.id, destination=m, code_hash=generate_password_hash(code), purpose="login",
                                expires_at=clk.now() + timedelta(minutes=OTP_MINUTES)))
-        db.session.add(Notification(user_id=user.id, template="otp", channel="sms", body=f"رمز الدخول: {code}"))
+        db.session.add(Notification(user_id=user.id, template="otp", channel="sms", body=_otp_body(code)))
         db.session.commit()
         session["otp_user"] = user.id
         if current_app.config["DEMO_MODE"]:
-            flash(f"محاكاة SMS: رمز التحقق {code} (A-10)", "info")
+            flash(f"محاكاة SMS: رمز التحقق {code}", "info")
         return redirect(url_for("auth.otp"))
     return render_template("auth/mobile.html")
 
@@ -158,9 +158,46 @@ def _send_otp(user, destination, purpose, channel="sms"):
     code = f"{secrets.randbelow(1_000_000):06d}"
     db.session.add(OtpCode(user_id=user.id, destination=destination, code_hash=generate_password_hash(code), purpose=purpose,
                            expires_at=clk.now() + timedelta(minutes=OTP_MINUTES)))
-    db.session.add(Notification(user_id=user.id, template="otp", channel=channel, body=f"رمز التحقق: {code}"))
+    db.session.add(Notification(user_id=user.id, template="otp", channel=channel, body=_otp_body(code)))
     if current_app.config["DEMO_MODE"]:
-        flash(f"محاكاة {'SMS' if channel == 'sms' else 'البريد'}: رمز التحقق {code} (A-10)", "info")
+        flash(f"محاكاة {'SMS' if channel == 'sms' else 'البريد'}: رمز التحقق {code}", "info")
+
+
+def _otp_body(code: str) -> str:
+    """The simulated SMS log keeps the code only in demo mode (it is the "phone"); otherwise it is masked,
+    so the database never holds a usable code in clear (only its hash in otp_codes)."""
+    return f"رمز التحقق: {code}" if current_app.config["DEMO_MODE"] else "رمز التحقق: ••••••"
+
+
+@bp.post("/login/otp/resend")
+def otp_resend():
+    """A new code for the same purpose (login or activation); the old one stops working."""
+    user = db.session.get(User, session.get("otp_user") or 0)
+    if user is None:
+        return redirect(url_for("auth.mobile"))
+    if _locked(user):
+        flash("أوقف الدخول مؤقتاً بعد 5 محاولات فاشلة. حاول بعد 15 دقيقة", "error")
+        return redirect(url_for("auth.otp"))
+    OtpCode.query.filter_by(user_id=user.id, used_at=None).update({"used_at": clk.now()})
+    _send_otp(user, user.mobile, session.get("otp_purpose", "login"))
+    db.session.commit()
+    return redirect(url_for("auth.otp"))
+
+
+def _unfinished(u) -> bool:
+    """Signed up, never activated by OTP, never filed anything."""
+    return (not u.is_active and u.kind == "beneficiary" and u.profile is not None and u.profile.verified_via != "nafath"
+            and not Complaint.query.filter_by(beneficiary_id=u.id).first())
+
+
+def _drop_unactivated(u):
+    """Remove a sign-up whose OTP was never confirmed, so it cannot squat an ID, mobile or e-mail."""
+    OtpCode.query.filter_by(user_id=u.id).delete()
+    Notification.query.filter_by(user_id=u.id).delete()
+    BeneficiaryProfile.query.filter_by(user_id=u.id).delete()
+    UserRole.query.filter_by(user_id=u.id).delete()
+    db.session.delete(u)
+    db.session.flush()
 
 
 def _strong(pw: str) -> bool:
@@ -195,6 +232,16 @@ def register():
             errors.append("كلمة المرور 8 أحرف على الأقل، فيها حرف ورقم")
         elif pw != (request.form.get("password2") or ""):
             errors.append("كلمتا المرور غير متطابقتين")
+        if not errors:                                  # an unfinished sign-up (never activated) does not block anyone
+            for stale in User.query.filter(User.kind == "beneficiary", User.is_active.is_(False),
+                                           db.or_(db.func.lower(User.email) == f["email"], User.mobile == f["mobile"])).all():
+                if _unfinished(stale):
+                    _drop_unactivated(stale)
+            if rule:
+                p0 = BeneficiaryProfile.query.filter_by(id_type=rule[0], id_number=f["id_number"]).first()
+                u0 = db.session.get(User, p0.user_id) if p0 else None
+                if u0 is not None and _unfinished(u0):
+                    _drop_unactivated(u0)
         if not errors and (User.query.filter(db.or_(db.func.lower(User.email) == f["email"], User.mobile == f["mobile"])).first()
                            or (rule and BeneficiaryProfile.query.filter_by(id_type=rule[0], id_number=f["id_number"]).first())):
             errors.append("يوجد حساب بهذه البيانات. ادخل إليه، أو استعد كلمة المرور")
@@ -237,9 +284,12 @@ def reset():
         if row is None or row.expires_at < clk.now() or row.attempts >= MAX_ATTEMPTS:
             flash("انتهت صلاحية الرمز. اطلب رمزاً جديداً", "error")
             return render_template("auth/reset.html", step="email"), 400
+        if _locked(user):
+            flash("أوقفت المحاولات مؤقتاً بعد 5 محاولات خاطئة. حاول بعد 15 دقيقة", "error")
+            return render_template("auth/reset.html", step="email"), 423
         if not check_password_hash(row.code_hash, code):
             row.attempts += 1
-            db.session.commit()
+            _fail(user)                                  # counted per account, across codes: no reset by asking again
             flash("الرمز غير صحيح", "error")
             return render_template("auth/reset.html", step="confirm"), 400
         if not _strong(pw):
@@ -279,7 +329,12 @@ def demo():
         return redirect(url_for("auth.login"))
     if request.method == "POST":
         logout_user()
-        return _login(db.session.get(User, int(request.form["user_id"])))
+        uid = request.form.get("user_id", "")
+        u = db.session.get(User, int(uid)) if uid.isdigit() else None
+        if u is None or not u.is_active:
+            flash("اختر مستخدماً من القائمة", "error")
+            return redirect(url_for("auth.demo"))
+        return _login(u)
     users = User.query.filter_by(is_active=True).order_by(User.kind, User.id).all()
     return render_template("auth/demo.html", users=users)
 

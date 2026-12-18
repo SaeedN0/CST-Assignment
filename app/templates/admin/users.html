@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% from "_icons.html" import icon %}
 {% block title %}المستخدمون والأدوار{% endblock %}
 {% block content %}
-<div class="page-head"><div class="page-head__text"><h1>المستخدمون والأدوار</h1><div class="page-head__meta"><span>{{ users|length }} حساباً داخلياً ولمقدمي الخدمات</span><span>الحساب يُعطّل ولا يُحذف (FR-DOC-03)</span></div></div></div>
+<div class="page-head"><div class="page-head__text"><h1>المستخدمون والأدوار</h1><div class="page-head__meta"><span>{{ users|length }} حساباً داخلياً ولمقدمي الخدمات</span><span>الحساب يُعطّل ولا يُحذف</span></div></div></div>
 <section class="card" id="user-form" style="margin-bottom:var(--s-4)">
   <h2 style="font-size:var(--fs-lg)">{{ "تعديل حساب: " ~ edit.full_name if edit else "إضافة مستخدم" }}</h2>
   <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -23,7 +23,7 @@
     </div>
     <div class="btn-group"><button class="btn" type="submit">{{ "حفظ التعديل" if edit else "إنشاء الحساب" }}</button>{% if edit %}<a class="btn btn--ghost" href="{{ url_for('staff.admin_users') }}">إلغاء</a>{% endif %}</div>
   </form>
-  <p class="text-sm muted" style="margin:var(--s-3) 0 0">الحساب الجديد يأخذ كلمة مرور مؤقتة تظهر مرة واحدة، ويغيّرها صاحبه من "نسيت كلمة المرور" (FR-ADM-01، FR-AUTH-07). حسابات المستفيدين لا تُنشأ هنا، بل بالتسجيل أو نفاذ.</p>
+  <p class="text-sm muted" style="margin:var(--s-3) 0 0">الحساب الجديد يأخذ كلمة مرور مؤقتة تظهر مرة واحدة، ويغيّرها صاحبه من "نسيت كلمة المرور". حسابات المستفيدين لا تُنشأ هنا، بل بالتسجيل أو نفاذ.</p>
 </section>
 <div class="card card--flush table-wrap"><table class="table">
   <caption class="visually-hidden">المستخدمون وأدوارهم</caption>
@@ -35,5 +35,5 @@
     <td>{% if not u.is_active %}<span class="status">{{ icon("x") }} معطّل</span>{% elif u.on_leave(today) %}<span class="status status--warning">{{ icon("calendar") }} في إجازة</span>{% elif u.locked_until %}<span class="status status--danger">{{ icon("lock") }} مقفل مؤقتاً</span>{% else %}<span class="status status--success">{{ icon("check") }} نشط</span>{% endif %}</td>
     <td><div class="row"><a class="btn btn--quiet btn--sm" href="{{ url_for('staff.admin_users', edit=u.id) }}#user-form">تعديل</a>{% if u.id != current_user.id %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="op" value="toggle"><input type="hidden" name="user_id" value="{{ u.id }}"><button class="btn btn--quiet btn--sm">{{ "تعطيل" if u.is_active else "تفعيل" }}</button></form>{% endif %}</div></td></tr>{% endfor %}
   </tbody></table></div>
-<p class="text-sm muted">الباحث في إجازة لا يُسند إليه (A-43)، والشكاوى المسندة إليه تظهر لرئيس الفريق لإعادة الإسناد.</p>
+<p class="text-sm muted">الباحث في إجازة لا يُسند إليه، والشكاوى المسندة إليه تظهر لرئيس الفريق لإعادة الإسناد.</p>
 {% endblock %}

@@ -18,10 +18,15 @@ def test_lead_never_approves_his_own_result():                       # A-42 sepa
 
 
 def test_delegate_never_decides_a_case_he_wrote_or_approved():          # A-50
-    form = {"decision_type": "accept_action"}
+    form = {"decision_type": "accept_action", "actions": ["إرجاع المبلغ"]}
     assert not G.delegated_decision_complete(ctx(actor_id=3, result_author_id=3, form=form))
     assert not G.delegated_decision_complete(ctx(actor_id=3, result_approver_id=3, form=form))
     assert G.delegated_decision_complete(ctx(actor_id=3, result_author_id=4, result_approver_id=5, form=form))
+
+
+def test_delegate_decision_requiring_action_lists_the_actions():        # round 2: was an IntegrityError (500)
+    assert not G.delegated_decision_complete(ctx(actor_id=3, form={"decision_type": "accept_action"}))
+    assert G.delegated_decision_complete(ctx(actor_id=3, form={"decision_type": "settlement"}))
 
 
 def test_delegate_never_rejects_or_refers_a_violation():                # A-55, A-50

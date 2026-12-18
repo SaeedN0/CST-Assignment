@@ -13,6 +13,7 @@ class Config:
     MAX_CONTENT_LENGTH = 6 * 1024 * 1024          # request cap; per-file limit (5MB, A-12) checked in services
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
+    SESSION_COOKIE_SECURE = os.environ.get("CMS_HTTPS", "0") == "1"     # on behind HTTPS in production
     # "Today" can be pinned for demos and tests (e.g. CMS_TODAY=2026-10-14); empty = real clock.
     CMS_TODAY = os.environ.get("CMS_TODAY", "")
     DEMO_MODE = os.environ.get("CMS_DEMO", "1") == "1"   # shows the quick-login list and mock OTP codes

@@ -24,7 +24,7 @@
     <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='reject_response') }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <fieldset><legend class="label">لا، لم تُحل: لماذا؟</legend>
         {% for k, v in labels.REJECT_REASONS.items() %}<label class="choice"><input type="checkbox" name="reasons" value="{{ k }}"><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
-      <div class="field"><label class="label" for="explanation">وضّح للباحث <span class="optional">(اختياري)</span></label><span class="hint">يُرفق بملف الشكوى كما هو، ولا يظهر للشركة (A-47)</span><textarea class="textarea" id="explanation" name="explanation" style="min-height:90px"></textarea></div>
+      <div class="field"><label class="label" for="explanation">وضّح للباحث <span class="optional">(اختياري)</span></label><span class="hint">يُرفق بملف الشكوى كما هو، ولا يظهر للشركة</span><textarea class="textarea" id="explanation" name="explanation" style="min-height:90px"></textarea></div>
       <button class="btn btn--danger-outline" type="submit">{{ icon("x") }} لا، لم تُحل: أرسلها للدراسة</button></form>
   </section>
   {% endif %}
@@ -61,7 +61,7 @@
   </section>
   {% endif %}
 
-  {# ---------- survey (A-17) ---------- #}
+  {# ---------- survey ---------- #}
   {% if c.state == 'closed' and not c.survey and c.closure_reason not in ('triage_rejected','incomplete') %}
   <form class="card card--action" method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='rate_satisfaction') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <h2>كيف كانت تجربتك؟</h2><p class="muted text-sm">3 أسئلة، أقل من دقيقة.</p>
@@ -97,7 +97,7 @@
         <option value="">اختر السبب</option><option>حُلّت المشكلة مع الشركة</option><option>لم أعد أرغب في متابعة الشكوى</option><option>قدّمتها بالخطأ</option><option>سبب آخر</option></select>
       <button class="btn btn--danger-outline btn--sm btn--block" type="submit" style="margin-top:var(--s-2)">{{ icon("x") }} سحب الشكوى</button></form>
     {% elif c.state not in ('closed','withdrawn') %}
-    <p class="locked">{{ icon("lock") }} <span>سحب الشكوى غير متاح بعد رفع نتيجة الدراسة، لأن القرار صار شأناً تنظيمياً (A-57).</span></p>
+    <p class="locked">{{ icon("lock") }} <span>سحب الشكوى غير متاح بعد رفع نتيجة الدراسة، لأن القرار صار شأناً تنظيمياً.</span></p>
     {% endif %}
   </section>
 </aside>

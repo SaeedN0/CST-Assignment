@@ -5,7 +5,7 @@
 <nav aria-label="مسار التنقل"><ol class="breadcrumbs"><li><a href="{{ url_for('staff.worklist') }}">طلبات الإيضاح</a></li><li><span class="ref">{{ c.ref_no }}</span></li></ol></nav>
 <div class="page-head"><div class="page-head__text"><span class="caption"><span class="ref">{{ c.ref_no }}</span> · {{ c.provider.name }}{% if c.category %} · {{ c.category.name }}{% endif %}</span>
   <h1>طلب إيضاح من فريق الدراسة</h1><div class="page-head__meta">{% if c.researcher %}<span>الباحث: {{ c.researcher.full_name }}</span>{% endif %}<span>{{ current_user.team.name }}</span></div></div></div>
-<div class="alert alert--info text-sm">{{ icon("shield") }}<div class="alert__body">يظهر لإدارتكم السؤال وملخص الشكوى فقط، دون بيانات المستفيد (A-38). إفادتكم داخلية ولا تُعرض للمستفيد ولا للشركة.</div></div>
+<div class="alert alert--info text-sm">{{ icon("shield") }}<div class="alert__body">يظهر لإدارتكم السؤال وملخص الشكوى فقط، دون بيانات المستفيد. إفادتكم داخلية ولا تُعرض للمستفيد ولا للشركة.</div></div>
 <div class="split split--wide-aside"><div>
   <section class="card"><h2 style="font-size:var(--fs-lg)">ملخص الشكوى</h2><p><strong>{{ c.subject }}</strong></p><p class="text-pre text-sm">{{ c.description|truncate(600) }}</p></section>
   {% for r in answered %}<section class="card card--muted"><h2 style="font-size:var(--fs-base)">{{ r.ref_no }} · {{ "أُجيب" if r.status == 'answered' else "انتهت المهلة" }} {{ r.answered_at|greg if r.answered_at }}</h2>

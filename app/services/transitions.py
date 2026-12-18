@@ -86,6 +86,19 @@ def _triage_fields(c, user, form, now):
 def h_submit(c, user, form, t, now):
     c.ref_no = c.ref_no or _next_ref("CMP", Complaint, now)
     c.submitted_at = now
+    # A-52: a new complaint on the same provider report within 30 days of an implicit acceptance is not a
+    # duplicate and skips the referral (the provider's answer was already rejected in silence)
+    from datetime import timedelta
+    prev = Complaint.query.filter(Complaint.id != c.id, Complaint.beneficiary_id == c.beneficiary_id,
+                                  Complaint.provider_id == c.provider_id, Complaint.closure_reason == "resolved_by_silence",
+                                  Complaint.closed_at >= now - timedelta(days=30),
+                                  db.or_(Complaint.report_no == c.report_no, Complaint.service_number == c.service_number)
+                                  ).order_by(Complaint.closed_at.desc()).first()
+    if prev is not None:
+        c.recomplaint_after_silence = True
+        _msg(c, user, f"شكوى جديدة بعد قبول ضمني للشكوى {prev.ref_no}: تتجاوز الإحالة للدراسة مباشرة.", "internal",
+             kind="internal_note")
+        return {"related_to": prev.ref_no}
 
 
 def h_request_completion(c, user, form, t, now):
@@ -163,7 +176,10 @@ def h_open_request(c, user, form, t, now):
     db.session.flush()
     for i, q in enumerate(form["questions"], 1):
         db.session.add(RequestQuestion(request_id=r.id, seq=i, question=q))
-    sla.start(c, "request", now, days=int(form.get("days") or sla.policy_days("request")), request=r)
+    days = int(form.get("days") or sla.policy_days("request"))
+    if not 1 <= days <= 30:
+        raise TransitionError("مهلة الطلب بين يوم و30 يوم عمل", code="form")
+    sla.start(c, "request", now, days=days, request=r)
     if target == "provider":
         db.session.add(InboxItem(provider_id=c.provider_id, complaint_id=c.id, kind="info_request", request_id=r.id))
     return {"target": target, "request_id": r.id, "team_id": r.target_team_id}
@@ -203,13 +219,16 @@ def h_request_timeout(c, user, form, t, now):
 def h_withdraw(c, user, form, t, now):                 # A-57: close everything still open for other parties
     if form.get("reason"):
         _msg(c, user, "سبب السحب: " + form["reason"].strip(), "internal", kind="internal_note")
+    open_reqs = Request.query.filter_by(complaint_id=c.id, status="open").all()
+    targets = sorted({r.target for r in open_reqs})
+    team_id = next((r.target_team_id for r in open_reqs if r.target == "dept"), None)
     for r in Request.query.filter_by(complaint_id=c.id, status="open"):
         r.status = "cancelled"
         for clock in [k for k in c.clocks if k.request_id == r.id and k.stopped_at is None]:
             clock.stopped_at = now
     for it in InboxItem.query.filter_by(complaint_id=c.id, status="open"):
         it.status = "expired"
-    return {"reason": form.get("reason", "")}
+    return {"reason": form.get("reason", ""), "targets": targets, "team_id": team_id}
 
 
 def h_submit_result(c, user, form, t, now):
@@ -280,6 +299,8 @@ def h_return_result(c, user, form, t, now):
 
 def h_record_decision(c, user, form, t, now):
     actions = [a.strip() for a in form.get("actions") or [] if a.strip()]
+    if form["decision_type"] == "reject":                 # a rejection never sends the provider to implement
+        actions = []
     days = int(form.get("implementation_workdays") or 10) if actions else None
     session_id = None
     if t.id == "T22":
@@ -352,6 +373,8 @@ def _fire_one(c: Complaint, t: Transition, user, role, form, now) -> dict:
     extra = (HANDLERS.get(t.action) or (lambda *a: None))(c, user, form, t, now) or {}
     before = c.state
     c.state = t.dst
+    from sqlalchemy.orm.attributes import flag_modified
+    flag_modified(c, "state")             # always an UPDATE, so the version check catches a concurrent self-transition
     if t.dst in ("closed", "withdrawn"):
         c.closure_reason = t.reason if t.dst == "closed" else None
         c.closed_at = now

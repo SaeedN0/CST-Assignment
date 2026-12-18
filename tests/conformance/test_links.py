@@ -3,7 +3,31 @@ also answer (no 403/404/500 behind a link: defect BUG-09). Same crawl as the ext
 import re
 from collections import deque
 
+from html.parser import HTMLParser
+
 from app.models import User
+
+
+class _FormNesting(HTMLParser):
+    """A <form> inside a <form> is dropped by browsers, so its buttons silently do nothing (round-2 defect)."""
+    def __init__(self):
+        super().__init__()
+        self.depth, self.nested = 0, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "form":
+            self.nested += self.depth > 0
+            self.depth += 1
+
+    def handle_endtag(self, tag):
+        if tag == "form":
+            self.depth = max(0, self.depth - 1)
+
+
+def nested_forms(html: str) -> int:
+    p = _FormNesting()
+    p.feed(html)
+    return p.nested
 
 SKIP = re.compile(r"^/(logout|static/|api/)|/file/\d+|\.csv$")
 
@@ -25,6 +49,8 @@ def crawl(cl, start, limit=60):
             continue
         if not r.mimetype.startswith("text/html"):
             continue
+        if nested_forms(r.get_data(as_text=True)):
+            bad.append((url, "nested <form>"))
         for href in re.findall(r'href="(/[^"#]*)', r.get_data(as_text=True)):
             href = href.replace("&amp;", "&")
             if not SKIP.search(href) and href not in seen:

@@ -30,6 +30,11 @@ def recipients(role: str, c: Complaint, payload: dict) -> list[User]:
     if role == "delegate":
         return [c.delegate] if c.delegate else []
     if role == "lead":
+        if c.state in ("submitted", "triage", "awaiting_completion") or not c.team:   # lead of the triage team (A-43)
+            from ..models import Team
+            leads = [db.session.get(User, t.lead_user_id) for t in Team.query.filter_by(kind="triage") if t.lead_user_id]
+            if leads:
+                return leads
         if c.team and c.team.lead_user_id:
             return [db.session.get(User, c.team.lead_user_id)]
         return _role_users("lead")
@@ -45,6 +50,9 @@ def recipients(role: str, c: Complaint, payload: dict) -> list[User]:
 def _when_ok(cond: str | None, payload: dict) -> bool:
     if not cond:
         return True
+    if "~" in cond:                                   # "list ~ value": the payload list contains value
+        key, _, val = (p.strip() for p in cond.partition("~"))
+        return val in (payload.get(key) or [])
     key, _, val = (p.strip() for p in cond.partition("=="))
     return str(payload.get(key)) == val
 
@@ -52,8 +60,11 @@ def _when_ok(cond: str | None, payload: dict) -> bool:
 def notify(c: Complaint, template: str, users: list[User], payload: dict, event_id=None):
     ref = c.ref_no or ""
     deadline = payload.get("deadline")
+    if not deadline:                                   # fall back to the complaint's running clock, never an empty date
+        k = c.running_clock()
+        deadline = k.due_at.isoformat() if k else None
     text = labels.TEMPLATES.get(template, template).format(
-        ref=ref, deadline=greg(datetime.fromisoformat(deadline)) if deadline else "")
+        ref=ref, deadline=greg(datetime.fromisoformat(deadline)) if deadline else "قريباً")
     for u in {u.id: u for u in users if u}.values():
         channels = ["in_app"]
         if u.kind == "beneficiary" and u.mobile:

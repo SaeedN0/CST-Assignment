@@ -11,11 +11,11 @@
   <section class="card"><h2 style="font-size:var(--fs-lg)">الشكوى</h2><p class="text-pre">{{ c.description }}</p>
     <dl class="kv">{% if c.billed_amount %}<dt>المبلغ</dt><dd>{{ c.billed_amount|int }} ر.س بدل {{ (c.expected_amount or 0)|int }} ر.س{% if c.billing_period %} · {{ c.billing_period }}{% endif %}</dd>{% endif %}
       <dt>البلاغ لديكم</dt><dd><span class="ltr">{{ c.report_no }}</span>{% if c.report_opened_on %} · فُتح {{ c.report_opened_on|fulldate }}{% endif %}</dd>
-      <dt>المستفيد</dt><dd><span class="tag">{{ icon("eye-off") }} البيانات الشخصية محجوبة (A-11)</span></dd></dl></section>
+      <dt>المستفيد</dt><dd><span class="tag">{{ icon("eye-off") }} البيانات الشخصية محجوبة</span></dd></dl></section>
 
   {% if reasons %}<section class="card"><h2 style="font-size:var(--fs-lg)">سبب رفض المستفيد لردكم</h2>
     <p>{% for r in reasons %}<span class="tag tag--danger">{{ labels.REJECT_REASONS.get(r, r) }}</span> {% endfor %}</p>
-    <p class="text-sm muted">تُشارك الأسباب المحددة فقط. تفاصيل المستفيد المكتوبة لا تُشارك (A-47). الشكوى الآن لدى فريق الدراسة في الهيئة.</p></section>{% endif %}
+    <p class="text-sm muted">تُشارك الأسباب المحددة فقط. تفاصيل المستفيد المكتوبة لا تُشارك. الشكوى الآن لدى فريق الدراسة في الهيئة.</p></section>{% endif %}
 
   <section class="card"><h2 style="font-size:var(--fs-lg)">المرفقات المشاركة</h2>
     {% if atts %}<ul class="file-list">{% for a in atts %}<li class="file-item">{{ icon("file") }}<span class="file-item__name"><a class="ltr" href="{{ url_for('beneficiary.download', att_id=a.id) }}">{{ a.original_name }}</a></span><span class="file-item__meta">{{ (a.size_bytes / 1024)|round|int }} KB</span></li>{% endfor %}</ul>
@@ -29,7 +29,7 @@
 
   {% if decision %}<section class="card card--accent"><h2 style="font-size:var(--fs-lg)">قرار الهيئة: {{ decision.decision_type|decision_label }}</h2>
     <p class="text-pre">{{ decision.body }}</p><p><a class="btn btn--secondary btn--sm" href="{{ url_for('provider.decision', cid=c.id) }}" target="_blank">{{ icon("download") }} تنزيل القرار</a></p>{% if decision.implementation_due %}<p class="text-sm"><strong>مهلة التنفيذ:</strong> حتى {{ decision.implementation_due|fulldate }}</p>{% endif %}
-    <p class="text-sm muted">الهيئة تتابع التنفيذ. ارفعوا دليلاً مستقلاً لكل إجراء (A-34).</p></section>{% endif %}
+    <p class="text-sm muted">الهيئة تتابع التنفيذ. ارفعوا دليلاً مستقلاً لكل إجراء.</p></section>{% endif %}
 </div>
 
 <aside class="sticky"><section class="card card--action actions-panel"><h2>الإجراء المطلوب منكم</h2>
@@ -41,9 +41,11 @@
     <div class="field"><label class="label" for="files">مرفق <span class="optional">(اختياري)</span></label><input class="form-control" type="file" id="files" name="files"></div>
     <button class="btn btn--block" type="submit">{{ icon("send") }} إرسال الرد</button></form>
   {% elif reqs %}
-  {% for r in reqs %}<form method="post" action="{{ url_for('provider.act', cid=c.id, action='respond_request') }}" class="action-form">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}">
+  {% for r in reqs %}<form method="post" enctype="multipart/form-data" action="{{ url_for('provider.act', cid=c.id, action='respond_request') }}" class="action-form">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}">
     <p class="row"><span class="tag tag--warning">طلب إفادة</span><span class="ref">{{ r.ref_no }}</span></p>{% if r.clock %}{{ sla_chip(r.clock) }}{% endif %}
     {% for q in r.questions %}<div class="field"><label class="label" for="a{{ r.id }}_{{ q.seq }}">{{ q.seq }}. {{ q.question }}</label><textarea class="textarea" id="a{{ r.id }}_{{ q.seq }}" name="answer_{{ q.seq }}" style="min-height:70px" required>{{ q.answer or "" }}</textarea></div>{% endfor %}
+    <div class="field"><label class="label" for="f{{ r.id }}">مرفقات الإفادة (اختياري)</label><input class="form-control" id="f{{ r.id }}" type="file" name="files" multiple>
+      <p class="hint text-sm muted">PDF أو صور حتى 5MB للملف. تصل للباحث، وهو من يقرر مشاركتها.</p></div>
     <button class="btn btn--block" type="submit">{{ icon("send") }} إرسال الإفادة</button>
     <button class="btn btn--secondary btn--block" type="submit" formnovalidate formaction="{{ url_for('provider.act', cid=c.id, action='save_response_draft') }}" style="margin-top:var(--s-2)">حفظ كمسودة</button></form>
     {% if not extended[r.id] %}<details class="action action-form"><summary><span class="btn btn--quiet btn--sm btn--block">طلب تمديد المهلة</span></summary>

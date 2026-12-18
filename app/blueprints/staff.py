@@ -341,7 +341,7 @@ def admin_providers():
             new_key = "cms_live_" + secrets.token_hex(16)
             db.session.add(ProviderApiKey(provider_id=p.id, key_prefix=new_key[:9] + "…" + new_key[-4:],
                                           key_hash=hashlib.sha256(new_key.encode()).hexdigest()))
-            flash("انسخ المفتاح الآن: يُعرض مرة واحدة فقط ولا يُخزن إلا مُجزّأً (NFR-15)", "warning")
+            flash("انسخ المفتاح الآن: يُعرض مرة واحدة فقط ولا يُخزن إلا مُجزّأً", "warning")
         elif request.form.get("do") == "revoke":
             for k in ProviderApiKey.query.filter_by(provider_id=p.id, revoked_at=None):
                 k.revoked_at = clk.now()

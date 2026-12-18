@@ -12,6 +12,6 @@
 <p class="text-pre">{{ d.body }}</p>
 {% if d.actions %}<h2 style="font-size:var(--fs-lg)">المطلوب من مقدم الخدمة{% if d.implementation_due %} قبل {{ d.implementation_due|fulldate }}{% endif %}</h2>
 <ol>{% for a in d.actions %}<li>{{ a.description }}</li>{% endfor %}</ol>{% endif %}
-{% if for_provider %}<p class="text-sm muted">بيانات المستفيد محجوبة عن مقدم الخدمة (A-11).</p>{% endif %}
+{% if for_provider %}<p class="text-sm muted">بيانات المستفيد محجوبة عن مقدم الخدمة.</p>{% endif %}
 <p class="no-print"><button class="btn" onclick="window.print()">طباعة أو حفظ PDF</button></p>
 </body></html>

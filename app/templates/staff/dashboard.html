@@ -20,7 +20,7 @@
 {% set pname = (providers|selectattr("id", "eq", pid)|first).name %}{% set cname = (cats|selectattr("id", "eq", cid)|first).name if cats|selectattr("id", "eq", cid)|list else "" %}
 <div class="alert alert--{{ 'danger' if before and top[1] > before * 1.25 else 'info' }}">{{ icon("chart") }}<div class="alert__body"><span class="alert__title">أعلى تركّز: "{{ cname }}" ضد {{ pname }}</span>
   {{ top[1] }} شكوى إجمالاً، منها {{ before }} في الثلاثين يوماً السابقة للفترة. الرقم للاطلاع: التحليل يقترح ولا يغيّر مسار أي شكوى.</div></div>{% endif %}
-{% if exec_esc %}<div class="alert alert--warning">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">{{ exec_esc }} شكوى متصاعدة لمستوى الإدارة العليا</span>تجاوزت مهلتها ولم يعالجها مدير الإدارة خلال يوم عمل (A-48).</div></div>{% endif %}
+{% if exec_esc %}<div class="alert alert--warning">{{ icon("alert") }}<div class="alert__body"><span class="alert__title">{{ exec_esc }} شكوى متصاعدة لمستوى الإدارة العليا</span>تجاوزت مهلتها ولم يعالجها مدير الإدارة خلال يوم عمل.</div></div>{% endif %}
 
   <section class="card"><div class="card__head"><h2 style="font-size:var(--fs-lg)">الشكاوى حسب مقدم الخدمة والتصنيف</h2><span class="legend"><span><i class="heat-1"></i>أقل</span><span><i class="heat-4"></i>أكثر</span></span></div>
     <div class="table-wrap"><table class="table table--compact heat"><caption class="visually-hidden">عدد الشكاوى لكل مقدم خدمة وتصنيف</caption>
@@ -48,7 +48,7 @@
   <div style="position:relative;height:240px"><canvas id="weekly" role="img" aria-label="رسم الوارد والمغلق لآخر 8 أسابيع؛ الأرقام في الجدول التالي"></canvas></div>
   <details class="text-sm"><summary>الأرقام كجدول</summary><table class="table table--compact"><thead><tr><th scope="col">الأسبوع حتى</th><th scope="col">وارد</th><th scope="col">مغلق</th></tr></thead>
     <tbody>{% for w in weekly %}<tr><td>{{ w.label }}</td><td>{{ w.new }}</td><td>{{ w.closed }}</td></tr>{% endfor %}</tbody></table></details>
-  <p class="text-sm muted" style="margin:var(--s-2) 0 0">{{ icon("cpu") }} دقة اقتراح التصنيف الآلي: {{ ai_accuracy }}% من {{ ai_n }} اقتراحاً قرر فيها موظف الفرز (A-18).</p></section>
+  <p class="text-sm muted" style="margin:var(--s-2) 0 0">{{ icon("cpu") }} دقة اقتراح التصنيف الآلي: {{ ai_accuracy }}% من {{ ai_n }} اقتراحاً قرر فيها موظف الفرز.</p></section>
 </div>
 <section class="card" style="margin-top:var(--s-4)"><h2 style="font-size:var(--fs-lg)">التزام مقدمي الخدمات</h2>
   <div class="table-wrap"><table class="table"><caption class="visually-hidden">مؤشرات التزام مقدمي الخدمات، الأضعف أولاً</caption>

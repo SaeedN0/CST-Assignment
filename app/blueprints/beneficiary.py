@@ -41,7 +41,7 @@ def new():
     providers = Provider.query.filter_by(is_active=True).order_by(Provider.id).all()
     if request.method == "POST":
         if request.form.get("sector") == "postal":
-            flash("البريد والطرود ليست من اختصاص المنصة. قدّم شكواك لدى الهيئة العامة للنقل (A-15)", "warning")
+            flash("البريد والطرود ليست من اختصاص المنصة. قدّم شكواك لدى الهيئة العامة للنقل", "warning")
             return redirect(url_for("beneficiary.new"))
         p = db.session.get(Provider, int(request.form.get("provider_id") or 0))
         if p is None or p.sector != request.form.get("sector"):
@@ -66,7 +66,7 @@ def step(cid, name):
         if name == "report":
             if not c.report_no or not c.service_number:
                 flash("أدخل رقم البلاغ ورقم الخدمة", "error")
-            elif request.form.get("do") == "verify" or not c.report_opened_on:
+            elif request.form.get("do") == "verify" or not c.report_opened_on or _too_early(c):
                 verification = intake.verify(c)
                 if verification["status"] in ("ok", "unavailable", "no_api") and request.form.get("do") != "verify":
                     return redirect(url_for("beneficiary.step", cid=c.id, name="details"))
@@ -114,7 +114,11 @@ def step(cid, name):
 @requires_role("beneficiary")
 def delete_draft(cid):
     c = get_complaint_or_deny(cid, current_user, "beneficiary")
-    if c.state == "draft" and not c.attachments:
+    if c.state == "draft":                               # a draft is the beneficiary's own, attachments included
+        for a in list(c.attachments):
+            files.path_of(a).unlink(missing_ok=True)
+            db.session.delete(a)
+        db.session.flush()
         db.session.delete(c)
         db.session.commit()
         flash("حُذفت المسودة", "success")
@@ -157,6 +161,12 @@ def decision(cid):
     audit(c.id, current_user.id, "beneficiary", "download_decision")
     db.session.commit()
     return render_template("shared/decision.html", d=c.decision, ref=c.ref_no, provider=c.provider.name, for_provider=False)
+
+
+def _too_early(c) -> bool:
+    from ..services import sla
+    from ..domain import clock as clk
+    return bool(c.report_opened_on and sla.calendar().workdays_between(c.report_opened_on, clk.today()) < 5)
 
 
 @bp.post("/c/<int:cid>/act/<action>")

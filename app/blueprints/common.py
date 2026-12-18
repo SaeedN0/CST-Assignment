@@ -1,6 +1,7 @@
 """Helpers shared by the portals: context (role, nav, unread), form parsing, running an action."""
 from functools import wraps
 
+from sqlalchemy.exc import IntegrityError
 from flask import abort, flash, request, url_for
 from flask_login import current_user
 from sqlalchemy.orm.exc import StaleDataError
@@ -112,6 +113,14 @@ def run_action(c: Complaint, action: str, role: str) -> bool:
         db.session.rollback()
         _discard(saved)
         flash("تغيّرت الشكوى أثناء عملك (إجراء آخر سبقك). راجع الحالة الحالية وأعد المحاولة.", "warning")
+    except (ValueError, TypeError):
+        db.session.rollback()
+        _discard(saved)
+        flash("قيمة غير صالحة في النموذج. راجع الحقول وأعد المحاولة.", "error")
+    except IntegrityError:
+        db.session.rollback()
+        _discard(saved)
+        flash("تعذّر الحفظ لأن البيانات لا تطابق القواعد (مثل إجراء بلا وصف أو نوع غير معروف). راجعها وأعد المحاولة.", "error")
     except KeyError as e:
         db.session.rollback()
         _discard(saved)

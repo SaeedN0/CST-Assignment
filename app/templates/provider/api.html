@@ -2,7 +2,7 @@
 {% block title %}الربط التقني{% endblock %}
 {% block content %}
 <div class="page-head"><div class="page-head__text"><span class="caption">{{ provider.name }}</span><h1>الربط التقني (API v1)</h1>
-  <div class="page-head__meta"><span>نفس الصندوق ونفس القواعد كالبوابة: يختلف المسار فقط (A-23)</span></div></div></div>
+  <div class="page-head__meta"><span>نفس الصندوق ونفس القواعد كالبوابة: يختلف المسار فقط</span></div></div></div>
 <section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("link") }} حالة المفتاح</h2>
   {% if key %}<p><span class="tag tag--success">مفعّل</span> <span class="ltr">{{ key.key_prefix }}</span> · أُنشئ {{ key.created_at|greg }}</p>
   {% elif provider.integration_mode != 'api_portal' %}<p><span class="tag">غير مفعّل</span> مقدم الخدمة على البوابة فقط. يفعّل مدير النظام الربط ويصدر المفتاح.</p>

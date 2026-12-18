@@ -124,7 +124,7 @@ guards:
   withdraw_reason: "reason != ''   # A-57"
   committee_required: "actor.role == lead and actor.id != result.author_id and (complexity == complex or sensitive or result.violation_referral or seen_by_committee)   # A-42 SoD, A-50"
   delegable: "actor.role == lead and actor.id != result.author_id and complexity in [simple, medium] and not sensitive and not result.violation_referral and not seen_by_committee   # A-42 SoD, A-50"
-  delegated_decision_complete: "type in A-08 and type != reject and not violation_referral and actor.id not in [result.author_id, result.approver_id]   # A-50; A-55: a rejection goes to the committee (T28)"
+  delegated_decision_complete: "type in A-08 and type != reject and (type == settlement or actions) and not violation_referral and actor.id not in [result.author_id, result.approver_id]   # A-50; A-55: a rejection goes to the committee (T28)"
   unprecedented_note: "reason != ''   # A-50: why the delegate sends it to the committee"
   return_notes: "notes != ''   # FR-COM-02"
   decision_complete: "type in A-08 and (type == reject or actions)"
@@ -270,7 +270,7 @@ transitions:
      event: CompletionProvided, sla: {stop: completion, resume: triage}, audit: true,
      notify: [{to: triage, template: completion_received}]}                                  # W-04
   - {id: T05, from: awaiting_completion, to: closed, action: completion_timeout, actor: system,
-     event: ComplaintClosed, reason: incomplete, sla: {stop: completion}, audit: true,
+     event: ComplaintClosed, reason: incomplete, sla: {stop: [completion, triage]}, audit: true,
      notify: [{to: beneficiary, template: closed_incomplete}]}
   - {id: T06, from: triage, to: closed, action: close_at_triage, actor: triage, guard: reason_in_a04,
      event: ComplaintClosed, reason: triage_rejected, sla: {stop: triage}, audit: true,
@@ -286,7 +286,7 @@ transitions:
   - {id: T09b, from: triage, to: withdrawn, action: withdraw, actor: beneficiary,
      event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: triage}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: triage, template: withdrawn}]}
   - {id: T09c, from: awaiting_completion, to: withdrawn, action: withdraw, actor: beneficiary,
-     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: completion}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: triage, template: withdrawn}]}
+     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: [completion, triage]}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: triage, template: withdrawn}]}
   - {id: T09d, from: referred, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
      event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: referral}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: provider, template: withdrawn}]}
   - {id: T09e, from: awaiting_evaluation, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
@@ -296,7 +296,7 @@ transitions:
   - {id: T09g, from: in_study, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
      event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: study}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: researcher, template: withdrawn}, {to: lead, template: withdrawn}]}
   - {id: T09h, from: awaiting_info, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
-     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: study}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: researcher, template: withdrawn}, {to: lead, template: withdrawn}, {to: provider, template: withdrawn, when: "open request targets provider"}, {to: dept, template: withdrawn, when: "open request targets dept"}]}
+     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: study}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: researcher, template: withdrawn}, {to: lead, template: withdrawn}, {to: provider, template: withdrawn, when: "targets ~ provider"}, {to: dept, template: withdrawn, when: "targets ~ dept"}]}
   - {id: T10, from: referred, to: awaiting_evaluation, action: respond_referral, actor: provider, guard: structured_response,
      event: ProviderResponded, sla: {stop: referral, start: evaluation}, audit: true,
      notify: [{to: beneficiary, template: provider_responded}]}
@@ -347,11 +347,11 @@ transitions:
      notify: [{to: lead, template: result_submitted}]}
   - {id: T19, from: pending_approval, to: at_committee, action: approve_result, actor: lead, guard: committee_required,
      changes_beneficiary_date: true, sets: [seen_by_committee],
-     event: ResultApproved, sla: {stop: approval, start: committee}, audit: true,
+     event: ResultApproved, sla: {stop: [approval, study], start: committee}, audit: true,
      notify: [{to: committee, template: new_for_committee}, {to: beneficiary, template: at_committee}]}
   - {id: T19d, from: pending_approval, to: at_delegate, action: approve_result, actor: lead, guard: delegable,   # A-50
      changes_beneficiary_date: true, records: [result_approver],
-     event: ResultApproved, sla: {stop: approval, start: delegate}, audit: true,
+     event: ResultApproved, sla: {stop: [approval, study], start: delegate}, audit: true,
      notify: [{to: delegate, template: new_delegated}, {to: beneficiary, template: at_delegate}]}
   - {id: T27, from: at_delegate, to: decision_issued, action: record_decision, actor: delegate, guard: delegated_decision_complete,
      event: DecisionIssued, sla: {stop: delegate}, audit: true, records: [delegated_decision],

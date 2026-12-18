@@ -90,24 +90,33 @@ def do_reassign(c, user, form, uploads, now):
 
 
 def do_reassign_escalated(c, user, form, uploads, now):
+    """A-48/A-59: at a delegate the manager moves the case to another delegate (a real change, the escalation ends).
+    In "assigned" and "pending_approval" the team lead keeps the act (assignment, approval): the manager records a
+    directive to the lead, the lead is told, and the escalation stays open until the lead acts (then it closes as
+    resolved_by_owner) or reaches the executive dashboard."""
+    from .records import emit
     e = Escalation.query.filter_by(id=int(form["escalation_id"]), complaint_id=c.id).one()
     suggested = (e.ai_suggestion or {}).get("user_id")
     chosen = int(form.get("researcher_id") or suggested or 0)
-    details = {}
-    if chosen and c.state in ("in_study", "awaiting_info", "assigned"):
-        details = _reassign(c, chosen, now) if c.state != "assigned" else {}
-    if chosen and c.state == "at_delegate":
-        details = {}
-        if c.state == "at_delegate" and chosen != c.delegate_id:   # A-50: another delegate takes the case
-            details = {"from_delegate": c.delegate_id, "to_delegate": chosen}
-            c.delegate_id = chosen
-        if c.state == "assigned":                 # assignment itself is the lead's transition; record the choice
-            db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal",
-                                   body=f"مدير الإدارة يوجّه بالإسناد إلى {db.session.get(User, chosen).full_name}"))
-    for x in Escalation.query.filter_by(complaint_id=c.id, clock_id=e.clock_id, outcome=None):
-        x.outcome = "approved" if chosen == suggested else "modified"
-        x.decided_by, x.decided_at = user.id, now
-    return {"escalation": e.id, "outcome": "approved" if chosen == suggested else "modified", **details}
+    outcome = "approved" if chosen == suggested else "modified"
+    if c.state == "at_delegate":
+        if not chosen or chosen == c.delegate_id:
+            raise TransitionError("اختر عضواً مفوّضاً غير الحالي", code="form")
+        details = {"from_delegate": c.delegate_id, "to_delegate": chosen}
+        c.delegate_id = chosen
+        for x in Escalation.query.filter_by(complaint_id=c.id, clock_id=e.clock_id, outcome=None):
+            x.outcome, x.decided_by, x.decided_at = outcome, user.id, now
+        emit(c.id, "EscalationResolved", {"ref": c.ref_no, "template": "new_delegated", "user_ids": [chosen]})
+        return {"escalation": e.id, "outcome": outcome, **details}
+    who = db.session.get(User, chosen).full_name if chosen else None
+    body = "توجيه مدير الإدارة: " + ((f"الإسناد إلى {who}. " if who and c.state == "assigned" else "")
+                                     + (form.get("note") or "يُرجى التصرف اليوم.").strip())
+    db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="internal_note", visibility="internal", body=body))
+    for x in Escalation.query.filter_by(complaint_id=c.id, clock_id=e.clock_id, outcome=None, level="manager"):
+        x.decided_by, x.decided_at = user.id, now                  # directive given; still open until the lead acts
+    lead = db.session.get(User, c.team.lead_user_id) if c.team and c.team.lead_user_id else None
+    emit(c.id, "EscalationDirective", {"ref": c.ref_no, "template": "escalated", "user_ids": [lead.id] if lead else []})
+    return {"escalation": e.id, "directive": body}
 
 
 def do_follow_up_committee(c, user, form, uploads, now):
@@ -142,7 +151,7 @@ def do_add_document(c, user, form, uploads, now):
 def do_set_visibility(c, user, form, uploads, now):
     a = Attachment.query.filter_by(id=int(form["attachment_id"]), complaint_id=c.id).one()
     if a.source == "dept":
-        raise TransitionError("مرفقات الإدارات الداخلية داخلية دائماً (A-30)", code="guard")
+        raise TransitionError("مرفقات الإدارات الداخلية داخلية دائماً", code="guard")
     old, a.visibility = a.visibility, form["visibility"]
     return {"attachment": a.id, "from": old, "to": a.visibility}
 
@@ -162,7 +171,7 @@ def do_save_result_draft(c, user, form, uploads, now):
 def do_extend_request(c, user, form, uploads, now):
     r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open").one()
     if r.extended:
-        raise TransitionError("سبق تمديد هذا الطلب مرة (FR-INV-05)", code="limit")
+        raise TransitionError("سبق تمديد هذا الطلب مرة", code="limit")
     k = SlaClock.query.filter_by(request_id=r.id, stopped_at=None).one()
     k.due_at = sla.calendar().deadline_at(k.due_at, int(form.get("days") or 3))
     r.extended = True

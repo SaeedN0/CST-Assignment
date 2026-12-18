@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% from "_icons.html" import icon %}
 {% block title %}التصنيفات والتوجيه{% endblock %}
 {% block content %}
-<div class="page-head"><div class="page-head__text"><h1>التصنيفات والتوجيه</h1><div class="page-head__meta"><span>الكلمات المفتاحية تغذي اقتراح التصنيف الآلي، والموظف يعتمد دائماً (A-18)</span></div></div></div>
+<div class="page-head"><div class="page-head__text"><h1>التصنيفات والتوجيه</h1><div class="page-head__meta"><span>الكلمات المفتاحية تغذي اقتراح التصنيف الآلي، والموظف يعتمد دائماً</span></div></div></div>
 {% for k in cats %}{% set st = stats.get(k.id, (0, 0)) %}
 <section class="card"><div class="card__head"><h2 style="font-size:var(--fs-lg)">{{ k.name }}{% if k.always_sensitive %} <span class="tag tag--danger">{{ icon("flag") }} حساسة دائماً</span>{% endif %}{% if k.out_of_scope_to %} <span class="tag">خارج الاختصاص: {{ k.out_of_scope_to }}</span>{% endif %}</h2>
   <span class="text-sm muted">{% if st[0] %}{{ icon("cpu") }} الاقتراح صحيح في {{ (100 * st[1] / st[0])|round|int }}% من {{ st[0] }}{% else %}لا اقتراحات بعد{% endif %}</span></div>

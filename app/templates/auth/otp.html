@@ -9,4 +9,6 @@
     <input class="input input--w10 ltr" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
   <div class="btn-group"><button class="btn" type="submit">{{ "تفعيل ودخول" if purpose == "activate" else "تحقق ودخول" }}</button></div>
 </form>
+<form method="post" action="{{ url_for('auth.otp_resend') }}" style="margin-top:var(--s-3)"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <p class="text-sm">لم يصلك الرمز أو انتهت صلاحيته؟ <button class="btn btn--quiet btn--sm" type="submit">أرسل رمزاً جديداً</button></p></form>
 {% endblock %}

@@ -21,6 +21,7 @@ from app.extensions import db
 from app.models import (AuditLog, Category, Complaint, DecisionAction, InboxItem, Request, User, UserRole)
 from app.services import transitions
 from app.services.access import scope_query
+from test_links import nested_forms
 
 HUMAN = [t for t in MACHINE.transitions if t.actor not in ("system", "ai")]
 EXEMPT = {"T01": "drafts are submitted through the 5-step wizard: tests/integration/test_journey.py"}
@@ -174,6 +175,7 @@ def test_actor_can_fire_through_the_ui(tid, app, login):
     cl = login(u, t.actor)
     html = cl.get(page(t.actor, c)).get_data(as_text=True)
     assert f"/act/{t.action}" in html, f"{tid}: '{t.action}' is not offered (enabled) to {t.actor} in {t.src}"
+    assert not nested_forms(html), f"{tid}: a <form> inside a <form> on the {t.actor} page (the browser drops it)"
     cl.post(f"{page(t.actor, c)}/act/{t.action}", data=encode(form))
     db.session.expire_all()
     fired = AuditLog.query.filter_by(complaint_id=c.id, transition_id=tid).count() > fired_before
@@ -253,3 +255,4 @@ def test_in_state_action_is_offered(action, role, state, app, login):
     html = cl.get(ELSEWHERE.get(action) if role == "manager" and action in ELSEWHERE else page(role, c)).get_data(as_text=True)
     marker = {"download_decision": "/decision"}.get(action, f"/act/{action}")
     assert marker in html, f"'{action}' not offered to {role} in {state}"
+    assert not nested_forms(html), f"nested <form> on the {role} page in {state}"

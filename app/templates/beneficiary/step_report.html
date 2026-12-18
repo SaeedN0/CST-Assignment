@@ -23,8 +23,8 @@
   {% elif v and v.status in ('unavailable','no_api') or (c.report_verification == 'pending' and c.provider.integration_mode != 'api_portal') %}
   <div class="alert alert--info" role="status">{{ icon("refresh") }}<div class="alert__body">
     <span class="alert__title">{{ "تعذّر الوصول لنظام الشركة الآن" if v and v.status == 'unavailable' else "سيتحقق موظف الهيئة من البلاغ" }}</span>
-    هذا ليس خطأ منك. يمكنك متابعة التقديم (A-25).</div></div>
-  <div class="field"><label class="label" for="report_opened_on_claimed">تاريخ فتح البلاغ كما تعرفه</label><span class="hint">يُستخدم مؤقتاً، ويُستبدل بالتاريخ الرسمي عند التحقق (A-27)</span>
+    هذا ليس خطأ منك. يمكنك متابعة التقديم.</div></div>
+  <div class="field"><label class="label" for="report_opened_on_claimed">تاريخ فتح البلاغ كما تعرفه</label><span class="hint">يُستخدم مؤقتاً، ويُستبدل بالتاريخ الرسمي عند التحقق</span>
     <input class="input input--w10" type="date" id="report_opened_on_claimed" name="report_opened_on_claimed" value="{{ c.report_opened_on_claimed or '' }}"></div>
   {% endif %}
   <div class="btn-group">

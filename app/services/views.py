@@ -1,4 +1,5 @@
 """View models built from the records: timeline per audience, beneficiary next step (A-28, A-44)."""
+from ..domain import clock as clk
 from ..domain import labels
 from ..domain.state_machine import MACHINE
 from ..models import AuditLog, Message, SlaClock
@@ -51,11 +52,20 @@ def next_step(c) -> dict:
     b = MACHINE.states[c.state].get("beneficiary") or {}
     k = clock_for_state(c)
     text = b.get("next_step", "")
-    text = text.replace("{deadline}", greg(k.due_at) if k else "").replace("{expected_decision}", "قريباً")
-    if "{remaining}" in text and k:
-        from .sla import sla_view
-        v = sla_view(k)
-        text = text.replace("{remaining}", v["text"].replace("متبقٍ ", "").replace(" أيام عمل", "").replace(" عمل", ""))
+    from . import sla
+    cal, now = sla.calendar(), clk.now()
+    late = bool(k and k.due_at < now)
+    if "{deadline}" in text:
+        text = text.replace("{deadline}", (greg(k.due_at) + (" (تأخرنا عنه، ونتابعه الآن)" if late else "")) if k else "قريباً")
+    if "{expected_decision}" in text:             # approval, then a delegate (3 days) or the committee (10 days)
+        simple = c.complexity in ("simple", "medium") and not c.sensitive and not c.seen_by_committee
+        base = max(k.due_at.date(), now.date()) if k else now.date()
+        text = text.replace("{expected_decision}", greg(cal.add_workdays(base, 3 if simple else 10)))
+    if "{remaining}" in text:
+        n = cal.workdays_between(now.date(), k.due_at.date()) if k and not late else 0
+        phrase = ("اليوم" if n <= 0 else "خلال يوم عمل" if n == 1 else "خلال يومي عمل" if n == 2
+                  else f"خلال {n} أيام عمل" if n <= 10 else f"خلال {n} يوم عمل")
+        text = text.replace("خلال {remaining} أيام عمل", phrase).replace("{remaining}", str(n))
     if c.state == "closed":
         text = "أُغلقت: " + labels.CLOSURE.get(c.closure_reason, "")
     return dict(text=text, action_required=b.get("action_required") is True, clock=k)

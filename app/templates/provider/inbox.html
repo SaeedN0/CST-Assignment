@@ -4,7 +4,7 @@
 <div class="page-head"><div class="page-head__text"><span class="caption">{{ current_user.provider.name }}</span><h1>صندوق الوارد من الهيئة</h1>
   <div class="page-head__meta"><span>{{ counts.referral }} إحالة</span><span>{{ counts.info_request }} طلب إفادة</span><span>{{ counts.decision }} قرار للتنفيذ</span></div></div>
   <div class="page-head__actions">{% if key %}<span class="tag tag--success">{{ icon("link") }} الربط الآلي مفعّل · {{ key.key_prefix }}</span>{% else %}<span class="tag">{{ icon("link") }} الرد عبر البوابة فقط</span>{% endif %}</div></div>
-<div class="alert alert--info text-sm">{{ icon("shield") }}<div class="alert__body">تظهر لك بيانات الشكوى اللازمة للمعالجة فقط. هوية المستفيد وعنوانه وبيانات تواصله لا تُشارك مع مقدم الخدمة (A-11). نفس العناصر تصلك عبر <span class="ltr">GET /api/v1/inbox</span> إن كان الربط مفعّلاً، والرد من أي قناة يغلق العنصر في الأخرى.</div></div>
+<div class="alert alert--info text-sm">{{ icon("shield") }}<div class="alert__body">تظهر لك بيانات الشكوى اللازمة للمعالجة فقط. هوية المستفيد وعنوانه وبيانات تواصله لا تُشارك مع مقدم الخدمة. نفس العناصر تصلك عبر <span class="ltr">GET /api/v1/inbox</span> إن كان الربط مفعّلاً، والرد من أي قناة يغلق العنصر في الأخرى.</div></div>
 {% if rows %}
 <div class="card card--flush table-wrap"><table class="table">
   <caption class="visually-hidden">عناصر الصندوق، المفتوحة أولاً</caption>

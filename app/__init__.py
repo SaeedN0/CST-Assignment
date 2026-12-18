@@ -62,6 +62,16 @@ def create_app(config: type = Config) -> Flask:
     from .blueprints import register_blueprints
     register_blueprints(app)
 
+    @app.after_request
+    def security_headers(resp):          # defence in depth (NFR): no framing, no sniffing, local scripts only
+        resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("Referrer-Policy", "same-origin")
+        resp.headers.setdefault("Content-Security-Policy",
+                                "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                                "script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'")
+        return resp
+
     from . import cli
     cli.register(app)
 

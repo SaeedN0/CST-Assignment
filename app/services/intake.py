@@ -21,6 +21,9 @@ def new_draft(user, provider: Provider) -> Complaint:
 
 
 def update_draft(c: Complaint, form: dict) -> None:
+    changed = any(f in form and (form.get(f) or "").strip() != (getattr(c, f) or "") for f in ("report_no", "service_number"))
+    if changed:                                         # round-2: a stale verification kept the old open date
+        c.report_verification, c.report_opened_on, c.report_status = "pending", None, None
     for f in DRAFT_FIELDS:
         if f in form:
             setattr(c, f, (form.get(f) or "").strip())

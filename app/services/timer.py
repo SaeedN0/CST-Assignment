@@ -94,14 +94,17 @@ def tick(now: datetime | None = None) -> dict:
         # 80% warning to the owner (A-06)
         if k.warned_at is None and now >= sla.due_soon_threshold(k) and now <= k.due_at:
             k.warned_at = now
-            owner = c.researcher if c.state in ("in_study", "awaiting_info", "implementation") else None
-            if c.state in ("awaiting_completion", "awaiting_evaluation"):
-                owner = c.beneficiary
-            if k.request_id:                             # a request clock: remind the party it is addressed to (A-44)
+            # the owner named in the model for this state (A-06); a request clock warns the party it is addressed to
+            from .outbox import recipients
+            owner_role = MACHINE.states[c.state].get("owner")
+            payload = {}
+            if k.request_id:
                 r = db.session.get(Request, k.request_id)
-                owner = c.beneficiary if r and r.target == "beneficiary" else owner
+                owner_role = r.target if r else owner_role
+                payload = {"request_id": r.id} if r else {}
+            users = recipients(owner_role, c, payload) if owner_role and owner_role != "system" else []
             emit(c.id, "SlaWarned", {"ref": c.ref_no, "clock": k.clock, "template": "sla_warn",
-                                     "deadline": k.due_at.isoformat(), "user_ids": [owner.id] if owner else []})
+                                     "deadline": k.due_at.isoformat(), "user_ids": [u.id for u in users if u]})
             db.session.commit()
             stats["warned"] += 1
         if now <= k.due_at or k.breached_at:
