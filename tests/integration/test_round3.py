@@ -28,7 +28,9 @@ def test_not_sure_category_and_no_title_still_submit(client):
     assert r.status_code == 302 and "/step/attachments" in r.headers["Location"]
     from app.extensions import db
     c = db.session.get(Complaint, cid)
-    assert c.beneficiary_category_id is None and c.subject and desc.startswith(c.subject)
+    assert c.beneficiary_category_id is None and c.subject and desc.startswith(c.subject.rstrip("…"))
+    cut = c.subject.rstrip("…")
+    assert len(cut) <= 60 and desc[len(cut):len(cut) + 1] in (" ", "")          # whole words only
     client.post(f"/b/c/{cid}/step/attachments", data={"do": "next"})
     review = client.get(f"/b/c/{cid}/step/review").get_data(as_text=True)
     assert "يحدده موظف الهيئة" in review
@@ -70,6 +72,14 @@ def test_worklist_cap_keeps_the_most_overdue(login, user_with, monkeypatch):
     timed = [(min(k.due_at for k in c.clocks if k.stopped_at is None and k.paused_at is None), c) for c in mine
              if any(k.stopped_at is None and k.paused_at is None for k in c.clocks)]
     assert len(timed) >= 2
+    from datetime import timedelta
+    newest = max((c for _, c in timed), key=lambda c: c.id)       # make the newest clearly NOT the most overdue
+    for k in newest.clocks:
+        if k.stopped_at is None:
+            k.due_at = k.due_at + timedelta(days=60)
+    db.session.commit()
+    timed = [(min(k.due_at for k in c.clocks if k.stopped_at is None and k.paused_at is None), c) for c in mine
+             if any(k.stopped_at is None and k.paused_at is None for k in c.clocks)]
     first = min(d for d, _ in timed)
     most_overdue = {c.ref_no for d, c in timed if d == first}
     monkeypatch.setattr(staff, "LIST_CAP", 1)

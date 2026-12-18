@@ -80,7 +80,8 @@ def step(cid, name):
             if "beneficiary_category_id" in request.form and not request.form["beneficiary_category_id"]:
                 c.beneficiary_category_id = None              # "not sure": the triage officer classifies (A-60)
             if not c.subject and c.description:               # the short title is optional: first words of the description
-                c.subject = (c.description.split("\n")[0][:60]).strip()
+                first = c.description.split("\n")[0].strip()          # cut at a word boundary (round-3 review)
+                c.subject = first if len(first) <= 60 else first[:60].rsplit(" ", 1)[0] + "…"
             db.session.commit()
             missing = [lbl for f, lbl in (("description", "الوصف"),) if not getattr(c, f)]
             if c.description and len(c.description) < 30:

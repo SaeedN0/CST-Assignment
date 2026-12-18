@@ -17,12 +17,12 @@
   <div class="field"><label class="label" for="billed_amount">المبلغ في الفاتورة</label><div class="input-affix"><input class="input ltr" id="billed_amount" name="billed_amount" inputmode="decimal" value="{{ c.billed_amount|int if c.billed_amount else '' }}"><span class="input-affix__tag">ر.س</span></div></div>
   <div class="field"><label class="label" for="expected_amount">المبلغ الصحيح في رأيك</label><div class="input-affix"><input class="input ltr" id="expected_amount" name="expected_amount" inputmode="decimal" value="{{ c.expected_amount|int if c.expected_amount is not none else '' }}"><span class="input-affix__tag">ر.س</span></div></div>
 </div></details>
-<details class="details"{% if c.address_city %} open{% endif %}><summary>أضف عنوانك <span class="optional">(اختياري، ولا يظهر للشركة)</span></summary>
+<details class="details"{% if c.address_city %} open{% endif %}><summary>موقعك: المدينة والحي <span class="optional">(اختياري، ولا يظهر للشركة)</span></summary>
 <div class="grid grid-2">
   <div class="field"><label class="label" for="address_city">المدينة</label><input class="input" id="address_city" name="address_city" value="{{ c.address_city or '' }}"></div>
   <div class="field"><label class="label" for="address_district">الحي</label><input class="input" id="address_district" name="address_district" value="{{ c.address_district or '' }}"></div></div></details>
-<details class="details"{% if c.subject %} open{% endif %}><summary>عنوان مختصر للشكوى <span class="optional">(اختياري، ونأخذه من وصفك إن تركته)</span></summary>
-<div class="field"><label class="label" for="subject">العنوان المختصر</label><input class="input" id="subject" name="subject" maxlength="80" value="{{ c.subject }}"></div></details>
+<details class="details"{% if c.subject %} open{% endif %}><summary>موضوع الشكوى في سطر <span class="optional">(اختياري، ونأخذه من وصفك إن تركته)</span></summary>
+<div class="field"><label class="label" for="subject">موضوع الشكوى</label><input class="input" id="subject" name="subject" maxlength="80" value="{{ c.subject }}"></div></details>
 <div class="btn-group"><button class="btn" type="submit">متابعة</button></div>
 </form>
 {% endblock %}

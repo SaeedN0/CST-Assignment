@@ -43,7 +43,7 @@ CLOSURE = {"incomplete": "لم تُستكمل في المهلة", "triage_reject
            "resolved_by_referral": "حُلّت بالإحالة", "resolved_by_silence": "قبول ضمني (لم يصل تقييم)",
            "decided_no_action": "صدر القرار ولا يتطلب إجراء", "implemented": "نُفّذ القرار",
            "non_compliance_referred": "أُحيلت لمخالفة لعدم التزام الشركة"}
-VISIBILITY = {"internal": "داخلي", "beneficiary": "المستفيد", "provider": "مقدم الخدمة", "all": "الطرفان"}
+VISIBILITY = {"internal": "داخلي", "beneficiary": "المستفيد", "provider": "مقدم الخدمة", "all": "يراه موظف الهيئة والشركة"}
 STAGES = ["received", "provider", "evaluation", "study", "closed"]
 
 # Notification texts per model template (A-44). {ref} and {deadline} are filled in by the consumer.

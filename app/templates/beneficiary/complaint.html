@@ -8,7 +8,7 @@
   <div class="page-head__meta">{{ status(c.state) }}<span>قُدّمت {{ c.submitted_at|fulldate }}</span>{% if c.closed_at %}<span>أُغلقت {{ c.closed_at|greg }}</span>{% endif %}</div></div></div>
 <div class="card">{{ stages(c.state, MACHINE, skipped) }}</div>
 
-<div class="split">
+<div class="split split--main-first">
 <div>
   <div class="next-step"><span class="next-step__icon">{{ icon("alert-circle" if ns.action_required else "clock") }}</span><div><span class="next-step__label">{{ "مطلوب منك" if ns.action_required else "الخطوة التالية" }}</span>
     <strong>{{ ns.text }}</strong>{% if ns.clock and c.state not in ('closed','withdrawn') %}<div style="margin-top:var(--s-2)">{{ sla_chip(ns.clock) }}</div>{% endif %}</div></div>
@@ -92,11 +92,12 @@
       <button class="btn btn--secondary btn--sm" type="submit">{{ icon("clip") }} إرسال</button></form>
     {% endif %}
     {% if 'withdraw' in available %}
+    <details class="details"><summary>سحب الشكوى</summary>
     <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='withdraw') }}" class="action-form" onsubmit="return confirm('سحب الشكوى نهائي. متأكد؟')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label class="label" for="wreason">سبب السحب (إلزامي)</label>
       <select class="form-select" id="wreason" name="reason" required>
         <option value="">اختر السبب</option><option>حُلّت المشكلة مع الشركة</option><option>لم أعد أرغب في متابعة الشكوى</option><option>قدّمتها بالخطأ</option><option>سبب آخر</option></select>
-      <button class="btn btn--danger-outline btn--sm btn--block" type="submit" style="margin-top:var(--s-2)">{{ icon("x") }} سحب الشكوى</button></form>
+      <button class="btn btn--danger-outline btn--sm btn--block" type="submit" style="margin-top:var(--s-2)">{{ icon("x") }} سحب الشكوى</button></form></details>
     {% elif c.state not in ('closed','withdrawn') %}
     <p class="locked">{{ icon("lock") }} <span>سحب الشكوى غير متاح بعد رفع نتيجة الدراسة، لأن القرار صار شأناً تنظيمياً.</span></p>
     {% endif %}

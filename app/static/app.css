@@ -43,6 +43,7 @@ body > main, body > .layout { flex: 1 0 auto; }
   .side-nav a { white-space: nowrap; }
   .split { display: flex; flex-direction: column; }
   .split > aside { order: -1; }                                     /* actions right after the case header */
+  .split--main-first > aside { order: 0; }                          /* beneficiary: "what next" before the side panel */
 }
 @media (max-width: 640px) {                                          /* tables become one card per row */
   .table--cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

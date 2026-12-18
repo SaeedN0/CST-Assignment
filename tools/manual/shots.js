@@ -192,6 +192,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
     const wdOwner = first(`SELECT u.full_name FROM complaints c JOIN users u ON u.id=c.beneficiary_id WHERE c.id=${wd}`);
     const q = await session(wdOwner, null);
     await visit(q, `/b/c/${wd}`, '35-beneficiary-timeline', 'متابعة الشكوى والمسار الزمني', true);
+    await q.locator('details:has(#wreason) > summary').click();   // the withdraw form is folded (round 3)
     await q.selectOption('#wreason', { index: 1 });
     q.once('dialog', d => d.accept());
     await Promise.all([q.waitForNavigation({ waitUntil: 'networkidle' }).catch(() => {}),

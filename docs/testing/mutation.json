@@ -38,7 +38,7 @@
   "bug": "a provider sees other providers' complaints",
   "verdict": "equivalent",
   "caught_by": [
-   "44s"
+   "54s"
   ],
   "why": "after BUG-03 the provider scope also requires the provider's own inbox item, and inbox items are only created for the complaint's provider, so dropping the provider filter changes nothing"
  },
@@ -48,6 +48,7 @@
   "caught_by": [
    "tests/conformance/test_model_conformance.py::test_in_state_action_is_offered",
    "tests/integration/test_round2.py::test_late_referral_reply_gets_referral_expired",
+   "tests/integration/test_round3.py::test_completion_timeout_closes_the_completion_request",
    "tests/integration/test_timer.py::test_referral_timeout_moves_to_assigned_through_t11"
   ]
  },
@@ -150,6 +151,9 @@
    "tests/integration/test_round2.py::test_locked_account_cannot_get_a_mobile_code",
    "tests/integration/test_round2.py::test_otp_can_be_resent",
    "tests/integration/test_round2.py::test_reset_code_guessing_locks_the_account_across_new_codes",
+   "tests/integration/test_round3.py::test_first_step_asks_only_for_the_company",
+   "tests/integration/test_round3.py::test_not_sure_category_and_no_title_still_submit",
+   "tests/integration/test_round3.py::test_worklist_cap_keeps_the_most_overdue",
    "tests/integration/test_security.py::test_post_without_csrf_token_is_refused"
   ]
  },
@@ -255,6 +259,20 @@
   "verdict": "caught",
   "caught_by": [
    "tests/unit/test_guards.py::test_delegate_decision_requiring_action_lists_the_actions"
+  ]
+ },
+ "M30": {
+  "bug": "round 3 (launch simulation): T05 leaves the completion request open (BUG-41)",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_round3.py::test_completion_timeout_closes_the_completion_request"
+  ]
+ },
+ "M31": {
+  "bug": "round 3: the worklist caps the newest rows before ordering by deadline (BUG-42)",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_round3.py::test_worklist_cap_keeps_the_most_overdue"
   ]
  }
 }
