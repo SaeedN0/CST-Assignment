@@ -72,6 +72,21 @@ MUTANTS = {
             [("app/services/access.py", ",\n                        exists().where((InboxItem.complaint_id == Complaint.id) & (InboxItem.provider_id == user.provider_id)))", ")", False)]),
     "M23": ("BUG-05 again: lead-level escalations go straight to the manager",
             [("app/services/timer.py", 'level="lead", recipient_id=uid, created_at=now))', 'level="manager", recipient_id=uid, created_at=now))', False)]),
+    "M24": ("round 2: a self-transition does not bump the version (parallel answers strand the case)",
+            [("app/services/transitions.py", '    flag_modified(c, "state")', "    pass", False)]),
+    "M25": ("round 2: reset-code guesses not counted per account",
+            [("app/blueprints/auth.py", "            _fail(user)                                  # counted per account", "            pass  #", False)]),
+    "M26": ("round 2: /demo open outside demo mode",
+            [("app/blueprints/auth.py", '    if not current_app.config["DEMO_MODE"]:\n        return redirect(url_for("auth.login"))\n    if request.method == "POST":\n        logout_user()',
+              '    if request.method == "POST":\n        logout_user()', False)]),
+    "M27": ("round 2: a locked account still gets a mobile code",
+            [("app/blueprints/auth.py", "        if _locked(user):\n            flash(\"أوقف الدخول مؤقتاً بعد 5 محاولات فاشلة. حاول بعد 15 دقيقة\", \"error\")\n            return render_template(\"auth/mobile.html\", mobile=m), 423",
+              "        if False:\n            pass", False)]),
+    "M28": ("round 2: the AI-approval button back as a form nested in the triage form",
+            [("app/templates/staff/case.html", '<div style="margin-top:var(--s-2)"><button class="btn btn--secondary btn--sm" type="submit" formaction="{{ act_url(\'accept_ai_suggestion\') }}" formnovalidate>',
+              '<form method="post" action="{{ act_url(\'accept_ai_suggestion\') }}"><button class="btn btn--secondary btn--sm" type="submit">', False)]),
+    "M29": ("round 2: a delegate decision requiring action without actions (500)",
+            [("app/domain/guards.py", '            and (t == "settlement" or bool(c.form.get("actions")))', "", False)]),
 }
 
 

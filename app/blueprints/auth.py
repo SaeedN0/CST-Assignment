@@ -207,9 +207,11 @@ def _drop_unactivated(u):
     """Remove a sign-up whose OTP was never confirmed, so it cannot squat an ID, mobile or e-mail."""
     OtpCode.query.filter_by(user_id=u.id).delete()
     Notification.query.filter_by(user_id=u.id).delete()
-    BeneficiaryProfile.query.filter_by(user_id=u.id).delete()
-    UserRole.query.filter_by(user_id=u.id).delete()
-    db.session.delete(u)
+    if u.profile is not None:
+        db.session.delete(u.profile)
+    db.session.flush()
+    db.session.expire(u, ["profile"])                 # the deleted profile must not be nulled out again
+    db.session.delete(u)                               # role rows go with it (cascade)
     db.session.flush()
 
 

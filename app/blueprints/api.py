@@ -163,8 +163,12 @@ def complaint(ref):
 def referral_response(ref):
     """INT-05: the same T10 as the portal button, with channel=api."""
     c, row = _complaint(ref)
-    if row is None:
-        return reply(dict(error="not_found"), 404, "POST /referrals/response")
+    if row is None:                                   # A-51: a referral we sent and that has since closed
+        mine = Complaint.query.filter_by(ref_no=ref, provider_id=g.api_provider_id).first()
+        if mine and InboxItem.query.filter_by(complaint_id=mine.id, provider_id=g.api_provider_id, kind="referral").first():
+            c = mine
+        else:
+            return reply(dict(error="not_found"), 404, "POST /referrals/response")
     if c.state != "referred":                         # A-51: the referral item closed (late reply)
         return reply(dict(error="REFERRAL_EXPIRED", stage=_stage(c),
                           message="انتهت المهلة وسُجّلت عدم استجابة، وستصلكم طلبات الباحث إن احتاج"),
