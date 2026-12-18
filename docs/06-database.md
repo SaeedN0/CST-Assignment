@@ -130,7 +130,7 @@
 | **مرفقات** | حسب `attachments.visibility` | `internal` · `beneficiary` · `provider` · `all` |
 
 **كيف يُفرض؟** على ثلاث طبقات:
-1. **`v_provider_complaints`** لا يحتوي أعمدة الهوية والعنوان والتوضيح الحر أصلاً. **مختبر:** `test_provider_view_has_no_personal_data`.
+1. **`v_provider_complaints`** لا يحتوي أعمدة الهوية والعنوان والتوضيح الحر أصلاً. **مختبر:** `test_provider_view_has_no_personal_data`. **ولا يعرض إلا شكوى وصلت صندوق مقدم الخدمة** (شرط `EXISTS` على `inbox_items`، أُضيف بعد المراجعة الخارجية: كان يعرض كل شكاوى مقدم الخدمة في حالات معينة ولو لم تُحل له، D-03). **مختبر:** `test_scope_layer_provider_only_own_inbox`.
 2. **`authz/fields.py`** لبقية الأدوار من `field_access` في النموذج.
 3. **التحقق من البلاغ** يرسل رقمين فقط (NFR-16).
 
