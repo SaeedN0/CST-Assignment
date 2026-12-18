@@ -55,6 +55,7 @@
   <section class="card card--accent"><h2>القرار</h2>
     <p>صدر {{ c.decision.issued_at|fulldate(True) }}: <strong>{{ c.decision.decision_type|decision_label }}</strong>{% if c.decision.issued_via == 'delegate' %} <span class="tag">قرار مفوّض من اللجنة</span>{% endif %}</p>
     <p class="text-pre">{{ c.decision.body }}</p>
+    <p><a class="btn btn--secondary btn--sm" href="{{ url_for('beneficiary.decision', cid=c.id) }}" target="_blank">{{ icon("download") }} تنزيل القرار</a></p>
     {% if c.decision.actions %}<h3 style="font-size:var(--fs-md)">المطلوب من {{ c.provider.name }}{% if c.decision.implementation_due %} قبل {{ c.decision.implementation_due|fulldate }}{% endif %}</h3>
     <ol>{% for a in c.decision.actions %}<li>{{ a.description }} <span class="tag{% if a.status == 'accepted' %} tag--success{% endif %}">{{ {"pending":"بانتظار التنفيذ","submitted":"رُفع الدليل","accepted":"نُفّذ وتحققت الهيئة","rejected":"الدليل غير كافٍ"}[a.status] }}</span></li>{% endfor %}</ol>{% endif %}
   </section>

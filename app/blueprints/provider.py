@@ -3,7 +3,7 @@
 import json
 from datetime import date
 
-from flask import Blueprint, redirect, render_template, url_for
+from flask import Blueprint, abort, redirect, render_template, url_for
 from flask_login import current_user
 from sqlalchemy import text
 
@@ -67,6 +67,21 @@ def item(cid):
     return render_template("provider/item.html", c=c, reasons=reasons, atts=atts, reqs=reqs, answered=answered, referral_clock=referral_clock,
                            decision=decision, response=full.referral_response, state=full.state,
                            category=full.category, extended={r.id: r.extended for r in reqs})
+
+
+@bp.get("/c/<int:cid>/decision")
+@requires_role("provider")
+def decision(cid):
+    """download_decision for the provider: the decision only, never the beneficiary's identity (A-11)."""
+    from ..services.records import audit
+    get_complaint_or_deny(cid, current_user, "provider")
+    c, _ = masked(cid, current_user.provider_id)
+    d = Decision.query.filter_by(complaint_id=cid).first()
+    if d is None or c["state"] not in ("implementation", "closed"):
+        abort(404)
+    audit(cid, current_user.id, "provider", "download_decision")
+    db.session.commit()
+    return render_template("shared/decision.html", d=d, ref=c["ref_no"], provider=current_user.provider.name, for_provider=True)
 
 
 @bp.post("/c/<int:cid>/act/<action>")

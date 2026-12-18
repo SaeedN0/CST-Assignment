@@ -1,0 +1,209 @@
+{
+ "M01": {
+  "bug": "the team lead approves a result he wrote (no separation of duties)",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/unit/test_guards.py::test_lead_never_approves_his_own_result"
+  ]
+ },
+ "M02": {
+  "bug": "a transition is applied without its audit row",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/conformance/test_model_conformance.py::test_actor_can_fire_through_the_ui",
+   "tests/integration/test_journey.py::test_ahmed_full_journey",
+   "tests/integration/test_timer.py::test_referral_timeout_moves_to_assigned_through_t11"
+  ]
+ },
+ "M03": {
+  "bug": "the beneficiary's national ID is shown to the provider",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_access.py::test_provider_screens_never_show_identity",
+   "tests/integration/test_journey.py::test_ahmed_full_journey"
+  ]
+ },
+ "M04": {
+  "bug": "the address is added to the provider view and the API",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/design/test_schema.py::test_provider_view_has_no_personal_data",
+   "tests/integration/test_journey.py::test_ahmed_full_journey",
+   "tests/integration/test_security.py::test_api_json_never_carries_identity_even_escaped"
+  ]
+ },
+ "M05": {
+  "bug": "a provider sees other providers' complaints",
+  "verdict": "equivalent",
+  "caught_by": [
+   "39s"
+  ],
+  "why": "after D-03 the provider scope also requires the provider's own inbox item, and inbox items are only created for the complaint's provider, so dropping the provider filter changes nothing"
+ },
+ "M06": {
+  "bug": "timeout transitions never fire",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/conformance/test_model_conformance.py::test_in_state_action_is_offered",
+   "tests/integration/test_timer.py::test_referral_timeout_moves_to_assigned_through_t11"
+  ]
+ },
+ "M07": {
+  "bug": "in-state actions skip the role/state check",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_layers.py::test_in_state_action_refused_for_wrong_role"
+  ]
+ },
+ "M08": {
+  "bug": "loop limits are not enforced",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/unit/test_state_machine.py::test_limits_are_enforced"
+  ]
+ },
+ "M09": {
+  "bug": "a delegate decides a case he wrote or approved",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/unit/test_guards.py::test_delegate_never_decides_a_case_he_wrote_or_approved"
+  ]
+ },
+ "M10": {
+  "bug": "a researcher sees every complaint",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_layers.py::test_scope_layer_researcher_only_assigned"
+  ]
+ },
+ "M11": {
+  "bug": "'implemented' closure without accepted evidence",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/unit/test_guards.py::test_implemented_closure_needs_every_action_accepted"
+  ]
+ },
+ "M12": {
+  "bug": "'non-compliance' closure always allowed",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/unit/test_guards.py::test_non_compliance_only_after_deadline_or_two_rejections"
+  ]
+ },
+ "M13": {
+  "bug": "the 5-workday rule after the provider report is dropped",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/unit/test_guards.py::test_five_workdays_after_the_provider_report"
+  ]
+ },
+ "M14": {
+  "bug": "no domain event is emitted",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/conformance/test_requirements.py::test_notification_centre",
+   "tests/integration/test_journey.py::test_ahmed_full_journey"
+  ]
+ },
+ "M15": {
+  "bug": "CSRF protection removed",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/conformance/test_links.py::test_no_broken_links_for_any_user_and_role",
+   "tests/conformance/test_model_conformance.py::test_actor_can_fire_through_the_ui",
+   "tests/conformance/test_model_conformance.py::test_in_state_action_is_offered",
+   "tests/conformance/test_model_conformance.py::test_other_roles_cannot_fire",
+   "tests/conformance/test_requirements.py::test_admin_manages_provider_integration_and_keys",
+   "tests/conformance/test_requirements.py::test_beneficiary_sees_list_and_timeline",
+   "tests/conformance/test_requirements.py::test_case_file_gathers_messages_and_files",
+   "tests/conformance/test_requirements.py::test_committee_agenda_by_division",
+   "tests/conformance/test_requirements.py::test_dashboard_indicators",
+   "tests/conformance/test_requirements.py::test_internal_notes_never_reach_beneficiary_or_provider",
+   "tests/conformance/test_requirements.py::test_lockout_after_five_failures",
+   "tests/conformance/test_requirements.py::test_mobile_otp_login",
+   "tests/conformance/test_requirements.py::test_notification_centre",
+   "tests/conformance/test_requirements.py::test_possible_duplicate_is_flagged_not_closed",
+   "tests/conformance/test_requirements.py::test_triage_queue_nearest_deadline_first",
+   "tests/integration/test_access.py::test_beneficiary_cannot_open_others_complaint",
+   "tests/integration/test_access.py::test_dept_sees_question_not_identity",
+   "tests/integration/test_access.py::test_internal_attachment_not_downloadable_by_provider",
+   "tests/integration/test_access.py::test_provider_cannot_see_another_providers_complaint",
+   "tests/integration/test_access.py::test_provider_screens_never_show_identity",
+   "tests/integration/test_access.py::test_role_gate",
+   "tests/integration/test_access.py::test_staff_out_of_scope_is_403",
+   "tests/integration/test_journey.py::test_ahmed_full_journey",
+   "tests/integration/test_review_fixes.py::test_assign_researcher_is_enabled_for_the_lead",
+   "tests/integration/test_review_fixes.py::test_department_sees_only_open_requests_to_it",
+   "tests/integration/test_review_fixes.py::test_manager_sees_only_escalated_complaints",
+   "tests/integration/test_review_fixes.py::test_non_admin_cannot_manage_users",
+   "tests/integration/test_review_fixes.py::test_password_reset_by_email_code",
+   "tests/integration/test_review_fixes.py::test_provider_sees_only_complaints_that_reached_its_inbox",
+   "tests/integration/test_review_fixes.py::test_register_refuses_existing_account",
+   "tests/integration/test_review_fixes.py::test_register_rejects_invalid_input",
+   "tests/integration/test_review_fixes.py::test_reset_does_not_reveal_accounts",
+   "tests/integration/test_review_fixes.py::test_visitor_registers_and_activates_with_otp",
+   "tests/integration/test_security.py::test_post_without_csrf_token_is_refused"
+  ]
+ },
+ "M16": {
+  "bug": "department attachment lock removed (A-30)",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_layers.py::test_department_files_stay_internal"
+  ]
+ },
+ "M17": {
+  "bug": "triage can refer a sensitive complaint to the provider",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/unit/test_guards.py::test_sensitive_or_complex_never_referred_to_the_provider"
+  ]
+ },
+ "M18": {
+  "bug": "a beneficiary sees every complaint",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/conformance/test_model_conformance.py::test_actor_can_fire_through_the_ui",
+   "tests/integration/test_access.py::test_beneficiary_cannot_open_others_complaint",
+   "tests/integration/test_layers.py::test_scope_layer_beneficiary_only_own"
+  ]
+ },
+ "M19": {
+  "bug": "a transition commits half-way (atomicity broken)",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_layers.py::test_transition_and_its_follow_up_are_one_transaction"
+  ]
+ },
+ "M20": {
+  "bug": "D-01 again: researcher_available missing from FORM_GUARDS",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/conformance/test_model_conformance.py::test_actor_can_fire_through_the_ui",
+   "tests/integration/test_review_fixes.py::test_assign_researcher_is_enabled_for_the_lead",
+   "tests/unit/test_state_machine.py::test_form_dependent_guards_are_declared"
+  ]
+ },
+ "M21": {
+  "bug": "D-02 again: anyone may answer any open request",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_review_fixes.py::test_provider_cannot_answer_a_request_to_a_department"
+  ]
+ },
+ "M22": {
+  "bug": "D-03 again: provider scope without the inbox rule",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/integration/test_layers.py::test_scope_layer_provider_only_own_inbox"
+  ]
+ },
+ "M23": {
+  "bug": "D-05 again: lead-level escalations go straight to the manager",
+  "verdict": "caught",
+  "caught_by": [
+   "tests/conformance/test_requirements.py::test_implementation_deadline_is_followed",
+   "tests/integration/test_timer.py::test_study_overdue_escalates_lead_then_manager_not_reassigned"
+  ]
+ }
+}

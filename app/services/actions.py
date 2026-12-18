@@ -57,8 +57,10 @@ def do_rate_satisfaction(c, user, form, uploads, now):
 # ---------------------------------------------------------------- triage
 def do_accept_ai_suggestion(c, user, form, uploads, now):
     s = ClassificationSuggestion.query.filter_by(complaint_id=c.id, outcome=None).first()
-    if s:
+    if s:                                                  # A-18: applied only by this explicit human approval
         c.category_id = s.suggested_category_id
+        c.team_id = s.suggested_team_id or c.team_id
+        s.outcome, s.decided_by, s.decided_at = "accepted", user.id, now
     return {"suggestion": s.id if s else None}
 
 

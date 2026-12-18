@@ -113,7 +113,8 @@
   <form method="post" action="{{ act_url('refer') }}" class="action-form">{{ csrf() }}
     {% if suggestion %}<div class="card card--ai" style="padding:var(--s-3)"><p class="row" style="margin-bottom:var(--s-2)"><span class="tag tag--accent">{{ icon("cpu") }} اقتراح آلي بالكلمات المفتاحية</span><span class="text-sm muted">يحتاج موافقتك (A-18)</span></p>
       <dl class="kv"><dt>التصنيف</dt><dd>{{ suggestion.category.name }}</dd><dt>الفريق</dt><dd>{{ suggestion.team.name if suggestion.team else "—" }}</dd><dt>السبب</dt><dd>{{ suggestion.matched_keywords|length }} كلمات مطابقة: {% for w in suggestion.matched_keywords %}"{{ w }}"{% if not loop.last %}، {% endif %}{% endfor %}</dd>
-      {% if suggestion.outcome %}<dt>القرار</dt><dd>{{ "اعتُمد" if suggestion.outcome == 'accepted' else "عُدّل" }}</dd>{% endif %}</dl></div>{% endif %}
+      {% if suggestion.outcome %}<dt>القرار</dt><dd>{{ "اعتُمد" if suggestion.outcome == 'accepted' else "عُدّل" }}</dd>{% endif %}</dl>
+      {% if not suggestion.outcome and 'accept_ai_suggestion' in avail_names %}<form method="post" action="{{ act_url('accept_ai_suggestion') }}" style="margin-top:var(--s-2)">{{ csrf() }}<button class="btn btn--secondary btn--sm" type="submit">{{ icon("check") }} اعتماد الاقتراح</button> <span class="text-sm muted">أو غيّر التصنيف أدناه (A-18)</span></form>{% endif %}</div>{% endif %}
     <div class="field"><label class="label" for="category_id">التصنيف المعتمد</label><select class="select" id="category_id" name="category_id">
       {% for k in categories %}<option value="{{ k.id }}"{% if (c.category_id or (suggestion.suggested_category_id if suggestion else c.beneficiary_category_id)) == k.id %} selected{% endif %}>{{ k.name }}</option>{% endfor %}</select></div>
     <fieldset><legend class="label">التعقيد</legend>

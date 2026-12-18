@@ -146,6 +146,19 @@ def _ctx(c):
     return build_ctx(c, current_user, "beneficiary", {})
 
 
+@bp.get("/c/<int:cid>/decision")
+@requires_role("beneficiary")
+def decision(cid):
+    """download_decision (model action): the decision as a printable page, saved as PDF from the browser."""
+    from ..services.records import audit
+    c = get_complaint_or_deny(cid, current_user, "beneficiary")
+    if c.decision is None:
+        abort(404)
+    audit(c.id, current_user.id, "beneficiary", "download_decision")
+    db.session.commit()
+    return render_template("shared/decision.html", d=c.decision, ref=c.ref_no, provider=c.provider.name, for_provider=False)
+
+
 @bp.post("/c/<int:cid>/act/<action>")
 @requires_role("beneficiary")
 def act(cid, action):

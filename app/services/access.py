@@ -9,7 +9,7 @@ from sqlalchemy import exists, or_
 
 from ..domain.state_machine import MACHINE
 from ..extensions import db
-from ..models import Complaint, Escalation, InboxItem, Request, User, UserRole
+from ..models import Complaint, Decision, Escalation, InboxItem, Request, User, UserRole
 
 ACCESS = MACHINE.raw["access"]
 STAFF_ROLES = ["triage", "lead", "researcher", "dept", "committee", "delegate", "manager", "exec", "admin"]
@@ -59,7 +59,8 @@ def scope_query(user: User, role: str):
     if role == "researcher":
         return q.filter(Complaint.researcher_id == user.id, Complaint.state.in_(states))
     if role == "committee":
-        return q.filter(or_(Complaint.state.in_(["at_committee"]), Complaint.seen_by_committee.is_(True)))
+        sampled = exists().where((Decision.complaint_id == Complaint.id) & (Decision.sampled_for_review.is_(True)))
+        return q.filter(or_(Complaint.state.in_(["at_committee"]), Complaint.seen_by_committee.is_(True), sampled))   # A-50 sample
     if role == "delegate":
         return q.filter(Complaint.delegate_id == user.id)
     if role == "manager":                             # escalated_in_department (A-48, A-58)

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قرار الهيئة {{ ref }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='cms.css') }}">
+<style>body{background:#fff;padding:24px;max-width:760px;margin:auto}.doc-head{border-bottom:3px solid var(--c-primary);padding-bottom:12px;margin-bottom:16px}
+@media print{.no-print{display:none}body{padding:0}}</style></head>
+<body>
+<div class="doc-head"><p class="caption">منصة شكاوى الخدمات · نموذج تدريبي غير رسمي</p>
+  <h1 style="margin:4px 0">قرار في الشكوى <span class="ltr">{{ ref }}</span></h1>
+  <p class="muted" style="margin:0">ضد {{ provider }} · صدر {{ d.issued_at|fulldate(True) }}{% if d.issued_via == 'delegate' %} · قرار مفوّض من اللجنة{% endif %}</p></div>
+<h2 style="font-size:var(--fs-lg)">نوع القرار: {{ d.decision_type|decision_label }}</h2>
+<p class="text-pre">{{ d.body }}</p>
+{% if d.actions %}<h2 style="font-size:var(--fs-lg)">المطلوب من مقدم الخدمة{% if d.implementation_due %} قبل {{ d.implementation_due|fulldate }}{% endif %}</h2>
+<ol>{% for a in d.actions %}<li>{{ a.description }}</li>{% endfor %}</ol>{% endif %}
+{% if for_provider %}<p class="text-sm muted">بيانات المستفيد محجوبة عن مقدم الخدمة (A-11).</p>{% endif %}
+<p class="no-print"><button class="btn" onclick="window.print()">طباعة أو حفظ PDF</button></p>
+</body></html>

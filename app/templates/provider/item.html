@@ -28,7 +28,7 @@
     {% for q in r.questions %}<p class="text-sm"><strong>{{ q.seq }}. {{ q.question }}</strong>{% if q.answer %}<br>{{ q.answer }}{% endif %}</p>{% endfor %}</section>{% endfor %}
 
   {% if decision %}<section class="card card--accent"><h2 style="font-size:var(--fs-lg)">قرار الهيئة: {{ decision.decision_type|decision_label }}</h2>
-    <p class="text-pre">{{ decision.body }}</p>{% if decision.implementation_due %}<p class="text-sm"><strong>مهلة التنفيذ:</strong> حتى {{ decision.implementation_due|fulldate }}</p>{% endif %}
+    <p class="text-pre">{{ decision.body }}</p><p><a class="btn btn--secondary btn--sm" href="{{ url_for('provider.decision', cid=c.id) }}" target="_blank">{{ icon("download") }} تنزيل القرار</a></p>{% if decision.implementation_due %}<p class="text-sm"><strong>مهلة التنفيذ:</strong> حتى {{ decision.implementation_due|fulldate }}</p>{% endif %}
     <p class="text-sm muted">الهيئة تتابع التنفيذ. ارفعوا دليلاً مستقلاً لكل إجراء (A-34).</p></section>{% endif %}
 </div>
 
@@ -43,8 +43,9 @@
   {% elif reqs %}
   {% for r in reqs %}<form method="post" action="{{ url_for('provider.act', cid=c.id, action='respond_request') }}" class="action-form">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}">
     <p class="row"><span class="tag tag--warning">طلب إفادة</span><span class="ref">{{ r.ref_no }}</span></p>{% if r.clock %}{{ sla_chip(r.clock) }}{% endif %}
-    {% for q in r.questions %}<div class="field"><label class="label" for="a{{ r.id }}_{{ q.seq }}">{{ q.seq }}. {{ q.question }}</label><textarea class="textarea" id="a{{ r.id }}_{{ q.seq }}" name="answer_{{ q.seq }}" style="min-height:70px" required></textarea></div>{% endfor %}
-    <button class="btn btn--block" type="submit">{{ icon("send") }} إرسال الإفادة</button></form>
+    {% for q in r.questions %}<div class="field"><label class="label" for="a{{ r.id }}_{{ q.seq }}">{{ q.seq }}. {{ q.question }}</label><textarea class="textarea" id="a{{ r.id }}_{{ q.seq }}" name="answer_{{ q.seq }}" style="min-height:70px" required>{{ q.answer or "" }}</textarea></div>{% endfor %}
+    <button class="btn btn--block" type="submit">{{ icon("send") }} إرسال الإفادة</button>
+    <button class="btn btn--secondary btn--block" type="submit" formnovalidate formaction="{{ url_for('provider.act', cid=c.id, action='save_response_draft') }}" style="margin-top:var(--s-2)">حفظ كمسودة</button></form>
     {% if not extended[r.id] %}<details class="action action-form"><summary><span class="btn btn--quiet btn--sm btn--block">طلب تمديد المهلة</span></summary>
       <form method="post" action="{{ url_for('provider.act', cid=c.id, action='request_extension') }}">{{ csrf() }}<input type="hidden" name="request_id" value="{{ r.id }}"><textarea class="textarea" name="reason" aria-label="السبب" style="min-height:60px" required></textarea><p class="text-sm muted">يصل للباحث، وهو من يقرر (مرة واحدة)</p><button class="btn btn--secondary btn--sm">إرسال</button></form></details>{% endif %}
   {% endfor %}
