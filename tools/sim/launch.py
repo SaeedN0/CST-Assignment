@@ -275,14 +275,14 @@ def _since(w, c, action_or_state) -> int:
     """Workdays since the complaint entered its current state."""
     from app.models import AuditLog
     a = AuditLog.query.filter_by(complaint_id=c.id, to_state=c.state).order_by(AuditLog.id.desc()).first()
-    since = a.at.date() if a else (c.submitted_at.date() if c.submitted_at else SIM["now"].date())
+    since = a.created_at.date() if a else (c.submitted_at.date() if c.submitted_at else SIM["now"].date())
     return w.wd_between(since, SIM["now"].date())
 
 
 def _cal_since(c) -> int:
     from app.models import AuditLog
     a = AuditLog.query.filter_by(complaint_id=c.id, to_state=c.state).order_by(AuditLog.id.desc()).first()
-    return (SIM["now"].date() - (a.at.date() if a else SIM["now"].date())).days
+    return (SIM["now"].date() - (a.created_at.date() if a else SIM["now"].date())).days
 
 
 def act_beneficiary(w, day, budget):
@@ -360,6 +360,7 @@ def act_dept(w, day, budget):
 
 
 def act_triage(w, day, budget):
+    from app.extensions import db
     from app.models import Category, ClassificationSuggestion
     from app.services import transitions
     from app.services.actions import perform
@@ -382,14 +383,14 @@ def act_triage(w, day, budget):
             w.call("close_at_triage", A, c, "close_at_triage", u, "triage", {"reason": "out_of_scope",
                                                                              "note": "الشكوى من اختصاص جهة أخرى."})
             continue
-        if p["completion"] and c.completion_requests == 0:
+        if p["completion"] and c.completion_count == 0:
             w.call("request_completion", A, c, "request_completion", u, "triage", {"note": "أرفق صورة الفاتورة."})
             continue
         if c.report_verification == "pending":
             w.call("verify_report_manually", perform, c, "verify_report_manually", u, "triage", {})
         sug = ClassificationSuggestion.query.filter_by(complaint_id=c.id, outcome=None).first()
         cat_id = (sug.suggested_category_id if sug and w.rng.random() < .8 else None) or c.beneficiary_category_id
-        cat = Category.query.get(cat_id)
+        cat = db.session.get(Category, cat_id)
         form = {"complexity": p["complexity"], "category_id": cat_id, "sensitive": "1" if cat and cat.always_sensitive else ""}
         refer = (p["complexity"] != "complex" and not form["sensitive"] and not c.recomplaint_after_silence)
         w.call("refer" if refer else "assign_team", A, c, "refer" if refer else "assign_team", u, "triage", form)
@@ -429,7 +430,7 @@ def act_lead(w, day, budget):
             res = c.current_result
             if res and res.author_id == lead.id:
                 continue
-            if p.get("returned") and c.approval_returns == 0 if hasattr(c, "approval_returns") else p.pop("returned", False):
+            if p.get("returned") and c.lead_return_count == 0:
                 w.call("return_result", A, c, "return_result", lead, "lead", {"notes": "وضّح التحليل بالأدلة."})
                 p["returned"] = False
             else:
@@ -458,7 +459,8 @@ def act_researcher(w, day, budget):
         w.plan[c.id] = p
         if c.state == "in_study":
             asked_provider = Request.query.filter(Request.complaint_id == c.id, Request.target == "provider").first()
-            heard = (not c.inbox_items or not [i for i in c.inbox_items if i.kind == "referral"]) and not asked_provider
+            from app.models import InboxItem
+            heard = not InboxItem.query.filter_by(complaint_id=c.id, kind="referral").first() and not asked_provider
             if heard:                                                     # A-56: routed direct, hear the provider first
                 w.call("open_request:provider", A, c, "open_request", u, "researcher",
                        {"target": "provider", "questions": ["أرفقوا سجل الخدمة والفواتير.", "ما إجراؤكم في البلاغ؟"]})
@@ -468,7 +470,7 @@ def act_researcher(w, day, budget):
                        {"target": "dept", "team_id": w.rng.choice(depts).id, "questions": ["هل لدى الشركة مخالفات مشابهة؟"]})
                 continue
             cx = c.complexity or "medium"
-            if _since(w, c, "in_study") >= p["study_days"][cx] or (c.approval_returns or 0) > 0:
+            if _since(w, c, "in_study") >= p["study_days"][cx] or False:
                 w.call("submit_result", A, c, "submit_result", u, "researcher", {
                     "summary": "ملخص الشكوى.", "facts": "الوقائع من السجلات.", "analysis": "التحليل.",
                     "recommendation": "التوصية.", "proposed_type": p["proposed"], "violation_referral": "1" if p["violation"] else ""})
@@ -480,7 +482,7 @@ def act_researcher(w, day, budget):
                                {"action_id": a.id, "reason": "الدليل لا يثبت الإرجاع."})
                     else:
                         w.call("accept_evidence", perform, c, "accept_evidence", u, "researcher", {"action_id": a.id})
-            c2 = type(c).query.get(c.id)
+            c2 = c
             acts = c2.decision.actions if c2.decision else []
             if acts and all(a.status == "accepted" for a in acts):
                 w.call("close_implemented", A, c2, "close_implemented", u, "researcher", {})
@@ -506,6 +508,7 @@ def act_delegate(w, day, budget):
 
 
 def act_committee(w, day, budget):
+    from app.extensions import db
     from app.models import AgendaItem, CommitteeSession
     from app.services import transitions
     A = transitions.apply
@@ -516,10 +519,10 @@ def act_committee(w, day, budget):
     for c in _open(["at_committee"]):
         ai = (AgendaItem.query.filter_by(complaint_id=c.id).join(CommitteeSession)
               .order_by(CommitteeSession.held_on.desc()).first())
-        if ai is None or ai.session.held_on > day or not budget.take(u.id):
+        if ai is None or db.session.get(CommitteeSession, ai.session_id).held_on > day or not budget.take(u.id):
             continue
         p = w.plan.get(c.id) or {}
-        if w.rng.random() < .08 and not c.seen_by_committee_returns if hasattr(c, "seen_by_committee_returns") else w.rng.random() < .08 and (c.committee_returns or 0) == 0:
+        if w.rng.random() < .08 and c.committee_return_count == 0:
             w.call("return_for_study", A, c, "return_for_study", u, "committee", {"notes": "استكمال الدراسة بإفادة الشركة."})
             continue
         ptype = (c.current_result.proposed_type if c.current_result else None) or p.get("proposed", "accept_action")
@@ -531,6 +534,7 @@ def act_committee(w, day, budget):
 
 def act_manager(w, day, budget):
     from app.domain.state_machine import MACHINE
+    from app.extensions import db
     from app.models import Complaint, Escalation
     from app.services.actions import perform
     mgr = users("manager")
@@ -542,7 +546,7 @@ def act_manager(w, day, budget):
         if e.complaint_id in seen or not budget.take(m.id):
             continue
         seen.add(e.complaint_id)
-        c = Complaint.query.get(e.complaint_id)
+        c = db.session.get(Complaint, e.complaint_id)
         acts = [a["action"] for a in MACHINE.in_state_actions(c.state, "manager")]
         if "reassign_escalated" in acts and (c.state != "at_delegate" or (e.ai_suggestion or {}).get("user_id")):
             w.call("reassign_escalated", perform, c, "reassign_escalated", m, "manager",
@@ -583,7 +587,7 @@ def invariants(w: World, day: date):
         running = [k for k in c.clocks if k.stopped_at is None]
         if clock and c.state != "awaiting_info" and not any(k.clock == clock for k in running):
             v.append(("no_running_clock", c.state, c.ref_no))
-        own = [k.clock for k in running if k.request_id is None]
+        own = [k.clock for k in running if k.request_id is None and k.paused_at is None]   # a paused clock waits (A-29)
         if len(own) > 1:
             v.append(("two_state_clocks", c.state, c.ref_no, own))
         reqs = Request.query.filter_by(complaint_id=c.id, status="open", kind="info").count()
@@ -674,12 +678,12 @@ def summary(w: World, started: date, ended: date) -> dict:
     reasons = Counter((c.closure_reason or c.state) for c in closed)
     esc = Counter((e.level, e.outcome or "open") for e in Escalation.query.all())
     breaches = Counter((a.details or {}).get("clock") for a in AuditLog.query.filter_by(action="sla_breached"))
-    timeouts = Counter(a.transition for a in AuditLog.query.filter(AuditLog.role == "system", AuditLog.transition.isnot(None)))
+    timeouts = Counter(a.transition_id for a in AuditLog.query.filter(AuditLog.actor_role == "system", AuditLog.transition_id.isnot(None)))
     notes = Counter(n.user_id for n in Notification.query.all())
     days = max(1, (ended - started).days + 1)
     roles = {}
     for u in User.query.all():
-        rs = [r.role for r in u.roles]
+        rs = list(u.roles)
         if rs:
             roles.setdefault(rs[0], []).append(notes.get(u.id, 0) / days)
     per_role = {r: {"mean": round(statistics.mean(v), 1), "max": round(max(v), 1)} for r, v in roles.items()}
@@ -698,7 +702,7 @@ def summary(w: World, started: date, ended: date) -> dict:
         "breaches_by_clock": dict(breaches),
         "system_transitions": dict(timeouts),
         "escalations": {f"{a}:{b}": n for (a, b), n in esc.items()},
-        "decisions": dict(Counter((d.issued_via, d.decision_type) for d in Decision.query.all()).most_common()),
+        "decisions": {f"{a}:{b}": n for (a, b), n in Counter((d.issued_via, d.decision_type) for d in Decision.query.all()).most_common()},
         "notifications_per_day_by_role": per_role,
         "actions": dict(w.acts.most_common()),
         "refusals": [{"action": a, "message": m, "n": n} for (a, m), n in w.refusals.most_common(40)],
