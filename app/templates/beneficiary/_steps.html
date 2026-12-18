@@ -1,5 +1,5 @@
 <ol class="steps" aria-label="خطوات التقديم">
-{% for s in ["مقدم الخدمة","البلاغ","التفاصيل","المرفقات","المراجعة"] %}
+{% for s in ["الشركة","البلاغ","المشكلة","المرفقات","الإرسال"] %}
   <li class="{% if loop.index < step %}is-done{% elif loop.index == step %}is-current{% endif %}"{% if loop.index == step %} aria-current="step"{% endif %}>{{ s }}</li>
 {% endfor %}
 </ol>

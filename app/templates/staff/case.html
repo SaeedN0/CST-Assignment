@@ -18,7 +18,7 @@
   <section class="card"><h2>الشكوى</h2>
     <p class="text-pre">{{ c.description }}</p>
     <dl class="kv">{% if c.billed_amount %}<dt>المبلغ</dt><dd>{{ c.billed_amount|int }} ر.س بدل {{ (c.expected_amount or 0)|int }} ر.س{% if c.billing_period %} · {{ c.billing_period }}{% endif %}</dd>{% endif %}
-      <dt>رقم الخدمة</dt><dd class="ltr">{{ c.service_number }}</dd><dt>اختيار المستفيد</dt><dd>{{ c.beneficiary_category.name if c.beneficiary_category else "—" }}</dd>
+      <dt>رقم الخدمة</dt><dd class="ltr">{{ c.service_number }}</dd><dt>اختيار المستفيد</dt><dd>{{ c.beneficiary_category.name if c.beneficiary_category else "لم يحدد (لست متأكداً)" }}</dd>
       <dt>العنوان</dt><dd>{{ c.address_city or "—" }}{% if c.address_district %}، {{ c.address_district }}{% endif %} <span class="tag">{{ icon("eye-off") }} لا يظهر للشركة</span></dd></dl>
   </section>
 

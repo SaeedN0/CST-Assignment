@@ -44,9 +44,12 @@ def new():
         if request.form.get("sector") == "postal":
             flash("البريد والطرود ليست من اختصاص المنصة. قدّم شكواك لدى الهيئة العامة للنقل", "warning")
             return redirect(url_for("beneficiary.new"))
-        p = db.session.get(Provider, int(request.form.get("provider_id") or 0))
-        if p is None or p.sector != request.form.get("sector"):
-            flash("اختر مقدم خدمة من القطاع المختار", "error")
+        try:
+            p = db.session.get(Provider, int(request.form.get("provider_id") or 0))
+        except ValueError:
+            p = None
+        if p is None or not p.is_active or (request.form.get("sector") and p.sector != request.form["sector"]):
+            flash("اختر الشركة التي تشتكي منها", "error")
             return render_template("beneficiary/step_provider.html", providers=providers, step=1), 400
         c = intake.new_draft(current_user, p)
         return redirect(url_for("beneficiary.step", cid=c.id, name="report"))
@@ -74,7 +77,12 @@ def step(cid, name):
             else:
                 return redirect(url_for("beneficiary.step", cid=c.id, name="details"))
         elif name == "details":
-            missing = [lbl for f, lbl in (("subject", "العنوان المختصر"), ("description", "الوصف")) if not getattr(c, f)]
+            if "beneficiary_category_id" in request.form and not request.form["beneficiary_category_id"]:
+                c.beneficiary_category_id = None              # "not sure": the triage officer classifies (A-60)
+            if not c.subject and c.description:               # the short title is optional: first words of the description
+                c.subject = (c.description.split("\n")[0][:60]).strip()
+            db.session.commit()
+            missing = [lbl for f, lbl in (("description", "الوصف"),) if not getattr(c, f)]
             if c.description and len(c.description) < 30:
                 missing.append("وصف من 30 حرفاً على الأقل")
             if missing:
