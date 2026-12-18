@@ -27,6 +27,9 @@ CASE_ROLES = ("triage", "lead", "researcher", "dept", "committee", "delegate", "
 
 
 # ---------------------------------------------------------------- worklists
+LIST_CAP = 300                                             # rows rendered; the rest is reached by search
+
+
 @bp.get("/")
 @requires_role(*CASE_ROLES)
 def worklist():
@@ -40,7 +43,15 @@ def worklist():
         like = f"%{term}%"
         q = q.filter(db.or_(Complaint.ref_no.ilike(like), Complaint.service_number.ilike(like), Complaint.subject.ilike(like)))
     items = []
-    for c in q.order_by(Complaint.id.desc()).limit(300).all():
+    # BUG-42 (launch simulation): order by the nearest running deadline BEFORE the cap, so at volume the most overdue
+    # complaints are the ones shown, not the newest ones
+    from ..models import SlaClock
+    due = (db.session.query(SlaClock.complaint_id, db.func.min(SlaClock.due_at).label("due"))
+           .filter(SlaClock.stopped_at.is_(None), SlaClock.paused_at.is_(None)).group_by(SlaClock.complaint_id).subquery())
+    total = q.count()
+    rows = (q.outerjoin(due, due.c.complaint_id == Complaint.id)
+            .order_by(due.c.due.is_(None), due.c.due, Complaint.id.desc()).limit(LIST_CAP).all())
+    for c in rows:
         k = clock_for_state(c)
         acts = [a for a in MACHINE.available(c.state, role, build_ctx(c, current_user, role, {})) if a.enabled and a.transition]
         acts = [a.action for a in acts]
@@ -62,7 +73,8 @@ def worklist():
     if role == "committee":
         sessions = CommitteeSession.query.filter(CommitteeSession.held_on >= clk.today()) \
             .order_by(CommitteeSession.held_on).limit(6).all()
-    return render_template("staff/worklist.html", items=items, title=title, show=show, sessions=sessions, q=term)
+    return render_template("staff/worklist.html", items=items, title=title, show=show, sessions=sessions, q=term,
+                           total=total, cap=LIST_CAP)
 
 
 # ---------------------------------------------------------------- case workspace

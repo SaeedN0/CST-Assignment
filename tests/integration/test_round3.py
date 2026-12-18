@@ -55,3 +55,25 @@ def test_completion_timeout_closes_the_completion_request(app, user_with):
     db.session.expire_all()
     assert db.session.get(Complaint, c.id).state == "closed"
     assert Request.query.filter_by(complaint_id=c.id, status="open").count() == 0
+
+
+def test_worklist_cap_keeps_the_most_overdue(login, user_with, monkeypatch):
+    """BUG-42: the worklist took the newest N complaints before sorting, so at volume the most overdue disappeared."""
+    from app.blueprints import staff
+    from app.models import SlaClock
+    from app.models import Team, User
+    from app.extensions import db
+    team = max(Team.query.filter_by(kind="study"), key=lambda t: Complaint.query.filter_by(team_id=t.id).count())
+    lead = db.session.get(User, team.lead_user_id)
+    from app.services.access import scope_query
+    mine = scope_query(lead, "lead").filter(Complaint.state.notin_(["closed", "withdrawn"])).all()
+    timed = [(min(k.due_at for k in c.clocks if k.stopped_at is None and k.paused_at is None), c) for c in mine
+             if any(k.stopped_at is None and k.paused_at is None for k in c.clocks)]
+    assert len(timed) >= 2
+    first = min(d for d, _ in timed)
+    most_overdue = {c.ref_no for d, c in timed if d == first}
+    monkeypatch.setattr(staff, "LIST_CAP", 1)
+    page = login(lead, "lead").get("/staff/").get_data(as_text=True)
+    import re
+    shown = set(re.findall(r"CMP-\d+-\d+", page))
+    assert shown and shown <= most_overdue and "تظهر أقرب 1 مهلة" in page

@@ -2,7 +2,7 @@
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 <div class="page-head"><div class="page-head__text"><h1>{{ title }}</h1>
-  <div class="page-head__meta"><span>{{ items|length }} شكوى</span><span>{{ items|selectattr("acts")|list|length }} تحتاج إجراءً منك</span></div></div>
+  <div class="page-head__meta"><span>{{ total }} شكوى{% if total > cap %} (تظهر أقرب {{ cap }} مهلة، وابحث للوصول للباقي){% endif %}</span><span>{{ items|selectattr("acts")|list|length }} تحتاج إجراءً منك</span></div></div>
   <div class="page-head__actions filter-chips" role="group" aria-label="تصفية">
     <a class="filter-chip" aria-current="{{ 'true' if show == 'open' else 'false' }}" href="{{ url_for('staff.worklist', show='open') }}">المفتوحة</a>
     <a class="filter-chip" aria-current="{{ 'true' if show == 'all' else 'false' }}" href="{{ url_for('staff.worklist', show='all') }}">الكل</a>
