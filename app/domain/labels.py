@@ -48,6 +48,18 @@ STAGES = ["received", "provider", "evaluation", "study", "closed"]
 
 # Notification texts per model template (A-44). {ref} and {deadline} are filled in by the consumer.
 TEMPLATES = {
+    "leave_reassign": "بدأت إجازة الباحث المسند للشكوى {ref}: أعد إسنادها لباحث متاح.",
+    "reassigned_away": "أُعيد إسناد الشكوى {ref} إلى باحث آخر، ولم تعد في قائمتك.",
+    "act_add_info": "أضاف المستفيد معلومة أو مرفقاً إلى الشكوى {ref}.",
+    "act_extend_request": "مُدّدت مهلة الطلب على الشكوى {ref} مرة واحدة، حتى {deadline}.",
+    "act_request_extension": "طلب مقدم الخدمة تمديد مهلة الإفادة على الشكوى {ref}، والقرار لك.",
+    "act_forward_request": "حُوّل طلب الإيضاح على الشكوى {ref} إلى إدارة أخرى.",
+    "act_schedule_session": "جُدولت الشكوى {ref} في جلسة اللجنة.",
+    "act_review_delegated_sample": "اختارت اللجنة القرار المفوّض في الشكوى {ref} ضمن عينة المراجعة.",
+    "act_upload_evidence": "رفع مقدم الخدمة دليل تنفيذ على الشكوى {ref} بانتظار تحققك.",
+    "act_accept_evidence": "قُبل دليل التنفيذ على الشكوى {ref}.",
+    "act_follow_up_committee": "سجّل مدير الإدارة متابعة للشكوى {ref} لدى اللجنة.",
+    "act_follow_up_escalated": "سجّل مدير الإدارة متابعة للتأخير في الشكوى {ref}.",
     "receipt": "استلمنا شكواك {ref}، ونراجعها خلال يومي عمل.",
     "completion_requested": "مطلوب منك استكمال الشكوى {ref} قبل {deadline}.",
     "completion_received": "استكمل المستفيد الشكوى {ref}.",

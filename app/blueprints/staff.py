@@ -39,6 +39,13 @@ def worklist():
     for c in q.order_by(Complaint.id.desc()).limit(300).all():
         k = clock_for_state(c)
         acts = [a for a in MACHINE.available(c.state, role, build_ctx(c, current_user, role, {})) if a.enabled and a.transition]
+        acts = [a.action for a in acts]
+        today_ = clk.today()
+        if role == "lead" and c.researcher and c.researcher.on_leave(today_) and c.state in ("in_study", "awaiting_info", "implementation"):
+            acts.append("reassign")                        # A-43: the researcher's leave started
+        if role == "researcher" and c.state == "implementation" and c.decision and \
+                any(x.status == "submitted" for x in c.decision.actions):
+            acts.append("accept_evidence")                 # evidence waiting for her
         if role == "dept":
             acts = [a for a in acts if open_requests_for(c, "dept", current_user)]
         items.append(dict(c=c, clock=k, due=k.due_at if k else datetime.max, acts=acts))
@@ -258,6 +265,15 @@ def _save_user(u):
         return "اختر مقدم الخدمة لحساب البوابة"
     if TEAM_ROLES & set(roles) and not team_id:
         return "أدوار الفرز ورئيس الفريق والباحث والإدارة الداخلية تحتاج فريقاً"
+    if u is not None and u.id == current_user.id:
+        return "لا تعدّل حسابك بنفسك: يعدّله مدير نظام آخر (فصل المهام)"
+    if u is not None and u.kind == "beneficiary":
+        return "حسابات المستفيدين لا تُدار من هنا"
+    if "admin" in roles and len(roles) > 1:
+        return "دور مدير النظام لا يُجمع مع أدوار معالجة الشكاوى (فصل المهام)"
+    if u is not None and "admin" in u.roles and "admin" not in roles and \
+            User.query.join(UserRole).filter(UserRole.role == "admin", User.is_active.is_(True)).count() <= 1:
+        return "لا يمكن إزالة آخر مدير نظام"
     clash = User.query.filter(db.func.lower(User.email) == email).first()
     if clash and (u is None or clash.id != u.id):
         return "البريد مستخدم لحساب آخر"

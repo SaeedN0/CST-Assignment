@@ -6,7 +6,7 @@ from flask_login import current_user, login_required
 
 from ..domain.state_machine import MACHINE, TransitionError
 from ..extensions import db
-from ..models import Attachment, Category, Complaint, Provider
+from ..models import Attachment, Category, Complaint, Provider, User
 from ..services import files, intake
 from ..services.access import active_role, get_complaint_or_deny
 from ..services.views import messages_for, next_step, timeline
@@ -185,7 +185,9 @@ def download(att_id):
     role = active_role()
     c = get_complaint_or_deny(a.complaint_id, current_user, role)
     allowed = {"beneficiary": ("beneficiary", "all"), "provider": ("provider", "all"), "dept": ()}.get(role)
-    own = (role == "provider" and a.source == "provider") or (role == "dept" and a.source == "dept")
+    uploader = db.session.get(User, a.uploaded_by) if a.uploaded_by else None
+    own = (role == "provider" and a.source == "provider") or \
+          (role == "dept" and a.source == "dept" and uploader is not None and uploader.team_id == current_user.team_id)
     if allowed is not None and a.visibility not in allowed and not own:   # dept: only its own files (A-38, BUG-04)
         abort(404 if role == "provider" else 403)
     return send_file(files.path_of(a), mimetype=a.mime_type, as_attachment=True, download_name=a.original_name)

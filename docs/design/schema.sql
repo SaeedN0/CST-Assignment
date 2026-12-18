@@ -210,6 +210,8 @@ CREATE TABLE sla_clocks (
     stopped_at   TEXT
 );
 CREATE INDEX ix_sla_running ON sla_clocks(due_at) WHERE stopped_at IS NULL;   -- the scheduler's only query
+CREATE INDEX ix_sla_complaint ON sla_clocks(complaint_id, clock);                -- clock_for_state, per case page
+CREATE INDEX ix_sla_request ON sla_clocks(request_id);
 
 -- Requests: completion (triage -> beneficiary), info (researcher -> provider / dept / beneficiary).
 -- Several can be open at once; the complaint leaves awaiting_info only when the last one closes (A-40).
@@ -254,6 +256,7 @@ CREATE TABLE inbox_items (
     created_at   TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX ix_inbox_provider_open ON inbox_items(provider_id, status);
+CREATE INDEX ix_inbox_complaint ON inbox_items(complaint_id, provider_id);     -- provider scope (own_inbox_items)
 
 CREATE TABLE referral_responses (                            -- A-35
     id             INTEGER PRIMARY KEY,
@@ -497,6 +500,7 @@ CREATE TABLE notifications (                                 -- FR-NTF-04, A-10 
     UNIQUE (event_id, user_id, channel)                        -- idempotent consumer: a retry never double-sends
 );
 CREATE INDEX ix_notifications_unread ON notifications(user_id) WHERE read_at IS NULL;
+CREATE INDEX ix_notifications_event ON notifications(event_id, user_id);       -- de-duplication on every insert
 
 CREATE TABLE integration_log (                               -- FR-INT-07
     id           INTEGER PRIMARY KEY,
@@ -542,3 +546,9 @@ CREATE VIEW v_provider_attachments AS
 SELECT a.id, a.complaint_id, a.original_name, a.mime_type, a.size_bytes, a.created_at
 FROM attachments a
 WHERE a.visibility IN ('provider', 'all');
+
+-- Round-2 review: indexes for the queries the worklists and pages actually run
+CREATE INDEX ix_escalations_open ON escalations(recipient_id, level, outcome);
+CREATE INDEX ix_escalations_complaint ON escalations(complaint_id, clock_id);
+CREATE INDEX ix_messages_complaint ON messages(complaint_id);
+CREATE INDEX ix_otp_user ON otp_codes(user_id, purpose);

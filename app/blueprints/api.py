@@ -96,13 +96,20 @@ def _with_files(c, uploads, visibility, fn):
     return wrapped
 
 
+def _stage(c) -> str:
+    """The beneficiary-facing stage name (A-28), never the internal state id."""
+    from ..domain.state_machine import MACHINE
+    return (MACHINE.states[c.state].get("beneficiary") or {}).get("stage") or "closed"
+
+
 def _run(fn, op, cid):
     try:
         fn()
         return None
     except TransitionError as e:
         db.session.rollback()
-        return reply(dict(error=e.code or "rejected", message=str(e)), 409, op, cid)
+        msg = str(e) if any("\u0600" <= ch <= "\u06ff" for ch in str(e)) else "الإجراء غير متاح في المرحلة الحالية للشكوى"
+        return reply(dict(error=e.code or "rejected", message=msg), 409, op, cid)
     except files.FileRejected as e:
         db.session.rollback()
         return reply(dict(error="file_rejected", message=str(e)), 422, op, cid)
@@ -158,6 +165,10 @@ def referral_response(ref):
     c, row = _complaint(ref)
     if row is None:
         return reply(dict(error="not_found"), 404, "POST /referrals/response")
+    if c.state != "referred":                         # A-51: the referral item closed (late reply)
+        return reply(dict(error="REFERRAL_EXPIRED", stage=_stage(c),
+                          message="انتهت المهلة وسُجّلت عدم استجابة، وستصلكم طلبات الباحث إن احتاج"),
+                     409, "POST /referrals/response", c.id)
     data, uploads = _payload()
     form = dict(outcome=data.get("outcome", ""), body=data.get("body", ""), refunded_amount=data.get("refunded_amount") or 0,
                 channel="api")
@@ -176,8 +187,10 @@ def request_response(ref):
         return reply(dict(error="not_found"), 404, "POST /requests/response")
     data, uploads = _payload()
     answers = {str(k): str(v) for k, v in (data.get("answers") or {}).items()}
-    if r.status != "open":
-        return reply(dict(error="closed", message="الطلب مغلق"), 409, "POST /requests/response", c.id)
+    if r.status != "open":                            # A-51
+        return reply(dict(error="REQUEST_EXPIRED", stage=_stage(c),
+                          message="أُغلق هذا الطلب (انتهت مهلته أو سُحبت الشكوى)، فلا يُقبل الرد عليه"),
+                     409, "POST /requests/response", c.id)
     if any(not answers.get(str(q.seq), "").strip() for q in r.questions):
         return reply(dict(error="invalid", message="أجب عن كل سؤال (seq)"), 422, "POST /requests/response", c.id)
     form = dict(request_id=r.id, answers=answers, channel="api")

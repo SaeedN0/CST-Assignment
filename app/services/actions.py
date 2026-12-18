@@ -18,6 +18,28 @@ def _allowed(c, action, role) -> bool:
                for a in MACHINE.raw.get("actions", []))
 
 
+# Actions whose handler sends its own, more specific message; the others notify as model.yaml lists (W-09).
+SELF_NOTIFYING = {"reassign", "reassign_escalated", "reject_evidence"}
+
+
+def _notify_per_model(c, action, role, form):
+    from .outbox import recipients
+    spec = next((a for a in MACHINE.raw.get("actions", []) if a["action"] == action and a["actor"] == role
+                 and c.state in a["states"]), {})
+    payload = {"request_id": int(form["request_id"])} if str(form.get("request_id", "")).isdigit() else {}
+    users = []
+    for tok in spec.get("notify") or []:
+        if tok == "state_owner":
+            tok = MACHINE.states[c.state].get("owner")
+        elif tok == "request_target" and payload:
+            r = db.session.get(Request, payload["request_id"])
+            tok = r.target if r else None
+        if tok and tok not in ("system", "new_owner", "previous_owner", "beneficiary_if_date_changes"):
+            users += recipients(tok, c, payload)
+    if users:
+        notify(c, f"act_{action}", users, payload)
+
+
 def perform(c, action: str, user: User, role: str, form: dict, uploads=None) -> None:
     if not _allowed(c, action, role):
         raise TransitionError(f"'{role}' may not '{action}' in state '{c.state}'")
@@ -27,6 +49,8 @@ def perform(c, action: str, user: User, role: str, form: dict, uploads=None) -> 
         raise TransitionError("إجراء غير مدعوم في هذا الإصدار", code="unsupported")
     try:
         details = fn(c, user, form, uploads or [], now) or {}
+        if action not in SELF_NOTIFYING:
+            _notify_per_model(c, action, role, form)
         audit(c.id, user.id if user else None, role, action, details=details)
         db.session.commit()
     except Exception:
@@ -79,6 +103,8 @@ def _reassign(c, new_id: int, now):
     old = c.researcher
     c.researcher_id = u.id
     notify(c, "assigned_to_you", [u], {})
+    if old and old.id != u.id:                         # A-51: the previous owner is told too
+        notify(c, "reassigned_away", [old], {})
     return {"from": old.id if old else None, "to": u.id}
 
 
@@ -106,7 +132,7 @@ def do_reassign_escalated(c, user, form, uploads, now):
         c.delegate_id = chosen
         for x in Escalation.query.filter_by(complaint_id=c.id, clock_id=e.clock_id, outcome=None):
             x.outcome, x.decided_by, x.decided_at = outcome, user.id, now
-        emit(c.id, "EscalationResolved", {"ref": c.ref_no, "template": "new_delegated", "user_ids": [chosen]})
+        emit(c.id, "EscalationRaised", {"ref": c.ref_no, "template": "new_delegated", "user_ids": [chosen]})
         return {"escalation": e.id, "outcome": outcome, **details}
     who = db.session.get(User, chosen).full_name if chosen else None
     body = "توجيه مدير الإدارة: " + ((f"الإسناد إلى {who}. " if who and c.state == "assigned" else "")
@@ -115,7 +141,7 @@ def do_reassign_escalated(c, user, form, uploads, now):
     for x in Escalation.query.filter_by(complaint_id=c.id, clock_id=e.clock_id, outcome=None, level="manager"):
         x.decided_by, x.decided_at = user.id, now                  # directive given; still open until the lead acts
     lead = db.session.get(User, c.team.lead_user_id) if c.team and c.team.lead_user_id else None
-    emit(c.id, "EscalationDirective", {"ref": c.ref_no, "template": "escalated", "user_ids": [lead.id] if lead else []})
+    emit(c.id, "EscalationRaised", {"ref": c.ref_no, "template": "escalated", "user_ids": [lead.id] if lead else []})
     return {"escalation": e.id, "directive": body}
 
 
@@ -208,7 +234,6 @@ def do_request_extension(c, user, form, uploads, now):
     r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open").one()
     db.session.add(Message(complaint_id=c.id, author_id=user.id, kind="message", visibility="internal",
                            body=f"طلب {user.provider.name} تمديد مهلة {r.ref_no}: {form.get('reason', '').strip()}"))
-    notify(c, "info_received", [c.researcher] if c.researcher else [], {})
 
 
 def do_save_response_draft(c, user, form, uploads, now):   # provider saves answers without sending (P-04)
@@ -227,13 +252,18 @@ def do_upload_evidence(c, user, form, uploads, now):
         att = files.save(c, f, user=user, source="provider", visibility="internal")
         db.session.add(Evidence(decision_action_id=a.id, attachment_id=att.id, note=form.get("note")))
     a.status = "submitted"
-    notify(c, "info_received", [c.researcher] if c.researcher else [], {})
     return {"action": a.id}
 
 
 def do_forward_request(c, user, form, uploads, now):
+    from ..models import Team
     r = Request.query.filter_by(id=int(form["request_id"]), complaint_id=c.id, status="open", target="dept").one()
-    old, r.target_team_id = r.target_team_id, int(form["team_id"])
+    to = db.session.get(Team, int(form["team_id"]))
+    if r.target_team_id != user.team_id:
+        raise TransitionError("هذا الطلب ليس موجهاً لإدارتك", code="guard")
+    if to is None or to.kind != "internal_dept" or to.id == r.target_team_id:
+        raise TransitionError("اختر إدارة داخلية أخرى", code="form")
+    old, r.target_team_id = r.target_team_id, to.id
     return {"request": r.id, "from_team": old, "to_team": r.target_team_id}
 
 

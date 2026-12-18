@@ -67,3 +67,17 @@ def test_escalation_ends_when_the_owner_acts(app):
     transitions.apply(c, "assign_researcher", lead, "lead", {"researcher_id": r.id})
     assert Escalation.query.filter_by(complaint_id=c.id, outcome=None).count() == 0
     assert Escalation.query.filter_by(complaint_id=c.id, outcome="resolved_by_owner").count() > 0
+
+
+def test_leave_start_tells_the_lead_once(app):
+    """A-43: a researcher's leave starts; the lead is told once per case and the case shows as his to reassign."""
+    from datetime import date
+    from app.models import AuditLog, StaffLeave
+    c = Complaint.query.filter_by(state="in_study").first()
+    db.session.add(StaffLeave(user_id=c.researcher_id, starts_on=date(2020, 1, 1), ends_on=date(2099, 1, 1)))
+    db.session.commit()
+    from app.domain import clock
+    tick(clock.now())
+    tick(clock.now())
+    assert AuditLog.query.filter_by(complaint_id=c.id, action="leave_reassign_needed").count() == 1
+    assert db.session.get(Complaint, c.id).researcher_id is not None        # the system never reassigns by itself

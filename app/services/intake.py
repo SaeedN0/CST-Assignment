@@ -60,7 +60,13 @@ def verify(c: Complaint) -> dict:
 
 
 def submit(c: Complaint, user) -> list[dict]:
-    payloads = transitions.apply(c, "submit", user, "beneficiary", {}, drain=False)
+    from sqlalchemy.exc import IntegrityError
+    try:
+        payloads = transitions.apply(c, "submit", user, "beneficiary", {}, drain=False)
+    except IntegrityError:                    # two submissions took the same next reference number: retry once
+        db.session.rollback()
+        c.ref_no = None
+        payloads = transitions.apply(c, "submit", user, "beneficiary", {}, drain=False)
     _suggest(c)
     from .outbox import drain
     drain()

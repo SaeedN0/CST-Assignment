@@ -21,7 +21,7 @@
     <td class="cell-main"><a href="{{ url_for('staff.case', cid=c.id) }}">{{ c.subject }}</a><span class="cell-sub"><span class="ref">{{ c.ref_no }}</span>{% if role != 'dept' %} · {{ c.beneficiary.full_name }}{% endif %}{% if c.complexity %} · {{ c.complexity|complexity_label }}{% endif %}{% if c.sensitive %} · <span class="tag tag--danger">{{ icon("flag") }} حساسة</span>{% endif %}</span></td>
     <td>{{ c.provider.name }}<span class="cell-sub">{{ labels.SECTORS[c.sector] }}{% if c.provider.integration_mode == 'api_portal' %} · API{% endif %}</span></td>
     <td>{{ status(c.state) }}{% if c.report_verification == 'pending' and c.state in ('submitted','triage') %}<span class="cell-sub"><span class="tag tag--warning">{{ icon("refresh") }} بانتظار التحقق</span></span>{% endif %}</td>
-    <td>{% for a in it.acts[:3] %}<span class="tag tag--primary">{{ a.action|action_label }}</span> {% else %}<span class="muted text-sm">بانتظار طرف آخر</span>{% endfor %}</td>
+    <td>{% for a in it.acts[:3] %}<span class="tag tag--primary">{{ a|action_label }}</span> {% else %}<span class="muted text-sm">بانتظار طرف آخر</span>{% endfor %}</td>
   </tr>
   {% endfor %}
   </tbody></table></div>

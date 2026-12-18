@@ -88,55 +88,86 @@ def tick(now: datetime | None = None) -> dict:
     stats = {"warned": 0, "timeouts": 0, "escalated": 0, "exec": 0}
     running = SlaClock.query.filter(SlaClock.stopped_at.is_(None), SlaClock.paused_at.is_(None)).all()
     for k in running:
-        c = k.complaint
-        if c is None or c.state in ("closed", "withdrawn"):
+        try:
+            _tick_clock(k, now, stats)
+        except Exception as e:                    # one failing clock never stops the run (round-2)
+            db.session.rollback()
+            stats.setdefault("errors", []).append(f"clock {k.id}: {type(e).__name__}")
+    _next_rungs(now, stats)
+    _leave_rule(now, stats)
+    drain()
+    return stats
+
+
+def _leave_rule(now: datetime, stats: dict):
+    """A-43 (FR-TRG-08): when a researcher's leave starts, the team lead is told once per case to reassign it;
+    the worklist marks it "needs you" until he does. The system never reassigns by itself."""
+    from ..models import AuditLog
+    today = now.date()
+    for c in Complaint.query.filter(Complaint.state.in_(["in_study", "awaiting_info", "implementation"]),
+                                    Complaint.researcher_id.isnot(None)).all():
+        r = c.researcher
+        leave = next((lv for lv in r.leaves if lv.starts_on <= today <= lv.ends_on), None) if r else None
+        if leave is None:
             continue
-        # 80% warning to the owner (A-06)
-        if k.warned_at is None and now >= sla.due_soon_threshold(k) and now <= k.due_at:
-            k.warned_at = now
-            # the owner named in the model for this state (A-06); a request clock warns the party it is addressed to
-            from .outbox import recipients
-            owner_role = MACHINE.states[c.state].get("owner")
-            payload = {}
-            if k.request_id:
-                r = db.session.get(Request, k.request_id)
-                owner_role = r.target if r else owner_role
-                payload = {"request_id": r.id} if r else {}
-            users = recipients(owner_role, c, payload) if owner_role and owner_role != "system" else []
-            emit(c.id, "SlaWarned", {"ref": c.ref_no, "clock": k.clock, "template": "sla_warn",
-                                     "deadline": k.due_at.isoformat(), "user_ids": [u.id for u in users if u]})
-            db.session.commit()
-            stats["warned"] += 1
-        if now <= k.due_at or k.breached_at:
-            continue
-        # per-request clock: T17t / T17ts (A-40)
+        if any((x.details or {}).get("until") == leave.ends_on.isoformat() and (x.details or {}).get("researcher") == r.id
+               for x in AuditLog.query.filter_by(complaint_id=c.id, action="leave_reassign_needed")):
+            continue                                        # already told for this leave
+        lead = db.session.get(User, c.team.lead_user_id) if c.team and c.team.lead_user_id else None
+        audit(c.id, None, "system", "leave_reassign_needed", details={"researcher": r.id, "until": leave.ends_on.isoformat()})
+        emit(c.id, "EscalationRaised", {"ref": c.ref_no, "template": "leave_reassign", "user_ids": [lead.id] if lead else []})
+        db.session.commit()
+        stats["leave"] = stats.get("leave", 0) + 1
+
+
+def _tick_clock(k, now, stats):
+    """One clock: 80% warning, timeout transition, or first escalation rung."""
+    c = k.complaint
+    if c is None or c.state in ("closed", "withdrawn"):
+        return
+    # 80% warning to the owner (A-06)
+    if k.warned_at is None and now >= sla.due_soon_threshold(k) and now <= k.due_at:
+        k.warned_at = now
+        # the owner named in the model for this state (A-06); a request clock warns the party it is addressed to
+        from .outbox import recipients
+        owner_role = MACHINE.states[c.state].get("owner")
+        payload = {}
         if k.request_id:
             r = db.session.get(Request, k.request_id)
-            if r and r.status == "open" and c.state == "awaiting_info":
-                try:
-                    transitions.apply(c, "request_timeout", None, "system", {"request_id": r.id}, drain=False)
-                    stats["timeouts"] += 1
-                except TransitionError:
-                    db.session.rollback()
-            k.breached_at = now
-            db.session.commit()
-            continue
-        spec = MACHINE.states[c.state].get("on_timeout") or {}
-        clock_of_state = (MACHINE.states[c.state].get("sla") or {}).get("clock")
-        if clock_of_state != k.clock:
-            continue                                     # a stale clock of an earlier state
-        if spec.get("type") == "transition":
-            t = next(t for t in MACHINE.transitions if t.id == spec["transition"])
+            owner_role = r.target if r else owner_role
+            payload = {"request_id": r.id} if r else {}
+        users = recipients(owner_role, c, payload) if owner_role and owner_role != "system" else []
+        emit(c.id, "SlaWarned", {"ref": c.ref_no, "clock": k.clock, "template": "sla_warn",
+                                 "deadline": k.due_at.isoformat(), "user_ids": [u.id for u in users if u]})
+        db.session.commit()
+        stats["warned"] += 1
+    if now <= k.due_at or k.breached_at:
+        return
+    # per-request clock: T17t / T17ts (A-40)
+    if k.request_id:
+        r = db.session.get(Request, k.request_id)
+        if r and r.status == "open" and c.state == "awaiting_info":
             try:
-                transitions.apply(c, t.action, None, "system", {}, drain=False)
+                transitions.apply(c, "request_timeout", None, "system", {"request_id": r.id}, drain=False)
                 stats["timeouts"] += 1
             except TransitionError:
                 db.session.rollback()
-        elif spec.get("type") == "escalate":
-            k.breached_at = now
-            _escalate(c, k, now, spec)
-            db.session.commit()
-            stats["escalated"] += 1
-    _next_rungs(now, stats)
-    drain()
-    return stats
+        k.breached_at = now
+        db.session.commit()
+        return
+    spec = MACHINE.states[c.state].get("on_timeout") or {}
+    clock_of_state = (MACHINE.states[c.state].get("sla") or {}).get("clock")
+    if clock_of_state != k.clock:
+        return                                     # a stale clock of an earlier state
+    if spec.get("type") == "transition":
+        t = next(t for t in MACHINE.transitions if t.id == spec["transition"])
+        try:
+            transitions.apply(c, t.action, None, "system", {}, drain=False)
+            stats["timeouts"] += 1
+        except TransitionError:
+            db.session.rollback()
+    elif spec.get("type") == "escalate":
+        k.breached_at = now
+        _escalate(c, k, now, spec)
+        db.session.commit()
+        stats["escalated"] += 1
