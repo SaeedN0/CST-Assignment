@@ -1,7 +1,7 @@
 {
  "total": {
-  "n": 314,
-  "passed": 312,
+  "n": 318,
+  "passed": 316,
   "failed": 0,
   "skipped": 2
  },
@@ -28,9 +28,9 @@
    "skipped": 0
   },
   "integration": {
-   "functions": 59,
-   "cases": 64,
-   "passed": 63,
+   "functions": 63,
+   "cases": 68,
+   "passed": 67,
    "failed": 0,
    "skipped": 1
   },

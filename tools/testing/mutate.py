@@ -87,6 +87,10 @@ MUTANTS = {
               '<form method="post" action="{{ act_url(\'accept_ai_suggestion\') }}"><button class="btn btn--secondary btn--sm" type="submit">', False)]),
     "M29": ("round 2: a delegate decision requiring action without actions (500)",
             [("app/domain/guards.py", '            and (t == "settlement" or bool(c.form.get("actions")))', "", False)]),
+    "M30": ("round 3 (launch simulation): T05 leaves the completion request open (BUG-41)",
+            [("app/services/transitions.py", '        r.status = "no_response"\n\n\ndef h_close_at_triage', '        pass\n\n\ndef h_close_at_triage', False)]),
+    "M31": ("round 3: the worklist caps the newest rows before ordering by deadline (BUG-42)",
+            [("app/blueprints/staff.py", ".order_by(due.c.due.is_(None), due.c.due, Complaint.id.desc())", ".order_by(Complaint.id.desc())", False)]),
 }
 
 

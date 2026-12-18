@@ -9,9 +9,9 @@
 | النموذج (Model checks) | 61 | 68 | 68 | 0 | 0 |
 | قاعدة البيانات (DDL) | 18 | 18 | 18 | 0 | 0 |
 | الوحدة (Unit) | 24 | 24 | 24 | 0 | 0 |
-| التكامل (Integration) | 59 | 64 | 63 | 0 | 1 |
+| التكامل (Integration) | 63 | 68 | 67 | 0 | 1 |
 | المطابقة (Conformance) | 26 | 140 | 139 | 0 | 1 |
-| **المجموع** | **188** | **314** | **312** | **0** | **2** |
+| **المجموع** | **192** | **318** | **316** | **0** | **2** |
 
 ## 2. حالات الاختبار (Test Cases)
 
@@ -190,132 +190,136 @@
 | TC-152 | `test_round2.py::test_self_transition_bumps_the_version` | Two parties answering the last two requests at once: the second commit must fail, not strand the case. | — | 1 | ✅ ناجح |
 | TC-153 | `test_round2.py::test_unfinished_signup_does_not_block_the_identity` |  | — | 1 | ✅ ناجح |
 | TC-154 | `test_round2.py::test_withdrawal_tells_provider_and_department` |  | — | 1 | ✅ ناجح |
-| TC-155 | `test_security.py::test_api_json_never_carries_identity_even_escaped` | The API answers JSON with escaped Arabic; check the decoded payload, not the raw bytes (BUG-12). | — | 1 | ✅ ناجح |
-| TC-156 | `test_security.py::test_passwords_and_api_keys_are_hashed` |  | — | 1 | ✅ ناجح |
-| TC-157 | `test_security.py::test_post_without_csrf_token_is_refused` | TestConfig disables CSRF for convenience; the real configuration must refuse a forged POST (NFR). | — | 1 | ✅ ناجح |
-| TC-158 | `test_timer.py::test_escalation_ends_when_the_owner_acts` | BUG-21: the lead assigns after the escalation; it leaves the manager's list (it was shown as still late). | — | 1 | ✅ ناجح |
-| TC-159 | `test_timer.py::test_leave_start_tells_the_lead_once` | A-43: a researcher's leave starts; the lead is told once per case and the case shows as his to reassign. | — | 1 | ✅ ناجح |
-| TC-160 | `test_timer.py::test_referral_timeout_moves_to_assigned_through_t11` |  | — | 1 | ✅ ناجح |
-| TC-161 | `test_timer.py::test_study_overdue_escalates_lead_then_manager_not_reassigned` |  | FR-NTF-03 | 1 | ✅ ناجح |
-| TC-162 | `test_timer.py::test_warning_at_80_percent_once` |  | FR-NTF-03 | 1 | ✅ ناجح |
+| TC-155 | `test_round3.py::test_completion_timeout_closes_the_completion_request` | BUG-41, found by the launch simulation: T05 closed the case but left its completion request open. | — | 1 | ✅ ناجح |
+| TC-156 | `test_round3.py::test_first_step_asks_only_for_the_company` |  | — | 1 | ✅ ناجح |
+| TC-157 | `test_round3.py::test_not_sure_category_and_no_title_still_submit` |  | — | 1 | ✅ ناجح |
+| TC-158 | `test_round3.py::test_worklist_cap_keeps_the_most_overdue` | BUG-42: the worklist took the newest N complaints before sorting, so at volume the most overdue disappeared. | — | 1 | ✅ ناجح |
+| TC-159 | `test_security.py::test_api_json_never_carries_identity_even_escaped` | The API answers JSON with escaped Arabic; check the decoded payload, not the raw bytes (BUG-12). | — | 1 | ✅ ناجح |
+| TC-160 | `test_security.py::test_passwords_and_api_keys_are_hashed` |  | — | 1 | ✅ ناجح |
+| TC-161 | `test_security.py::test_post_without_csrf_token_is_refused` | TestConfig disables CSRF for convenience; the real configuration must refuse a forged POST (NFR). | — | 1 | ✅ ناجح |
+| TC-162 | `test_timer.py::test_escalation_ends_when_the_owner_acts` | BUG-21: the lead assigns after the escalation; it leaves the manager's list (it was shown as still late). | — | 1 | ✅ ناجح |
+| TC-163 | `test_timer.py::test_leave_start_tells_the_lead_once` | A-43: a researcher's leave starts; the lead is told once per case and the case shows as his to reassign. | — | 1 | ✅ ناجح |
+| TC-164 | `test_timer.py::test_referral_timeout_moves_to_assigned_through_t11` |  | — | 1 | ✅ ناجح |
+| TC-165 | `test_timer.py::test_study_overdue_escalates_lead_then_manager_not_reassigned` |  | FR-NTF-03 | 1 | ✅ ناجح |
+| TC-166 | `test_timer.py::test_warning_at_80_percent_once` |  | FR-NTF-03 | 1 | ✅ ناجح |
 
 ### المطابقة (Conformance)
 
 | المعرّف | الاختبار | ماذا يتحقق | المتطلبات | الحالات | النتيجة |
 |---|---|---|---|---|---|
-| TC-163 | `test_links.py::test_no_broken_links_for_any_user_and_role` |  | — | 1 | ✅ ناجح |
-| TC-164 | `test_model_conformance.py::test_actor_can_fire_through_the_ui` |  | FR-CMP-02، FR-CMP-05، FR-CMP-07، FR-CMP-08، FR-COM-01، FR-COM-02، FR-COM-04، FR-COM-05، FR-COM-06، FR-COM-07، FR-DEP-02، FR-FUP-03، FR-FUP-05، FR-INV-01، FR-INV-02، FR-INV-03، FR-INV-06، FR-PRV-02، FR-REF-01، FR-REF-02، FR-REF-03، FR-REF-04، FR-REF-05، FR-REF-06، FR-TRG-02، FR-TRG-03، FR-TRG-05، FR-TRG-06 | 37 | ✅ ناجح |
-| TC-165 | `test_model_conformance.py::test_in_state_action_is_offered` |  | FR-COM-08، FR-FUP-02، FR-INV-05، FR-PRV-04، FR-TRG-04، FR-TRG-07، FR-TRG-08، FR-TRG-09، FR-TRG-10 | 39 | ✅ ناجح |
-| TC-166 | `test_model_conformance.py::test_other_roles_cannot_fire` |  | — | 36 | ✅ ناجح |
-| TC-167 | `test_requirements.py::test_admin_changes_sla_from_now_on` |  | FR-ADM-04 | 1 | ✅ ناجح |
-| TC-168 | `test_requirements.py::test_admin_manages_provider_integration_and_keys` |  | FR-ADM-02، FR-ADM-05 | 1 | ✅ ناجح |
-| TC-169 | `test_requirements.py::test_admin_maps_category_to_team` |  | FR-ADM-03 | 1 | ✅ ناجح |
-| TC-170 | `test_requirements.py::test_audit_log_cannot_be_changed` |  | FR-DOC-03 | 1 | ✅ ناجح |
-| TC-171 | `test_requirements.py::test_beneficiary_is_told_at_each_stage` | FR-NTF-01: every transition that the model says notifies the beneficiary produced a notification. | FR-NTF-01 | 1 | ✅ ناجح |
-| TC-172 | `test_requirements.py::test_beneficiary_sees_list_and_timeline` |  | FR-CMP-06 | 1 | ✅ ناجح |
-| TC-173 | `test_requirements.py::test_case_file_gathers_messages_and_files` |  | FR-DOC-02 | 1 | ✅ ناجح |
-| TC-174 | `test_requirements.py::test_committee_agenda_by_division` |  | FR-COM-03 | 1 | ✅ ناجح |
-| TC-175 | `test_requirements.py::test_dashboard_indicators` |  | FR-RPT-01، FR-RPT-02، FR-RPT-03 | 1 | ✅ ناجح |
-| TC-176 | `test_requirements.py::test_each_role_lands_on_its_own_page` |  | FR-AUTH-05 | 6 | ✅ ناجح |
-| TC-177 | `test_requirements.py::test_every_requirement_is_traced` |  | — | 1 | ✅ ناجح |
-| TC-178 | `test_requirements.py::test_every_transition_writes_its_audit_row` | FR-DOC-01: each fired transition of the seeded journeys has exactly one audit row with its id. | FR-DOC-01 | 1 | ✅ ناجح |
-| TC-179 | `test_requirements.py::test_implementation_deadline_is_followed` |  | FR-FUP-01 | 1 | ✅ ناجح |
-| TC-180 | `test_requirements.py::test_internal_notes_never_reach_beneficiary_or_provider` |  | FR-INV-04 | 1 | ✅ ناجح |
-| TC-181 | `test_requirements.py::test_lockout_after_five_failures` |  | FR-AUTH-06 | 1 | ✅ ناجح |
-| TC-182 | `test_requirements.py::test_mobile_otp_login` |  | FR-AUTH-02 | 1 | ✅ ناجح |
-| TC-183 | `test_requirements.py::test_mock_provider_and_integration_log` |  | FR-INT-01، FR-INT-07، FR-INT-08 | 1 | ✅ ناجح |
-| TC-184 | `test_requirements.py::test_nafath_returns_name_and_id` |  | FR-AUTH-03 | 1 | ✅ ناجح |
-| TC-185 | `test_requirements.py::test_notification_centre` |  | FR-NTF-04 | 1 | ✅ ناجح |
-| TC-186 | `test_requirements.py::test_possible_duplicate_is_flagged_not_closed` |  | FR-CMP-09 | 1 | ✅ ناجح |
-| TC-187 | `test_requirements.py::test_provider_system_down_does_not_block_submission` |  | FR-INT-06 | 1 | ✅ ناجح |
-| TC-188 | `test_requirements.py::test_triage_queue_nearest_deadline_first` |  | FR-TRG-01 | 1 | ✅ ناجح |
+| TC-167 | `test_links.py::test_no_broken_links_for_any_user_and_role` |  | — | 1 | ✅ ناجح |
+| TC-168 | `test_model_conformance.py::test_actor_can_fire_through_the_ui` |  | FR-CMP-02، FR-CMP-05، FR-CMP-07، FR-CMP-08، FR-COM-01، FR-COM-02، FR-COM-04، FR-COM-05، FR-COM-06، FR-COM-07، FR-DEP-02، FR-FUP-03، FR-FUP-05، FR-INV-01، FR-INV-02، FR-INV-03، FR-INV-06، FR-PRV-02، FR-REF-01، FR-REF-02، FR-REF-03، FR-REF-04، FR-REF-05، FR-REF-06، FR-TRG-02، FR-TRG-03، FR-TRG-05، FR-TRG-06 | 37 | ✅ ناجح |
+| TC-169 | `test_model_conformance.py::test_in_state_action_is_offered` |  | FR-COM-08، FR-FUP-02، FR-INV-05، FR-PRV-04، FR-TRG-04، FR-TRG-07، FR-TRG-08، FR-TRG-09، FR-TRG-10 | 39 | ✅ ناجح |
+| TC-170 | `test_model_conformance.py::test_other_roles_cannot_fire` |  | — | 36 | ✅ ناجح |
+| TC-171 | `test_requirements.py::test_admin_changes_sla_from_now_on` |  | FR-ADM-04 | 1 | ✅ ناجح |
+| TC-172 | `test_requirements.py::test_admin_manages_provider_integration_and_keys` |  | FR-ADM-02، FR-ADM-05 | 1 | ✅ ناجح |
+| TC-173 | `test_requirements.py::test_admin_maps_category_to_team` |  | FR-ADM-03 | 1 | ✅ ناجح |
+| TC-174 | `test_requirements.py::test_audit_log_cannot_be_changed` |  | FR-DOC-03 | 1 | ✅ ناجح |
+| TC-175 | `test_requirements.py::test_beneficiary_is_told_at_each_stage` | FR-NTF-01: every transition that the model says notifies the beneficiary produced a notification. | FR-NTF-01 | 1 | ✅ ناجح |
+| TC-176 | `test_requirements.py::test_beneficiary_sees_list_and_timeline` |  | FR-CMP-06 | 1 | ✅ ناجح |
+| TC-177 | `test_requirements.py::test_case_file_gathers_messages_and_files` |  | FR-DOC-02 | 1 | ✅ ناجح |
+| TC-178 | `test_requirements.py::test_committee_agenda_by_division` |  | FR-COM-03 | 1 | ✅ ناجح |
+| TC-179 | `test_requirements.py::test_dashboard_indicators` |  | FR-RPT-01، FR-RPT-02، FR-RPT-03 | 1 | ✅ ناجح |
+| TC-180 | `test_requirements.py::test_each_role_lands_on_its_own_page` |  | FR-AUTH-05 | 6 | ✅ ناجح |
+| TC-181 | `test_requirements.py::test_every_requirement_is_traced` |  | — | 1 | ✅ ناجح |
+| TC-182 | `test_requirements.py::test_every_transition_writes_its_audit_row` | FR-DOC-01: each fired transition of the seeded journeys has exactly one audit row with its id. | FR-DOC-01 | 1 | ✅ ناجح |
+| TC-183 | `test_requirements.py::test_implementation_deadline_is_followed` |  | FR-FUP-01 | 1 | ✅ ناجح |
+| TC-184 | `test_requirements.py::test_internal_notes_never_reach_beneficiary_or_provider` |  | FR-INV-04 | 1 | ✅ ناجح |
+| TC-185 | `test_requirements.py::test_lockout_after_five_failures` |  | FR-AUTH-06 | 1 | ✅ ناجح |
+| TC-186 | `test_requirements.py::test_mobile_otp_login` |  | FR-AUTH-02 | 1 | ✅ ناجح |
+| TC-187 | `test_requirements.py::test_mock_provider_and_integration_log` |  | FR-INT-01، FR-INT-07، FR-INT-08 | 1 | ✅ ناجح |
+| TC-188 | `test_requirements.py::test_nafath_returns_name_and_id` |  | FR-AUTH-03 | 1 | ✅ ناجح |
+| TC-189 | `test_requirements.py::test_notification_centre` |  | FR-NTF-04 | 1 | ✅ ناجح |
+| TC-190 | `test_requirements.py::test_possible_duplicate_is_flagged_not_closed` |  | FR-CMP-09 | 1 | ✅ ناجح |
+| TC-191 | `test_requirements.py::test_provider_system_down_does_not_block_submission` |  | FR-INT-06 | 1 | ✅ ناجح |
+| TC-192 | `test_requirements.py::test_triage_queue_nearest_deadline_first` |  | FR-TRG-01 | 1 | ✅ ناجح |
 
 ## 3. مصفوفة التتبع: المتطلب ← حالات الاختبار
 
 | المتطلب | الأولوية | حالات الاختبار | النتيجة |
 |---|---|---|---|
 | FR-AUTH-01 | M | TC-137، TC-140 | ✅ |
-| FR-AUTH-02 | M | TC-182 | ✅ |
-| FR-AUTH-03 | M | TC-113، TC-184 | ✅ |
+| FR-AUTH-02 | M | TC-186 | ✅ |
+| FR-AUTH-03 | M | TC-113، TC-188 | ✅ |
 | FR-AUTH-04 | M | TC-140 | ✅ |
-| FR-AUTH-05 | M | TC-111، TC-176 | ✅ |
-| FR-AUTH-06 | S | TC-181 | ✅ |
+| FR-AUTH-05 | M | TC-111، TC-180 | ✅ |
+| FR-AUTH-06 | S | TC-185 | ✅ |
 | FR-AUTH-07 | S | TC-133 | ✅ |
 | FR-CMP-01 | M | TC-113 | ✅ |
-| FR-CMP-02 | M | TC-164 | ✅ |
+| FR-CMP-02 | M | TC-168 | ✅ |
 | FR-CMP-03 | M | TC-108، TC-113 | ✅ |
 | FR-CMP-04 | S | TC-113 | ✅ |
-| FR-CMP-05 | M | TC-164 | ✅ |
-| FR-CMP-06 | M | TC-172 | ✅ |
-| FR-CMP-07 | M | TC-164 | ✅ |
-| FR-CMP-08 | S | TC-164 | ✅ |
-| FR-CMP-09 | S | TC-186 | ✅ |
-| FR-TRG-01 | M | TC-188 | ✅ |
-| FR-TRG-02 | M | TC-164 | ✅ |
-| FR-TRG-03 | M | TC-164 | ✅ |
-| FR-TRG-04 | S | TC-165 | ✅ |
-| FR-TRG-05 | M | TC-164 | ✅ |
-| FR-TRG-06 | M | TC-164 | ✅ |
-| FR-TRG-07 | S | TC-165 | ✅ |
-| FR-TRG-09 | M | TC-165 | ✅ |
-| FR-TRG-10 | S | TC-165 | ✅ |
-| FR-TRG-08 | S | TC-165 | ✅ |
-| FR-REF-01 | M | TC-164 | ✅ |
-| FR-REF-02 | M | TC-164 | ✅ |
-| FR-REF-03 | M | TC-164 | ✅ |
-| FR-REF-04 | M | TC-164 | ✅ |
-| FR-REF-05 | M | TC-164 | ✅ |
-| FR-REF-06 | M | TC-164 | ✅ |
-| FR-INV-01 | M | TC-164 | ✅ |
-| FR-INV-02 | M | TC-164 | ✅ |
-| FR-INV-03 | S | TC-164 | ✅ |
-| FR-INV-04 | M | TC-180 | ✅ |
-| FR-INV-05 | C | TC-165 | ✅ |
-| FR-INV-06 | S | TC-164 | ✅ |
+| FR-CMP-05 | M | TC-168 | ✅ |
+| FR-CMP-06 | M | TC-176 | ✅ |
+| FR-CMP-07 | M | TC-168 | ✅ |
+| FR-CMP-08 | S | TC-168 | ✅ |
+| FR-CMP-09 | S | TC-190 | ✅ |
+| FR-TRG-01 | M | TC-192 | ✅ |
+| FR-TRG-02 | M | TC-168 | ✅ |
+| FR-TRG-03 | M | TC-168 | ✅ |
+| FR-TRG-04 | S | TC-169 | ✅ |
+| FR-TRG-05 | M | TC-168 | ✅ |
+| FR-TRG-06 | M | TC-168 | ✅ |
+| FR-TRG-07 | S | TC-169 | ✅ |
+| FR-TRG-09 | M | TC-169 | ✅ |
+| FR-TRG-10 | S | TC-169 | ✅ |
+| FR-TRG-08 | S | TC-169 | ✅ |
+| FR-REF-01 | M | TC-168 | ✅ |
+| FR-REF-02 | M | TC-168 | ✅ |
+| FR-REF-03 | M | TC-168 | ✅ |
+| FR-REF-04 | M | TC-168 | ✅ |
+| FR-REF-05 | M | TC-168 | ✅ |
+| FR-REF-06 | M | TC-168 | ✅ |
+| FR-INV-01 | M | TC-168 | ✅ |
+| FR-INV-02 | M | TC-168 | ✅ |
+| FR-INV-03 | S | TC-168 | ✅ |
+| FR-INV-04 | M | TC-184 | ✅ |
+| FR-INV-05 | C | TC-169 | ✅ |
+| FR-INV-06 | S | TC-168 | ✅ |
 | FR-PRV-01 | M | TC-109، TC-135 | ✅ |
-| FR-PRV-02 | M | TC-164 | ✅ |
+| FR-PRV-02 | M | TC-168 | ✅ |
 | FR-PRV-03 | M | TC-110 | ✅ |
-| FR-PRV-04 | M | TC-165 | ✅ |
+| FR-PRV-04 | M | TC-169 | ✅ |
 | FR-DEP-01 | M | TC-107، TC-127 | ✅ |
-| FR-DEP-02 | M | TC-164 | ✅ |
-| FR-DOC-01 | M | TC-113، TC-178 | ✅ |
-| FR-DOC-02 | M | TC-173 | ✅ |
-| FR-DOC-03 | M | TC-113، TC-170 | ✅ |
+| FR-DEP-02 | M | TC-168 | ✅ |
+| FR-DOC-01 | M | TC-113، TC-182 | ✅ |
+| FR-DOC-02 | M | TC-177 | ✅ |
+| FR-DOC-03 | M | TC-113، TC-174 | ✅ |
 | FR-DOC-04 | M | TC-108 | ✅ |
-| FR-COM-01 | M | TC-164 | ✅ |
-| FR-COM-02 | M | TC-164 | ✅ |
-| FR-COM-03 | S | TC-174 | ✅ |
-| FR-COM-04 | M | TC-164 | ✅ |
-| FR-COM-06 | M | TC-164 | ✅ |
-| FR-COM-07 | M | TC-164 | ✅ |
-| FR-COM-08 | S | TC-165 | ✅ |
-| FR-COM-05 | S | TC-164 | ✅ |
-| FR-NTF-01 | M | TC-113، TC-171 | ✅ |
+| FR-COM-01 | M | TC-168 | ✅ |
+| FR-COM-02 | M | TC-168 | ✅ |
+| FR-COM-03 | S | TC-178 | ✅ |
+| FR-COM-04 | M | TC-168 | ✅ |
+| FR-COM-06 | M | TC-168 | ✅ |
+| FR-COM-07 | M | TC-168 | ✅ |
+| FR-COM-08 | S | TC-169 | ✅ |
+| FR-COM-05 | S | TC-168 | ✅ |
+| FR-NTF-01 | M | TC-113، TC-175 | ✅ |
 | FR-NTF-02 | M | TC-113 | ✅ |
-| FR-NTF-03 | M | TC-161، TC-162 | ✅ |
-| FR-NTF-04 | M | TC-185 | ✅ |
-| FR-FUP-01 | M | TC-179 | ✅ |
-| FR-FUP-02 | M | TC-165 | ✅ |
-| FR-FUP-03 | M | TC-164 | ✅ |
+| FR-NTF-03 | M | TC-165، TC-166 | ✅ |
+| FR-NTF-04 | M | TC-189 | ✅ |
+| FR-FUP-01 | M | TC-183 | ✅ |
+| FR-FUP-02 | M | TC-169 | ✅ |
+| FR-FUP-03 | M | TC-168 | ✅ |
 | FR-FUP-04 | S | TC-113 | ✅ |
-| FR-FUP-05 | M | TC-164 | ✅ |
-| FR-RPT-01 | M | TC-175 | ✅ |
-| FR-RPT-02 | S | TC-175 | ✅ |
-| FR-RPT-03 | S | TC-175 | ✅ |
+| FR-FUP-05 | M | TC-168 | ✅ |
+| FR-RPT-01 | M | TC-179 | ✅ |
+| FR-RPT-02 | S | TC-179 | ✅ |
+| FR-RPT-03 | S | TC-179 | ✅ |
 | FR-RPT-04 | C | TC-124 | ✅ |
 | FR-ADM-01 | M | TC-121، TC-132 | ✅ |
-| FR-ADM-02 | M | TC-168 | ✅ |
-| FR-ADM-03 | M | TC-169 | ✅ |
-| FR-ADM-04 | S | TC-167 | ✅ |
-| FR-ADM-05 | M | TC-168 | ✅ |
-| FR-INT-01 | M | TC-113، TC-183 | ✅ |
+| FR-ADM-02 | M | TC-172 | ✅ |
+| FR-ADM-03 | M | TC-173 | ✅ |
+| FR-ADM-04 | S | TC-171 | ✅ |
+| FR-ADM-05 | M | TC-172 | ✅ |
+| FR-INT-01 | M | TC-113، TC-187 | ✅ |
 | FR-INT-02 | M | TC-113 | ✅ |
 | FR-INT-03 | M | TC-113 | ✅ |
 | FR-INT-04 | M | TC-104، TC-113 | ✅ |
 | FR-INT-05 | M | TC-113 | ✅ |
 | FR-INT-09 | M | TC-105 | ✅ |
-| FR-INT-06 | S | TC-187 | ✅ |
-| FR-INT-07 | M | TC-183 | ✅ |
-| FR-INT-08 | M | TC-183 | ✅ |
+| FR-INT-06 | S | TC-191 | ✅ |
+| FR-INT-07 | M | TC-187 | ✅ |
+| FR-INT-08 | M | TC-187 | ✅ |
 
 **التغطية:** 83 من 83 متطلباً لها اختبار، وكل متطلبات M وS مغطاة (يفرضها `test_every_requirement_is_traced`).
