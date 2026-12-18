@@ -35,7 +35,7 @@
 <aside class="sticky"><section class="card card--action actions-panel"><h2>الإجراء المطلوب منكم</h2>
   {% if state == 'referred' %}
   <form method="post" enctype="multipart/form-data" action="{{ url_for('provider.act', cid=c.id, action='respond_referral') }}">{{ csrf() }}
-    <fieldset><legend class="label">نتيجة المعالجة</legend>{% for k, v in labels.OUTCOMES.items() %}<label class="choice"><input type="radio" name="outcome" value="{{ k }}" required {% if loop.first %}checked{% endif %}><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
+    <fieldset><legend class="label">نتيجة المعالجة</legend>{% for k, v in labels.OUTCOMES.items() %}<label class="choice"><input type="radio" name="outcome" value="{{ k }}" required><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
     <div class="field"><label class="label" for="refunded_amount">المبلغ المُرجع <span class="optional">(إن وجد)</span></label><div class="input-affix" style="max-width:200px"><input class="input ltr" id="refunded_amount" name="refunded_amount" inputmode="decimal"><span class="input-affix__tag">ر.س</span></div></div>
     <div class="field"><label class="label" for="body">الرد</label><span class="hint">يصل للمستفيد كما هو ليقيّمه خلال 5 أيام عمل</span><textarea class="textarea" id="body" name="body" style="min-height:120px" required></textarea></div>
     <div class="field"><label class="label" for="files">مرفق <span class="optional">(اختياري)</span></label><input class="form-control" type="file" id="files" name="files"></div>

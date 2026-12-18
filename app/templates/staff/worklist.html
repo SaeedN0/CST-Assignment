@@ -5,13 +5,18 @@
   <div class="page-head__meta"><span>{{ items|length }} شكوى</span><span>{{ items|selectattr("acts")|list|length }} تحتاج إجراءً منك</span></div></div>
   <div class="page-head__actions filter-chips" role="group" aria-label="تصفية">
     <a class="filter-chip" aria-current="{{ 'true' if show == 'open' else 'false' }}" href="{{ url_for('staff.worklist', show='open') }}">المفتوحة</a>
-    <a class="filter-chip" aria-current="{{ 'true' if show == 'all' else 'false' }}" href="{{ url_for('staff.worklist', show='all') }}">الكل</a></div></div>
+    <a class="filter-chip" aria-current="{{ 'true' if show == 'all' else 'false' }}" href="{{ url_for('staff.worklist', show='all') }}">الكل</a>
+    <a class="filter-chip" aria-current="{{ 'true' if show == 'mine' else 'false' }}" href="{{ url_for('staff.worklist', show='mine') }}">تحتاج إجرائي</a></div></div>
+<form class="search-bar" method="get" role="search" aria-label="بحث في القائمة"><input type="hidden" name="show" value="{{ show }}">
+  <label class="visually-hidden" for="q">بحث برقم الشكوى أو رقم الخدمة أو العنوان</label>
+  <input class="input" id="q" name="q" value="{{ q }}" placeholder="ابحث برقم الشكوى (CMP-...) أو رقم الخدمة أو العنوان">
+  <button class="btn btn--secondary" type="submit">{{ icon("search") }} بحث</button>{% if q %}<a class="btn btn--quiet" href="{{ url_for('staff.worklist', show=show) }}">مسح</a>{% endif %}</form>
 {% if sessions %}
-<section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("calendar") }} جلسات اللجنة القادمة (دائرتان، A-53)</h2>
+<section class="card"><h2 style="font-size:var(--fs-lg)">{{ icon("calendar") }} جلسات اللجنة القادمة (دائرتان)</h2>
   <div class="row">{% for s in sessions %}<span class="tag tag--primary">{{ s.division.name }} · {{ s.held_on|greg }} · {{ s.held_on|hijri }}</span>{% endfor %}</div></section>
 {% endif %}
 {% if items %}
-<div class="card card--flush table-wrap"><table class="table">
+<div class="card card--flush table-wrap"><table class="table table--cards">
   <caption class="visually-hidden">{{ title }} مرتبة بالمطلوب مني ثم المهلة</caption>
   <thead><tr><th scope="col" class="th-sort">المهلة</th><th scope="col">الشكوى</th><th scope="col">مقدم الخدمة</th><th scope="col">الحالة</th><th scope="col">المطلوب منك الآن</th></tr></thead>
   <tbody>

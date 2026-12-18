@@ -11,8 +11,8 @@
 <body class="shell--{{ 'public' if not role or role == 'beneficiary' else 'staff' }}">
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 {% if config.DEMO_MODE %}
-<div class="demo-bar" role="note">نموذج تدريبي بألوان هوية الهيئة، وليس خدمة رسمية · تاريخ النظام {{ today|fulldate(True) }}
-  {% if current_user.is_authenticated %}· <a href="{{ url_for('auth.demo') }}">تبديل المستخدم</a>{% endif %}</div>
+<aside class="demo-bar" aria-label="تنبيه النموذج التدريبي">نموذج تدريبي بألوان هوية الهيئة، وليس خدمة رسمية · تاريخ النظام {{ today|fulldate(True) }}
+  {% if current_user.is_authenticated %}· <a href="{{ url_for('auth.demo') }}">تبديل المستخدم</a>{% endif %}</aside>
 {% endif %}
 <header class="app-header"><div class="app-header__inner">
   <a class="brand" href="{{ url_for('auth.home') }}"><span class="brand__mark" aria-hidden="true"></span>
@@ -28,12 +28,12 @@
     <form method="post" action="{{ url_for('auth.switch_role') }}" class="role-switch">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label class="visually-hidden" for="role-sel">الدور الحالي</label>
-      <select class="select select--sm" id="role-sel" name="role" onchange="this.form.submit()">
+      <select class="select select--sm" id="role-sel" name="role">
         {% for r in current_user.roles|sort %}<option value="{{ r }}"{% if r == role %} selected{% endif %}>{{ r|role_label }}</option>{% endfor %}
-      </select>
+      </select><button class="btn btn--quiet btn--sm" type="submit">تبديل</button>
     </form>
     {% endif %}
-    <a class="icon-btn" href="{{ url_for('auth.notifications') }}" aria-label="الإشعارات{% if unread %}، {{ unread }} غير مقروءة{% endif %}">{{ icon("bell") }}{% if unread %}<span class="dot">{{ unread }}</span>{% endif %}</a>
+    <a class="icon-btn" href="{{ url_for('auth.notifications') }}" aria-label="الإشعارات{% if unread %}، {{ unread }} غير مقروءة{% endif %}">{{ icon("bell") }}{% if unread %}<span class="dot">{{ "9+" if unread > 9 else unread }}</span>{% endif %}</a>
     <div class="user-chip"><span class="avatar" aria-hidden="true">{{ current_user.initials }}</span>
       <span class="user-chip__text">{{ current_user.full_name }}<span class="user-chip__role">{{ role|role_label }}{% if current_user.provider %} · {{ current_user.provider.name }}{% elif current_user.team %} · {{ current_user.team.name }}{% endif %}</span></span></div>
     <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -51,7 +51,7 @@
 
 {% if role and role != 'beneficiary' %}
 <div class="layout">
-  <aside class="sidebar"><nav aria-label="قائمة {{ role|role_label }}"><ul class="side-nav">
+  <aside class="sidebar" aria-label="التنقل"><nav aria-label="قائمة {{ role|role_label }}"><ul class="side-nav">
     <li class="side-nav__label">{{ role|role_label }}</li>
     {% for n in nav %}<li><a href="{{ n.url }}"{% if n.active %} aria-current="page"{% endif %}>{{ icon(n.icon) }}{{ n.label }}{% if n.count %}<span class="count{% if n.alert %} count--alert{% endif %}">{{ n.count }}</span>{% endif %}</a></li>{% endfor %}
   </ul></nav></aside>

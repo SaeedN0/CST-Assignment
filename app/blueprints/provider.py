@@ -3,7 +3,7 @@
 import json
 from datetime import date
 
-from flask import Blueprint, abort, redirect, render_template, url_for
+from flask import Blueprint, abort, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy import text
 
@@ -35,7 +35,11 @@ def masked(cid: int, provider_id: int):
 @requires_role("provider")
 def inbox():
     pid = current_user.provider_id
-    items = (InboxItem.query.filter_by(provider_id=pid).order_by(InboxItem.status != "open", InboxItem.id.desc()).limit(60).all())
+    show = request.args.get("show", "open")              # open items first; history only on request (round-2)
+    q = InboxItem.query.filter_by(provider_id=pid)
+    if show == "open":
+        q = q.filter_by(status="open")
+    items = q.order_by(InboxItem.status != "open", InboxItem.id.desc()).limit(60).all()
     rows = []
     for it in items:
         row, _ = masked(it.complaint_id, pid)
@@ -49,7 +53,7 @@ def inbox():
         rows.append(dict(it=it, c=row, kind=KIND[it.kind], clock=clock))
     counts = {k: sum(1 for r in rows if r["it"].kind == k and r["it"].status == "open") for k in KIND}
     key = ProviderApiKey.query.filter_by(provider_id=pid, revoked_at=None).first()
-    return render_template("provider/inbox.html", rows=rows, counts=counts, key=key)
+    return render_template("provider/inbox.html", rows=rows, counts=counts, key=key, show=show)
 
 
 @bp.get("/c/<int:cid>")

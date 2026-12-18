@@ -33,8 +33,12 @@ def worklist():
     role = active_role()
     show = request.args.get("show", "open")
     q = scope_query(current_user, role)
-    if show == "open":
+    if show in ("open", "mine"):
         q = q.filter(Complaint.state.notin_(["closed", "withdrawn"]))
+    term = (request.args.get("q") or "").strip()
+    if term:                                               # search by reference, service number or subject
+        like = f"%{term}%"
+        q = q.filter(db.or_(Complaint.ref_no.ilike(like), Complaint.service_number.ilike(like), Complaint.subject.ilike(like)))
     items = []
     for c in q.order_by(Complaint.id.desc()).limit(300).all():
         k = clock_for_state(c)
@@ -49,14 +53,16 @@ def worklist():
         if role == "dept":
             acts = [a for a in acts if open_requests_for(c, "dept", current_user)]
         items.append(dict(c=c, clock=k, due=k.due_at if k else datetime.max, acts=acts))
+    if show == "mine":
+        items = [x for x in items if x["acts"]]
     items.sort(key=lambda x: (not x["acts"], x["due"]))          # what needs me first, then nearest deadline
     title = {"triage": "الوارد للفرز", "lead": "شكاوى الفريق", "researcher": "شكاواي المسندة", "dept": "طلبات الإيضاح الواردة",
              "committee": "الشكاوى المرفوعة للجنة", "delegate": "القرارات المفوّضة", "manager": "شكاوى الإدارة"}[role]
     sessions = []
     if role == "committee":
-        sessions = CommitteeSession.query.filter(CommitteeSession.held_on >= clk.today() - timedelta(days=7)) \
+        sessions = CommitteeSession.query.filter(CommitteeSession.held_on >= clk.today()) \
             .order_by(CommitteeSession.held_on).limit(6).all()
-    return render_template("staff/worklist.html", items=items, title=title, show=show, sessions=sessions)
+    return render_template("staff/worklist.html", items=items, title=title, show=show, sessions=sessions, q=term)
 
 
 # ---------------------------------------------------------------- case workspace

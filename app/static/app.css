@@ -26,3 +26,48 @@ details.action[open] > summary .btn { background: var(--c-primary-strong); }
 pre { max-width: 100%; overflow-x: auto; }
 @media (max-width: 480px) { .header-tools { gap: var(--s-2); } .role-switch .select--sm { max-width: 104px; } }
 legend.label { font-size: var(--fs-md, 1rem); float: none; width: auto; }   /* Bootstrap sizes legends as headings */
+
+/* ---- Round-2 UI review ---- */
+td.ltr, th.ltr { display: table-cell; background: none; }            /* .ltr is inline-block for spans, not cells */
+.demo-bar .hijri { color: #C9D1D9; }                                 /* contrast on the dark bar (was 2.6:1) */
+button.icon-btn { border: 0; background: none; }
+body { min-height: 100vh; display: flex; flex-direction: column; }  /* footer at the bottom on short pages */
+body > main, body > .layout { flex: 1 0 auto; }
+@media (min-width: 901px) {                                          /* the actions panel scrolls inside itself, */
+  .sticky { max-height: calc(100vh - 2rem); overflow: auto; }       /* so a focused button is never off-screen */
+}
+@media (max-width: 900px) {                                          /* staff navigation stays on phones */
+  .sidebar { display: block; border-inline-end: 0; border-bottom: 1px solid var(--c-border); padding: var(--s-2) var(--s-3); }
+  .side-nav { display: flex; gap: var(--s-2); overflow-x: auto; margin: 0; }
+  .side-nav__label { display: none; }
+  .side-nav a { white-space: nowrap; }
+  .split { display: flex; flex-direction: column; }
+  .split > aside { order: -1; }                                     /* actions right after the case header */
+}
+@media (max-width: 640px) {                                          /* tables become one card per row */
+  .table--cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table--cards, .table--cards tbody, .table--cards tr, .table--cards td { display: block; width: 100%; }
+  .table--cards tr { border: 1px solid var(--c-border); border-radius: var(--r-md); margin-bottom: var(--s-3); padding: var(--s-2) var(--s-3); background: var(--c-surface); }
+  .table--cards td { border: 0; padding: 4px 0; }
+  .table--cards td[data-label]::before { content: attr(data-label) ": "; color: var(--c-muted); font-size: var(--fs-xs); }
+}
+.stages li.is-skipped { color: var(--c-muted); text-decoration: line-through; }   /* a stage the complaint did not go through */
+.stages li.is-skipped::before { background: var(--c-success); }
+.stages li.is-skipped::after { background: var(--c-surface); border-style: dashed; border-color: var(--c-border-strong); }
+.stages li.is-current::after { background: var(--c-primary); border-color: var(--c-primary); }   /* solid: gradient is for the logo only */
+.search-bar { display: flex; gap: var(--s-2); margin-bottom: var(--s-4); flex-wrap: wrap; }
+.search-bar .input { flex: 1 1 260px; }
+/* public landing */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6); align-items: center; padding: var(--s-6) 0 var(--s-4); }
+.hero h1 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem); line-height: 1.35; margin: var(--s-2) 0 var(--s-3); }
+.hero .lead { font-size: var(--fs-md, 1.05rem); color: var(--c-ink-2); max-width: 60ch; }
+.btn--lg { padding: var(--s-3) var(--s-5); font-size: var(--fs-md, 1.05rem); }
+.steps-row { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.steps-row li { display: flex; flex-direction: column; gap: var(--s-1); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: var(--s-4); }
+.steps-row__n { width: 32px; height: 32px; border-radius: 50%; background: var(--c-primary-tint); color: var(--c-primary); display: inline-grid; place-items: center; font-weight: 700; }
+@media (max-width: 760px) { .hero, .steps-row { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .layout > *, .sidebar, .side-nav { min-width: 0; max-width: 100vw; }
+  .sidebar { overflow: hidden; }
+}

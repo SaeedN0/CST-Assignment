@@ -5,11 +5,11 @@
   <div>
     <h1>الدخول إلى منصة شكاوى الخدمات</h1>
     <p class="muted">قدّم شكواك ضد مقدم خدمة اتصالات أو فضاء أو تقنية، وتابعها حتى الإغلاق. اختر وسيلة الدخول.</p>
-    <a class="method method--recommended" href="{{ url_for('auth.nafath') }}"><span class="method__icon">{{ icon("shield") }}</span>
+    <a class="method method--recommended" href="{{ url_for('auth.nafath', next=request.args.get('next')) }}"><span class="method__icon">{{ icon("shield") }}</span>
       <span class="method__body"><strong>الدخول عبر نفاذ</strong><span>للمواطنين والمقيمين، بلا كلمة مرور.</span></span><span class="tag tag--primary">موصى به</span></a>
     <a class="method" href="{{ url_for('auth.mobile') }}"><span class="method__icon">{{ icon("phone") }}</span>
       <span class="method__body"><strong>الدخول برقم الجوال</strong><span>رمز تحقق من 6 أرقام برسالة نصية.</span></span></a>
-    <a class="method" href="{{ url_for('auth.password') }}"><span class="method__icon">{{ icon("mail") }}</span>
+    <a class="method" href="{{ url_for('auth.password', next=request.args.get('next')) }}"><span class="method__icon">{{ icon("mail") }}</span>
       <span class="method__body"><strong>البريد الإلكتروني وكلمة المرور</strong><span>للمستفيدين وموظفي الهيئة ومقدمي الخدمات.</span></span></a>
     <a class="method" href="{{ url_for('auth.register') }}"><span class="method__icon">{{ icon("users") }}</span>
       <span class="method__body"><strong>إنشاء حساب جديد</strong><span>بالجوال والبريد، ويشمل الزوار بجواز السفر.</span></span></a>

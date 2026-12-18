@@ -64,7 +64,7 @@ def context():
     if current_user.is_authenticated:
         unread = Notification.query.filter_by(user_id=current_user.id, channel="in_app", read_at=None).count()
     return dict(role=role, nav=nav_for(role) if role else [], unread=unread, today=clk.today(),
-                portal_name=PORTAL.get(role, "البوابة الداخلية"))
+                portal_name=PORTAL.get(role, "البوابة الداخلية" if role else "بوابة المستفيدين"))
 
 
 def parse_form() -> dict:
@@ -103,7 +103,7 @@ def run_action(c: Complaint, action: str, role: str) -> bool:
             transitions.apply(c, action, current_user, role, form)
         else:
             in_state.perform(c, action, current_user, role, form, uploads)
-        flash("تم: " + _label(action), "success")
+        flash(SUCCESS.get(action, "تم: " + _label(action)), "success")
         return True
     except (TransitionError, files.FileRejected) as e:
         db.session.rollback()
@@ -126,6 +126,18 @@ def run_action(c: Complaint, action: str, role: str) -> bool:
         _discard(saved)
         flash(f"حقل مطلوب ناقص: {e}", "error")
     return False
+
+
+SUCCESS = {  # what happened, in the user's words (round-2: the flash echoed the button)
+    "open_triage": "بدأ الفرز. الشكوى الآن في قائمتك قيد الفرز.", "refer": "أُحيلت الشكوى لمقدم الخدمة، ومهلته 5 أيام عمل.",
+    "assign_team": "أُسندت الشكوى للفريق المختص.", "assign_researcher": "أُسندت للباحث وبدأت مهلة الدراسة.",
+    "open_request": "أُرسل الطلب، وستصلك الإفادة أو تنتهي مهلتها.", "submit_result": "رُفعت النتيجة لاعتماد رئيس الفريق.",
+    "approve_result": "اعتُمدت النتيجة ووُجّهت لصاحب القرار.", "return_result": "أُعيدت النتيجة للباحث مع ملاحظاتك.",
+    "record_decision": "صدر القرار وأُخطرت الأطراف.", "respond_request": "أُرسلت الإفادة للباحث. شكراً لكم.",
+    "respond_referral": "أُرسل ردكم للمستفيد ليقيّمه.", "accept_response": "أُغلقت شكواك على أنها حُلّت. شاركنا رأيك.",
+    "reject_response": "سُجّل رفضك، وتنتقل شكواك للدراسة لدى فريق الهيئة.", "withdraw": "سُحبت الشكوى وأُبلغت الأطراف.",
+    "close_implemented": "أُغلقت الشكوى بثبوت التنفيذ.", "upload_evidence": "رُفع الدليل وينتظر تحقق الباحث.",
+}
 
 
 def _discard(saved):

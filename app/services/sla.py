@@ -98,6 +98,11 @@ def apply_effects(complaint, effects: dict, now: datetime) -> SlaClock | None:
 
 
 # ---------------------------------------------------------------- view for templates
+def days_ar(n: int, genitive: bool = False) -> str:
+    """Arabic number agreement for working days: يوم عمل · يوما عمل · 3–10 أيام عمل · 11+ يوم عمل."""
+    return "يوم عمل" if n == 1 else ("يومي عمل" if genitive else "يوما عمل") if n == 2 else f"{n} أيام عمل" if 3 <= n <= 10 else f"{n} يوم عمل"
+
+
 def sla_view(c: SlaClock | None) -> dict | None:
     """Text + business days + bar + status; never colour alone (WCAG 1.4.1)."""
     if c is None:
@@ -107,19 +112,18 @@ def sla_view(c: SlaClock | None) -> dict | None:
     total = max(1, cal.workdays_between(c.started_at.date(), c.due_at.date()))
     if c.paused_at:
         left = cal.workdays_between(c.paused_at.date(), c.due_at.date())
-        return dict(status="paused", text=f"متوقفة مؤقتاً · {left} أيام عمل متبقية", due=c.due_at,
+        return dict(status="paused", text=f"متوقفة مؤقتاً · متبقٍ {days_ar(left)}", due=c.due_at,
                     pct=int(100 * left / total), icon="pause")
     if c.stopped_at:
         return dict(status="ok", text="انتهت المرحلة", due=c.due_at, pct=100, icon="check")
     if now > c.due_at:
         late = cal.workdays_between(c.due_at.date(), now.date())
-        return dict(status="late", text=f"متجاوزة بـ {late} يوم عمل" if late else "متجاوزة اليوم",
+        return dict(status="late", text=f"متجاوزة بـ {days_ar(late, genitive=True)}" if late else "انتهت اليوم",
                     due=c.due_at, pct=100, icon="alert")
     left = cal.workdays_between(now.date(), c.due_at.date())
     used = 1 - left / total
     status = "warn" if used >= DEFAULT_WARN or left <= 1 else "ok"
-    text = "تنتهي اليوم" if left == 0 else ("متبقٍ يوم عمل" if left == 1 else
-                                           ("متبقٍ يوما عمل" if left == 2 else f"متبقٍ {left} أيام عمل"))
+    text = "تنتهي اليوم" if left == 0 else f"متبقٍ {days_ar(left)}"
     return dict(status=status, text=text, due=c.due_at, pct=max(5, int(100 * left / total)), icon="clock")
 
 

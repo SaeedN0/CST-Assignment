@@ -23,14 +23,15 @@
 {%- endif -%}
 {%- endmacro %}
 
-{% macro stages(state, MACHINE) -%}
+{% macro stages(state, MACHINE, skipped=[]) -%}
 {%- set cur = MACHINE.stage(state) -%}
 {%- set names = {"received":"الاستلام والمراجعة","provider":"لدى مقدم الخدمة","evaluation":"تقييمك للرد","study":"الدراسة والقرار","closed":"الإغلاق"} -%}
 {%- set order = ["received","provider","evaluation","study","closed"] -%}
 {%- set idx = order.index(cur) if cur in order else -1 -%}
 <ol class="stages" aria-label="مراحل الشكوى">
 {%- for s in order %}
-  <li class="{% if loop.index0 < idx %}is-done{% elif loop.index0 == idx %}is-current{% endif %}"{% if loop.index0 == idx %} aria-current="step"{% endif %}>{{ names[s] }}</li>
+  {%- set skip = s in skipped and loop.index0 < idx %}
+  <li class="{% if skip %}is-skipped{% elif loop.index0 < idx %}is-done{% elif loop.index0 == idx %}is-current{% endif %}"{% if loop.index0 == idx %} aria-current="step"{% endif %}>{{ names[s] }}{% if skip %}<span class="visually-hidden"> (لم تمر بها)</span>{% endif %}</li>
 {%- endfor %}
 </ol>
 {%- endmacro %}

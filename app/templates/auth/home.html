@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}
+{% block title %}قدّم شكواك ضد مقدم خدمة{% endblock %}
+{% block public %}
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero__text">
+    <p class="caption">خدمة إلكترونية · الاتصالات والفضاء والتقنية</p>
+    <h1 id="hero-h">لم تُحل مشكلتك مع مقدم الخدمة؟ قدّم شكواك، وتابعها حتى القرار.</h1>
+    <p class="lead">نتحقق من بلاغك لدى الشركة آلياً، ونمنحها فرصة أخيرة للحل، وإن لم تُحل يدرسها فريق مختص ويصدر فيها قرار ملزم. تعرف في كل لحظة أين شكواك ومتى الخطوة التالية.</p>
+    <div class="btn-group"><a class="btn btn--lg" href="{{ url_for('auth.login') }}">{{ icon("plus") }} قدّم شكوى</a>
+      <a class="btn btn--secondary btn--lg" href="{{ url_for('auth.login') }}">{{ icon("search") }} تابع شكوى</a></div>
+  </div>
+  <form class="card hero__track" method="get" action="{{ url_for('auth.track') }}" role="search" aria-label="تتبع شكوى">
+    <h2 style="font-size:var(--fs-lg)">تتبع شكواك</h2>
+    <label class="label" for="ref">الرقم المرجعي</label>
+    <input class="input ltr" id="ref" name="ref" placeholder="CMP-2026-00417" required>
+    <p class="hint text-sm muted">ندخلك أولاً بنفاذ أو الجوال، ثم نفتح الشكوى مباشرة.</p>
+    <button class="btn btn--block" type="submit">تتبع</button>
+  </form>
+</section>
+
+<section aria-labelledby="steps-h" style="margin-top:var(--s-6)">
+  <h2 id="steps-h">قبل أن تشتكي: ثلاث خطوات</h2>
+  <ol class="steps-row">
+    <li><span class="steps-row__n">1</span><strong>بلّغ مقدم الخدمة</strong><span class="muted">واحصل على رقم البلاغ من الشركة.</span></li>
+    <li><span class="steps-row__n">2</span><strong>امنحه 5 أيام عمل</strong><span class="muted">هذه مهلته النظامية للحل.</span></li>
+    <li><span class="steps-row__n">3</span><strong>قدّم شكواك هنا</strong><span class="muted">برقم البلاغ، ونتحقق منه لدى الشركة مباشرة.</span></li>
+  </ol>
+</section>
+
+<section class="grid grid-3" style="margin-top:var(--s-6)" aria-label="لماذا هذه الخدمة">
+  <div class="card"><h3>{{ icon("clock") }} مهل معلنة</h3><p class="muted" style="margin:0">لكل مرحلة مهلة ومسؤول، وترى الموعد المتوقع لكل خطوة.</p></div>
+  <div class="card"><h3>{{ icon("shield") }} بياناتك محمية</h3><p class="muted" style="margin:0">لا ترى الشركة هويتك ولا عنوانك، بل ما يلزم لحل المشكلة فقط.</p></div>
+  <div class="card"><h3>{{ icon("check") }} أنت من يقرر</h3><p class="muted" style="margin:0">لا تُغلق شكواك بعد رد الشركة إلا بقبولك، وإن رفضت تُدرس.</p></div>
+</section>
+
+<div class="alert alert--info" style="margin-top:var(--s-6)">{{ icon("info") }}<div class="alert__body"><span class="alert__title">خارج نطاق الخدمة</span>البريد والطرود تتبع الهيئة العامة للنقل. هذه المنصة نموذج تدريبي بألوان الهوية، وليست خدمة رسمية.</div></div>
+{% if config.DEMO_MODE %}<p class="text-sm muted" style="margin-top:var(--s-4)">للعرض: <a href="{{ url_for('auth.demo') }}">الدخول التجريبي حسب الدور</a></p>{% endif %}
+{% endblock %}

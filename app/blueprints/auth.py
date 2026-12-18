@@ -60,7 +60,20 @@ def _fail(user):
 def home():
     if current_user.is_authenticated:
         return redirect(url_for(_landing(current_user)))
-    return redirect(url_for("auth.login"))
+    return render_template("auth/home.html")
+
+
+@bp.get("/track")
+def track():
+    """Track by reference: after sign-in, open the beneficiary's own complaint (never someone else's)."""
+    ref = (request.args.get("ref") or "").strip().upper()
+    if not current_user.is_authenticated:
+        return redirect(url_for("auth.login", next=url_for("auth.track", ref=ref)))
+    c = scope_query(current_user, active_role()).filter(Complaint.ref_no == ref).first() if ref else None
+    if c is None:
+        flash("لم نجد شكوى بهذا الرقم في حسابك", "error")
+        return redirect(url_for(_landing(current_user)))
+    return redirect(url_for("auth.open_complaint", cid=c.id))
 
 
 @bp.get("/login")
@@ -336,7 +349,16 @@ def demo():
             return redirect(url_for("auth.demo"))
         return _login(u)
     users = User.query.filter_by(is_active=True).order_by(User.kind, User.id).all()
-    return render_template("auth/demo.html", users=users)
+    order = [("المستفيدون", "beneficiary"), ("موظفو الفرز", "triage"), ("رؤساء الفرق", "lead"), ("الباحثون", "researcher"),
+             ("الإدارات الداخلية", "dept"), ("اللجنة والأعضاء المفوّضون", "committee|delegate"), ("مدير الإدارة", "manager"),
+             ("الإدارة العليا ومدير النظام", "exec|admin"), ("مقدمو الخدمات", "provider")]
+    groups, seen = [], set()
+    for title, roles in order:
+        members = [u for u in users if u.id not in seen and set(roles.split("|")) & set(u.roles)]
+        seen |= {u.id for u in members}
+        if members:
+            groups.append((title, members))
+    return render_template("auth/demo.html", groups=groups)
 
 
 @bp.post("/role")

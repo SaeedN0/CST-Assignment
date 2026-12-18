@@ -5,8 +5,11 @@
   <div class="page-head__meta"><span>{{ counts.referral }} إحالة</span><span>{{ counts.info_request }} طلب إفادة</span><span>{{ counts.decision }} قرار للتنفيذ</span></div></div>
   <div class="page-head__actions">{% if key %}<span class="tag tag--success">{{ icon("link") }} الربط الآلي مفعّل · {{ key.key_prefix }}</span>{% else %}<span class="tag">{{ icon("link") }} الرد عبر البوابة فقط</span>{% endif %}</div></div>
 <div class="alert alert--info text-sm">{{ icon("shield") }}<div class="alert__body">تظهر لك بيانات الشكوى اللازمة للمعالجة فقط. هوية المستفيد وعنوانه وبيانات تواصله لا تُشارك مع مقدم الخدمة. نفس العناصر تصلك عبر <span class="ltr">GET /api/v1/inbox</span> إن كان الربط مفعّلاً، والرد من أي قناة يغلق العنصر في الأخرى.</div></div>
+<div class="filter-chips" role="group" aria-label="تصفية" style="margin-bottom:var(--s-3)">
+  <a class="filter-chip" aria-current="{{ 'true' if show == 'open' else 'false' }}" href="{{ url_for('provider.inbox', show='open') }}">المفتوحة</a>
+  <a class="filter-chip" aria-current="{{ 'true' if show == 'all' else 'false' }}" href="{{ url_for('provider.inbox', show='all') }}">كل السجل</a></div>
 {% if rows %}
-<div class="card card--flush table-wrap"><table class="table">
+<div class="card card--flush table-wrap"><table class="table table--cards">
   <caption class="visually-hidden">عناصر الصندوق، المفتوحة أولاً</caption>
   <thead><tr><th scope="col">المهلة</th><th scope="col">النوع</th><th scope="col">الشكوى</th><th scope="col">رقم الخدمة</th><th scope="col">الحالة</th></tr></thead>
   <tbody>{% for r in rows %}{% set v = r.clock|sla %}

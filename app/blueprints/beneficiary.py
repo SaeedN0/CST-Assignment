@@ -31,7 +31,8 @@ def dashboard():
                      or (c.state == "awaiting_info" and open_requests_for(c, "beneficiary", current_user))
                      or (c.state == "closed" and c.survey is None and c.closure_reason in
                          ("resolved_by_referral", "implemented", "decided_no_action", "non_compliance_referred"))]
-    others = [c for c in mine if c not in action_needed]
+    others = sorted((c for c in mine if c not in action_needed),             # open ones before the history
+                    key=lambda c: (c.state in ("closed", "withdrawn"), -c.id))
     return render_template("beneficiary/dashboard.html", action_needed=action_needed, others=others, next_step=next_step)
 
 
@@ -142,7 +143,19 @@ def complaint(cid):
     return render_template("beneficiary/complaint.html", c=c, ns=next_step(c), rows=timeline(c, "beneficiary"),
                            atts=atts, msgs=messages_for(c, "beneficiary"),
                            my_requests=open_requests_for(c, "beneficiary", current_user),
-                           available={a.action for a in MACHINE.available(c.state, "beneficiary", _ctx(c))})
+                           available={a.action for a in MACHINE.available(c.state, "beneficiary", _ctx(c))},
+                           skipped=_skipped_stages(c))
+
+
+def _skipped_stages(c) -> list:
+    """Honest progress: a complaint routed straight to study never was "with the provider", and one the provider
+    never answered was never "evaluated" (round-2: the stepper ticked them green)."""
+    from ..models import InboxItem
+    referred = InboxItem.query.filter_by(complaint_id=c.id, kind="referral").first() is not None
+    out = [] if referred else ["provider"]
+    if c.referral_response is None:
+        out.append("evaluation")
+    return out
 
 
 def _ctx(c):

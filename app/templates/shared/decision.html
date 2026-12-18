@@ -5,6 +5,7 @@
 <style>body{background:#fff;padding:24px;max-width:760px;margin:auto}.doc-head{border-bottom:3px solid var(--c-primary);padding-bottom:12px;margin-bottom:16px}
 @media print{.no-print{display:none}body{padding:0}}</style></head>
 <body>
+<main id="main">
 <div class="doc-head"><p class="caption">منصة شكاوى الخدمات · نموذج تدريبي غير رسمي</p>
   <h1 style="margin:4px 0">قرار في الشكوى <span class="ltr">{{ ref }}</span></h1>
   <p class="muted" style="margin:0">ضد {{ provider }} · صدر {{ d.issued_at|fulldate(True) }}{% if d.issued_via == 'delegate' %} · قرار مفوّض من اللجنة{% endif %}</p></div>
@@ -14,4 +15,5 @@
 <ol>{% for a in d.actions %}<li>{{ a.description }}</li>{% endfor %}</ol>{% endif %}
 {% if for_provider %}<p class="text-sm muted">بيانات المستفيد محجوبة عن مقدم الخدمة.</p>{% endif %}
 <p class="no-print"><button class="btn" onclick="window.print()">طباعة أو حفظ PDF</button></p>
+</main>
 </body></html>

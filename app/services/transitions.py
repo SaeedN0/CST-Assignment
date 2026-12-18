@@ -242,7 +242,9 @@ def h_submit_result(c, user, form, t, now):
     r.violation_referral = bool(form.get("violation_referral"))
     missing = [f for f in ("summary", "facts", "analysis", "recommendation", "proposed_type") if not getattr(r, f, None)]
     if missing:
-        raise TransitionError("أكمل حقول النتيجة: " + "، ".join(missing), code="form")
+        names = {"summary": "الملخص", "facts": "الوقائع", "analysis": "التحليل", "recommendation": "التوصية",
+                 "proposed_type": "نوع القرار المقترح"}
+        raise TransitionError("أكمل حقول النتيجة: " + "، ".join(names[f] for f in missing), code="form")
     r.status, r.submitted_at = "submitted", now
 
 

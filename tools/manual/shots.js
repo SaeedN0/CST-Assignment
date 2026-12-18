@@ -73,6 +73,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
   // ---------------- 1. visitor: sign-up and activation (FR-AUTH-01, BUG-10)
   {
     const p = await session();
+    await visit(p, '/', '00-home', 'الصفحة العامة', true);
     await visit(p, '/login', '01-login', 'وسائل الدخول');
     await visit(p, '/register', null, 'التسجيل');
     await p.check('input[name=beneficiary_type][value=visitor]');

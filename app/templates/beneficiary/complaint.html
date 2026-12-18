@@ -6,7 +6,7 @@
   <span class="caption"><span class="ref">{{ c.ref_no }}</span> · {{ c.provider.name }}{% if c.beneficiary_category %} · {{ c.beneficiary_category.name }}{% endif %}</span>
   <h1>{{ c.subject }}</h1>
   <div class="page-head__meta">{{ status(c.state) }}<span>قُدّمت {{ c.submitted_at|fulldate }}</span>{% if c.closed_at %}<span>أُغلقت {{ c.closed_at|greg }}</span>{% endif %}</div></div></div>
-<div class="card">{{ stages(c.state, MACHINE) }}</div>
+<div class="card">{{ stages(c.state, MACHINE, skipped) }}</div>
 
 <div class="split">
 <div>
@@ -19,7 +19,7 @@
     <span class="spacer"></span><span class="tag">{{ labels.OUTCOMES[c.referral_response.outcome] }}{% if c.referral_response.refunded_amount %} · أُرجع {{ c.referral_response.refunded_amount|int }} ر.س{% endif %}</span></div>
     <div class="message__body"><p class="text-pre">{{ c.referral_response.body }}</p></div></div>
   <section class="card card--action"><h2>هل حُلّت مشكلتك؟</h2>
-    <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='accept_response') }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='accept_response') }}" class="action-form" onsubmit="return confirm('بقبول الرد تُغلق شكواك على أنها حُلّت. متأكد؟')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button class="btn btn--success" type="submit">{{ icon("check") }} نعم، حُلّت مشكلتي</button><span class="hint" style="display:inline">تُغلق الشكوى ونسألك عن رضاك</span></form>
     <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='reject_response') }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <fieldset><legend class="label">لا، لم تُحل: لماذا؟</legend>

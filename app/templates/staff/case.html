@@ -161,9 +161,9 @@
   {% if 'submit_result' in names or 'save_result_draft' in names %}{% set dr = r if r and r.status == 'draft' else none %}
   <details class="action action-form"{% if dr %} open{% endif %}><summary><span class="btn btn--block{% if 'submit_result' not in names %} btn--secondary{% endif %}">{{ icon("file") }} إعداد النتيجة والتوصية</span></summary>
     <form method="post" action="{{ act_url('submit_result') }}">{{ csrf() }}
-      {% for f, lbl in [("summary","1. الملخص"),("facts","2. الوقائع الثابتة"),("analysis","3. التحليل"),("recommendation","5. التوصية والإجراء المطلوب")] %}
+      {% for f, lbl in [("summary","1. الملخص"),("facts","2. الوقائع الثابتة"),("analysis","3. التحليل"),("recommendation","4. التوصية والإجراء المطلوب")] %}
       <div class="field field--wide"><label class="label" for="{{ f }}">{{ lbl }}</label><textarea class="textarea" id="{{ f }}" name="{{ f }}" style="min-height:80px">{{ dr[f] if dr else "" }}</textarea></div>{% endfor %}
-      <fieldset><legend class="label">4. نوع القرار المقترح</legend>{% for k, v in labels.DECISION_TYPES.items() %}<label class="choice"><input type="radio" name="proposed_type" value="{{ k }}" {% if (dr.proposed_type if dr else 'accept_compensation') == k %}checked{% endif %}><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
+      <fieldset><legend class="label">5. نوع القرار المقترح</legend>{% for k, v in labels.DECISION_TYPES.items() %}<label class="choice"><input type="radio" name="proposed_type" value="{{ k }}" {% if (dr.proposed_type if dr else 'accept_compensation') == k %}checked{% endif %}><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
       <label class="choice"><input type="checkbox" name="violation_referral" value="1" {% if dr and dr.violation_referral %}checked{% endif %}><span class="choice__text"><strong>اقتراح إحالة لمخالفة تنظيمية</strong><span class="hint">ترفعها للجنة لا للمفوّض</span></span></label>
       <div class="btn-group" style="margin-top:0">{% if 'submit_result' in names %}<button class="btn" type="submit">{{ icon("send") }} إرسال لرئيس الفريق</button>{% endif %}
         <button class="btn btn--quiet" type="submit" formaction="{{ act_url('save_result_draft') }}">حفظ مسودة</button></div></form></details>{% endif %}
@@ -175,7 +175,7 @@
   <form method="post" action="{{ act_url('return_result') }}" class="action-form">{{ csrf() }}<div class="field"><label class="label" for="ret">أو أعدها للباحث</label><span class="hint">الملاحظات إلزامية، والحد مرتان</span><textarea class="textarea" id="ret" name="notes" style="min-height:70px" required></textarea></div><button class="btn btn--secondary btn--sm">{{ icon("return") }} إعادة</button></form>{% endif %}
 
   {% if 'record_decision' in names %}
-  <form method="post" action="{{ act_url('record_decision') }}" class="action-form">{{ csrf() }}
+  <form method="post" action="{{ act_url('record_decision') }}" class="action-form" onsubmit="return confirm('القرار نهائي ولا يُعدّل بعد حفظه، ويُخطر به المستفيد ومقدم الخدمة فوراً. حفظ القرار؟')">{{ csrf() }}
     <fieldset><legend class="label">نوع القرار</legend>{% set rt = r.proposed_type if r else 'accept_compensation' %}{% for k, v in labels.DECISION_TYPES.items() %}<label class="choice"><input type="radio" name="decision_type" value="{{ k }}" {% if k == rt %}checked{% endif %}><span class="choice__text">{{ v }}{% if k == rt %} <span class="tag">التوصية</span>{% endif %}</span></label>{% endfor %}</fieldset>
     <div class="field"><label class="label" for="body">نص القرار</label><textarea class="textarea" id="body" name="body" style="min-height:90px" required>{{ r.recommendation if r else "" }}</textarea></div>
     <div class="field"><label class="label" for="dacts">الإجراءات المطلوبة من {{ c.provider.name }}</label><span class="hint">إجراء في كل سطر، ولكل إجراء دليل مستقل</span><textarea class="textarea" id="dacts" name="actions" style="min-height:70px"></textarea></div>
@@ -190,7 +190,7 @@
   {% if 'schedule_session' in names %}<form method="post" action="{{ act_url('schedule_session') }}" class="action-form">{{ csrf() }}<button class="btn btn--quiet btn--sm btn--block">{{ icon("calendar") }} جدولة في الجلسة القادمة</button></form>{% endif %}
   {% if 'review_delegated_sample' in names and c.decision and c.decision.sampled_for_review %}<form method="post" action="{{ act_url('review_delegated_sample') }}" class="action-form">{{ csrf() }}<textarea class="textarea" name="note" aria-label="ملاحظة المراجعة" style="min-height:60px"></textarea><button class="btn btn--quiet btn--sm">تسجيل مراجعة العينة</button></form>{% endif %}
 
-  {% if 'close_implemented' in names %}<form method="post" action="{{ act_url('close_implemented') }}" class="action-form">{{ csrf() }}<button class="btn btn--success btn--block">{{ icon("check") }} إغلاق: ثبت التنفيذ</button><span class="why">يُشعر المستفيد ويُعرض عليه استبيان الرضا</span></form>{% endif %}
+  {% if 'close_implemented' in names %}<form method="post" action="{{ act_url('close_implemented') }}" class="action-form" onsubmit="return confirm('إغلاق الشكوى بثبوت التنفيذ؟ يُخطر المستفيد ويصله استبيان الرضا.')">{{ csrf() }}<button class="btn btn--success btn--block">{{ icon("check") }} إغلاق: ثبت التنفيذ</button><span class="why">يُشعر المستفيد ويُعرض عليه استبيان الرضا</span></form>{% endif %}
   {% if 'close_non_compliance' in names %}<form method="post" action="{{ act_url('close_non_compliance') }}" class="action-form" onsubmit="return confirm('إغلاق لعدم الالتزام وإحالة مخالفة؟')">{{ csrf() }}<button class="btn btn--danger-outline btn--block">إغلاق لعدم الالتزام وإحالة مخالفة</button></form>{% endif %}
 
   {% for a in avail if not a.enabled and a.why %}<p class="locked">{{ icon("lock") }} <span><strong>{{ a.action|action_label }}:</strong> {{ a.why }}</span></p>{% endfor %}

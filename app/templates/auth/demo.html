@@ -1,10 +1,12 @@
 {% extends "base.html" %}{% from "_icons.html" import icon %}
 {% block title %}المستخدمون التجريبيون{% endblock %}
 {% block public %}
-<h1>الدخول التجريبي</h1>
+<h1>الدخول التجريبي حسب الدور</h1>
 <p class="muted">لأغراض العرض فقط (يُعطَّل بـ CMS_DEMO=0). كلمة مرور كل الحسابات: <code>Demo@1234</code>. أحمد الشهري هو مستفيد القصة المرجعية: رقم بلاغه <span class="ltr">MD-7781240</span> ورقم خدمته <span class="ltr">0551284821</span>.</p>
+{% for grp, members in groups %}
+<h2 style="font-size:var(--fs-lg);margin-top:var(--s-5)">{{ grp }}</h2>
 <div class="grid grid-3">
-{% for u in users %}
+{% for u in members %}
   <form method="post" class="card" style="margin:0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="user_id" value="{{ u.id }}">
     <div class="row"><span class="avatar">{{ u.initials }}</span><div><strong>{{ u.full_name }}</strong><br>
@@ -13,4 +15,5 @@
   </form>
 {% endfor %}
 </div>
+{% endfor %}
 {% endblock %}
