@@ -74,3 +74,4 @@ body > main, body > .layout { flex: 1 0 auto; }
 /* round 3: folded optional parts of the wizard */
 .details > :not(summary){padding:var(--s-3) var(--s-4)}
 .details > .grid{margin:0}
+.details summary .optional{margin-inline-start:var(--s-2);font-weight:400}

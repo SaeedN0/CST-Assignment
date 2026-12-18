@@ -6,12 +6,12 @@
 {# One question on this page: which company. The sector follows from the company (round 3, A-60). #}
 <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <fieldset><legend><h1 style="margin:0">ما الشركة التي تشتكي منها؟</h1></legend>
-  {% for sector, items in providers|groupby("sector") %}
+  {% for sector in ["telecom", "space", "tech"] %}{% set items = providers|selectattr("sector", "equalto", sector)|list %}{% if items %}
   <p class="label" style="margin:var(--s-4) 0 var(--s-2)">{{ labels.SECTORS[sector] }}</p>
   <div class="choice-cards">
     {% for p in items %}<label class="choice choice-card"><input type="radio" name="provider_id" value="{{ p.id }}" required><span class="choice__text"><strong>{{ p.name }}</strong></span></label>{% endfor %}
   </div>
-  {% endfor %}
+  {% endif %}{% endfor %}
 </fieldset>
 <div class="btn-group"><button class="btn" type="submit">متابعة</button></div>
 </form>

@@ -7,7 +7,7 @@
 {# Round 3 (A-60): nothing preselected, a "not sure" choice, optional parts folded away (progressive disclosure). #}
 <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <fieldset><legend class="label">اختر الأقرب لمشكلتك</legend><span class="hint">لا يلزم أن تكون دقيقاً، فموظف الهيئة يتأكد من النوع.</span>
-  {% for k in categories %}<label class="choice"><input type="radio" name="beneficiary_category_id" value="{{ k.id }}" {% if c.beneficiary_category_id == k.id %}checked{% endif %}><span class="choice__text"><strong>{{ k.name }}</strong><span class="hint">{{ k.public_label }}</span></span></label>{% endfor %}
+  {% for k in categories %}<label class="choice"><input type="radio" name="beneficiary_category_id" value="{{ k.id }}" {% if c.beneficiary_category_id == k.id %}checked{% endif %}><span class="choice__text"><strong>{{ k.name }}</strong>{% if k.public_label != k.name %}<span class="hint">{{ k.public_label }}</span>{% endif %}</span></label>{% endfor %}
   <label class="choice"><input type="radio" name="beneficiary_category_id" value="" {% if c.beneficiary_category_id is none and c.description %}checked{% endif %}><span class="choice__text"><strong>لست متأكداً</strong><span class="hint">اشرح المشكلة بكلماتك، ونحدد نوعها نحن</span></span></label>
 </fieldset>
 <div class="field"><label class="label" for="description">اشرح ما حدث</label><span class="hint" id="d-hint">ماذا حدث، ومتى، وماذا قالت لك الشركة. لا تكتب رقم هويتك أو كلمات مرور.</span>
