@@ -143,6 +143,11 @@ def staff_up(w: World):
             if t.lead_user_id is None:
                 lead = _user("staff", f"رئيس فريق {t.name}", ["lead"], f"lead{t.id}@cms.example", team=t)
                 t.lead_user_id = lead.id
+            if w.args.leads_per > 0:                                   # deputy leads: span of control (A-61)
+                n_r = max(1, round(need_r * s))
+                have_l = sum(1 for u in User.query.filter_by(team_id=t.id) if u.has_role("lead"))
+                for i in range(math.ceil(n_r / w.args.leads_per) - have_l):
+                    _user("staff", f"نائب رئيس {t.name} {i + 1}", ["lead"], f"dl{t.id}-{i}@cms.example", team=t)
         need_t = math.ceil(P / 10)
         tri = teams["فريق الفرز"]
         for i in range(need_t - sum(1 for u in User.query.all() if u.has_role("triage"))):
@@ -414,8 +419,14 @@ def act_lead(w, day, budget):
     def pool(team_id):
         return [u for u in User.query.filter_by(team_id=team_id, is_active=True) if u.has_role("researcher") and not u.on_leave(day)]
 
+    team_leads = defaultdict(list)
+    for u in any_lead:
+        team_leads[u.team_id].append(u)
     for c in _open(["assigned", "pending_approval"]):
-        lead = leads.get(c.team_id) or (any_lead[0] if any_lead else None)
+        res = c.current_result
+        cands = [u for u in team_leads.get(c.team_id, []) if budget.left.get(u.id, 0) > 0
+                 and not (c.state == "pending_approval" and res and res.author_id == u.id)]
+        lead = max(cands, key=lambda u: budget.left[u.id]) if cands else None
         if lead is None or not budget.take(lead.id):
             continue
         if c.state == "assigned":
@@ -771,6 +782,7 @@ def main():
     ap.add_argument("--start", default="2027-01-03", help="first day (a Sunday)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--staffing", choices=["a49", "demo"], default="a49")
+    ap.add_argument("--leads-per", type=int, default=12, help="researchers per team lead (0 = one lead per team)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
