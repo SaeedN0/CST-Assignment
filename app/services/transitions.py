@@ -119,6 +119,11 @@ def h_provide_completion(c, user, form, t, now):
         _msg(c, user, form["note"], "internal")
 
 
+def h_completion_timeout(c, user, form, t, now):     # BUG-41 (launch simulation): the request closed with the case
+    for r in Request.query.filter_by(complaint_id=c.id, kind="completion", status="open"):
+        r.status = "no_response"
+
+
 def h_close_at_triage(c, user, form, t, now):
     c.triage_reject_reason = form["reason"]
     if form.get("note"):
@@ -358,6 +363,7 @@ def h_close_implemented(c, user, form, t, now):
 
 HANDLERS = {
     "submit": h_submit, "withdraw": h_withdraw, "request_completion": h_request_completion, "provide_completion": h_provide_completion,
+    "completion_timeout": h_completion_timeout,
     "close_at_triage": h_close_at_triage, "refer": h_refer, "assign_team": h_assign_team,
     "respond_referral": h_respond_referral, "referral_timeout": h_referral_timeout,
     "accept_response": h_accept, "reject_response": h_reject, "evaluation_timeout": h_evaluation_timeout,

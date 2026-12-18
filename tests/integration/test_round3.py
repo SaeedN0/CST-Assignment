@@ -36,3 +36,22 @@ def test_not_sure_category_and_no_title_still_submit(client):
     from app.extensions import db
     db.session.expire_all()
     assert db.session.get(Complaint, cid).state == "submitted"
+
+
+def test_completion_timeout_closes_the_completion_request(app, user_with):
+    """BUG-41, found by the launch simulation: T05 closed the case but left its completion request open."""
+    from datetime import timedelta
+    from app.extensions import db
+    from app.models import Request, SlaClock
+    from app.services import transitions
+    from app.services.timer import tick
+    c = Complaint.query.filter_by(state="triage").first() or Complaint.query.filter_by(state="submitted").first()
+    tri = user_with("triage")
+    if c.state == "submitted":
+        transitions.apply(c, "open_triage", tri, "triage")
+    transitions.apply(c, "request_completion", tri, "triage", {"note": "أرفق الفاتورة."})
+    k = SlaClock.query.filter_by(complaint_id=c.id, clock="completion", stopped_at=None).one()
+    tick(k.due_at + timedelta(minutes=1))
+    db.session.expire_all()
+    assert db.session.get(Complaint, c.id).state == "closed"
+    assert Request.query.filter_by(complaint_id=c.id, status="open").count() == 0
