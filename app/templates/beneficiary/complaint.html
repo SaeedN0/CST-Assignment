@@ -19,11 +19,12 @@
     <span class="spacer"></span><span class="tag">{{ labels.OUTCOMES[c.referral_response.outcome] }}{% if c.referral_response.refunded_amount %} · أُرجع {{ c.referral_response.refunded_amount|int }} ر.س{% endif %}</span></div>
     <div class="message__body"><p class="text-pre">{{ c.referral_response.body }}</p></div></div>
   <section class="card card--action"><h2>هل حُلّت مشكلتك؟</h2>
+    <p class="muted text-sm">إن لم تجب قبل انتهاء المهلة تُغلق الشكوى على أنها حُلّت.</p>
     <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='accept_response') }}" class="action-form" onsubmit="return confirm('بقبول الرد تُغلق شكواك على أنها حُلّت. متأكد؟')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button class="btn btn--success" type="submit">{{ icon("check") }} نعم، حُلّت مشكلتي</button><span class="hint" style="display:inline">تُغلق الشكوى ونسألك عن رضاك</span></form>
     <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='reject_response') }}" class="action-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <fieldset><legend class="label">لا، لم تُحل: لماذا؟</legend>
-        {% for k, v in labels.REJECT_REASONS.items() %}<label class="choice"><input type="checkbox" name="reasons" value="{{ k }}"><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
+      <fieldset><legend class="label">لا، لم تُحل: ما السبب الأقرب؟</legend>
+        {% for k, v in labels.REJECT_REASONS.items() %}<label class="choice"><input type="radio" name="reasons" value="{{ k }}" required><span class="choice__text">{{ v }}</span></label>{% endfor %}</fieldset>
       <div class="field"><label class="label" for="explanation">وضّح للباحث <span class="optional">(اختياري)</span></label><span class="hint">يُرفق بملف الشكوى كما هو، ولا يظهر للشركة</span><textarea class="textarea" id="explanation" name="explanation" style="min-height:90px"></textarea></div>
       <button class="btn btn--danger-outline" type="submit">{{ icon("x") }} لا، لم تُحل: أرسلها للدراسة</button></form>
   </section>
