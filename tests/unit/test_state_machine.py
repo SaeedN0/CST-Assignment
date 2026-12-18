@@ -86,3 +86,13 @@ def test_limits_are_enforced():
     with pytest.raises(TransitionError) as e:
         MACHINE.fire(t.src, t.action, t.actor, ctx, counters={LIMIT_COLUMNS[t.limit["counter"]]: t.limit["max"]})
     assert e.value.code in ("limit", "guard")
+
+
+def test_form_dependent_guards_are_declared():
+    """A guard that reads the submitted form must be in FORM_GUARDS, or the UI locks the action (defect D-01, T15)."""
+    import inspect
+    import re
+    from app.domain import guards as G
+    reads_form = {name for name, fn in G.GUARDS.items()
+                  if set(re.findall(r"\bc\.(\w+)", inspect.getsource(fn))) & G.FORM_FIELDS}
+    assert reads_form <= G.FORM_GUARDS, f"form-dependent guards missing from FORM_GUARDS: {reads_form - G.FORM_GUARDS}"

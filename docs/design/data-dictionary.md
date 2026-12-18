@@ -185,7 +185,7 @@ A-33
 | `delegate_id` | INTEGER |  | → `users` |  |  |
 | `state` | TEXT | ✓ |  | `draft`, `submitted`, `triage`, `awaiting_completion`, `referred`, `awaiting_evaluation`, `assigned`, `in_study`, `awaiting_info`, `pending_approval`, `at_committee`, `at_delegate`, `decision_issued`, `implementation`, `closed`, `withdrawn` |  |
 | `closure_reason` | TEXT |  |  | `incomplete`, `triage_rejected`, `resolved_by_referral`, `resolved_by_silence`, `decided_no_action`, `implemented`, `non_compliance_referred` |  |
-| `triage_reject_reason` | TEXT |  |  | `out_of_scope`, `duplicate`, `not_reviewed_with_provider` |  |
+| `triage_reject_reason` | TEXT |  |  | `out_of_scope`, `duplicate`, `not_reviewed_with_provider`, `incomplete_after_deadline` |  |
 | `seen_by_committee` | INTEGER | ✓ |  | افتراضي `0` | A-50 routing guard |
 | `completion_count` | INTEGER | ✓ |  | افتراضي `0` | loop limits (A-42) |
 | `lead_return_count` | INTEGER | ✓ |  | افتراضي `0` |  |
@@ -410,7 +410,7 @@ A-48, UC-19, E-01
 | `id` | INTEGER | ✓ | PK |  |  |
 | `complaint_id` | INTEGER | ✓ | → `complaints` |  |  |
 | `clock_id` | INTEGER | ✓ | → `sla_clocks` |  |  |
-| `level` | TEXT | ✓ |  | `warn`, `manager`, `exec` |  |
+| `level` | TEXT | ✓ |  | `warn`, `lead`, `manager`, `exec` | A-58: lead, then manager |
 | `recipient_id` | INTEGER |  | → `users` |  |  |
 | `ai_suggestion` | TEXT |  |  |  | JSON: summary, proposed alternative + reason, draft message |
 | `outcome` | TEXT |  |  | `approved`, `modified`, `dismissed` |  |

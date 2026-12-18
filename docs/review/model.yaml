@@ -11,8 +11,8 @@
 
 meta:
   name: CMS complaint lifecycle
-  model_round: 9
-  srs_version: "0.9"
+  model_round: 10
+  srs_version: "0.11"
   story: CMP-2026-00417 (Ahmed vs Mada Telecom, fictional)
 
 calendar:
@@ -104,7 +104,7 @@ access:
   researcher:  {scope: assigned_to_me, states: [in_study, awaiting_info, pending_approval, at_committee, decision_issued, implementation, closed]}
   committee:   {scope: committee_queue, states: [at_committee, decision_issued, implementation, closed]}   # implementation/closed: 10% sample review (A-50)
   delegate:    {scope: delegated_to_me, states: [at_delegate, decision_issued]}
-  manager:     {scope: escalated_in_department, states: [assigned, in_study, awaiting_info, pending_approval, at_delegate, at_committee, implementation]}
+  manager:     {scope: escalated_in_department, states: [submitted, triage, referred, awaiting_evaluation, assigned, in_study, awaiting_info, pending_approval, at_delegate, at_committee, implementation]}
   exec:        {scope: aggregates_only, states: []}
   admin:       {scope: none, states: []}
 
@@ -120,10 +120,11 @@ guards:
   request_valid: "target in [provider, dept, beneficiary] and question   # A-40 (A-46: a deadline after the study deadline only warns)"
   last_open_request: "open_requests_after_this == 0   # A-40"
   other_requests_open: "open_requests_after_this > 0   # A-40"
-  no_open_requests: "open_requests == 0   # UC-10 1a"
+  result_ready: "open_requests == 0 and (not routed_direct or provider_request_closed)   # UC-10 1a; A-56: the provider is heard before any decision"
+  withdraw_reason: "reason != ''   # A-57"
   committee_required: "actor.role == lead and actor.id != result.author_id and (complexity == complex or sensitive or result.violation_referral or seen_by_committee)   # A-42 SoD, A-50"
   delegable: "actor.role == lead and actor.id != result.author_id and complexity in [simple, medium] and not sensitive and not result.violation_referral and not seen_by_committee   # A-42 SoD, A-50"
-  delegated_decision_complete: "type in A-08 and not violation_referral and actor.id not in [result.author_id, result.approver_id]   # A-50: delegate cannot refer violations nor decide own case"
+  delegated_decision_complete: "type in A-08 and type != reject and not violation_referral and actor.id not in [result.author_id, result.approver_id]   # A-50; A-55: a rejection goes to the committee (T28)"
   unprecedented_note: "reason != ''   # A-50: why the delegate sends it to the committee"
   return_notes: "notes != ''   # FR-COM-02"
   decision_complete: "type in A-08 and (type == reject or actions)"
@@ -167,13 +168,13 @@ states:
     label: مقدمة
     owner: triage
     sla: {days: 2, clock: triage}
-    on_timeout: {type: escalate, to: lead, can_act: reassign}            # A-43: lead of the triage team
+    on_timeout: {type: escalate, to: lead, can_act: reassign, then: {to: manager, after_days: 1, can_act: follow_up_escalated}}   # A-43; A-58
     beneficiary: {stage: received, next_step: "يراجعها موظف الهيئة خلال يومي عمل", deadline: triage}
   triage:
     label: قيد الفرز
     owner: triage
     sla: {days: 2, clock: triage}
-    on_timeout: {type: escalate, to: lead, can_act: reassign}
+    on_timeout: {type: escalate, to: lead, can_act: reassign, then: {to: manager, after_days: 1, can_act: follow_up_escalated}}   # A-58
     beneficiary: {stage: received, next_step: "يراجعها موظف الهيئة خلال يومي عمل", deadline: triage}
   awaiting_completion:
     label: بانتظار استكمال المستفيد
@@ -204,7 +205,7 @@ states:
     label: قيد الدراسة
     owner: researcher
     sla: {days_by_complexity: {simple: 7, medium: 10, complex: 15}, clock: study}   # A-46 (approved, D-2): simple 5 -> 7
-    on_timeout: {type: escalate, to: lead}
+    on_timeout: {type: escalate, to: lead, can_act: reassign, then: {to: manager, after_days: 1, can_act: follow_up_escalated}}   # A-58
     beneficiary: {stage: study, next_step: "يدرسها باحث مختص حتى {deadline}", deadline: study}
   awaiting_info:                                                     # A-40: one state for all open requests
     label: بانتظار إفادة
@@ -212,7 +213,7 @@ states:
     waiting_on: [provider, dept, beneficiary]
     sla: {days_by_complexity: {simple: 7, medium: 10, complex: 15}, clock: study}   # A-46 (approved, D-2): simple 5 -> 7
     request_sla: {days: 5, extendable_once: true, warn_if_after: study}   # A-46
-    on_timeout: {type: escalate, to: lead, reminder: 1}               # reminder applies to beneficiary requests
+    on_timeout: {type: escalate, to: lead, can_act: reassign, reminder: 1, then: {to: manager, after_days: 1, can_act: follow_up_escalated}}   # reminder: beneficiary requests; A-58
     beneficiary: {stage: study, next_step: "يدرسها باحث مختص حتى {deadline}", deadline: study,
                   action_required: when_request_targets_beneficiary}
   pending_approval:
@@ -244,7 +245,7 @@ states:
     owner: researcher                 # accountable; the provider executes (A-42)
     waiting_on: [provider]
     sla: {from: decision, clock: implementation}
-    on_timeout: {type: escalate, to: lead, also: researcher, record: non_compliance, enables: T26}
+    on_timeout: {type: escalate, to: lead, also: researcher, can_act: reassign, record: non_compliance, enables: T26, then: {to: manager, after_days: 1, can_act: follow_up_escalated}}   # A-58
     beneficiary: {stage: study, next_step: "صدر القرار، والشركة تنفذ حتى {deadline}", deadline: implementation}
   closed:
     label: مغلقة
@@ -286,6 +287,16 @@ transitions:
      event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: triage}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: triage, template: withdrawn}]}
   - {id: T09c, from: awaiting_completion, to: withdrawn, action: withdraw, actor: beneficiary,
      event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: completion}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: triage, template: withdrawn}]}
+  - {id: T09d, from: referred, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
+     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: referral}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: provider, template: withdrawn}]}
+  - {id: T09e, from: awaiting_evaluation, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
+     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: evaluation}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: provider, template: withdrawn}]}
+  - {id: T09f, from: assigned, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
+     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: assignment}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: lead, template: withdrawn}]}
+  - {id: T09g, from: in_study, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
+     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: study}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: researcher, template: withdrawn}, {to: lead, template: withdrawn}]}
+  - {id: T09h, from: awaiting_info, to: withdrawn, action: withdraw, actor: beneficiary, guard: withdraw_reason, closes_open_items: true,   # A-57
+     event: ComplaintWithdrawn, reason: withdrawn, sla: {stop: study}, audit: true, notify: [{to: beneficiary, template: withdrawn}, {to: researcher, template: withdrawn}, {to: lead, template: withdrawn}, {to: provider, template: withdrawn, when: "open request targets provider"}, {to: dept, template: withdrawn, when: "open request targets dept"}]}
   - {id: T10, from: referred, to: awaiting_evaluation, action: respond_referral, actor: provider, guard: structured_response,
      event: ProviderResponded, sla: {stop: referral, start: evaluation}, audit: true,
      notify: [{to: beneficiary, template: provider_responded}]}
@@ -331,7 +342,7 @@ transitions:
      event: InfoNoResponse, sla: {continue: study}, audit: true, notify: [{to: researcher, template: no_response}]}
   - {id: T17ts, from: awaiting_info, to: awaiting_info, action: request_timeout, actor: system, guard: other_requests_open,
      event: InfoNoResponse, sla: {continue: study}, audit: true, notify: [{to: researcher, template: no_response}]}
-  - {id: T18, from: in_study, to: pending_approval, action: submit_result, actor: researcher, guard: no_open_requests,
+  - {id: T18, from: in_study, to: pending_approval, action: submit_result, actor: researcher, guard: result_ready,
      event: ResultSubmitted, sla: {pause: study, start: approval}, audit: true, records: [result_author],
      notify: [{to: lead, template: result_submitted}]}
   - {id: T19, from: pending_approval, to: at_committee, action: approve_result, actor: lead, guard: committee_required,
@@ -388,7 +399,8 @@ actions:
      output_requires_approval: true, approved_by: reassign_escalated}                                   # A-48: summary + alternative + draft message
   - {action: reassign_escalated, actor: manager, states: [assigned, pending_approval, at_delegate], audit: "ai_suggestion_accepted|modified",
      changes_owner: true, notify: [new_owner, previous_owner]}                                      # A-48, A-51
-  - {action: follow_up_committee, actor: manager, states: [at_committee], notify: [committee]}                            # A-48
+  - {action: follow_up_committee, actor: manager, states: [at_committee], notify: [committee]}
+  - {action: follow_up_escalated, actor: manager, states: [submitted, triage, in_study, awaiting_info, implementation], notify: [state_owner, lead]}   # A-58                            # A-48
   - {action: verify_report_manually, actor: triage, states: [triage], no_ui: true, self_only: true}         # A-39 (T-01 column shows it)
   - {action: reassign, actor: lead, states: [submitted, triage, in_study, awaiting_info, implementation], changes_owner: true,
      notify: [new_owner, previous_owner, beneficiary_if_date_changes]}   # A-43, A-51
@@ -474,8 +486,8 @@ screens:
   A-02: {file: a-02-categories.html, role: admin, reqs: [ADM-03, TRG-04]}
   A-03: {file: a-03-sla.html, role: admin, reqs: [ADM-04, NTF-03]}
   A-04: {file: a-04-providers.html, role: admin, reqs: [ADM-05, INT-04, INT-07, INT-08]}
-  E-01: {file: e-01-escalations.html, role: manager, states: [assigned, pending_approval, at_committee], reqs: [TRG-09, TRG-10, NTF-03],
-         actions: {reassign_escalated: "اعتماد الاقتراح وإعادة الإسناد", follow_up_committee: "تسجيل متابعة مع رئيس اللجنة"}}
+  E-01: {file: e-01-escalations.html, role: manager, states: [assigned, pending_approval, at_committee, in_study], reqs: [TRG-09, TRG-10, NTF-03],
+         actions: {reassign_escalated: "اعتماد الاقتراح وإعادة الإسناد", follow_up_committee: "تسجيل متابعة مع رئيس اللجنة", follow_up_escalated: "تسجيل متابعة التأخير"}}
   X-403: {file: x-403.html, role: system}
 
 # Sample PII from the reference story; must never appear on provider/dept screens (A-11, A-38)
@@ -520,7 +532,7 @@ requirements:
   FR-FUP-03: {transitions: [T25]}
   FR-FUP-05: {transitions: [T26]}
   FR-TRG-08: {actions: [reassign]}
-  FR-TRG-09: {actions: [reassign_escalated, follow_up_committee]}
+  FR-TRG-09: {actions: [reassign_escalated, follow_up_committee, follow_up_escalated]}
   FR-TRG-10: {actions: [suggest_reassignment]}
   FR-REF-01: {transitions: [T07, T08]}
   FR-DOC-01: {all_transitions: audit}

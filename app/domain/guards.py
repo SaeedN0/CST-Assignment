@@ -30,6 +30,9 @@ class GuardContext:
     # requests (A-40): open requests after the current one is closed
     open_requests: int = 0
     open_requests_after_this: int = 0
+    # A-56: was the provider heard (referral sent, or a provider request closed)?
+    routed_direct: bool = False
+    provider_request_closed: bool = False
     # result / decision
     result_author_id: int | None = None
     result_approver_id: int | None = None
@@ -60,7 +63,11 @@ def researcher_available(c): return c.researcher_active and not c.researcher_on_
 def request_valid(c): return c.form.get("target") in ("provider", "dept", "beneficiary") and bool(c.form.get("questions"))
 def last_open_request(c): return c.open_requests_after_this == 0
 def other_requests_open(c): return c.open_requests_after_this > 0
-def no_open_requests(c): return c.open_requests == 0
+def result_ready(c):                                   # UC-10 1a; A-56: hear the provider before any decision
+    return c.open_requests == 0 and (not c.routed_direct or c.provider_request_closed)
+
+
+def withdraw_reason(c): return bool(c.form.get("reason", "").strip())   # A-57
 
 
 def _committee_case(c):
@@ -76,7 +83,8 @@ def delegable(c):
 
 
 def delegated_decision_complete(c):                     # A-50: no violation referral, not own case
-    return (c.form.get("decision_type") in DECISION_TYPES and not c.form.get("violation_referral")
+    return (c.form.get("decision_type") in DECISION_TYPES and c.form.get("decision_type") != "reject"   # A-55
+            and not c.form.get("violation_referral")
             and c.actor_id not in (c.result_author_id, c.result_approver_id))
 
 
@@ -103,7 +111,16 @@ def non_compliance(c):                                  # A-42
 
 
 GUARDS = {name: fn for name, fn in globals().items()
-          if callable(fn) and not name.startswith("_") and name not in ("GuardContext", "dataclass", "field", "date")}
+          if callable(fn) and not name.startswith("_") and name not in ("GuardContext", "dataclass", "field", "date", "frozenset")}
+
+# Guards that depend on what the user submits (the form, or a choice made in it such as the researcher).
+# The UI cannot evaluate them before submission, so it shows the action enabled and the guard runs again
+# inside the transaction. tests/unit/test_state_machine.py checks that every guard reading `c.form`, or a
+# GuardContext field filled from the form, is listed here (the T15 defect was a missing entry).
+FORM_GUARDS = frozenset({"has_request_text", "reason_in_a04", "structured_response", "reject_reasons", "request_valid",
+                         "delegated_decision_complete", "unprecedented_note", "return_notes", "decision_complete",
+                         "researcher_available", "withdraw_reason"})
+FORM_FIELDS = frozenset({"form", "researcher_active", "researcher_on_leave"})   # GuardContext fields set from the form
 
 # Why a guarded action is locked, shown next to the disabled button (05-design §5.1, layer 4).
 WHY_LOCKED = {
@@ -111,7 +128,7 @@ WHY_LOCKED = {
     "routing_referral": "الإحالة للشركة متاحة للبسيطة والمتوسطة غير الحساسة بعد التحقق من البلاغ",
     "routing_direct": "الإسناد المباشر متاح فقط عند \"معقدة\" أو \"حساسة\"",
     "researcher_available": "الباحث غير متاح (إجازة أو حساب معطّل)",
-    "no_open_requests": "يوجد طلب إفادة مفتوح: انتظر الرد أو تنتهي مهلته",
+    "result_ready": "يوجد طلب إفادة مفتوح، أو لم يُطلب رد مقدم الخدمة بعد (لم تُحل له الشكوى، A-56)",
     "committee_required": "معتمد النتيجة لا يكون كاتبها (فصل المهام)",
     "delegable": "معتمد النتيجة لا يكون كاتبها (فصل المهام)",
     "all_evidence_accepted": "لم تُقبل أدلة كل الإجراءات المطلوبة بعد",

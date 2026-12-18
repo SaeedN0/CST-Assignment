@@ -136,3 +136,26 @@ def test_committee_stickiness(m):
     for t in m.into("at_delegate"):
         g = m.guards.get(t.guard or "", "")
         assert "not seen_by_committee" in g, f"{t.id}: a case the committee saw could be routed to a delegate"
+
+
+@pytest.mark.check(id="L-12", angle="logical", severity="major",
+                   title="the beneficiary can withdraw at any stage until the result is submitted (A-57)")
+def test_withdraw_until_result(m):
+    before_result = ["submitted", "triage", "awaiting_completion", "referred", "awaiting_evaluation",
+                     "assigned", "in_study", "awaiting_info"]
+    missing = [s for s in before_result if not any(t.action == "withdraw" and t.actor == "beneficiary" for t in m.out(s))]
+    assert not missing, f"no withdrawal from: {missing}"
+    after = [t.id for t in m.transitions if t.action == "withdraw" and t.src not in before_result]
+    assert not after, f"withdrawal after the result was submitted: {after}"
+    open_items = [t.id for t in m.transitions if t.action == "withdraw"
+                  and t.src in ("referred", "awaiting_evaluation", "awaiting_info") and not t.raw.get("closes_open_items")]
+    assert not open_items, f"withdrawal leaves provider/dept items open: {open_items}"
+
+
+@pytest.mark.check(id="L-13", angle="logical", severity="major",
+                   title="every escalation to a team lead has a second step to the department manager (A-58)")
+def test_lead_escalation_has_second_step(m):
+    bad = [s.id for s in m.states.values()
+           if (s.raw.get("on_timeout") or {}).get("type") == "escalate" and s.raw["on_timeout"].get("to") == "lead"
+           and (s.raw["on_timeout"].get("then") or {}).get("to") != "manager"]
+    assert not bad, f"escalation stops at the team lead: {bad}"

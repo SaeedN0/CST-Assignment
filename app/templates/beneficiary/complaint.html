@@ -91,9 +91,12 @@
     {% endif %}
     {% if 'withdraw' in available %}
     <form method="post" action="{{ url_for('beneficiary.act', cid=c.id, action='withdraw') }}" class="action-form" onsubmit="return confirm('سحب الشكوى نهائي. متأكد؟')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button class="btn btn--danger-outline btn--sm btn--block" type="submit">{{ icon("x") }} سحب الشكوى</button></form>
+      <label class="label" for="wreason">سبب السحب (إلزامي)</label>
+      <select class="form-select" id="wreason" name="reason" required>
+        <option value="">اختر السبب</option><option>حُلّت المشكلة مع الشركة</option><option>لم أعد أرغب في متابعة الشكوى</option><option>قدّمتها بالخطأ</option><option>سبب آخر</option></select>
+      <button class="btn btn--danger-outline btn--sm btn--block" type="submit" style="margin-top:var(--s-2)">{{ icon("x") }} سحب الشكوى</button></form>
     {% elif c.state not in ('closed','withdrawn') %}
-    <p class="locked">{{ icon("lock") }} <span>سحب الشكوى غير متاح بعد إحالتها أو بدء دراستها (A-32). إن حُلّت المشكلة، اختر "حُلّت" عند تقييم رد الشركة.</span></p>
+    <p class="locked">{{ icon("lock") }} <span>سحب الشكوى غير متاح بعد رفع نتيجة الدراسة، لأن القرار صار شأناً تنظيمياً (A-57).</span></p>
     {% endif %}
   </section>
 </aside>

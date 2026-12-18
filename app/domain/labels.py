@@ -37,7 +37,8 @@ OUTCOMES = {"resolved": "حُلّت المشكلة كلياً", "partially_resol
 REJECT_REASONS = {"not_handled": "الشركة لم تعالج طلبي", "disagree": "لا أتفق مع تبرير الشركة",
                   "partial": "الحل جزئي"}                                     # A-36
 TRIAGE_CLOSE = {"out_of_scope": "خارج الاختصاص", "duplicate": "مكررة",
-                "not_reviewed_with_provider": "لم تُراجَع لدى مقدم الخدمة"}   # A-04
+                "not_reviewed_with_provider": "لم تُراجَع لدى مقدم الخدمة",
+                "incomplete_after_deadline": "ناقصة بعد انتهاء مهلة الاستكمال"}   # A-04
 CLOSURE = {"incomplete": "لم تُستكمل في المهلة", "triage_rejected": "أُغلقت في الفرز",
            "resolved_by_referral": "حُلّت بالإحالة", "resolved_by_silence": "قبول ضمني (لم يصل تقييم)",
            "decided_no_action": "صدر القرار ولا يتطلب إجراء", "implemented": "نُفّذ القرار",

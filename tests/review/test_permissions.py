@@ -170,3 +170,21 @@ def test_provider_inbox_items(m):
             if s not in open_states.get(a, set()):
                 bad.append(f"{a} in {s}")
     assert not bad, f"provider actions outside an open inbox item: {bad}"
+
+
+@pytest.mark.check(id="P-13", angle="permissions", severity="critical",
+                   title="a delegate never issues a rejection alone; rejections go to the committee (A-55)")
+def test_delegate_cannot_reject(m):
+    for t in m.transitions:
+        if t.actor == "delegate" and t.action == "record_decision":
+            assert "type != reject" in m.guards.get(t.guard or "", ""), f"{t.id}: a delegate can reject"
+    assert any(t.actor == "delegate" and t.dst == "at_committee" for t in m.transitions), "no path from a delegate to the committee"
+
+
+@pytest.mark.check(id="P-14", angle="permissions", severity="critical",
+                   title="no result goes forward against a provider that was never heard (A-56)")
+def test_provider_heard_before_result(m):
+    for t in m.transitions:
+        if t.action == "submit_result":
+            g = m.guards.get(t.guard or "", "")
+            assert "routed_direct" in g and "provider_request_closed" in g, f"{t.id}: provider not necessarily heard"

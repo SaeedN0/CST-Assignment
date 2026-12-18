@@ -83,5 +83,5 @@
 | FR-TRG-06 | M | L-01 | T15 |
 | FR-TRG-07 | S | L-01 | `reassign` |
 | FR-TRG-08 | S | — | `reassign` |
-| FR-TRG-09 | M | E-01 | `reassign_escalated`, `follow_up_committee` |
+| FR-TRG-09 | M | E-01 | `reassign_escalated`, `follow_up_committee`, `follow_up_escalated` |
 | FR-TRG-10 | S | E-01 | `suggest_reassignment` |

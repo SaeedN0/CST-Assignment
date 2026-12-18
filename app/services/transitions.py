@@ -45,6 +45,9 @@ def build_ctx(c: Complaint, user: User | None, role: str, form: dict) -> GuardCo
         researcher_active=bool(researcher and researcher.is_active and researcher.has_role("researcher")),
         researcher_on_leave=bool(researcher and researcher.on_leave(today)),
         open_requests=open_now, open_requests_after_this=open_now - closing_this,
+        routed_direct=not InboxItem.query.filter_by(complaint_id=c.id, kind="referral").first(),
+        provider_request_closed=bool(Request.query.filter(Request.complaint_id == c.id, Request.target == "provider",
+                                                          Request.status.in_(["answered", "no_response"])).first()),
         result_author_id=result.author_id if result else None, result_approver_id=approver,
         result_violation_referral=bool(result.violation_referral) if result else False,
         decision_actions=[{"status": a.status, "reject_count": a.reject_count} for a in decision.actions]
@@ -187,6 +190,18 @@ def h_request_timeout(c, user, form, t, now):
     return _close_request(c, form, now, "no_response")
 
 
+def h_withdraw(c, user, form, t, now):                 # A-57: close everything still open for other parties
+    if form.get("reason"):
+        _msg(c, user, "سبب السحب: " + form["reason"].strip(), "internal", kind="internal_note")
+    for r in Request.query.filter_by(complaint_id=c.id, status="open"):
+        r.status = "cancelled"
+        for clock in [k for k in c.clocks if k.request_id == r.id and k.stopped_at is None]:
+            clock.stopped_at = now
+    for it in InboxItem.query.filter_by(complaint_id=c.id, status="open"):
+        it.status = "expired"
+    return {"reason": form.get("reason", "")}
+
+
 def h_submit_result(c, user, form, t, now):
     r = Result.query.filter_by(complaint_id=c.id, status="draft", author_id=user.id).first()
     if r is None:
@@ -309,7 +324,7 @@ def h_close_implemented(c, user, form, t, now):
 
 
 HANDLERS = {
-    "submit": h_submit, "request_completion": h_request_completion, "provide_completion": h_provide_completion,
+    "submit": h_submit, "withdraw": h_withdraw, "request_completion": h_request_completion, "provide_completion": h_provide_completion,
     "close_at_triage": h_close_at_triage, "refer": h_refer, "assign_team": h_assign_team,
     "respond_referral": h_respond_referral, "referral_timeout": h_referral_timeout,
     "accept_response": h_accept, "reject_response": h_reject, "evaluation_timeout": h_evaluation_timeout,

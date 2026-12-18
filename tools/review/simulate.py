@@ -369,6 +369,7 @@ class Sim:
             except cmsmodel.TransitionError:
                 self.metrics["completion_blocked_by_limit"] += 1
         if c["complexity"] == "complex" or c["sensitive"]:
+            c["routed_direct"] = True
             return self.fire(c, "assign_team", "triage", day)
         return self.fire(c, "refer", "triage", day)
 
@@ -379,7 +380,9 @@ class Sim:
             c["effort"] = rng.lognormvariate(math.log(p["effort"][cx]), p["effort_sigma"])
             c["violation"] = rng.random() < p["p_violation_referral"]
             c["pending_requests"] = []
-            if rng.random() < p["p_provider_request"][cx]:
+            # A-56 (round 10+): a provider that never saw the complaint must be heard before the result
+            must_hear = c.get("routed_direct") and self.m.raw.get("meta", {}).get("model_round", 1) >= 10
+            if must_hear or rng.random() < p["p_provider_request"][cx]:
                 c["pending_requests"].append("provider")
                 c["had_provider_request"] = True
             if rng.random() < p["p_dept_request"][cx]:
@@ -646,7 +649,7 @@ class _Guards(dict):
             "no_action": lambda ctx: not (c(ctx)["decision"] or {}).get("actions"),
             "last_open_request": lambda ctx: c(ctx).get("open_after", 0) == 0,
             "other_requests_open": lambda ctx: c(ctx).get("open_after", 0) > 0,
-            "no_open_requests": lambda ctx: not c(ctx)["requests"],
+            "result_ready": lambda ctx: not c(ctx)["requests"],
             "committee_required": lambda ctx: c(ctx)["complexity"] == "complex" or c(ctx)["sensitive"]
             or c(ctx).get("violation") or c(ctx).get("seen_by_committee"),
             "delegable": lambda ctx: not (c(ctx)["complexity"] == "complex" or c(ctx)["sensitive"]

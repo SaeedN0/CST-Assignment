@@ -15,10 +15,7 @@ from . import guards as G
 
 MODEL_PATH = Path(__file__).with_name("model.yaml")
 
-# Guards that read the submitted form: the UI shows the action as available and the form
-# itself is validated on submit (the guard runs again inside the transaction).
-FORM_GUARDS = {"has_request_text", "reason_in_a04", "structured_response", "reject_reasons", "request_valid",
-               "delegated_decision_complete", "unprecedented_note", "return_notes", "decision_complete"}
+from .guards import FORM_GUARDS  # noqa: E402  (derived list, see guards.py)
 
 # model.yaml limit counters -> complaints columns (A-42)
 LIMIT_COLUMNS = {"completion_requests": "completion_count", "lead_returns": "lead_return_count",

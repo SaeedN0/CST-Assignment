@@ -14,13 +14,13 @@
 <text x="1020" y="124.0" font-size="12" fill="#3D4955" text-anchor="start">موظف الفرز · 2 يوم عمل</text>
 <rect x="612" y="107" width="200" height="26" rx="13" fill="#FFF3D6" stroke="#7A4F00" stroke-width="0.8"/><text x="802" y="124.0" font-size="11.5" fill="#7A4F00" text-anchor="start">تنبيه موظف الفرز</text>
 <rect x="380" y="107" width="225" height="26" rx="13" fill="#FCEBEA" stroke="#B3261E" stroke-width="0.8"/><text x="595" y="124.0" font-size="11.5" fill="#B3261E" text-anchor="start">رئيس الفريق</text>
-<text x="360" y="124.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد موظف الفرز</text>
+<text x="360" y="124.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة</text>
 <rect x="10" y="146" width="1220" height="40" rx="6" fill="#F5F6FA" stroke="#CBD3DA" stroke-width="0.6"/>
 <text x="1220" y="170.0" font-size="12.5" font-weight="700" fill="#17212B" text-anchor="start">قيد الفرز</text>
 <text x="1020" y="170.0" font-size="12" fill="#3D4955" text-anchor="start">موظف الفرز · 2 يوم عمل</text>
 <rect x="612" y="153" width="200" height="26" rx="13" fill="#FFF3D6" stroke="#7A4F00" stroke-width="0.8"/><text x="802" y="170.0" font-size="11.5" fill="#7A4F00" text-anchor="start">تنبيه موظف الفرز</text>
 <rect x="380" y="153" width="225" height="26" rx="13" fill="#FCEBEA" stroke="#B3261E" stroke-width="0.8"/><text x="595" y="170.0" font-size="11.5" fill="#B3261E" text-anchor="start">رئيس الفريق</text>
-<text x="360" y="170.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد موظف الفرز</text>
+<text x="360" y="170.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة</text>
 <rect x="10" y="192" width="1220" height="40" rx="6" fill="#FFFFFF" stroke="#CBD3DA" stroke-width="0.6"/>
 <text x="1220" y="216.0" font-size="12.5" font-weight="700" fill="#17212B" text-anchor="start">بانتظار استكمال المستفيد</text>
 <text x="1020" y="216.0" font-size="12" fill="#3D4955" text-anchor="start">المستفيد · 5 يوم عمل</text>
@@ -50,13 +50,13 @@
 <text x="1020" y="400.0" font-size="12" fill="#3D4955" text-anchor="start">الباحث المختص · 7/10/15 يوم</text>
 <rect x="612" y="383" width="200" height="26" rx="13" fill="#FFF3D6" stroke="#7A4F00" stroke-width="0.8"/><text x="802" y="400.0" font-size="11.5" fill="#7A4F00" text-anchor="start">تنبيه الباحث المختص</text>
 <rect x="380" y="383" width="225" height="26" rx="13" fill="#FCEBEA" stroke="#B3261E" stroke-width="0.8"/><text x="595" y="400.0" font-size="11.5" fill="#B3261E" text-anchor="start">رئيس الفريق</text>
-<text x="360" y="400.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد أو متابعة</text>
+<text x="360" y="400.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة</text>
 <rect x="10" y="422" width="1220" height="40" rx="6" fill="#F5F6FA" stroke="#CBD3DA" stroke-width="0.6"/>
 <text x="1220" y="446.0" font-size="12.5" font-weight="700" fill="#17212B" text-anchor="start">بانتظار إفادة</text>
 <text x="1020" y="446.0" font-size="12" fill="#3D4955" text-anchor="start">الباحث المختص · 7/10/15 يوم</text>
 <rect x="612" y="429" width="200" height="26" rx="13" fill="#FFF3D6" stroke="#7A4F00" stroke-width="0.8"/><text x="802" y="446.0" font-size="11.5" fill="#7A4F00" text-anchor="start">تنبيه الباحث المختص + تذكير المستفيد</text>
 <rect x="380" y="429" width="225" height="26" rx="13" fill="#FCEBEA" stroke="#B3261E" stroke-width="0.8"/><text x="595" y="446.0" font-size="11.5" fill="#B3261E" text-anchor="start">رئيس الفريق</text>
-<text x="360" y="446.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد أو متابعة</text>
+<text x="360" y="446.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة</text>
 <rect x="10" y="468" width="1220" height="40" rx="6" fill="#FFFFFF" stroke="#CBD3DA" stroke-width="0.6"/>
 <text x="1220" y="492.0" font-size="12.5" font-weight="700" fill="#17212B" text-anchor="start">بانتظار اعتماد رئيس الفريق</text>
 <text x="1020" y="492.0" font-size="12" fill="#3D4955" text-anchor="start">رئيس الفريق · 2 يوم عمل</text>
@@ -80,5 +80,5 @@
 <text x="1020" y="630.0" font-size="12" fill="#3D4955" text-anchor="start">الباحث المختص · حسب القرار</text>
 <rect x="612" y="613" width="200" height="26" rx="13" fill="#FFF3D6" stroke="#7A4F00" stroke-width="0.8"/><text x="802" y="630.0" font-size="11.5" fill="#7A4F00" text-anchor="start">تنبيه الباحث المختص</text>
 <rect x="380" y="613" width="225" height="26" rx="13" fill="#FCEBEA" stroke="#B3261E" stroke-width="0.8"/><text x="595" y="630.0" font-size="11.5" fill="#B3261E" text-anchor="start">رئيس الفريق</text>
-<text x="360" y="630.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد أو متابعة · يتاح الإغلاق لعدم الالتزام</text>
+<text x="360" y="630.0" font-size="11.5" fill="#3D4955" text-anchor="start">يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة · يتاح الإغلاق لعدم الالتزام</text>
 </svg>

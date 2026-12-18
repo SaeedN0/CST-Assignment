@@ -197,7 +197,8 @@ GUARDS = {  # just enough context to pick Ahmed's branch at each partition
     "structured_response": lambda c: True, "reject_reasons": lambda c: True,
     "researcher_available": lambda c: True, "request_valid": lambda c: True,
     "last_open_request": lambda c: c["open"] == 0, "other_requests_open": lambda c: c["open"] > 0,
-    "no_open_requests": lambda c: c["open"] == 0,
+    "result_ready": lambda c: c["open"] == 0,          # Ahmed was referred first, so the provider was heard (A-56)
+    "withdraw_reason": lambda c: True,
     "committee_required": lambda c: True, "delegable": lambda c: False,      # violation referral -> committee
     "decision_complete": lambda c: True, "requires_action": lambda c: True, "no_action": lambda c: False,
     "all_evidence_accepted": lambda c: True,

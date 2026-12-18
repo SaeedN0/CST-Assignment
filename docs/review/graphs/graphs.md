@@ -15,6 +15,11 @@ flowchart RL
     T09["يسحب<br/><small>→ مسحوبة</small>"]
     T09b["يسحب<br/><small>→ مسحوبة</small>"]
     T09c["يسحب<br/><small>→ مسحوبة</small>"]
+    T09d["يسحب<br/><small>→ مسحوبة</small>"]
+    T09e["يسحب<br/><small>→ مسحوبة</small>"]
+    T09f["يسحب<br/><small>→ مسحوبة</small>"]
+    T09g["يسحب<br/><small>→ مسحوبة</small>"]
+    T09h["يسحب<br/><small>→ مسحوبة</small>"]
     T12["يقبل الرد<br/><small>→ مغلقة</small>"]
     T13(["يرفض الرد<br/><small>→ مسندة للفريق</small>"])
     T17c["يرد على الطلب<br/><small>→ قيد الدراسة</small>"]
@@ -95,6 +100,11 @@ flowchart RL
   T01 -.-> T09
   T02 -.-> T09b
   T03 -.-> T09c
+  T07 -.-> T09d
+  T10 -.-> T09e
+  T13 -.-> T09f
+  T15 -.-> T09g
+  T16 -.-> T09h
   T07 -.-> T11
   T10 -.-> T12
   T10 -.-> T14
@@ -150,6 +160,11 @@ stateDiagram-v2
   submitted --> withdrawn: يسحب
   triage --> withdrawn: يسحب
   awaiting_completion --> withdrawn: يسحب
+  referred --> withdrawn: يسحب
+  awaiting_evaluation --> withdrawn: يسحب
+  assigned --> withdrawn: يسحب
+  in_study --> withdrawn: يسحب
+  awaiting_info --> withdrawn: يسحب
   referred --> awaiting_evaluation: يرد على الإحالة
   referred --> assigned: ⏱ لا رد خلال 5 أيام
   awaiting_evaluation --> closed: يقبل الرد
@@ -184,9 +199,9 @@ stateDiagram-v2
 ```mermaid
 flowchart RL
   submitted["مقدمة<br/><small>موظف الفرز · 2 يوم عمل</small>"] --> submitted_80(["80%: تنبيه موظف الفرز"])
-  submitted_80 --> submitted_100{{"100%: رئيس الفريق"}} --> submitted_then["يتدخل: إعادة إسناد موظف الفرز"]
+  submitted_80 --> submitted_100{{"100%: رئيس الفريق"}} --> submitted_then["يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة"]
   triage["قيد الفرز<br/><small>موظف الفرز · 2 يوم عمل</small>"] --> triage_80(["80%: تنبيه موظف الفرز"])
-  triage_80 --> triage_100{{"100%: رئيس الفريق"}} --> triage_then["يتدخل: إعادة إسناد موظف الفرز"]
+  triage_80 --> triage_100{{"100%: رئيس الفريق"}} --> triage_then["يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة"]
   awaiting_completion["بانتظار استكمال المستفيد<br/><small>المستفيد · 5 يوم عمل</small>"] --> awaiting_completion_80(["80%: تنبيه المستفيد"])
   awaiting_completion_80 --> awaiting_completion_100{{"100%: النظام"}} --> awaiting_completion_then["تلقائي: انتهاء مهلة الاستكمال ← مغلقة"]
   referred["محالة لمقدم الخدمة<br/><small>مقدم الخدمة · 5 يوم عمل</small>"] --> referred_80(["80%: تنبيه مقدم الخدمة"])
@@ -196,9 +211,9 @@ flowchart RL
   assigned["مسندة للفريق<br/><small>رئيس الفريق · 1 يوم عمل</small>"] --> assigned_80(["80%: تنبيه رئيس الفريق"])
   assigned_80 --> assigned_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> assigned_then["يتدخل: يعتمد اقتراح الآلة ويعيد الإسناد · بعد 1 يوم: الإدارة العليا"]
   in_study["قيد الدراسة<br/><small>الباحث المختص · 7/10/15 يوم</small>"] --> in_study_80(["80%: تنبيه الباحث المختص"])
-  in_study_80 --> in_study_100{{"100%: رئيس الفريق"}} --> in_study_then["يتدخل: إعادة إسناد أو متابعة"]
+  in_study_80 --> in_study_100{{"100%: رئيس الفريق"}} --> in_study_then["يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة"]
   awaiting_info["بانتظار إفادة<br/><small>الباحث المختص · 7/10/15 يوم</small>"] --> awaiting_info_80(["80%: تنبيه الباحث المختص"])
-  awaiting_info_80 --> awaiting_info_100{{"100%: رئيس الفريق"}} --> awaiting_info_then["يتدخل: إعادة إسناد أو متابعة"]
+  awaiting_info_80 --> awaiting_info_100{{"100%: رئيس الفريق"}} --> awaiting_info_then["يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة"]
   pending_approval["بانتظار اعتماد رئيس الفريق<br/><small>رئيس الفريق · 2 يوم عمل</small>"] --> pending_approval_80(["80%: تنبيه رئيس الفريق"])
   pending_approval_80 --> pending_approval_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> pending_approval_then["يتدخل: يعتمد اقتراح الآلة ويعيد الإسناد · بعد 1 يوم: الإدارة العليا"]
   at_committee["لدى اللجنة<br/><small>أمين اللجنة · 10 يوم عمل</small>"] --> at_committee_80(["80%: تنبيه أمين اللجنة"])
@@ -206,7 +221,7 @@ flowchart RL
   at_delegate["لدى عضو مفوّض<br/><small>عضو لجنة مفوّض · 3 يوم عمل</small>"] --> at_delegate_80(["80%: تنبيه عضو لجنة مفوّض"])
   at_delegate_80 --> at_delegate_100{{"100%: مدير الإدارة + اقتراح آلي"}} --> at_delegate_then["يتدخل: يعتمد اقتراح الآلة ويعيد الإسناد · بعد 1 يوم: الإدارة العليا"]
   implementation["قيد متابعة التنفيذ<br/><small>الباحث المختص · حسب القرار</small>"] --> implementation_80(["80%: تنبيه الباحث المختص"])
-  implementation_80 --> implementation_100{{"100%: رئيس الفريق"}} --> implementation_then["يتدخل: إعادة إسناد أو متابعة · يتاح الإغلاق لعدم الالتزام"]
+  implementation_80 --> implementation_100{{"100%: رئيس الفريق"}} --> implementation_then["يتدخل: إعادة إسناد موظف الفرز · بعد 1 يوم: مدير الإدارة · يتاح الإغلاق لعدم الالتزام"]
 ```
 
 ## 5. التنقل بين الشاشات (من الروابط الفعلية في HTML)

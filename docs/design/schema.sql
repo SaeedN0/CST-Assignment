@@ -172,7 +172,7 @@ CREATE TABLE complaints (
                                                              'resolved_by_silence', 'decided_no_action', 'implemented',
                                                              'non_compliance_referred')),   -- = model transition reasons
     triage_reject_reason   TEXT    CHECK (triage_reject_reason IN ('out_of_scope', 'duplicate',
-                                                                   'not_reviewed_with_provider')),   -- A-04
+                                                                   'not_reviewed_with_provider', 'incomplete_after_deadline')),   -- A-04 = model reason_in_a04
     seen_by_committee      INTEGER NOT NULL DEFAULT 0,        -- A-50 routing guard
     completion_count       INTEGER NOT NULL DEFAULT 0,        -- loop limits (A-42)
     lead_return_count      INTEGER NOT NULL DEFAULT 0,
@@ -378,7 +378,7 @@ CREATE TABLE escalations (                                   -- A-48, UC-19, E-0
     id               INTEGER PRIMARY KEY,
     complaint_id     INTEGER NOT NULL REFERENCES complaints(id),
     clock_id         INTEGER NOT NULL REFERENCES sla_clocks(id),
-    level            TEXT    NOT NULL CHECK (level IN ('warn', 'manager', 'exec')),
+    level            TEXT    NOT NULL CHECK (level IN ('warn', 'lead', 'manager', 'exec')),   -- A-58: lead, then manager
     recipient_id     INTEGER REFERENCES users(id),
     ai_suggestion    TEXT,                                    -- JSON: summary, proposed alternative + reason, draft message
     outcome          TEXT    CHECK (outcome IN ('approved', 'modified', 'dismissed')),
