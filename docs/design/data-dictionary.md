@@ -413,7 +413,7 @@ A-48, UC-19, E-01
 | `level` | TEXT | ✓ |  | `warn`, `lead`, `manager`, `exec` | A-58: lead, then manager |
 | `recipient_id` | INTEGER |  | → `users` |  |  |
 | `ai_suggestion` | TEXT |  |  |  | JSON: summary, proposed alternative + reason, draft message |
-| `outcome` | TEXT |  |  | `approved`, `modified`, `dismissed` |  |
+| `outcome` | TEXT |  |  | `approved`, `modified`, `dismissed`, `resolved_by_owner` | the owner acted first |
 | `decided_by` | INTEGER |  | → `users` |  | the machine never applies it (A-48) |
 | `created_at` | TEXT | ✓ |  | افتراضي `CURRENT_TIMESTAMP` |  |
 | `decided_at` | TEXT |  |  |  |  |

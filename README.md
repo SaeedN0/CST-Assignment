@@ -11,7 +11,7 @@
 | 2 | تصميم النظام | [وثيقة التصميم (الهيكلية · DFD · العمليات · الصلاحيات)](docs/05-design.md) · [قاعدة البيانات وERD](docs/06-database.md) · [قاموس البيانات](docs/design/data-dictionary.md) · [DDL](docs/design/schema.sql) | 🟡 للمراجعة |
 | 3 | التطوير | النظام العملي (Flask) في `app/` · [التشغيل والحسابات](#تشغيل-النظام-المرحلة-الثالثة) · [ملاحظات التنفيذ](docs/05-design.md#10-ملاحظات-التنفيذ-المرحلة-الثالثة) · [لقطات من النظام](docs/app-screens/) · الاختبارات `tests/unit/` و`tests/integration/` (27) | 🟡 للمراجعة |
 | 4 | الاختبار | [وثيقة الاختبار (السيناريوهات · سجل الأخطاء · زرع الأخطاء)](docs/07-testing.md) · [حالات الاختبار ومصفوفة التتبع (مولّدة)](docs/testing/test-cases.md) · نتائج [المتصفح](docs/testing/browser.json) و[زرع الأخطاء](docs/testing/mutation.json) · `tests/conformance/` · `tools/testing/` | 🟡 للمراجعة |
-| 5 | دليل المستخدم | User Manual مع صور | ⏳ |
+| 5 | دليل المستخدم | [دليل المستخدم حسب الدور](docs/08-user-manual.md) ([PDF](docs/08-user-manual.pdf)) · 37 لقطة من النظام الفعلي تُعاد بـ `tools/manual/run.sh` | 🟡 للمراجعة |
 
 ## المنهج والمساهمة الشخصية
 
@@ -56,4 +56,4 @@ export FLASK_APP=app
 | الإدارة العليا · مدير النظام | د. هند المطيري · ماجد السالم | لوحة المؤشرات · المستخدمون والتصنيفات والمهل والمفاتيح |
 | مقدم الخدمة | ريم السبيعي (مدى) · سامي الدوسري (أفق) | الصندوق: إحالة، وطلب إفادة، وقرار للتنفيذ |
 
-الفحوصات كلها: `.venv/bin/python -m pytest` (294: review 68 · design 18 · unit 23 · integration 47 · conformance 138). زرع الأخطاء: `python3 tools/testing/mutate.py`. التفاصيل في [07-testing.md](docs/07-testing.md).
+الفحوصات كلها: `.venv/bin/python -m pytest` (299: review 68 · design 18 · unit 23 · integration 50 · conformance 140). زرع الأخطاء: `python3 tools/testing/mutate.py`. التفاصيل في [07-testing.md](docs/07-testing.md).

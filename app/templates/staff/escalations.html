@@ -36,6 +36,6 @@
 {% endfor %}
 {% if done %}<h2 style="font-size:var(--fs-lg);margin-top:var(--s-5)">آخر القرارات</h2>
 <div class="card card--flush"><table class="table table--compact"><thead><tr><th scope="col">الشكوى</th><th scope="col">القرار</th><th scope="col">التاريخ</th></tr></thead><tbody>
-{% for e in done %}<tr><td class="ref">{{ e.complaint.ref_no }}</td><td>{{ {"approved":"اعتُمد الاقتراح","modified":"عُدّل","dismissed":"رُفض"}[e.outcome] }}</td><td>{{ e.decided_at|greg }}</td></tr>{% endfor %}
+{% for e in done %}<tr><td class="ref">{{ e.complaint.ref_no }}</td><td>{{ {"approved":"اعتُمد الاقتراح","modified":"عُدّل","dismissed":"رُفض","resolved_by_owner":"تصرّف المالك قبل القرار"}[e.outcome] }}</td><td>{{ e.decided_at|greg }}</td></tr>{% endfor %}
 </tbody></table></div>{% endif %}
 {% endblock %}

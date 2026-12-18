@@ -381,7 +381,7 @@ CREATE TABLE escalations (                                   -- A-48, UC-19, E-0
     level            TEXT    NOT NULL CHECK (level IN ('warn', 'lead', 'manager', 'exec')),   -- A-58: lead, then manager
     recipient_id     INTEGER REFERENCES users(id),
     ai_suggestion    TEXT,                                    -- JSON: summary, proposed alternative + reason, draft message
-    outcome          TEXT    CHECK (outcome IN ('approved', 'modified', 'dismissed')),
+    outcome          TEXT    CHECK (outcome IN ('approved', 'modified', 'dismissed', 'resolved_by_owner')),   -- the owner acted first
     decided_by       INTEGER REFERENCES users(id),            -- the machine never applies it (A-48)
     created_at       TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     decided_at       TEXT

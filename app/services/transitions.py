@@ -359,6 +359,10 @@ def _fire_one(c: Complaint, t: Transition, user, role, form, now) -> dict:
         col = LIMIT_COLUMNS[t.limit["counter"]]
         setattr(c, col, getattr(c, col) + 1)
     started = sla.apply_effects(c, t.sla, now)
+    from ..models import Escalation, SlaClock                # the owner acted: open escalations on a stopped clock end (D-21)
+    for e in Escalation.query.join(SlaClock, SlaClock.id == Escalation.clock_id).filter(
+            Escalation.complaint_id == c.id, Escalation.outcome.is_(None), SlaClock.stopped_at.isnot(None)):
+        e.outcome, e.decided_at = "resolved_by_owner", now
     if t.action == "open_request":                        # the requested party's deadline is the request clock
         from ..models import SlaClock
         started = SlaClock.query.filter_by(request_id=extra["request_id"]).first() or started

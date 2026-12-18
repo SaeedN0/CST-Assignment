@@ -1,0 +1,3 @@
+{ "name": "cms-manual-tools", "private": true,
+  "description": "Renders docs/08-user-manual.md to PDF (Playwright is pre-installed globally).",
+  "dependencies": { "marked": "12.0.2" } }

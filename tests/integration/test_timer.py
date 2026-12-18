@@ -53,3 +53,17 @@ def test_study_overdue_escalates_lead_then_manager_not_reassigned(app):
     assert Escalation.query.filter_by(complaint_id=c.id, level="exec").first() is None
     c = db.session.get(Complaint, c.id)
     assert c.researcher_id == researcher                   # the machine suggests, never reassigns (A-48)
+
+
+def test_escalation_ends_when_the_owner_acts(app):
+    """D-21: the lead assigns after the escalation; it leaves the manager's list (it was shown as still late)."""
+    from app.models import Complaint, Escalation, User
+    from app.services import transitions
+    c = Complaint.query.filter(Complaint.state == "assigned",
+                               Complaint.id.in_(db.session.query(Escalation.complaint_id))).first()
+    assert c is not None
+    lead = db.session.get(User, c.team.lead_user_id)
+    r = next(u for u in User.query.filter_by(team_id=c.team_id) if u.has_role("researcher"))
+    transitions.apply(c, "assign_researcher", lead, "lead", {"researcher_id": r.id})
+    assert Escalation.query.filter_by(complaint_id=c.id, outcome=None).count() == 0
+    assert Escalation.query.filter_by(complaint_id=c.id, outcome="resolved_by_owner").count() > 0
