@@ -56,7 +56,7 @@ def test_study_overdue_escalates_lead_then_manager_not_reassigned(app):
 
 
 def test_escalation_ends_when_the_owner_acts(app):
-    """D-21: the lead assigns after the escalation; it leaves the manager's list (it was shown as still late)."""
+    """BUG-21: the lead assigns after the escalation; it leaves the manager's list (it was shown as still late)."""
     from app.models import Complaint, Escalation, User
     from app.services import transitions
     c = Complaint.query.filter(Complaint.state == "assigned",

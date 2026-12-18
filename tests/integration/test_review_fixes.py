@@ -19,7 +19,7 @@ VISITOR = dict(full_name="John Visitor Smith", beneficiary_type="visitor", id_nu
                mobile="0559990001", email="john@example.com", password="Visit0r2026", password2="Visit0r2026")
 
 
-# ---------------------------------------------------------------- FR-AUTH-01/04 (D-10): a visitor can open an account
+# ---------------------------------------------------------------- FR-AUTH-01/04 (BUG-10): a visitor can open an account
 def test_visitor_registers_and_activates_with_otp(client):
     r = client.post("/register", data=VISITOR)
     assert r.status_code == 302 and r.headers["Location"].endswith("/login/otp")
@@ -60,7 +60,7 @@ def test_reset_does_not_reveal_accounts(client):
     assert r.status_code == 200 and "إن كان البريد مسجلاً" in r.get_data(as_text=True)
 
 
-# ---------------------------------------------------------------- FR-ADM-01 (D-11): the admin creates users and roles
+# ---------------------------------------------------------------- FR-ADM-01 (BUG-11): the admin creates users and roles
 def test_admin_creates_staff_user_with_roles(login, user_with):
     cl = login(user_with("admin"))
     team = Team.query.filter_by(kind="study").first()
@@ -94,7 +94,7 @@ def test_csv_export_has_no_beneficiary_identity(login, user_with):
     assert "CMP-2026-" in body and "أحمد" not in body and "1087654321" not in body
 
 
-# ---------------------------------------------------------------- D-07: open redirect after login
+# ---------------------------------------------------------------- BUG-07: open redirect after login
 @pytest.mark.parametrize("nxt", ["//evil.example/x", "/\\evil.example", "https://evil.example"])
 def test_login_never_redirects_off_site(client, user_with, nxt):
     u = user_with("researcher")
@@ -102,7 +102,7 @@ def test_login_never_redirects_off_site(client, user_with, nxt):
     assert r.status_code == 302 and "evil" not in r.headers["Location"]
 
 
-# ---------------------------------------------------------------- D-02: only the addressed party answers a request
+# ---------------------------------------------------------------- BUG-02: only the addressed party answers a request
 def test_provider_cannot_answer_a_request_to_a_department(app, user_with):
     r = Request.query.filter_by(target="dept", status="open").first()
     assert r is not None, "seed has an open request to a department"
@@ -123,7 +123,7 @@ def test_department_cannot_answer_another_departments_request(app):
         transitions.apply(r.complaint, "respond_request", other, "dept", {"request_id": r.id, "answers": {"1": "x"}})
 
 
-# ---------------------------------------------------------------- D-03: provider scope = own inbox items
+# ---------------------------------------------------------------- BUG-03: provider scope = own inbox items
 def test_provider_sees_only_complaints_that_reached_its_inbox(login):
     for p in Provider.query.all():
         u = User.query.filter_by(provider_id=p.id).first()
@@ -136,7 +136,7 @@ def test_provider_sees_only_complaints_that_reached_its_inbox(login):
                 assert cl.get(f"/p/c/{c.id}").status_code == 404, c.ref_no
 
 
-# ---------------------------------------------------------------- D-04: dept and manager scopes
+# ---------------------------------------------------------------- BUG-04: dept and manager scopes
 def test_department_sees_only_open_requests_to_it(login):
     for u in User.query.join(UserRole).filter(UserRole.role == "dept"):
         cl = login(u, "dept")
@@ -155,7 +155,7 @@ def test_manager_sees_only_escalated_complaints(login, user_with):
             assert cl.get(f"/staff/c/{c.id}").status_code == 403, c.ref_no
 
 
-# ---------------------------------------------------------------- D-01: the lead can assign a researcher from the UI
+# ---------------------------------------------------------------- BUG-01: the lead can assign a researcher from the UI
 def test_assign_researcher_is_enabled_for_the_lead(login):
     c = Complaint.query.filter_by(state="assigned").first()
     assert c is not None
@@ -205,7 +205,7 @@ def test_result_needs_the_provider_heard_when_routed_direct(app):
         transitions.apply(c, "submit_result", c.researcher, "researcher", {})
 
 
-# ---------------------------------------------------------------- D-06: every model reason is accepted by the database
+# ---------------------------------------------------------------- BUG-06: every model reason is accepted by the database
 def test_every_triage_closing_reason_is_storable(app, user_with):
     from app.domain.guards import A04_REASONS
     triage = user_with("triage")
@@ -218,7 +218,7 @@ def test_every_triage_closing_reason_is_storable(app, user_with):
         assert db.session.get(Complaint, c.id).triage_reject_reason == reason
 
 
-# ---------------------------------------------------------------- D-08: the API takes attachments like the portal
+# ---------------------------------------------------------------- BUG-08: the API takes attachments like the portal
 def test_api_referral_response_with_attachment(client):
     import io
     from app.models import Attachment

@@ -70,7 +70,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
 (async () => {
   browser = await chromium.launch();
 
-  // ---------------- 1. visitor: sign-up and activation (FR-AUTH-01, D-10)
+  // ---------------- 1. visitor: sign-up and activation (FR-AUTH-01, BUG-10)
   {
     const p = await session();
     await visit(p, '/login', '01-login', 'وسائل الدخول');
@@ -136,7 +136,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
     await p.context().close();
   }
 
-  // ---------------- 4. lead assigns a researcher through the button (retest of D-01 in the browser)
+  // ---------------- 4. lead assigns a researcher through the button (retest of BUG-01 in the browser)
   {
     const [row] = sql("SELECT c.id, u.full_name FROM complaints c JOIN teams t ON t.id = c.team_id JOIN users u ON u.id = t.lead_user_id WHERE c.state = 'assigned' ORDER BY c.id LIMIT 1");
     const p = await session(row[1], 'lead');
@@ -146,7 +146,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
     const enabled = (await p.locator(f).count()) > 0;
     if (enabled) await submit(p, f);
     const [st] = sql(`SELECT state FROM complaints WHERE id = ${row[0]}`);
-    flow('lead assigns a researcher from the UI (D-01)', enabled && st[0] === 'in_study', st[0]);
+    flow('lead assigns a researcher from the UI (BUG-01)', enabled && st[0] === 'in_study', st[0]);
     await p.context().close();
   }
 

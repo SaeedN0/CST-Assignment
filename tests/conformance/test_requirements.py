@@ -1,4 +1,4 @@
-"""Requirement coverage (defect class of D-10 "no sign-up": a Must requirement with nothing behind it).
+"""Requirement coverage (defect class of BUG-10 "no sign-up": a Must requirement with nothing behind it).
 
 TRACE maps every functional requirement of the SRS to the tests that verify it. Requirements that the model maps
 to transitions/actions (docs/review/model.yaml `requirements:`) are covered by test_model_conformance.py.

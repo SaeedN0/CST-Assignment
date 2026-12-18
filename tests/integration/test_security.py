@@ -1,4 +1,4 @@
-"""Security controls the other tests switch off or could not see (defects D-12, D-13 of the external review)."""
+"""Security controls the other tests switch off or could not see (defects BUG-12, BUG-13 of the external review)."""
 import re
 
 
@@ -29,7 +29,7 @@ def test_post_without_csrf_token_is_refused(app):
 
 
 def test_api_json_never_carries_identity_even_escaped(app, client):
-    """The API answers JSON with escaped Arabic; check the decoded payload, not the raw bytes (D-12)."""
+    """The API answers JSON with escaped Arabic; check the decoded payload, not the raw bytes (BUG-12)."""
     import json
     from app.models import Complaint, Provider
     mada = next(p for p in Provider.query.all() if p.name.startswith("مدى"))

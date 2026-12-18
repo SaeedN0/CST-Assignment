@@ -2,7 +2,7 @@
 and report which bug each test layer catches. A mutant that no test catches is a gap in the test suite.
 
 M01..M19 are the external review's mutants (all 19 were re-planted against the current code);
-M20..M23 re-plant the defects it found (D-01, D-02, D-03, D-05), so a regression is caught.
+M20..M23 re-plant the defects it found (BUG-01, BUG-02, BUG-03, BUG-05), so a regression is caught.
 Usage: python3 tools/testing/mutate.py [M01 M07 ...]  -> docs/testing/mutation.json and a table on stdout.
 The model checks (tests/review) are not run: they read the model, not the code.
 """
@@ -64,19 +64,19 @@ MUTANTS = {
     "M19": ("a transition commits half-way (atomicity broken)",
             [("app/services/transitions.py", "        payloads = [_fire_one(c, t, user, role, form, now)]\n        db.session.flush()",
               "        payloads = [_fire_one(c, t, user, role, form, now)]\n        db.session.commit()", False)]),
-    "M20": ("D-01 again: researcher_available missing from FORM_GUARDS",
+    "M20": ("BUG-01 again: researcher_available missing from FORM_GUARDS",
             [("app/domain/guards.py", '                         "researcher_available", "withdraw_reason"})', '                         "withdraw_reason"})', False)]),
-    "M21": ("D-02 again: anyone may answer any open request",
+    "M21": ("BUG-02 again: anyone may answer any open request",
             [("app/services/transitions.py", "    if not ok:\n        raise TransitionError(\"هذا الطلب ليس موجهاً لك\")", "    if False:\n        pass", False)]),
-    "M22": ("D-03 again: provider scope without the inbox rule",
+    "M22": ("BUG-03 again: provider scope without the inbox rule",
             [("app/services/access.py", ",\n                        exists().where((InboxItem.complaint_id == Complaint.id) & (InboxItem.provider_id == user.provider_id)))", ")", False)]),
-    "M23": ("D-05 again: lead-level escalations go straight to the manager",
+    "M23": ("BUG-05 again: lead-level escalations go straight to the manager",
             [("app/services/timer.py", 'level="lead", recipient_id=uid, created_at=now))', 'level="manager", recipient_id=uid, created_at=now))', False)]),
 }
 
 
 # A mutant that cannot change behaviour is "equivalent": no test can catch it, by construction.
-EQUIVALENT = {"M05": "after D-03 the provider scope also requires the provider's own inbox item, and inbox items are only "
+EQUIVALENT = {"M05": "after BUG-03 the provider scope also requires the provider's own inbox item, and inbox items are only "
                      "created for the complaint's provider, so dropping the provider filter changes nothing"}
 
 

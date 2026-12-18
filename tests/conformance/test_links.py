@@ -1,5 +1,5 @@
 """Every page reachable by every demo user, in every role they hold, answers 200 and links only to pages that
-also answer (no 403/404/500 behind a link: defect D-09). Same crawl as the external review, kept as a test."""
+also answer (no 403/404/500 behind a link: defect BUG-09). Same crawl as the external review, kept as a test."""
 import re
 from collections import deque
 

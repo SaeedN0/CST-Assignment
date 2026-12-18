@@ -67,7 +67,7 @@ def test_ahmed_full_journey(app, client, login, user_with):
     inbox = client.get("/api/v1/inbox", headers=h).get_json()
     assert any(i["complaint"] == c.ref_no for i in inbox["items"])
     detail = client.get(f"/api/v1/complaints/{c.ref_no}", headers=h)
-    body = json.dumps(detail.get_json(), ensure_ascii=False)      # decoded: jsonify escapes Arabic (D-12)
+    body = json.dumps(detail.get_json(), ensure_ascii=False)      # decoded: jsonify escapes Arabic (BUG-12)
     assert detail.status_code == 200 and c.ref_no in body
     for secret in ("1087654321", "حي النرجس", ahmed.full_name):
         assert secret not in body

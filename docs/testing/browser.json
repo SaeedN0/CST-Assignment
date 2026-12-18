@@ -16,7 +16,7 @@
    "detail": ""
   },
   {
-   "name": "lead assigns a researcher from the UI (D-01)",
+   "name": "lead assigns a researcher from the UI (BUG-01)",
    "ok": true,
    "detail": "in_study"
   },

@@ -89,7 +89,7 @@ def test_limits_are_enforced():
 
 
 def test_form_dependent_guards_are_declared():
-    """A guard that reads the submitted form must be in FORM_GUARDS, or the UI locks the action (defect D-01, T15)."""
+    """A guard that reads the submitted form must be in FORM_GUARDS, or the UI locks the action (defect BUG-01, T15)."""
     import inspect
     import re
     from app.domain import guards as G

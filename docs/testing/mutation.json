@@ -38,7 +38,7 @@
   "caught_by": [
    "39s"
   ],
-  "why": "after D-03 the provider scope also requires the provider's own inbox item, and inbox items are only created for the complaint's provider, so dropping the provider filter changes nothing"
+  "why": "after BUG-03 the provider scope also requires the provider's own inbox item, and inbox items are only created for the complaint's provider, so dropping the provider filter changes nothing"
  },
  "M06": {
   "bug": "timeout transitions never fire",
@@ -176,7 +176,7 @@
   ]
  },
  "M20": {
-  "bug": "D-01 again: researcher_available missing from FORM_GUARDS",
+  "bug": "BUG-01 again: researcher_available missing from FORM_GUARDS",
   "verdict": "caught",
   "caught_by": [
    "tests/conformance/test_model_conformance.py::test_actor_can_fire_through_the_ui",
@@ -185,21 +185,21 @@
   ]
  },
  "M21": {
-  "bug": "D-02 again: anyone may answer any open request",
+  "bug": "BUG-02 again: anyone may answer any open request",
   "verdict": "caught",
   "caught_by": [
    "tests/integration/test_review_fixes.py::test_provider_cannot_answer_a_request_to_a_department"
   ]
  },
  "M22": {
-  "bug": "D-03 again: provider scope without the inbox rule",
+  "bug": "BUG-03 again: provider scope without the inbox rule",
   "verdict": "caught",
   "caught_by": [
    "tests/integration/test_layers.py::test_scope_layer_provider_only_own_inbox"
   ]
  },
  "M23": {
-  "bug": "D-05 again: lead-level escalations go straight to the manager",
+  "bug": "BUG-05 again: lead-level escalations go straight to the manager",
   "verdict": "caught",
   "caught_by": [
    "tests/conformance/test_requirements.py::test_implementation_deadline_is_followed",

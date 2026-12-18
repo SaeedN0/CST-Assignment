@@ -36,7 +36,7 @@ def _login(user):
 
 
 def _safe_next(target: str | None) -> str | None:
-    """Only same-site relative paths (defect D-07: "//host" and "/\\host" were followed off-site)."""
+    """Only same-site relative paths (defect BUG-07: "//host" and "/\\host" were followed off-site)."""
     if not target or not target.startswith("/") or target.startswith("//") or "\\" in target:
         return None
     from urllib.parse import urlparse
@@ -322,7 +322,7 @@ def open_complaint(cid):
     role = active_role()
     target = {"beneficiary": "beneficiary.complaint", "provider": "provider.item"}.get(role, "staff.case")
     if not scope_query(current_user, role).filter(Complaint.id == cid).first():
-        # the complaint moved on and left this role's scope: say so instead of a bare 403/404 (D-09)
+        # the complaint moved on and left this role's scope: say so instead of a bare 403/404 (BUG-09)
         if role == "provider":
             flash("الشكوى الآن لدى الهيئة للدراسة، وسيصلكم أي طلب أو قرار في الصندوق", "info")
             return redirect(url_for("provider.inbox"))

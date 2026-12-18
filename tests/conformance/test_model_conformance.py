@@ -9,7 +9,7 @@ by generating one case per model entry and driving the real Flask app through HT
   3. every in-state action with a UI: it is offered on the actor's page in each of its states.
 
 A missing button, a locked button that should be open, or a role that can act where the model says it cannot
-fails here, whichever screen or guard caused it (defect class of D-01: "the lead cannot assign").
+fails here, whichever screen or guard caused it (defect class of BUG-01: "the lead cannot assign").
 """
 from datetime import timedelta
 
