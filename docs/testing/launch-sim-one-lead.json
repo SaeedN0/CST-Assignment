@@ -1,0 +1,1450 @@
+{
+ "period": {
+  "from": "2027-01-03",
+  "to": "2027-02-06",
+  "calendar_days": 35,
+  "workdays": 24
+ },
+ "volume": {
+  "per_workday_target": 150,
+  "submitted": 3684,
+  "closed_or_withdrawn": 1769,
+  "open_at_end": 1915,
+  "too_early_blocked": 149
+ },
+ "staffing": {
+  "triage": 15,
+  "lead": 4,
+  "researcher": 100,
+  "dept": 2,
+  "committee": 1,
+  "delegate": 5,
+  "manager": 1,
+  "exec": 1,
+  "admin": 1,
+  "provider": 5,
+  "beneficiary": 3869
+ },
+ "closure_reasons": {
+  "resolved_by_referral": 959,
+  "implemented": 93,
+  "resolved_by_silence": 297,
+  "decided_no_action": 103,
+  "non_compliance_referred": 7,
+  "incomplete": 64,
+  "triage_rejected": 223,
+  "withdrawn": 23
+ },
+ "lead_time_workdays": {
+  "median": 4,
+  "p90": 12,
+  "max": 25
+ },
+ "sla_by_clock": {
+  "triage": {
+   "stopped": 3651,
+   "on_time": 3587,
+   "running": 33,
+   "overdue_running": 13,
+   "on_time_pct": 98.2
+  },
+  "referral": {
+   "stopped": 2515,
+   "on_time": 2132,
+   "running": 280,
+   "overdue_running": 0,
+   "on_time_pct": 84.8
+  },
+  "evaluation": {
+   "stopped": 2110,
+   "on_time": 1813,
+   "running": 95,
+   "overdue_running": 0,
+   "on_time_pct": 85.9
+  },
+  "assignment": {
+   "stopped": 1145,
+   "on_time": 676,
+   "running": 582,
+   "overdue_running": 454,
+   "on_time_pct": 59.0
+  },
+  "study": {
+   "stopped": 353,
+   "on_time": 115,
+   "running": 791,
+   "overdue_running": 357,
+   "on_time_pct": 32.6
+  },
+  "request": {
+   "stopped": 549,
+   "on_time": 499,
+   "running": 46,
+   "overdue_running": 0,
+   "on_time_pct": 90.9
+  },
+  "approval": {
+   "stopped": 377,
+   "on_time": 181,
+   "running": 376,
+   "overdue_running": 301,
+   "on_time_pct": 48.0
+  },
+  "delegate": {
+   "stopped": 209,
+   "on_time": 209,
+   "running": 0,
+   "overdue_running": 0,
+   "on_time_pct": 100.0
+  },
+  "committee": {
+   "stopped": 153,
+   "on_time": 153,
+   "running": 38,
+   "overdue_running": 0,
+   "on_time_pct": 100.0
+  },
+  "implementation": {
+   "stopped": 100,
+   "on_time": 92,
+   "running": 96,
+   "overdue_running": 2,
+   "on_time_pct": 92.0
+  },
+  "completion": {
+   "stopped": 201,
+   "on_time": 137,
+   "running": 20,
+   "overdue_running": 0,
+   "on_time_pct": 68.2
+  }
+ },
+ "breaches_by_clock": {
+  "study": 243,
+  "approval": 462,
+  "assignment": 848,
+  "implementation": 2
+ },
+ "system_transitions": {
+  "T23": 196,
+  "T17t": 38,
+  "T14": 297,
+  "T11": 304,
+  "T05": 64,
+  "T24": 103
+ },
+ "escalations": {
+  "lead:approved": 30,
+  "manager:approved": 30,
+  "lead:resolved_by_owner": 36,
+  "manager:resolved_by_owner": 580,
+  "exec:resolved_by_owner": 446,
+  "lead:open": 85,
+  "manager:open": 794,
+  "exec:open": 542
+ },
+ "decisions": {
+  "delegate:accept_compensation": 84,
+  "committee:reject": 60,
+  "delegate:accept_action": 42,
+  "committee:accept_compensation": 41,
+  "delegate:settlement": 29,
+  "committee:accept_action": 29,
+  "committee:settlement": 14
+ },
+ "notifications_per_day_by_role": {
+  "triage": {
+   "mean": 7.8,
+   "max": 7.8
+  },
+  "lead": {
+   "mean": 97.9,
+   "max": 191.8
+  },
+  "researcher": {
+   "mean": 1.6,
+   "max": 4.6
+  },
+  "dept": {
+   "mean": 5.9,
+   "max": 6.3
+  },
+  "committee": {
+   "mean": 10.9,
+   "max": 10.9
+  },
+  "delegate": {
+   "mean": 2.4,
+   "max": 2.8
+  },
+  "manager": {
+   "mean": 80.2,
+   "max": 80.2
+  },
+  "exec": {
+   "mean": 0.0,
+   "max": 0.0
+  },
+  "admin": {
+   "mean": 0.0,
+   "max": 0.0
+  },
+  "provider": {
+   "mean": 77.1,
+   "max": 150.9
+  },
+  "beneficiary": {
+   "mean": 0.2,
+   "max": 2.6
+  }
+ },
+ "actions": {
+  "open_triage": 3646,
+  "submit": 3644,
+  "refer": 2758,
+  "respond_referral": 2174,
+  "assign_researcher": 1128,
+  "verify_report_manually": 974,
+  "accept_response": 941,
+  "reject_response": 847,
+  "submit_result": 748,
+  "reassign_escalated": 675,
+  "assign_team": 568,
+  "open_request:provider": 391,
+  "approve_result": 342,
+  "respond_request:provider": 325,
+  "close_at_triage": 223,
+  "request_completion": 221,
+  "open_request:dept": 202,
+  "respond_request:dept": 183,
+  "record_decision:delegate": 153,
+  "too_early_blocked": 149,
+  "record_decision:committee": 144,
+  "provide_completion": 137,
+  "upload_evidence": 117,
+  "accept_evidence": 92,
+  "close_implemented": 92,
+  "refer_to_committee": 54,
+  "return_result": 31,
+  "follow_up_escalated": 30,
+  "withdraw": 23,
+  "reassign": 15,
+  "reject_evidence": 12,
+  "return_for_study": 9,
+  "close_non_compliance": 7
+ },
+ "refusals": [
+  {
+   "action": "submit",
+   "message": "لم تمر 5 أيام عمل على بلاغك لدى مقدم الخدمة",
+   "n": 69
+  }
+ ],
+ "errors": [],
+ "errors_total": 0,
+ "violations_total": 863,
+ "violations_by_kind": {
+  "terminal_with_open_request": 863
+ },
+ "violations_first": [
+  {
+   "day": "2027-01-11",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00051"
+  },
+  {
+   "day": "2027-01-11",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00077"
+  },
+  {
+   "day": "2027-01-11",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00166"
+  },
+  {
+   "day": "2027-01-12",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00051"
+  },
+  {
+   "day": "2027-01-12",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00077"
+  },
+  {
+   "day": "2027-01-12",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00166"
+  },
+  {
+   "day": "2027-01-12",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00347"
+  },
+  {
+   "day": "2027-01-13",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00051"
+  },
+  {
+   "day": "2027-01-13",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00077"
+  },
+  {
+   "day": "2027-01-13",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00166"
+  },
+  {
+   "day": "2027-01-13",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00347"
+  },
+  {
+   "day": "2027-01-13",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00432"
+  },
+  {
+   "day": "2027-01-13",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00459"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00051"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00077"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00166"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00347"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00432"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00459"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00527"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00579"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00608"
+  },
+  {
+   "day": "2027-01-14",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00615"
+  },
+  {
+   "day": "2027-01-15",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00051"
+  },
+  {
+   "day": "2027-01-15",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00077"
+  },
+  {
+   "day": "2027-01-15",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00166"
+  },
+  {
+   "day": "2027-01-15",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00347"
+  },
+  {
+   "day": "2027-01-15",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00432"
+  },
+  {
+   "day": "2027-01-15",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00459"
+  },
+  {
+   "day": "2027-01-15",
+   "kind": "terminal_with_open_request",
+   "state": "closed",
+   "ref": "CMP-2027-00527"
+  }
+ ],
+ "stuck_at_end": [],
+ "daily": [
+  {
+   "day": "2027-01-03",
+   "workday": true,
+   "states": {
+    "at_committee": 1,
+    "awaiting_completion": 10,
+    "awaiting_evaluation": 6,
+    "awaiting_info": 40,
+    "closed": 30,
+    "draft": 13,
+    "implementation": 2,
+    "in_study": 3,
+    "referred": 157,
+    "submitted": 7
+   },
+   "open": 226,
+   "researcher_load": {
+    "mean": 0.5,
+    "max": 3
+   },
+   "notifications": {
+    "total": 1524,
+    "max_per_user": 158,
+    "users": 272
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-04",
+   "workday": true,
+   "states": {
+    "awaiting_completion": 14,
+    "awaiting_evaluation": 25,
+    "awaiting_info": 54,
+    "closed": 44,
+    "draft": 17,
+    "implementation": 3,
+    "in_study": 13,
+    "referred": 222
+   },
+   "open": 331,
+   "researcher_load": {
+    "mean": 0.7,
+    "max": 3
+   },
+   "notifications": {
+    "total": 990,
+    "max_per_user": 122,
+    "users": 200
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-05",
+   "workday": true,
+   "states": {
+    "awaiting_completion": 13,
+    "awaiting_evaluation": 60,
+    "awaiting_info": 67,
+    "closed": 64,
+    "draft": 25,
+    "implementation": 3,
+    "in_study": 32,
+    "referred": 270
+   },
+   "open": 445,
+   "researcher_load": {
+    "mean": 1.0,
+    "max": 3
+   },
+   "notifications": {
+    "total": 1406,
+    "max_per_user": 144,
+    "users": 268
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-06",
+   "workday": true,
+   "states": {
+    "awaiting_completion": 20,
+    "awaiting_evaluation": 106,
+    "awaiting_info": 73,
+    "closed": 92,
+    "draft": 37,
+    "implementation": 3,
+    "in_study": 58,
+    "referred": 290
+   },
+   "open": 550,
+   "researcher_load": {
+    "mean": 1.3,
+    "max": 4
+   },
+   "notifications": {
+    "total": 1336,
+    "max_per_user": 98,
+    "users": 296
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-07",
+   "workday": true,
+   "states": {
+    "awaiting_completion": 24,
+    "awaiting_evaluation": 159,
+    "awaiting_info": 80,
+    "closed": 126,
+    "draft": 45,
+    "implementation": 3,
+    "in_study": 90,
+    "pending_approval": 1,
+    "referred": 324
+   },
+   "open": 681,
+   "researcher_load": {
+    "mean": 1.7,
+    "max": 4
+   },
+   "notifications": {
+    "total": 1724,
+    "max_per_user": 164,
+    "users": 365
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-08",
+   "workday": false,
+   "states": {
+    "assigned": 13,
+    "awaiting_completion": 18,
+    "awaiting_evaluation": 121,
+    "awaiting_info": 79,
+    "closed": 151,
+    "draft": 45,
+    "implementation": 3,
+    "in_study": 91,
+    "pending_approval": 1,
+    "referred": 324,
+    "triage": 6
+   },
+   "open": 656,
+   "researcher_load": {
+    "mean": 1.7,
+    "max": 4
+   },
+   "notifications": {
+    "total": 334,
+    "max_per_user": 30,
+    "users": 48
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-09",
+   "workday": false,
+   "states": {
+    "assigned": 28,
+    "awaiting_completion": 12,
+    "awaiting_evaluation": 88,
+    "awaiting_info": 79,
+    "closed": 168,
+    "draft": 45,
+    "implementation": 3,
+    "in_study": 91,
+    "pending_approval": 1,
+    "referred": 324,
+    "triage": 12,
+    "withdrawn": 1
+   },
+   "open": 638,
+   "researcher_load": {
+    "mean": 1.7,
+    "max": 4
+   },
+   "notifications": {
+    "total": 382,
+    "max_per_user": 38,
+    "users": 44
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-10",
+   "workday": true,
+   "states": {
+    "assigned": 18,
+    "awaiting_completion": 21,
+    "awaiting_evaluation": 141,
+    "awaiting_info": 81,
+    "closed": 203,
+    "draft": 53,
+    "implementation": 3,
+    "in_study": 142,
+    "pending_approval": 4,
+    "referred": 357,
+    "withdrawn": 3
+   },
+   "open": 767,
+   "researcher_load": {
+    "mean": 2.3,
+    "max": 5
+   },
+   "notifications": {
+    "total": 1798,
+    "max_per_user": 184,
+    "users": 421
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-11",
+   "workday": true,
+   "states": {
+    "assigned": 27,
+    "awaiting_completion": 24,
+    "awaiting_evaluation": 203,
+    "awaiting_info": 95,
+    "closed": 240,
+    "draft": 63,
+    "implementation": 5,
+    "in_study": 169,
+    "pending_approval": 6,
+    "referred": 307,
+    "withdrawn": 3
+   },
+   "open": 836,
+   "researcher_load": {
+    "mean": 2.7,
+    "max": 6
+   },
+   "notifications": {
+    "total": 1508,
+    "max_per_user": 144,
+    "users": 356
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-12",
+   "workday": true,
+   "states": {
+    "assigned": 31,
+    "at_committee": 4,
+    "awaiting_completion": 26,
+    "awaiting_evaluation": 222,
+    "awaiting_info": 95,
+    "closed": 290,
+    "draft": 74,
+    "implementation": 4,
+    "in_study": 228,
+    "pending_approval": 9,
+    "referred": 333,
+    "withdrawn": 3
+   },
+   "open": 952,
+   "researcher_load": {
+    "mean": 3.3,
+    "max": 7
+   },
+   "notifications": {
+    "total": 2222,
+    "max_per_user": 184,
+    "users": 470
+   },
+   "escalations_open": 0
+  },
+  {
+   "day": "2027-01-13",
+   "workday": true,
+   "states": {
+    "assigned": 40,
+    "at_committee": 3,
+    "awaiting_completion": 30,
+    "awaiting_evaluation": 208,
+    "awaiting_info": 85,
+    "closed": 367,
+    "draft": 86,
+    "implementation": 7,
+    "in_study": 282,
+    "pending_approval": 22,
+    "referred": 339,
+    "withdrawn": 3
+   },
+   "open": 1016,
+   "researcher_load": {
+    "mean": 3.7,
+    "max": 9
+   },
+   "notifications": {
+    "total": 2180,
+    "max_per_user": 192,
+    "users": 465
+   },
+   "escalations_open": 1
+  },
+  {
+   "day": "2027-01-14",
+   "workday": true,
+   "states": {
+    "assigned": 54,
+    "at_committee": 4,
+    "awaiting_completion": 34,
+    "awaiting_evaluation": 213,
+    "awaiting_info": 73,
+    "closed": 439,
+    "draft": 90,
+    "implementation": 9,
+    "in_study": 330,
+    "pending_approval": 37,
+    "referred": 310,
+    "withdrawn": 4
+   },
+   "open": 1064,
+   "researcher_load": {
+    "mean": 4.1,
+    "max": 9
+   },
+   "notifications": {
+    "total": 1950,
+    "max_per_user": 150,
+    "users": 435
+   },
+   "escalations_open": 4
+  },
+  {
+   "day": "2027-01-15",
+   "workday": false,
+   "states": {
+    "assigned": 112,
+    "at_committee": 4,
+    "awaiting_completion": 27,
+    "awaiting_evaluation": 146,
+    "awaiting_info": 72,
+    "closed": 477,
+    "draft": 90,
+    "implementation": 9,
+    "in_study": 330,
+    "pending_approval": 37,
+    "referred": 282,
+    "triage": 5,
+    "withdrawn": 6
+   },
+   "open": 1024,
+   "researcher_load": {
+    "mean": 4.1,
+    "max": 9
+   },
+   "notifications": {
+    "total": 638,
+    "max_per_user": 84,
+    "users": 97
+   },
+   "escalations_open": 19
+  },
+  {
+   "day": "2027-01-16",
+   "workday": false,
+   "states": {
+    "assigned": 131,
+    "at_committee": 4,
+    "awaiting_completion": 19,
+    "awaiting_evaluation": 111,
+    "awaiting_info": 72,
+    "closed": 493,
+    "draft": 90,
+    "implementation": 9,
+    "in_study": 330,
+    "pending_approval": 37,
+    "referred": 282,
+    "triage": 13,
+    "withdrawn": 6
+   },
+   "open": 1008,
+   "researcher_load": {
+    "mean": 4.1,
+    "max": 9
+   },
+   "notifications": {
+    "total": 494,
+    "max_per_user": 46,
+    "users": 71
+   },
+   "escalations_open": 19
+  },
+  {
+   "day": "2027-01-17",
+   "workday": true,
+   "states": {
+    "assigned": 106,
+    "at_committee": 4,
+    "awaiting_completion": 26,
+    "awaiting_evaluation": 152,
+    "awaiting_info": 63,
+    "closed": 537,
+    "draft": 99,
+    "implementation": 14,
+    "in_study": 371,
+    "pending_approval": 54,
+    "referred": 329,
+    "withdrawn": 6
+   },
+   "open": 1119,
+   "researcher_load": {
+    "mean": 4.5,
+    "max": 10
+   },
+   "notifications": {
+    "total": 2072,
+    "max_per_user": 282,
+    "users": 425
+   },
+   "escalations_open": 11
+  },
+  {
+   "day": "2027-01-18",
+   "workday": true,
+   "states": {
+    "assigned": 98,
+    "at_committee": 9,
+    "awaiting_completion": 35,
+    "awaiting_evaluation": 184,
+    "awaiting_info": 62,
+    "closed": 587,
+    "draft": 109,
+    "implementation": 17,
+    "in_study": 374,
+    "pending_approval": 78,
+    "referred": 337,
+    "withdrawn": 8
+   },
+   "open": 1194,
+   "researcher_load": {
+    "mean": 4.5,
+    "max": 10
+   },
+   "notifications": {
+    "total": 2016,
+    "max_per_user": 178,
+    "users": 402
+   },
+   "escalations_open": 66
+  },
+  {
+   "day": "2027-01-19",
+   "workday": true,
+   "states": {
+    "assigned": 107,
+    "at_committee": 12,
+    "awaiting_completion": 35,
+    "awaiting_evaluation": 198,
+    "awaiting_info": 66,
+    "closed": 661,
+    "draft": 125,
+    "implementation": 26,
+    "in_study": 385,
+    "pending_approval": 99,
+    "referred": 357,
+    "withdrawn": 8
+   },
+   "open": 1285,
+   "researcher_load": {
+    "mean": 4.8,
+    "max": 10
+   },
+   "notifications": {
+    "total": 2608,
+    "max_per_user": 244,
+    "users": 494
+   },
+   "escalations_open": 100
+  },
+  {
+   "day": "2027-01-20",
+   "workday": true,
+   "states": {
+    "assigned": 133,
+    "at_committee": 19,
+    "at_delegate": 1,
+    "awaiting_completion": 29,
+    "awaiting_evaluation": 201,
+    "awaiting_info": 66,
+    "closed": 746,
+    "draft": 129,
+    "implementation": 43,
+    "in_study": 384,
+    "pending_approval": 113,
+    "referred": 354,
+    "withdrawn": 9
+   },
+   "open": 1343,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 10
+   },
+   "notifications": {
+    "total": 2918,
+    "max_per_user": 334,
+    "users": 502
+   },
+   "escalations_open": 110
+  },
+  {
+   "day": "2027-01-21",
+   "workday": true,
+   "states": {
+    "assigned": 162,
+    "at_committee": 27,
+    "awaiting_completion": 28,
+    "awaiting_evaluation": 212,
+    "awaiting_info": 71,
+    "closed": 827,
+    "draft": 136,
+    "implementation": 43,
+    "in_study": 380,
+    "pending_approval": 154,
+    "referred": 340,
+    "withdrawn": 9
+   },
+   "open": 1417,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 10
+   },
+   "notifications": {
+    "total": 2842,
+    "max_per_user": 358,
+    "users": 500
+   },
+   "escalations_open": 154
+  },
+  {
+   "day": "2027-01-22",
+   "workday": false,
+   "states": {
+    "assigned": 210,
+    "at_committee": 27,
+    "awaiting_completion": 20,
+    "awaiting_evaluation": 132,
+    "awaiting_info": 70,
+    "closed": 885,
+    "draft": 136,
+    "implementation": 43,
+    "in_study": 381,
+    "pending_approval": 154,
+    "referred": 318,
+    "triage": 4,
+    "withdrawn": 9
+   },
+   "open": 1359,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 10
+   },
+   "notifications": {
+    "total": 754,
+    "max_per_user": 122,
+    "users": 122
+   },
+   "escalations_open": 222
+  },
+  {
+   "day": "2027-01-23",
+   "workday": false,
+   "states": {
+    "assigned": 234,
+    "at_committee": 27,
+    "awaiting_completion": 13,
+    "awaiting_evaluation": 89,
+    "awaiting_info": 70,
+    "closed": 904,
+    "draft": 136,
+    "implementation": 43,
+    "in_study": 381,
+    "pending_approval": 154,
+    "referred": 318,
+    "triage": 11,
+    "withdrawn": 9
+   },
+   "open": 1340,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 10
+   },
+   "notifications": {
+    "total": 516,
+    "max_per_user": 48,
+    "users": 87
+   },
+   "escalations_open": 222
+  },
+  {
+   "day": "2027-01-24",
+   "workday": true,
+   "states": {
+    "assigned": 223,
+    "at_committee": 21,
+    "awaiting_completion": 24,
+    "awaiting_evaluation": 146,
+    "awaiting_info": 63,
+    "closed": 947,
+    "draft": 145,
+    "implementation": 50,
+    "in_study": 396,
+    "pending_approval": 177,
+    "referred": 366,
+    "withdrawn": 10
+   },
+   "open": 1466,
+   "researcher_load": {
+    "mean": 5.1,
+    "max": 13
+   },
+   "notifications": {
+    "total": 2668,
+    "max_per_user": 484,
+    "users": 475
+   },
+   "escalations_open": 291
+  },
+  {
+   "day": "2027-01-25",
+   "workday": true,
+   "states": {
+    "assigned": 262,
+    "at_committee": 17,
+    "at_delegate": 13,
+    "awaiting_completion": 30,
+    "awaiting_evaluation": 198,
+    "awaiting_info": 49,
+    "closed": 995,
+    "draft": 157,
+    "implementation": 70,
+    "in_study": 383,
+    "pending_approval": 192,
+    "referred": 354,
+    "withdrawn": 11
+   },
+   "open": 1568,
+   "researcher_load": {
+    "mean": 5.0,
+    "max": 15
+   },
+   "notifications": {
+    "total": 2828,
+    "max_per_user": 374,
+    "users": 461
+   },
+   "escalations_open": 360
+  },
+  {
+   "day": "2027-01-26",
+   "workday": true,
+   "states": {
+    "assigned": 277,
+    "at_committee": 27,
+    "awaiting_completion": 27,
+    "awaiting_evaluation": 214,
+    "awaiting_info": 66,
+    "closed": 1073,
+    "draft": 163,
+    "implementation": 75,
+    "in_study": 356,
+    "pending_approval": 227,
+    "referred": 372,
+    "withdrawn": 12
+   },
+   "open": 1641,
+   "researcher_load": {
+    "mean": 5.0,
+    "max": 15
+   },
+   "notifications": {
+    "total": 3078,
+    "max_per_user": 420,
+    "users": 517
+   },
+   "escalations_open": 481
+  },
+  {
+   "day": "2027-01-27",
+   "workday": true,
+   "states": {
+    "assigned": 322,
+    "at_committee": 21,
+    "at_delegate": 1,
+    "awaiting_completion": 30,
+    "awaiting_evaluation": 215,
+    "awaiting_info": 58,
+    "closed": 1148,
+    "draft": 171,
+    "implementation": 91,
+    "in_study": 357,
+    "pending_approval": 244,
+    "referred": 349,
+    "withdrawn": 13
+   },
+   "open": 1688,
+   "researcher_load": {
+    "mean": 5.1,
+    "max": 16
+   },
+   "notifications": {
+    "total": 3014,
+    "max_per_user": 436,
+    "users": 489
+   },
+   "escalations_open": 538
+  },
+  {
+   "day": "2027-01-28",
+   "workday": true,
+   "states": {
+    "assigned": 364,
+    "at_committee": 29,
+    "awaiting_completion": 37,
+    "awaiting_evaluation": 217,
+    "awaiting_info": 56,
+    "closed": 1232,
+    "draft": 178,
+    "implementation": 96,
+    "in_study": 342,
+    "pending_approval": 281,
+    "referred": 351,
+    "withdrawn": 13
+   },
+   "open": 1773,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 15
+   },
+   "notifications": {
+    "total": 3288,
+    "max_per_user": 488,
+    "users": 522
+   },
+   "escalations_open": 637
+  },
+  {
+   "day": "2027-01-29",
+   "workday": false,
+   "states": {
+    "assigned": 416,
+    "at_committee": 29,
+    "awaiting_completion": 31,
+    "awaiting_evaluation": 140,
+    "awaiting_info": 54,
+    "closed": 1277,
+    "draft": 178,
+    "implementation": 96,
+    "in_study": 343,
+    "pending_approval": 281,
+    "referred": 333,
+    "triage": 3,
+    "withdrawn": 15
+   },
+   "open": 1726,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 15
+   },
+   "notifications": {
+    "total": 850,
+    "max_per_user": 256,
+    "users": 110
+   },
+   "escalations_open": 777
+  },
+  {
+   "day": "2027-01-30",
+   "workday": false,
+   "states": {
+    "assigned": 433,
+    "at_committee": 29,
+    "awaiting_completion": 20,
+    "awaiting_evaluation": 101,
+    "awaiting_info": 54,
+    "closed": 1297,
+    "draft": 178,
+    "implementation": 96,
+    "in_study": 343,
+    "pending_approval": 281,
+    "referred": 332,
+    "triage": 14,
+    "withdrawn": 18
+   },
+   "open": 1703,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 15
+   },
+   "notifications": {
+    "total": 612,
+    "max_per_user": 40,
+    "users": 82
+   },
+   "escalations_open": 773
+  },
+  {
+   "day": "2027-01-31",
+   "workday": true,
+   "states": {
+    "assigned": 450,
+    "at_committee": 26,
+    "at_delegate": 3,
+    "awaiting_completion": 35,
+    "awaiting_evaluation": 146,
+    "awaiting_info": 54,
+    "closed": 1351,
+    "draft": 189,
+    "implementation": 110,
+    "in_study": 328,
+    "pending_approval": 289,
+    "referred": 360,
+    "withdrawn": 19
+   },
+   "open": 1801,
+   "researcher_load": {
+    "mean": 4.9,
+    "max": 16
+   },
+   "notifications": {
+    "total": 3004,
+    "max_per_user": 498,
+    "users": 477
+   },
+   "escalations_open": 889
+  },
+  {
+   "day": "2027-02-01",
+   "workday": true,
+   "states": {
+    "assigned": 432,
+    "at_committee": 18,
+    "awaiting_completion": 35,
+    "awaiting_evaluation": 185,
+    "awaiting_info": 54,
+    "closed": 1413,
+    "draft": 197,
+    "implementation": 102,
+    "in_study": 349,
+    "pending_approval": 322,
+    "referred": 347,
+    "withdrawn": 19
+   },
+   "open": 1844,
+   "researcher_load": {
+    "mean": 5.0,
+    "max": 16
+   },
+   "notifications": {
+    "total": 2644,
+    "max_per_user": 390,
+    "users": 422
+   },
+   "escalations_open": 964
+  },
+  {
+   "day": "2027-02-02",
+   "workday": true,
+   "states": {
+    "assigned": 466,
+    "at_committee": 26,
+    "awaiting_completion": 31,
+    "awaiting_evaluation": 206,
+    "awaiting_info": 51,
+    "closed": 1499,
+    "draft": 204,
+    "implementation": 101,
+    "in_study": 355,
+    "pending_approval": 340,
+    "referred": 342,
+    "withdrawn": 19
+   },
+   "open": 1918,
+   "researcher_load": {
+    "mean": 5.1,
+    "max": 16
+   },
+   "notifications": {
+    "total": 3164,
+    "max_per_user": 392,
+    "users": 551
+   },
+   "escalations_open": 1152
+  },
+  {
+   "day": "2027-02-03",
+   "workday": true,
+   "states": {
+    "assigned": 476,
+    "at_committee": 11,
+    "awaiting_completion": 38,
+    "awaiting_evaluation": 223,
+    "awaiting_info": 59,
+    "closed": 1575,
+    "draft": 214,
+    "implementation": 101,
+    "in_study": 368,
+    "pending_approval": 377,
+    "referred": 325,
+    "withdrawn": 19
+   },
+   "open": 1978,
+   "researcher_load": {
+    "mean": 5.3,
+    "max": 17
+   },
+   "notifications": {
+    "total": 2986,
+    "max_per_user": 376,
+    "users": 507
+   },
+   "escalations_open": 1211
+  },
+  {
+   "day": "2027-02-04",
+   "workday": true,
+   "states": {
+    "assigned": 518,
+    "at_committee": 38,
+    "awaiting_completion": 37,
+    "awaiting_evaluation": 210,
+    "awaiting_info": 51,
+    "closed": 1670,
+    "draft": 218,
+    "implementation": 96,
+    "in_study": 365,
+    "pending_approval": 376,
+    "referred": 303,
+    "withdrawn": 20
+   },
+   "open": 1994,
+   "researcher_load": {
+    "mean": 5.1,
+    "max": 16
+   },
+   "notifications": {
+    "total": 2764,
+    "max_per_user": 402,
+    "users": 434
+   },
+   "escalations_open": 1302
+  },
+  {
+   "day": "2027-02-05",
+   "workday": false,
+   "states": {
+    "assigned": 565,
+    "at_committee": 38,
+    "awaiting_completion": 26,
+    "awaiting_evaluation": 138,
+    "awaiting_info": 46,
+    "closed": 1722,
+    "draft": 218,
+    "implementation": 96,
+    "in_study": 369,
+    "pending_approval": 376,
+    "referred": 280,
+    "triage": 7,
+    "withdrawn": 21
+   },
+   "open": 1941,
+   "researcher_load": {
+    "mean": 5.1,
+    "max": 16
+   },
+   "notifications": {
+    "total": 946,
+    "max_per_user": 210,
+    "users": 122
+   },
+   "escalations_open": 1423
+  },
+  {
+   "day": "2027-02-06",
+   "workday": false,
+   "states": {
+    "assigned": 582,
+    "at_committee": 38,
+    "awaiting_completion": 20,
+    "awaiting_evaluation": 95,
+    "awaiting_info": 46,
+    "closed": 1746,
+    "draft": 218,
+    "implementation": 96,
+    "in_study": 369,
+    "pending_approval": 376,
+    "referred": 280,
+    "triage": 13,
+    "withdrawn": 23
+   },
+   "open": 1915,
+   "researcher_load": {
+    "mean": 5.1,
+    "max": 16
+   },
+   "notifications": {
+    "total": 478,
+    "max_per_user": 50,
+    "users": 90
+   },
+   "escalations_open": 1421
+  }
+ ],
+ "args": {
+  "days": 35,
+  "per_day": 150,
+  "start": "2027-01-03",
+  "seed": 7,
+  "staffing": "a49",
+  "out": "/tmp/claude-0/s/785406106246/scratchpad/sim-150.json",
+  "quiet": false
+ }
+}
