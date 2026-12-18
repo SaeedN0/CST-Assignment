@@ -21,3 +21,8 @@ details.action > summary { list-style: none; }
 details.action > summary::-webkit-details-marker { display: none; }
 details.action[open] > summary .btn { background: var(--c-primary-strong); }
 .text-pre { white-space: pre-line; }
+/* Phone width (390 px): a user with two roles has a role switch in the header; keep it within the screen.
+   Code samples (provider API page) scroll inside their box instead of widening the page. */
+pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 480px) { .header-tools { gap: var(--s-2); } .role-switch .select--sm { max-width: 104px; } }
+legend.label { font-size: var(--fs-md, 1rem); float: none; width: auto; }   /* Bootstrap sizes legends as headings */

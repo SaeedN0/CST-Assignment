@@ -1,0 +1,31 @@
+{
+ "flows": [
+  {
+   "name": "visitor signs up and activates",
+   "ok": true,
+   "detail": "/b/"
+  },
+  {
+   "name": "Ahmed submits a complaint through the wizard",
+   "ok": true,
+   "detail": "/b/c/41/done"
+  },
+  {
+   "name": "triage sees refer/assign on the new complaint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "lead assigns a researcher from the UI (D-01)",
+   "ok": true,
+   "detail": "in_study"
+  },
+  {
+   "name": "beneficiary withdraws during study with a reason (A-57)",
+   "ok": true,
+   "detail": "withdrawn"
+  }
+ ],
+ "pages": 279,
+ "problems": []
+}

@@ -203,3 +203,30 @@ def test_result_needs_the_provider_heard_when_routed_direct(app):
     db.session.flush()
     with pytest.raises(TransitionError):
         transitions.apply(c, "submit_result", c.researcher, "researcher", {})
+
+
+# ---------------------------------------------------------------- D-06: every model reason is accepted by the database
+def test_every_triage_closing_reason_is_storable(app, user_with):
+    from app.domain.guards import A04_REASONS
+    triage = user_with("triage")
+    for reason in sorted(A04_REASONS):
+        c = Complaint.query.filter_by(state="submitted").first()
+        if c is None:
+            break
+        transitions.apply(c, "open_triage", triage, "triage", {})
+        transitions.apply(c, "close_at_triage", triage, "triage", {"reason": reason})
+        assert db.session.get(Complaint, c.id).triage_reject_reason == reason
+
+
+# ---------------------------------------------------------------- D-08: the API takes attachments like the portal
+def test_api_referral_response_with_attachment(client):
+    import io
+    from app.models import Attachment
+    mada = next(p for p in Provider.query.all() if p.name.startswith("مدى"))
+    c = Complaint.query.filter_by(provider_id=mada.id, state="referred").first()
+    r = client.post(f"/api/v1/referrals/{c.ref_no}/response", headers={"Authorization": "Bearer cms_demo_mada_0123456789abcdef"},
+                    data={"outcome": "resolved", "body": "أُرجع المبلغ", "files": (io.BytesIO(b"%PDF-1.4\n%x\n"), "refund.pdf")},
+                    content_type="multipart/form-data")
+    assert r.status_code == 200, r.get_json()
+    a = Attachment.query.filter_by(complaint_id=c.id, original_name="refund.pdf").one()
+    assert a.source == "provider" and a.visibility == "all"

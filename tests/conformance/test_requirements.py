@@ -37,6 +37,9 @@ TRACE = {
     "FR-PRV-01": [f"{F}::test_provider_sees_only_complaints_that_reached_its_inbox", f"{A}::test_provider_cannot_see_another_providers_complaint"],
     "FR-PRV-03": [f"{A}::test_provider_screens_never_show_identity"],
     "FR-DEP-01": [f"{A}::test_dept_sees_question_not_identity", f"{F}::test_department_sees_only_open_requests_to_it"],
+    "FR-DOC-01": [f"{J}::test_ahmed_full_journey", f"{R}::test_every_transition_writes_its_audit_row"],
+    "FR-NTF-01": [f"{J}::test_ahmed_full_journey", f"{R}::test_beneficiary_is_told_at_each_stage"],
+    "FR-INT-09": [f"{A}::test_api_rejects_action_in_wrong_state"],
     "FR-DOC-02": [f"{R}::test_case_file_gathers_messages_and_files"],
     "FR-DOC-03": [f"{J}::test_ahmed_full_journey", f"{R}::test_audit_log_cannot_be_changed"],
     "FR-DOC-04": [f"{A}::test_internal_attachment_not_downloadable_by_provider"],
@@ -78,7 +81,8 @@ def _test_exists(node):
 
 
 def test_every_requirement_is_traced():
-    modelled = set((MACHINE.raw.get("requirements") or {}).keys())
+    # a model mapping counts only if it names transitions/actions, which test_model_conformance drives
+    modelled = {k for k, v in (MACHINE.raw.get("requirements") or {}).items() if v.get("transitions") or v.get("actions")}
     missing = [f"{fr} ({p})" for fr, p in srs_requirements() if p in "MS" and fr not in TRACE and fr not in modelled]
     assert not missing, f"requirements with no test and no model mapping: {missing}"
     broken = [n for nodes in TRACE.values() for n in nodes if not _test_exists(n)]
@@ -185,6 +189,24 @@ def test_audit_log_cannot_be_changed(app):
     with pytest.raises(DatabaseError):
         db.session.execute(text("DELETE FROM audit_log"))
     db.session.rollback()
+
+
+def test_every_transition_writes_its_audit_row(app):
+    """FR-DOC-01: each fired transition of the seeded journeys has exactly one audit row with its id."""
+    from app.models import AuditLog
+    rows = AuditLog.query.filter(AuditLog.transition_id.isnot(None)).all()
+    assert rows and all(r.from_state and r.to_state for r in rows)
+    fired = {r.transition_id for r in rows}
+    assert {"T01", "T02", "T15"} <= fired
+
+
+def test_beneficiary_is_told_at_each_stage(app):
+    """FR-NTF-01: every transition that the model says notifies the beneficiary produced a notification."""
+    from app.models import AuditLog
+    tells = {t.id for t in MACHINE.transitions if any(n[0] == "beneficiary" for n in t.notify)}
+    c = Complaint.query.filter_by(state="in_study").first()
+    fired = [r for r in AuditLog.query.filter_by(complaint_id=c.id) if r.transition_id in tells]
+    assert fired and Notification.query.filter_by(user_id=c.beneficiary_id).count() >= len(fired)
 
 
 # ---------------------------------------------------------------- COM / NTF / FUP

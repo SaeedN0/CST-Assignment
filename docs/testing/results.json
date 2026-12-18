@@ -1,0 +1,47 @@
+{
+ "total": {
+  "n": 298,
+  "passed": 296,
+  "failed": 0,
+  "skipped": 2
+ },
+ "levels": {
+  "review": {
+   "functions": 61,
+   "cases": 68,
+   "passed": 68,
+   "failed": 0,
+   "skipped": 0
+  },
+  "design": {
+   "functions": 18,
+   "cases": 18,
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0
+  },
+  "unit": {
+   "functions": 23,
+   "cases": 23,
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0
+  },
+  "integration": {
+   "functions": 44,
+   "cases": 49,
+   "passed": 48,
+   "failed": 0,
+   "skipped": 1
+  },
+  "conformance": {
+   "functions": 26,
+   "cases": 140,
+   "passed": 139,
+   "failed": 0,
+   "skipped": 1
+  }
+ },
+ "requirements_covered": 83,
+ "requirements": 83
+}

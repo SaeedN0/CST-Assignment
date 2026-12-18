@@ -10,7 +10,7 @@
 | 1 | مراجعة النظام بالنموذج الموحد | [وثيقة المراجعة](docs/09-system-review.md) · [النموذج الموحد](docs/review/model.yaml) · [المخططات المولّدة](docs/review/graphs/graphs.md) · [سجل جولات الفحص](docs/review/rounds/log.md) · [دليل الحالات](docs/review/graphs/7-state-catalogue.md) · [خط أساس الحجم](docs/context/volume-baseline.md) · الفحوصات `tests/review/` | 🟡 للمراجعة (قرارات D-1..D-6 والحجم محسومة) |
 | 2 | تصميم النظام | [وثيقة التصميم (الهيكلية · DFD · العمليات · الصلاحيات)](docs/05-design.md) · [قاعدة البيانات وERD](docs/06-database.md) · [قاموس البيانات](docs/design/data-dictionary.md) · [DDL](docs/design/schema.sql) | 🟡 للمراجعة |
 | 3 | التطوير | النظام العملي (Flask) في `app/` · [التشغيل والحسابات](#تشغيل-النظام-المرحلة-الثالثة) · [ملاحظات التنفيذ](docs/05-design.md#10-ملاحظات-التنفيذ-المرحلة-الثالثة) · [لقطات من النظام](docs/app-screens/) · الاختبارات `tests/unit/` و`tests/integration/` (27) | 🟡 للمراجعة |
-| 4 | الاختبار | Test Scenarios · Test Cases · Test Results | ⏳ |
+| 4 | الاختبار | [وثيقة الاختبار (السيناريوهات · سجل الأخطاء · زرع الأخطاء)](docs/07-testing.md) · [حالات الاختبار ومصفوفة التتبع (مولّدة)](docs/testing/test-cases.md) · نتائج [المتصفح](docs/testing/browser.json) و[زرع الأخطاء](docs/testing/mutation.json) · `tests/conformance/` · `tools/testing/` | 🟡 للمراجعة |
 | 5 | دليل المستخدم | User Manual مع صور | ⏳ |
 
 ## المنهج والمساهمة الشخصية
