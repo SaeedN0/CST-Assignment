@@ -99,14 +99,15 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
     await submit(p, 'form');
     await shot(p, '05-beneficiary-home', 'شكاواي', true);
     await visit(p, '/b/new', '06-new-provider', 'الخطوة 1: مقدم الخدمة');
-    const mada = await p.locator('#provider_id option', { hasText: 'مدى' }).first().getAttribute('value');
-    await p.selectOption('#provider_id', mada); await submit(p, 'main form');
+    await p.locator('label.choice-card', { hasText: 'مدى' }).first().click(); await submit(p, 'main form');   // A-60: one question
     newCid = (p.url().match(/\/c\/(\d+)/) || [])[1];
     await p.fill('input[name=report_no]', 'MD-7781240'); await p.fill('input[name=service_number]', '0551284821');
     await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle' }), p.locator('button[name=do]').first().click()]);
     await shot(p, '07-report-verified', 'الخطوة 2: التحقق من البلاغ');
     const next = p.locator('button[name=do][value=next]');
     if (await next.count()) await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle' }), next.click()]);
+    await p.locator('label.choice', { hasText: 'خدمات مفعّلة دون طلب' }).first().click();
+    await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));   // optional parts (A-60)
     await p.fill('input[name=subject]', 'رسوم خدمة لم أطلبها');
     await p.fill('textarea[name=description]', 'ظهرت في فاتورة نوفمبر خدمة بقيمة 60 ريالاً لم أشترك فيها، وراجعت الشركة دون حل.');
     for (const [n, v] of [['billed_amount', '260'], ['expected_amount', '200'], ['address_city', 'الرياض'], ['address_district', 'حي النرجس']]) {
