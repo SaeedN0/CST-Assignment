@@ -1,18 +1,18 @@
-/* Editorial direction: no cards, no rounded boxes, no pills, no shadows. Type, hairlines and white space.
-   CST identity: violet #5E1AD5, blue #0000FF, cyan #00D2FF, gradient right to left, Plex Arabic. */
+/* v5: editorial system with a frame, corner marks, a grid and the orbit motif.
+   CST identity: violet #5E1AD5, blue #0000FF, cyan #00D2FF (decoration only), periwinkle #7F92FF, Plex Arabic, no logo. */
 :root {
   --ink: #17212B;
   --ink2: #3D4955;
   --muted: #5A6672;
-  --hair: #CBD3DA;
+  --hair: #DCE1E7;
   --wash: #F5F6FA;
   --violet: #5E1AD5;
   --blue: #0000FF;
   --peri: #7F92FF;
-  --night: #17212B;
+  --night: #121A23;
 }
 section {
-  padding: 184px 160px 168px;
+  padding: 200px 176px 180px;
   background: #FFFFFF;
   color: var(--ink);
   font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
@@ -25,38 +25,57 @@ h2 { font-size: 60px; font-weight: 600; color: var(--ink); }
 h3 { font-size: 32px; font-weight: 600; color: var(--ink); }
 p { margin: 0; font-size: 28px; }
 
-/* chrome */
-.meta { position: absolute; top: 72px; right: 160px; width: 1600px; display: flex; justify-content: space-between; }
-.meta p { font-size: 24px; color: var(--muted); }
-.meta .ch { color: var(--ink); font-weight: 600; }
-.foot { position: absolute; bottom: 64px; right: 160px; width: 1600px; display: flex; justify-content: space-between; border-top: 1px solid var(--hair); padding-top: 20px; box-sizing: border-box; }
-.foot p { font-size: 24px; color: var(--muted); }
-.foot .pg::after { content: counter(page); }
+/* frame and corner marks */
+.frame { position: absolute; left: 48px; top: 48px; width: 1824px; height: 984px; border: 1px solid var(--hair); box-sizing: border-box; }
+.c { position: absolute; width: 32px; height: 32px; box-sizing: border-box; }
+.c.tr { right: 48px; top: 48px; border-top: 3px solid var(--violet); border-right: 3px solid var(--violet); }
+.c.tl { left: 48px; top: 48px; border-top: 3px solid var(--violet); border-left: 3px solid var(--violet); }
+.c.br { right: 48px; bottom: 48px; border-bottom: 3px solid var(--violet); border-right: 3px solid var(--violet); }
+.c.bl { left: 48px; bottom: 48px; border-bottom: 3px solid var(--violet); border-left: 3px solid var(--violet); }
+section.dark .frame { border-color: rgba(255, 255, 255, 0.14); }
+section.dark .c { border-color: var(--peri); }
+section.brand .frame { border-color: rgba(255, 255, 255, 0.3); }
+section.brand .c { border-color: #FFFFFF; }
+
+/* header: chapter with a small orbit mark, page number */
+.hdr { position: absolute; right: 176px; top: 96px; width: 1568px; display: flex; justify-content: space-between; align-items: center; }
+.chap { display: flex; align-items: center; gap: 14px; }
+.chap p { font-size: 24px; color: var(--muted); }
+.chap .k { color: var(--ink); font-weight: 600; }
+.pg { font-size: 24px; color: var(--muted); }
+section.dark .chap p, section.dark .pg, section.brand .chap p, section.brand .pg { color: rgba(255, 255, 255, 0.75); }
+section.dark .chap .k, section.brand .chap .k { color: #FFFFFF; }
+
+/* footer: source on a hairline, leaving the corner for the orbit signature */
+.foot { position: absolute; bottom: 96px; right: 176px; width: 1268px; border-top: 1px solid var(--hair); padding-top: 18px; box-sizing: border-box; font-size: 22px; color: var(--muted); margin: 0; }
+section.dark .foot, section.brand .foot { border-top-color: rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.7); }
 
 /* type */
-.kicker { font-size: 30px; font-weight: 600; color: var(--violet); }
+.kicker { font-size: 28px; font-weight: 600; color: var(--violet); }
 .sub { font-size: 30px; font-weight: 300; color: var(--ink2); }
-.body { font-size: 30px; font-weight: 400; color: var(--ink2); line-height: 1.65; }
+.body { font-size: 30px; font-weight: 300; color: var(--ink2); line-height: 1.7; }
 .giant { font-weight: 200; line-height: 1; color: var(--ink); margin: 0; }
 .small { font-size: 26px; color: var(--ink2); }
+.label { font-size: 22px; font-weight: 600; color: var(--muted); }
 
 /* hairline lists and columns */
 .list { display: flex; flex-direction: column; }
-.list .item { border-top: 1px solid var(--hair); padding: 22px 0; display: flex; gap: 32px; align-items: baseline; }
-.list .item .n { width: 72px; font-size: 26px; color: var(--violet); font-weight: 600; flex-shrink: 0; }
-.list .item .t { font-size: 30px; font-weight: 600; color: var(--ink); width: 380px; flex-shrink: 0; }
-.list .item .d { font-size: 28px; color: var(--ink2); flex: 1; }
-.cols { display: flex; gap: 64px; }
-.col { flex: 1; border-top: 1px solid var(--ink); padding-top: 28px; display: flex; flex-direction: column; gap: 14px; }
-.col .d { font-size: 27px; color: var(--ink2); }
+.list .item { border-top: 1px solid var(--hair); padding: 20px 0; display: flex; gap: 32px; align-items: baseline; }
+.list .item.last { border-bottom: 1px solid var(--hair); }
+.list .item .n { width: 64px; font-size: 24px; color: var(--violet); font-weight: 600; flex-shrink: 0; }
+.list .item .t { font-size: 29px; font-weight: 600; color: var(--ink); width: 340px; flex-shrink: 0; }
+.list .item .d { font-size: 27px; color: var(--ink2); flex: 1; }
+.cols { display: flex; gap: 56px; }
+.col { flex: 1; border-top: 1px solid var(--ink); padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.col .d { font-size: 26px; color: var(--ink2); }
 
-/* bleeding image panel (touches the left edge) */
-.bleed { position: absolute; left: 0; top: 184px; height: 728px; overflow: hidden; background: var(--wash); }
+/* framed screenshot: hairline, no shadow, small caption */
+.shot { border: 1px solid var(--hair); object-fit: cover; }
+.cap { font-size: 22px; color: var(--muted); }
 
-/* dividers */
-section.divider { background: var(--night); color: #FFFFFF; }
+section.dark { background: var(--night); color: #FFFFFF; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .in { animation: rise 700ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
-.fadein { animation: fade 1000ms ease-out both; animation-delay: 150ms; }
+.fadein { animation: fade 1100ms ease-out both; animation-delay: 150ms; }
