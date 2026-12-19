@@ -4,31 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نظام إدارة شكاوى المستفيدين · التسليم</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap">
 <style>
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(media/fonts/plex-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(media/fonts/plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(media/fonts/plex-arabic-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(media/fonts/plex-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(media/fonts/plex-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(media/fonts/plex-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
 :root{--violet:#5E1AD5;--blue:#0000FF;--cyan:#00D2FF;--ink:#17212B;--muted:#5A6672;--line:#DCE1E7;--bg:#FFFFFF;--soft:#F6F4FC}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plex Arabic",Tahoma,sans-serif;line-height:1.7}
 a{color:var(--violet)}
 .top{background:linear-gradient(270deg,#5E1AD5 0%,#2A10E8 55%,#0000FF 82%,#00D2FF 100%);color:#fff}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .top .wrap{padding-top:56px;padding-bottom:56px}
-.tag{font-size:15px;font-weight:600;opacity:.9;margin:0}
+.tag{font-size:15px;font-weight:500;opacity:.9;margin:0}
 h1{font-size:clamp(34px,6vw,56px);line-height:1.25;margin:10px 0 12px;font-weight:700}
-.lead{font-size:19px;font-weight:300;max-width:760px;margin:0;color:#EFEAFF}
-.by{margin:22px 0 0;font-weight:600}
+.lead{font-size:19px;font-weight:400;max-width:760px;margin:0;color:#EFEAFF}
+.by{margin:22px 0 0;font-weight:500}
 section{padding:44px 0;border-bottom:1px solid var(--line)}
 h2{font-size:26px;margin:0 0 6px}
-.k{color:var(--violet);font-weight:600;font-size:15px;margin:0}
+.k{color:var(--violet);font-weight:500;font-size:15px;margin:0}
 .desc{color:var(--muted);margin:4px 0 20px;max-width:760px}
 .hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-right:4px solid var(--violet);padding:24px;background:var(--soft)}
-.btn{display:inline-block;background:var(--violet);color:#fff;text-decoration:none;font-weight:600;padding:12px 26px}
+.btn{display:inline-block;background:var(--violet);color:#fff;text-decoration:none;font-weight:500;padding:12px 26px}
 .btn:hover{background:#4a12ad}
 video{width:100%;display:block;border:1px solid var(--line);background:#000}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:8px 0 18px}
 .nums div{border-top:1px solid var(--ink);padding-top:10px}
-.nums b{display:block;font-size:40px;font-weight:300;line-height:1.2}
+.nums b{display:block;font-size:40px;font-weight:400;line-height:1.2}
 .nums span{color:var(--muted);font-size:15px}
 ul.docs{list-style:none;padding:0;margin:0;columns:2;column-gap:40px}
 ul.docs li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
