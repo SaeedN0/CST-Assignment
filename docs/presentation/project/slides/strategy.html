@@ -1,20 +1,21 @@
-<section id="strategy" class="night" lang="ar" dir="rtl" data-transition="fade">
-<div class="head"><p class="eyebrow">02 · الاستراتيجية</p>
-<h2>القرار الذي بُني عليه كل شيء: نموذج واحد للمسار</h2>
-<p class="lede">بدل أن تصف الوثائق شيئاً ويبني الكود شيئاً آخر، كُتب المسار مرة واحدة في ملف، وكل ما بعده يُشتق منه.</p></div>
-<div style="position:relative;width:1664px;height:470px;margin-top:40px">
-<x-connector x1="632" y1="235" x2="470" y2="95" head="end" style="color:#7C5CE0;border-width:3px"></x-connector>
-<x-connector x1="632" y1="235" x2="470" y2="375" head="end" style="color:#7C5CE0;border-width:3px"></x-connector>
-<x-connector x1="1032" y1="235" x2="1194" y2="95" head="end" style="color:#7C5CE0;border-width:3px"></x-connector>
-<x-connector x1="1032" y1="235" x2="1194" y2="375" head="end" style="color:#7C5CE0;border-width:3px"></x-connector>
-<div class="in" style="--i:0;position:absolute;left:632px;top:95px;width:400px;height:280px;box-sizing:border-box;border-radius:28px;background:linear-gradient(135deg,#5E1AD5,#3A0F96);padding:36px;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 30px 80px rgba(94,26,213,.45)">
-<p style="font-size:40px;font-weight:700;color:#FFFFFF;direction:ltr;text-align:center;font-family:'IBM Plex Sans Arabic',monospace">model.yaml</p>
-<p style="font-size:26px;color:#E6DCFF;text-align:center">16 حالة، والانتقالات، والصلاحيات، والمهل، والإشعارات</p></div>
-<div class="stat in" style="--i:1;position:absolute;left:1194px;top:20px;width:470px"><h3>المخططات</h3><p class="d">تُولَّد منه آلياً، فلا تختلف عنه</p></div>
-<div class="stat in" style="--i:2;position:absolute;left:1194px;top:300px;width:470px"><h3>آلة الحالات في الكود</h3><p class="d">تقرأ الملف نفسه عند التشغيل</p></div>
-<div class="stat in" style="--i:3;position:absolute;left:0px;top:20px;width:470px"><h3>قاعدة البيانات</h3><p class="d">قوائم القيم تُفحص مقابله</p></div>
-<div class="stat in" style="--i:4;position:absolute;left:0px;top:300px;width:470px"><h3>140 اختبار مطابقة</h3><p class="d">تُولَّد منه لكل انتقال وإجراء</p></div>
+<section id="strategy" class="canvas" lang="ar" dir="rtl" data-transition="fade">
+<div class="strip"></div>
+<div class="tracker"><p class="trk">الملخص · الوضع والتحدي · <span class="on">الحل</span> · الإثبات · التنفيذ</p><p class="tag">نموذج تدريبي</p></div>
+<h2>القرار الذي بُني عليه كل شيء: المسار مكتوب مرة واحدة، وكل ما بعده يُشتق منه</h2>
+<div style="position:relative;width:1664px;height:500px">
+<x-connector x1="632" y1="250" x2="480" y2="110" head="end" style="color:#7F92FF;border-width:4px"></x-connector>
+<x-connector x1="632" y1="250" x2="480" y2="390" head="end" style="color:#7F92FF;border-width:4px"></x-connector>
+<x-connector x1="1032" y1="250" x2="1184" y2="110" head="end" style="color:#7F92FF;border-width:4px"></x-connector>
+<x-connector x1="1032" y1="250" x2="1184" y2="390" head="end" style="color:#7F92FF;border-width:4px"></x-connector>
+<div class="in" style="--i:0;position:absolute;left:632px;top:100px;width:400px;height:300px;box-sizing:border-box;border-radius:24px;background:linear-gradient(270deg,#5E1AD5,#0000FF 70%,#00D2FF);padding:36px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 30px 80px rgba(0,0,255,.25)">
+<p style="font-size:40px;font-weight:700;color:#FFFFFF;text-align:center" dir="ltr">model.yaml</p>
+<p style="font-size:26px;color:#FFFFFF;text-align:center">16 حالة، والانتقالات، والصلاحيات، والمهل، والإشعارات</p></div>
+<div class="card in" style="--i:1;position:absolute;left:1184px;top:30px;width:480px"><h3>المخططات</h3><p class="d">تُولَّد منه آلياً، فلا تختلف عنه</p></div>
+<div class="card in" style="--i:2;position:absolute;left:1184px;top:310px;width:480px"><h3>آلة الحالات في الكود</h3><p class="d">تقرأ الملف نفسه عند التشغيل</p></div>
+<div class="card in" style="--i:3;position:absolute;left:0;top:30px;width:480px"><h3>قاعدة البيانات</h3><p class="d">قوائم القيم تُفحص مقابله</p></div>
+<div class="card in" style="--i:4;position:absolute;left:0;top:310px;width:480px"><h3>140 اختبار مطابقة</h3><p class="d">تُولَّد منه لكل انتقال وإجراء</p></div>
 </div>
-<p class="footer">النتيجة: أي اختلاف بين الوثيقة والكود يُسقط الاختبارات آلياً، لا ينتظر من يلاحظه.</p>
+<p class="lede">النتيجة: أي اختلاف بين الوثيقة والكود يُسقط الاختبارات آلياً، ولا ينتظر من يلاحظه.</p>
+<p class="source">النموذج: docs/review/model.yaml · المطابقة: tests/conformance</p><p class="pno"></p>
 <aside>هذا أهم قرار في المشروع. لما يتغير المسار نغيّر ملف واحد، والمخططات والاختبارات تتغير معه. ولو أحد عدّل الكود بدون الملف، الاختبارات تطيح.</aside>
 </section>
