@@ -92,7 +92,7 @@ h1 .g{white-space:nowrap;background:linear-gradient(270deg,#C9B8FF 0%,#7F92FF 45
 .btn.ghost:hover{background:rgba(255,255,255,.08)}
 .btn svg{width:18px;height:18px}
 
-.stats{display:grid;grid-template-columns:repeat(4,auto);gap:0;margin-top:48px;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;max-width:700px}
 .stats div{padding:0 22px;border-left:1px solid var(--line)}.stats div:first-child{padding-right:0}.stats div:last-child{border-left:0}
 .stats b{display:block;font-size:30px;font-weight:700;line-height:1.2}
 .stats span{font-size:13px;color:var(--dim);line-height:1.5;display:block;margin-top:4px}
@@ -178,6 +178,7 @@ footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--dim);fon
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 @media (max-width:900px){
+  .m-hide{display:none}
   .orbits{left:auto;right:-40vw;opacity:.45!important;width:120vw;height:120vw;top:42%}
   .feature,.player,.sim{grid-template-columns:1fr}
   .shot{transform:none}
@@ -224,6 +225,64 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
 #loader .say{margin-top:64px;font-size:15px;color:var(--muted);opacity:0;transition:opacity .5s}
 #loader.done .say{opacity:1}
 #loader .skip{position:absolute;bottom:32px;font-size:12px;color:var(--dim)}
+#loader .bz{stroke:rgba(255,255,255,.16);stroke-width:1.2;transition:stroke .25s}
+#loader .bz.l{stroke-width:1.8}
+#loader .bz.on{stroke:#7FD9FF}
+#loader .log{font-size:12.5px;color:var(--muted);margin-top:6px;min-height:1.4em;max-width:200px;line-height:1.5}
+#loader .seal{opacity:0;transform-box:view-box;transform-origin:150px 150px;transition:opacity .6s}
+#loader .final .seal{opacity:1;animation:spin 24s linear infinite}
+#loader .seal text{font:500 8.6px "Plex Arabic",sans-serif;fill:#C9B8FF;letter-spacing:.6px}
+
+/* ===== distinctive elements ===== */
+/* document header line instead of a pill */
+.tag{border:0;background:none;border-radius:0;padding:0 0 0 0;gap:12px;color:var(--lav);font-size:13.5px;letter-spacing:.2px}
+.tag::before{content:"";width:28px;height:2px;background:linear-gradient(270deg,#C9B8FF,#00D2FF)}
+.tag i{display:none}
+.tag .ref{color:#fff;font-weight:500;direction:ltr;unicode-bidi:isolate}
+.tag .sep{width:4px;height:4px;border-radius:50%;background:var(--dim)}
+/* orbit names */
+.olab{font:500 15px "Plex Arabic",sans-serif;fill:rgba(201,184,255,.62);letter-spacing:.3px}
+.olab.o4{fill:rgba(255,255,255,.28)}
+/* journey with deadlines */
+.jlabels span{display:flex;flex-direction:column;align-items:center;line-height:1.35;width:20%;text-align:center}
+.jlabels span:first-child{align-items:flex-start;text-align:right}.jlabels span:last-child{align-items:flex-end;text-align:left}
+.jlabels small{font-size:12px;color:var(--dim);font-weight:400;margin-top:2px}
+.jlabels span:last-child small{color:#7FD9FF}
+/* stats with micro-evidence */
+.stats .mv{display:block;height:22px;margin:8px 0 2px}
+.stats .mv svg{height:22px;display:block}
+.stats .mv.redact{display:flex}
+.redact{display:inline-flex;align-items:center;gap:8px;height:22px;font-size:11px;color:var(--dim)}
+.redact i{display:inline-block;width:62px;height:12px;background:repeating-linear-gradient(135deg,#5E1AD5 0 4px,#3D0F94 4px 8px);border-radius:2px}
+/* scroll cue: a path with a moving point */
+.scroll span{width:2px;height:46px;border:0;border-radius:0;background:linear-gradient(to bottom,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.scroll span::after{width:7px;height:7px;border-radius:50%;background:#00D2FF;box-shadow:0 0 10px #00D2FF;top:0;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,40px)}}
+/* chapter marker with the orbit glyph */
+.eyebrow::before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='10.5' fill='none' stroke='%237F92FF' stroke-width='1.6'/%3E%3Ccircle cx='20.4' cy='5.6' r='3.2' fill='%2300D2FF'/%3E%3C/svg%3E") center/contain no-repeat}
+.eyebrow em::before{content:"·";margin-left:10px;color:var(--dim)}
+/* video: recording strip + chapter timeline */
+.rec{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:10px 12px 12px}
+.rec i{width:8px;height:8px;border-radius:50%;background:#00D2FF;box-shadow:0 0 10px #00D2FF;animation:pulse 2s ease-in-out infinite}
+.rec .ltr{margin-inline-start:auto;color:var(--dim)}
+.chapters{position:relative}
+.chapters::before{content:"";position:absolute;right:8px;top:22px;bottom:22px;width:1px;background:linear-gradient(to bottom,rgba(127,146,255,.6),rgba(0,210,255,.3))}
+.chapters button{border-top:0;padding:12px 0}
+.chapters button::before{content:"";min-width:17px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:2px solid rgba(127,146,255,.55);box-sizing:border-box;margin-top:2px;position:relative;z-index:1;padding:0}
+.chapters button.on::before,.chapters button:hover::before{background:#00D2FF;border-color:#fff;box-shadow:0 0 12px #00D2FF}
+/* chart annotation */
+.chart .gap{fill:url(#gapg);opacity:0;transition:opacity 1.2s 1.6s}
+.chart.in .gap{opacity:1}
+.chart .ann{stroke:#fff;stroke-width:2;stroke-dasharray:4 6;opacity:.55}
+.chart .annl{font:700 30px "Plex Arabic",sans-serif;fill:#fff}
+.chart .wk{stroke:rgba(255,255,255,.25);stroke-width:2}
+/* document cards with their key figure */
+.doc .fig{display:flex;align-items:baseline;gap:6px;margin:14px 0 2px}
+.doc .fig b{font-size:34px;font-weight:400;line-height:1;background:linear-gradient(270deg,#C9B8FF,#7FD9FF);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;unicode-bidi:isolate}
+.doc .fig em{font-style:normal;font-size:13px;color:var(--muted)}
+/* terminal transcript */
+pre .o{color:var(--dim)}pre .ok{color:#7FD9FF}
+pre .tt{display:block;margin:-6px -6px 14px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:"Plex Arabic",sans-serif;font-size:12.5px;color:var(--dim);direction:rtl;text-align:right}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -248,10 +307,13 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
       <circle class="track" cx="150" cy="150" r="120"/>
       <circle class="glow" id="lglow" cx="150" cy="150" r="120" stroke-dasharray="754" stroke-dashoffset="754" filter="url(#lb)"/>
       <circle class="prog" id="lprog" cx="150" cy="150" r="120" stroke-dasharray="754" stroke-dashoffset="754"/>
+      <g id="lbezel"></g>
+      <path id="sealp" d="M150,150 m-93,0 a93,93 0 1,1 186,0 a93,93 0 1,1 -186,0" fill="none"/>
+      <g class="seal"><text><textPath href="#sealp" startOffset="99%">سجل لا يُعدَّل · نموذج تدريبي · CMP-2026-00041 · سجل لا يُعدَّل · نموذج تدريبي · CMP-2026-00041 ·</textPath></text></g>
       <g id="lticks"></g>
       <circle class="head" id="lhead" cx="150" cy="30" r="6"/>
     </svg>
-    <div class="mid"><span class="ref ltr">CMP-2026-00041</span><span class="stage" id="lstage">تقديم الشكوى</span><span class="pct ltr" id="lpct">0%</span><span class="burst"></span></div>
+    <div class="mid"><span class="ref ltr">CMP-2026-00041</span><span class="stage" id="lstage">تقديم الشكوى</span><span class="log" id="llog">17 ديسمبر 2026 · 8 رجب 1448هـ</span><span class="pct ltr" id="lpct">0%</span><span class="burst"></span></div>
   </div>
   <p class="say">نظام إدارة شكاوى المستفيدين</p>
   <span class="skip">اضغط أي مكان للتخطي</span>
@@ -269,6 +331,7 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
     <svg viewBox="0 0 800 800">
       <defs>
         <linearGradient id="og" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".5" stop-color="#5E1AD5"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
+        <path id="op1" d="M400,400 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/><path id="op2" d="M400,400 m-225,0 a225,225 0 1,1 450,0 a225,225 0 1,1 -450,0"/><path id="op3" d="M400,400 m-310,0 a310,310 0 1,1 620,0 a310,310 0 1,1 -620,0"/><path id="op4" d="M400,400 m-395,0 a395,395 0 1,1 790,0 a395,395 0 1,1 -790,0"/>
         <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#7F92FF"/><stop offset="1" stop-color="#5E1AD5" stop-opacity="0"/></radialGradient>
       </defs>
       <circle cx="400" cy="400" r="90" fill="url(#core)" class="pulse" opacity=".9"/>
@@ -276,16 +339,17 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
       <g class="spin s2"><circle cx="400" cy="400" r="225" fill="none" stroke="url(#og)" stroke-width="1.4" opacity=".7"/><circle cx="400" cy="175" r="6" fill="#fff"/><circle cx="225" cy="540" r="4" fill="#C9B8FF"/></g>
       <g class="spin s3"><circle cx="400" cy="400" r="310" fill="none" stroke="url(#og)" stroke-width="1.2" opacity=".45" stroke-dasharray="3 10"/><circle cx="90" cy="400" r="5" fill="#7F92FF"/></g>
       <g class="spin s4"><circle cx="400" cy="400" r="395" fill="none" stroke="#fff" stroke-width="1" opacity=".12"/><circle cx="679" cy="679" r="4" fill="#00D2FF" opacity=".8"/></g>
+    <g class="olabs"><text class="olab" dy="-10"><textPath href="#op1" startOffset="31%">المستفيد</textPath></text><text class="olab" dy="-10"><textPath href="#op2" startOffset="27%">مقدم الخدمة</textPath></text><text class="olab" dy="-10"><textPath href="#op3" startOffset="23%">إدارات الهيئة</textPath></text><text class="olab o4" dy="-10"><textPath href="#op4" startOffset="27%">اللجنة والقيادة</textPath></text></g>
     </svg>
   </div>
   <div class="frame" aria-hidden="true"></div><div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
 
   <div class="wrap"><div class="copy">
-    <span class="tag rise" style="animation-delay:.25s"><i></i>مشروع تدريبي · بألوان هوية الهيئة دون شعارها</span>
+    <span class="tag rise" style="animation-delay:.25s"><span class="ref">CMP-2026-00041</span><span class="sep"></span>مشروع تدريبي<span class="m-hide">&nbsp;بألوان هوية الهيئة</span><span class="sep m-hide"></span><span class="m-hide">رجب 1448هـ</span></span>
     <h1 class="rise" style="animation-delay:.45s">نظام إدارة<br><span class="g">شكاوى المستفيدين</span></h1>
     <p class="lead rise" style="animation-delay:.7s">مسار واحد من التقديم حتى التنفيذ، لكل مرحلة فيه مسؤول ومهلة. لشكاوى المستفيدين ضد مقدمي خدمات الاتصالات والفضاء والتقنية.</p>
 
-    <div class="journey" aria-label="مسار الشكوى: تقديم، ثم تحقق، ثم إحالة، ثم دراسة، ثم قرار">
+    <div class="journey" aria-label="مسار الشكوى ومهله: الفرز يومان، ومقدم الخدمة 5 أيام، وتقييم المستفيد 5 أيام، والدراسة والقرار من 13 إلى 28 يوماً، ثم التنفيذ">
       <svg viewBox="0 0 600 56" aria-hidden="true">
         <defs><linearGradient id="jg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".6" stop-color="#7F92FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient></defs>
         <line x1="592" y1="28" x2="8" y2="28" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
@@ -296,7 +360,7 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
         <g class="jn" style="animation-delay:2.8s"><circle cx="154" cy="28" r="7" fill="#40B4FF"/></g>
         <g class="jn" style="animation-delay:3.3s"><circle cx="8" cy="28" r="18" fill="#00D2FF" opacity=".25"/><circle cx="8" cy="28" r="9" fill="#00D2FF"/></g>
       </svg>
-      <div class="jlabels"><span style="animation-delay:1.3s">تقديم</span><span style="animation-delay:1.85s">تحقق</span><span style="animation-delay:2.35s">إحالة</span><span style="animation-delay:2.85s">دراسة</span><span style="animation-delay:3.35s">قرار</span></div>
+      <div class="jlabels"><span style="animation-delay:1.3s">الفرز<small>يوما عمل</small></span><span style="animation-delay:1.85s">مقدم الخدمة<small>5 أيام</small></span><span style="animation-delay:2.35s">تقييم المستفيد<small>5 أيام</small></span><span style="animation-delay:2.85s">الدراسة والقرار<small>13 إلى 28 يوماً</small></span><span style="animation-delay:3.35s">التنفيذ<small>حتى يُنفَّذ القرار</small></span></div>
     </div>
 
     <div class="cta rise" style="animation-delay:1s">
@@ -305,10 +369,10 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
     </div>
 
     <div class="stats rise" style="animation-delay:1.2s">
-      <div><b data-count="3785" data-fmt="1">0</b><span>شكوى في محاكاة الإطلاق دون خطأ</span></div>
-      <div><b data-count="316">0</b><span>اختباراً آلياً ناجحاً</span></div>
-      <div><b data-count="51" data-suffix="%">0</b><span>حُلّت عند الشركة دون باحث</span></div>
-      <div><b data-count="0">0</b><span>رقم هوية يصل مقدم الخدمة</span></div>
+      <div><b data-count="3785" data-fmt="1">0</b><span class="mv" id="mv-spark" aria-hidden="true"></span><span>شكوى في محاكاة الإطلاق دون خطأ</span></div>
+      <div><b data-count="316">0</b><span class="mv" id="mv-dots" aria-hidden="true"></span><span>اختباراً ناجحاً من 318</span></div>
+      <div><b data-count="51" data-suffix="%">0</b><span class="mv" aria-hidden="true"><svg viewBox="0 0 22 22" width="22"><circle cx="11" cy="11" r="8" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle cx="11" cy="11" r="8" fill="none" stroke="#00D2FF" stroke-width="4" stroke-dasharray="25.6 50.3" transform="rotate(-90 11 11)"/></svg></span><span>حُلّت عند الشركة دون باحث</span></div>
+      <div><b data-count="0">0</b><span class="mv redact" aria-hidden="true"><i></i></span><span>رقم هوية يصل مقدم الخدمة</span></div>
     </div>
     <p class="by rise" style="animation-delay:1.4s">إعداد: <b>سعيد</b></p>
   </div></div>
@@ -339,7 +403,7 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <h2 class="reveal">قصة شكوى أحمد، على النظام الفعلي</h2>
   <p class="sub reveal">أحمد فُعّلت على خطه باقة لم يطلبها، فصارت فاتورته 500 ريال بدل 150. نتابع شكواه من التقديم حتى الدراسة، من أعين كل طرف.</p>
   <div class="player">
-    <div class="vbox glass reveal"><video id="vid" controls preload="metadata" poster="media/poster.jpg" src="media/story.mp4"></video></div>
+    <div class="vbox glass reveal"><div class="rec"><i></i>تسجيل من النظام الفعلي، لشكوى أحمد <span class="ltr">CMP-2026-00041</span></div><video id="vid" controls preload="metadata" poster="media/poster.jpg" src="media/story.mp4"></video></div>
     <ol class="chapters reveal" aria-label="فصول الفيديو">
       <li><button data-t="6">أحمد يقدّم شكواه، والنظام يتحقق من بلاغه<time class="ltr">0:06</time></button></li>
       <li><button data-t="19">موظف الفرز واقتراح التصنيف الآلي<time class="ltr">0:19</time></button></li>
@@ -357,14 +421,18 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <div class="sim">
     <div class="chart reveal" id="chart">
       <svg viewBox="0 -40 1300 500" role="img" aria-label="خلال 35 يوماً: برئيس واحد لكل فريق تراكمت 958 شكوى تنتظر، وبرئيس لكل 12 باحثاً بقيت 152">
-        <defs><linearGradient id="cg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient></defs>
+        <defs><linearGradient id="cg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient><linearGradient id="gapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7F92FF" stop-opacity=".28"/><stop offset="1" stop-color="#5E1AD5" stop-opacity=".04"/></linearGradient></defs>
+        <polygon class="gap" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,430.3 994.1,425.4 955.9,422.4 917.6,412.8 879.4,400.0 841.2,374.4 802.9,366.0 764.7,369.6 726.5,362.6 688.2,349.4 650.0,331.8 611.8,301.0 573.5,279.8 535.3,269.2 497.1,264.0 458.8,240.2 420.6,218.2 382.4,191.0 344.1,156.2 305.9,133.4 267.6,125.8 229.4,114.8 191.2,108.2 152.9,85.4 114.7,64.6 76.5,46.6 38.2,26.0 0.0,18.4 0.0,373.2 38.2,379.2 76.5,399.0 114.7,400.4 152.9,401.2 191.2,400.8 229.4,399.0 267.6,368.8 305.9,378.4 344.1,400.0 382.4,403.4 420.6,405.6 458.8,401.2 497.1,412.2 535.3,370.0 573.5,379.8 611.8,400.8 650.0,410.0 688.2,415.4 726.5,413.6 764.7,428.2 802.9,390.8 841.2,399.0 879.4,424.6 917.6,428.6 955.9,433.4 994.1,429.8 1032.4,438.6 1070.6,427.2 1108.8,433.8 1147.1,439.6 1185.3,440.0 1223.5,440.0 1261.8,440.0 1300.0,440.0"/>
+        <line class="wk" x1="1032.4" y1="440" x2="1032.4" y2="452"/><line class="wk" x1="764.7" y1="440" x2="764.7" y2="452"/><line class="wk" x1="497.1" y1="440" x2="497.1" y2="452"/><line class="wk" x1="229.4" y1="440" x2="229.4" y2="452"/>
+        <line class="ann" x1="6" y1="30" x2="6" y2="362"/>
+        <text class="annl" x="30" y="215" text-anchor="end" direction="rtl">806 شكوى أقل في الانتظار</text>
         <line class="grid" x1="0" y1="440" x2="1300" y2="440"/><line class="grid" x1="0" y1="220" x2="1300" y2="220" stroke-dasharray="4 8"/>
         <polyline class="l1" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,430.3 994.1,425.4 955.9,422.4 917.6,412.8 879.4,400.0 841.2,374.4 802.9,366.0 764.7,369.6 726.5,362.6 688.2,349.4 650.0,331.8 611.8,301.0 573.5,279.8 535.3,269.2 497.1,264.0 458.8,240.2 420.6,218.2 382.4,191.0 344.1,156.2 305.9,133.4 267.6,125.8 229.4,114.8 191.2,108.2 152.9,85.4 114.7,64.6 76.5,46.6 38.2,26.0 0.0,18.4"/>
         <polyline class="l2" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,438.6 994.1,429.8 955.9,433.4 917.6,428.6 879.4,424.6 841.2,399.0 802.9,390.8 764.7,428.2 726.5,413.6 688.2,415.4 650.0,410.0 611.8,400.8 573.5,379.8 535.3,370.0 497.1,412.2 458.8,401.2 420.6,405.6 382.4,403.4 344.1,400.0 305.9,378.4 267.6,368.8 229.4,399.0 191.2,400.8 152.9,401.2 114.7,400.4 76.5,399.0 38.2,379.2 0.0,373.2"/>
-        <text class="lab" x="30" y="-8" text-anchor="start" direction="rtl">رئيس واحد لكل فريق: 958 شكوى تنتظر</text>
-        <text class="lab" x="30" y="345" text-anchor="start" direction="rtl" style="fill:#7FD9FF">رئيس لكل 12 باحثاً: 152</text>
+        <text class="lab" x="30" y="-8" text-anchor="end" direction="rtl">رئيس واحد لكل فريق: 958 شكوى تنتظر</text>
+        <text class="lab" x="30" y="345" text-anchor="end" direction="rtl" style="fill:#7FD9FF">رئيس لكل 12 باحثاً: 152</text>
       </svg>
-      <div class="axis"><span>اليوم 1</span><span>اليوم 35</span></div>
+      <div class="axis"><span>اليوم 1</span><span>الأسبوع 2</span><span>الأسبوع 3</span><span>الأسبوع 4</span><span>الأسبوع 5</span><span>اليوم 35</span></div>
     </div>
     <div class="kpis reveal">
       <div><b class="g">59% ← 100%</b><span>من الشكاوى أُسندت لباحث في موعدها، بعد تعديل عدد رؤساء الفرق</span></div>
@@ -379,16 +447,16 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <p class="eyebrow reveal">04 <em>الوثائق</em></p>
   <h2 class="reveal">من المتطلبات إلى الاختبار، وكل قرار بسببه</h2>
   <div class="docs">
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/01-SRS.md"><small>01</small><strong>المتطلبات (SRS)</strong><span>83 متطلباً، والفجوات والافتراضات بقرارها وسببها</span></a>
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/02-use-cases.md"><small>02</small><strong>حالات الاستخدام</strong><span>الأطراف وما يفعله كل طرف</span></a>
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/context/benchmark.md"><small>03</small><strong>المقارنة المعيارية</strong><span>جهات تنظيمية ومعيار ISO 10002</span></a>
-    <a class="doc glass reveal" href="04-wireframes/index.html"><small>04</small><strong>النموذج الأولي للواجهات</strong><span>48 شاشة قبل البرمجة، وقصة أحمد خطوة بخطوة</span></a>
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/05-design.md"><small>05</small><strong>التصميم والصلاحيات</strong><span>الهيكلية، ومن يحق له كل إجراء</span></a>
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/06-database.md"><small>06</small><strong>قاعدة البيانات</strong><span>الجداول والعلاقات وقاموس البيانات</span></a>
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/09-system-review.md"><small>07</small><strong>مراجعة النظام قبل البرمجة</strong><span>فحص المسار ومحاكاته على 7,500 شكوى</span></a>
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/07-testing.md"><small>08</small><strong>الاختبار</strong><span>316 اختباراً ناجحاً، و42 عيباً صُحح</span></a>
-    <a class="doc glass reveal" href="08-user-manual.pdf"><small>09</small><strong>دليل المستخدم (PDF)</strong><span>كل شاشة لكل دور، بلقطات من النظام</span></a>
-    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/10-final-review.md"><small>10</small><strong>المراجعة النهائية</strong><span>الحدود المعروفة وسببها</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/01-SRS.md"><small>01</small><span class="fig"><b>83</b><em>متطلباً</em></span><strong>المتطلبات (SRS)</strong><span>83 متطلباً، والفجوات والافتراضات بقرارها وسببها</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/02-use-cases.md"><small>02</small><span class="fig"><b>20</b><em>حالة استخدام</em></span><strong>حالات الاستخدام</strong><span>الأطراف وما يفعله كل طرف</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/context/benchmark.md"><small>03</small><span class="fig"><b>5</b><em>جهات تنظيمية</em></span><strong>المقارنة المعيارية</strong><span>جهات تنظيمية ومعيار ISO 10002</span></a>
+    <a class="doc glass reveal" href="04-wireframes/index.html"><small>04</small><span class="fig"><b>48</b><em>شاشة</em></span><strong>النموذج الأولي للواجهات</strong><span>48 شاشة قبل البرمجة، وقصة أحمد خطوة بخطوة</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/05-design.md"><small>05</small><span class="fig"><b>11</b><em>دوراً</em></span><strong>التصميم والصلاحيات</strong><span>الهيكلية، ومن يحق له كل إجراء</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/06-database.md"><small>06</small><span class="fig"><b>37</b><em>جدولاً</em></span><strong>قاعدة البيانات</strong><span>الجداول والعلاقات وقاموس البيانات</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/09-system-review.md"><small>07</small><span class="fig"><b>7,500</b><em>شكوى محاكاة</em></span><strong>مراجعة النظام قبل البرمجة</strong><span>فحص المسار ومحاكاته على 7,500 شكوى</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/07-testing.md"><small>08</small><span class="fig"><b>316</b><em>اختباراً</em></span><strong>الاختبار</strong><span>316 اختباراً ناجحاً، و42 عيباً صُحح</span></a>
+    <a class="doc glass reveal" href="08-user-manual.pdf"><small>09</small><span class="fig"><b>38</b><em>لقطة</em></span><strong>دليل المستخدم (PDF)</strong><span>كل شاشة لكل دور، بلقطات من النظام</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/10-final-review.md"><small>10</small><span class="fig"><b>5</b><em>مراجعات مستقلة</em></span><strong>المراجعة النهائية</strong><span>19 عيباً وُجد وصُحح، والحدود المعروفة وسببها</span></a>
   </div>
 </div></section>
 
@@ -396,9 +464,12 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <p class="eyebrow reveal">05 <em>الكود</em></p>
   <h2 class="reveal">شغّله بنفسك في ثلاثة أوامر</h2>
   <p class="sub reveal">Python وFlask وSQLite. الحسابات التجريبية في صفحة <span class="ltr">/demo</span>، وكلمة المرور <span class="ltr">Demo@1234</span>.</p>
-  <pre class="glass reveal"><span class="p">$</span> git clone https://github.com/SaeedN0/CST-Assignment.git && cd CST-Assignment
+  <pre class="glass reveal"><span class="tt">الطرفية · ثلاثة أوامر ثم افتح المتصفح</span><span class="p">$</span> git clone https://github.com/SaeedN0/CST-Assignment.git && cd CST-Assignment
 <span class="p">$</span> python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-<span class="p">$</span> FLASK_APP=app .venv/bin/flask init-db --force && .venv/bin/flask seed && .venv/bin/flask run</pre>
+<span class="p">$</span> FLASK_APP=app .venv/bin/flask init-db --force && .venv/bin/flask seed && .venv/bin/flask run
+<span class="o">demo password (all users): Demo@1234</span>
+<span class="o">Ahmed: mobile 0551284821 · report MD-7781240</span>
+<span class="ok"> * Running on http://127.0.0.1:5000</span></pre>
   <div class="links reveal"><a class="btn ghost" href="https://github.com/SaeedN0/CST-Assignment">المستودع على GitHub</a></div>
 </div></section>
 </main>
@@ -417,6 +488,11 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
     if (reduce || seen || !L){ if (L) L.remove(); ready(); return; }
     try { sessionStorage.setItem('cms-intro','1'); } catch(e){}
     var stages = ['تقديم الشكوى','التحقق من البلاغ','الإحالة لمقدم الخدمة','الدراسة','القرار'];
+    var logs = ['17 ديسمبر 2026 · 8 رجب 1448هـ','بلاغ MD-7781240 · مضى عليه 7 أيام عمل','20 ديسمبر 2026 · مهلة 5 أيام عمل','24 ديسمبر 2026 · 15 رجب 1448هـ','6 يناير 2027 · 28 رجب 1448هـ'];
+    var lg = document.getElementById('llog'), bez = document.getElementById('lbezel'), NSb='http://www.w3.org/2000/svg', bzs=[];
+    for (var k=0;k<60;k++){ var an=-Math.PI/2 + k/60*2*Math.PI, r1=(k%5===0)?129:131.5, r2=136, ln=document.createElementNS(NSb,'line');
+      ln.setAttribute('x1',150+r1*Math.cos(an)); ln.setAttribute('y1',150+r1*Math.sin(an)); ln.setAttribute('x2',150+r2*Math.cos(an)); ln.setAttribute('y2',150+r2*Math.sin(an));
+      ln.setAttribute('class','bz'+(k%5===0?' l':'')); bez.appendChild(ln); bzs.push(ln); }
     var C = 2*Math.PI*120, prog = document.getElementById('lprog'), head = document.getElementById('lhead'),
         st = document.getElementById('lstage'), pct = document.getElementById('lpct'), ticks = document.getElementById('lticks'), glow = document.getElementById('lglow'), labs = document.querySelectorAll('#loader .lab');
     var marks = [0.0, 0.25, 0.5, 0.75, 1.0].map(function(f, i){
@@ -435,12 +511,13 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
       pct.textContent = Math.round(p*100) + '%';
       var idx = Math.min(4, Math.floor(p*4.0001));
       marks.forEach(function(m, i){ m.classList.toggle('on', i <= idx); }); labs.forEach(function(l, i){ l.classList.toggle('on', i <= idx); });
-      if (idx !== last){ last = idx; st.textContent = stages[idx]; }
+      if (idx !== last){ last = idx; st.textContent = stages[idx]; lg.textContent = logs[idx]; }
+      var lit = Math.floor(p*60); for (var q=0;q<60;q++) bzs[q].classList.toggle('on', q < lit);
       if (raw < 1){ requestAnimationFrame(frame); } else finish();
     }
     function finish(){
       if (finished) return; finished = true;
-      st.textContent = 'صدر القرار'; pct.textContent = '100%';
+      st.textContent = 'صدر القرار'; lg.textContent = logs[4]; pct.textContent = '100%';
       document.getElementById('lring').classList.add('final'); L.classList.add('done');
       setTimeout(function(){ L.classList.add('out'); ready(); }, 1100);
       setTimeout(function(){ L.remove(); }, 2300);
@@ -460,6 +537,18 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
     function go(){ setTimeout(function(){ requestAnimationFrame(step); }, delay); }
     if (document.body.classList.contains('ready')) go(); else document.addEventListener('cms:ready', go, {once:true});
   });
+
+  // micro-evidence under the hero numbers
+  (function(){
+    var NS='http://www.w3.org/2000/svg', d=[226, 331, 445, 550, 681, 656, 638, 767, 834, 946, 995, 1069, 1030, 1012, 1189, 1291, 1333, 1377, 1436, 1371, 1348, 1489, 1539, 1595, 1648, 1682, 1639, 1621, 1693, 1772, 1813, 1903, 1971, 1926, 1892], mx=Math.max.apply(null,d), W=120, H=22;
+    var pts=d.map(function(v,i){ return (W - i*W/(d.length-1)).toFixed(1)+','+(H-2 - (v/mx)*(H-4)).toFixed(1); }).join(' ');
+    var sp=document.getElementById('mv-spark');
+    if(sp) sp.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'"><polyline points="'+pts+'" fill="none" stroke="#7FD9FF" stroke-width="1.6"/><circle cx="0" cy="'+(H-2-(d[d.length-1]/mx)*(H-4)).toFixed(1)+'" r="2.4" fill="#00D2FF"/></svg>';
+    var dm=document.getElementById('mv-dots');
+    if(dm){ var cols=53, rows=6, g=''; for(var i=0;i<318;i++){ var c=i%cols, r=Math.floor(i/cols), x=(cols-1-c)*3+1.5, y=r*3.6+1.8;
+        g+= i<316 ? '<circle cx="'+x+'" cy="'+y+'" r="1.05" fill="#7F92FF"/>' : '<circle cx="'+x+'" cy="'+y+'" r=".9" fill="none" stroke="#B5AEDB" stroke-width=".5"/>'; }
+      dm.innerHTML='<svg viewBox="0 0 160 22" width="160">'+g+'</svg>'; }
+  })();
   // reveal on scroll
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
