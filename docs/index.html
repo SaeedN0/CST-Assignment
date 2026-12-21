@@ -151,6 +151,12 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:12px 0 0;font-weight:7
 .chart .l2{fill:none;stroke:url(#cg);stroke-width:4;stroke-dasharray:2000;stroke-dashoffset:2000}
 .chart.in .l1{transition:stroke-dashoffset 2.4s ease-out;stroke-dashoffset:0}
 .chart.in .l2{transition:stroke-dashoffset 2.4s .5s ease-out;stroke-dashoffset:0}
+.plot{position:relative}
+.clab{position:absolute;left:2.5%;direction:rtl;white-space:nowrap;font-size:clamp(11px,1.2vw,15px);color:var(--muted);pointer-events:none;background:rgba(11,7,32,.55);padding:0 6px;border-radius:4px}
+.clab b{color:#fff;font-weight:700}
+.clab.c1{top:0}
+.clab.c3{top:44%;color:#fff;font-weight:700}
+.clab.c2{top:68%;color:#7FD9FF}.clab.c2 b{color:#7FD9FF}
 .chart .lab{font-size:30px;fill:var(--muted);font-family:"Plex Arabic",sans-serif}
 .axis{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-top:8px}
 .kpis div{padding:20px 0;border-top:1px solid var(--line)}
@@ -179,6 +185,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 @media (max-width:900px){
   .m-hide{display:none}
+  .axis span:not(:first-child):not(:last-child){display:none}
+  .clab{font-size:11px}
   .orbits{left:auto;right:-40vw;opacity:.45!important;width:120vw;height:120vw;top:42%}
   .feature,.player,.sim{grid-template-columns:1fr}
   .shot{transform:none}
@@ -420,18 +428,20 @@ pre .tt{display:block;margin:-6px -6px 14px;padding-bottom:12px;border-bottom:1p
   <p class="sub reveal">شُغّل كود النظام نفسه بـ 150 شكوى في يوم العمل. فكشفت المحاكاة أين ستتأخر الشكاوى قبل الإطلاق: كل شكوى تمر برئيس الفريق مرتين، فتراكمت عنده.</p>
   <div class="sim">
     <div class="chart reveal" id="chart">
+      <div class="plot">
+      <span class="clab c1">رئيس واحد لكل فريق: <b>958</b> شكوى تنتظر</span>
+      <span class="clab c3"><b>806</b> شكوى أقل في الانتظار</span>
+      <span class="clab c2">رئيس لكل 12 باحثاً: <b>152</b></span>
       <svg viewBox="0 -40 1300 500" role="img" aria-label="خلال 35 يوماً: برئيس واحد لكل فريق تراكمت 958 شكوى تنتظر، وبرئيس لكل 12 باحثاً بقيت 152">
         <defs><linearGradient id="cg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient><linearGradient id="gapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7F92FF" stop-opacity=".28"/><stop offset="1" stop-color="#5E1AD5" stop-opacity=".04"/></linearGradient></defs>
         <polygon class="gap" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,430.3 994.1,425.4 955.9,422.4 917.6,412.8 879.4,400.0 841.2,374.4 802.9,366.0 764.7,369.6 726.5,362.6 688.2,349.4 650.0,331.8 611.8,301.0 573.5,279.8 535.3,269.2 497.1,264.0 458.8,240.2 420.6,218.2 382.4,191.0 344.1,156.2 305.9,133.4 267.6,125.8 229.4,114.8 191.2,108.2 152.9,85.4 114.7,64.6 76.5,46.6 38.2,26.0 0.0,18.4 0.0,373.2 38.2,379.2 76.5,399.0 114.7,400.4 152.9,401.2 191.2,400.8 229.4,399.0 267.6,368.8 305.9,378.4 344.1,400.0 382.4,403.4 420.6,405.6 458.8,401.2 497.1,412.2 535.3,370.0 573.5,379.8 611.8,400.8 650.0,410.0 688.2,415.4 726.5,413.6 764.7,428.2 802.9,390.8 841.2,399.0 879.4,424.6 917.6,428.6 955.9,433.4 994.1,429.8 1032.4,438.6 1070.6,427.2 1108.8,433.8 1147.1,439.6 1185.3,440.0 1223.5,440.0 1261.8,440.0 1300.0,440.0"/>
         <line class="wk" x1="1032.4" y1="440" x2="1032.4" y2="452"/><line class="wk" x1="764.7" y1="440" x2="764.7" y2="452"/><line class="wk" x1="497.1" y1="440" x2="497.1" y2="452"/><line class="wk" x1="229.4" y1="440" x2="229.4" y2="452"/>
         <line class="ann" x1="6" y1="30" x2="6" y2="362"/>
-        <text class="annl" x="30" y="215" text-anchor="end" direction="rtl">806 شكوى أقل في الانتظار</text>
         <line class="grid" x1="0" y1="440" x2="1300" y2="440"/><line class="grid" x1="0" y1="220" x2="1300" y2="220" stroke-dasharray="4 8"/>
         <polyline class="l1" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,430.3 994.1,425.4 955.9,422.4 917.6,412.8 879.4,400.0 841.2,374.4 802.9,366.0 764.7,369.6 726.5,362.6 688.2,349.4 650.0,331.8 611.8,301.0 573.5,279.8 535.3,269.2 497.1,264.0 458.8,240.2 420.6,218.2 382.4,191.0 344.1,156.2 305.9,133.4 267.6,125.8 229.4,114.8 191.2,108.2 152.9,85.4 114.7,64.6 76.5,46.6 38.2,26.0 0.0,18.4"/>
         <polyline class="l2" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,438.6 994.1,429.8 955.9,433.4 917.6,428.6 879.4,424.6 841.2,399.0 802.9,390.8 764.7,428.2 726.5,413.6 688.2,415.4 650.0,410.0 611.8,400.8 573.5,379.8 535.3,370.0 497.1,412.2 458.8,401.2 420.6,405.6 382.4,403.4 344.1,400.0 305.9,378.4 267.6,368.8 229.4,399.0 191.2,400.8 152.9,401.2 114.7,400.4 76.5,399.0 38.2,379.2 0.0,373.2"/>
-        <text class="lab" x="30" y="-8" text-anchor="end" direction="rtl">رئيس واحد لكل فريق: 958 شكوى تنتظر</text>
-        <text class="lab" x="30" y="345" text-anchor="end" direction="rtl" style="fill:#7FD9FF">رئيس لكل 12 باحثاً: 152</text>
       </svg>
+      </div>
       <div class="axis"><span>اليوم 1</span><span>الأسبوع 2</span><span>الأسبوع 3</span><span>الأسبوع 4</span><span>الأسبوع 5</span><span>اليوم 35</span></div>
     </div>
     <div class="kpis reveal">
