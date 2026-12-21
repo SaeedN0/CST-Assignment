@@ -30,24 +30,23 @@ a{color:inherit}
 /* ---------- entry screen ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;
   background:radial-gradient(1100px 700px at 18% 55%,rgba(94,26,213,.55),transparent 60%),radial-gradient(800px 600px at 85% 10%,rgba(0,0,255,.35),transparent 60%),radial-gradient(700px 500px at 10% 100%,rgba(0,210,255,.18),transparent 60%)}
-/* ---------- material: aurora fields, blueprint grid, film grain, vignette ---------- */
-.fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+/* ---------- material: light fields, fine grain, vignette (static, GPU-cheap) ---------- */
+.fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);transform:translateZ(0)}
 #loader .fx{position:absolute;z-index:0}
-.fx i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
-.fx .a1{width:62vmax;height:62vmax;left:-18vmax;top:-14vmax;background:radial-gradient(circle,rgba(94,26,213,.85),transparent 62%);animation:dr1 24s ease-in-out infinite alternate}
-.fx .a2{width:52vmax;height:52vmax;right:-16vmax;top:18vmax;background:radial-gradient(circle,rgba(0,0,255,.6),transparent 62%);animation:dr2 30s ease-in-out infinite alternate}
-.fx .a3{width:44vmax;height:44vmax;left:28vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(0,210,255,.35),transparent 62%);animation:dr3 36s ease-in-out infinite alternate}
+.fx i{position:absolute;border-radius:50%}
+#loader .fx i{will-change:transform}
+.fx .a1{width:62vmax;height:62vmax;left:-18vmax;top:-14vmax;background:radial-gradient(circle,rgba(94,26,213,.7) 0%,rgba(94,26,213,.25) 35%,transparent 68%)}
+.fx .a2{width:52vmax;height:52vmax;right:-16vmax;top:18vmax;background:radial-gradient(circle,rgba(0,0,255,.5) 0%,rgba(0,0,255,.18) 35%,transparent 68%)}
+.fx .a3{width:44vmax;height:44vmax;left:28vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(0,210,255,.3) 0%,rgba(0,210,255,.1) 35%,transparent 68%)}
+#loader .fx .a1{animation:dr1 14s ease-in-out infinite alternate}#loader .fx .a2{animation:dr2 16s ease-in-out infinite alternate}
 @keyframes dr1{to{transform:translate(14vmax,10vmax) scale(1.12)}}
 @keyframes dr2{to{transform:translate(-12vmax,-8vmax) scale(.9)}}
 @keyframes dr3{to{transform:translate(-10vmax,-12vmax) scale(1.2)}}
-.fx .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;background-position:center;-webkit-mask-image:radial-gradient(ellipse 65% 60% at 50% 45%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 65% 60% at 50% 45%,#000 20%,transparent 78%)}
-.fx .noise{position:absolute;inset:-60px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.11;mix-blend-mode:overlay}
-#loader .fx .noise{animation:grain .9s steps(5) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-18px,12px)}40%{transform:translate(14px,-20px)}60%{transform:translate(-10px,-8px)}80%{transform:translate(20px,16px)}100%{transform:translate(0,0)}}
+.fx .noise{position:absolute;inset:-60px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.05}
 .fx .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(4,2,14,.78) 100%)}
 .page-fx i{opacity:.55}
 /* glass panels with a gradient hairline */
-.glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)) padding-box,linear-gradient(160deg,rgba(201,184,255,.38),rgba(255,255,255,.05) 38%,rgba(255,255,255,.03) 62%,rgba(0,210,255,.3)) border-box;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 60px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)) padding-box,linear-gradient(160deg,rgba(201,184,255,.38),rgba(255,255,255,.05) 38%,rgba(255,255,255,.03) 62%,rgba(0,210,255,.3)) border-box;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 60px rgba(0,0,0,.35)}
 .frame{position:absolute;inset:28px;border:1px solid rgba(255,255,255,.10);pointer-events:none}
 .c{position:absolute;width:26px;height:26px;border-color:var(--peri);border-style:solid;opacity:.9}
 .c.tl{top:28px;left:28px;border-width:2px 0 0 2px}.c.tr{top:28px;right:28px;border-width:2px 2px 0 0}
@@ -63,7 +62,6 @@ a{color:inherit}
 @keyframes fade{to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
-.fx-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 10%,transparent 75%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:flex-start}
 .copy{max-width:700px;padding:96px 0 120px}
 .rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -105,7 +103,7 @@ h1 .g{white-space:nowrap;background:linear-gradient(270deg,#C9B8FF 0%,#7F92FF 45
 @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
 
 /* ---------- sticky bar ---------- */
-.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,7,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,7,32,.94);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s}
 .bar.on{transform:none}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none}
@@ -237,7 +235,7 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
 </head>
 <body class="loading">
 <div id="loader" role="status" aria-label="جارٍ التحميل: شكوى تمر بمراحلها حتى القرار">
-  <div class="fx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><span class="grid"></span><span class="noise"></span><span class="vig"></span></div>
+  <div class="fx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><span class="noise"></span><span class="vig"></span></div>
   <div class="ring" id="lring">
     <span class="lab lab0">تقديم</span><span class="lab lab1">تحقق</span><span class="lab lab2">إحالة</span><span class="lab lab3">دراسة</span>
     <svg viewBox="0 0 300 300" aria-hidden="true">
@@ -267,7 +265,6 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
 </div></header>
 
 <section class="hero" id="top">
-  <div class="fx-hero-grid" aria-hidden="true"></div>
   <div class="orbits" aria-hidden="true">
     <svg viewBox="0 0 800 800">
       <defs>
