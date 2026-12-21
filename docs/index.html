@@ -171,6 +171,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   section.s{padding:84px 0}
   .frame,.c{display:none}
 }
+
+/* ---------- loader: one complaint travels the path until it reaches a decision ---------- */
+body.loading{overflow:hidden}
+body:not(.ready) .hero *{animation-play-state:paused!important}
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(600px 500px at 50% 50%,rgba(94,26,213,.35),transparent 70%),var(--bg);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),opacity .4s 1s;clip-path:circle(150% at 50% 50%)}
+#loader.out{clip-path:circle(0% at 50% 50%);opacity:0}
+#loader.out .ring,#loader.out .say,#loader.out .skip{opacity:0;transition:opacity .35s}
+#loader .ring{position:relative;width:min(340px,72vw);aspect-ratio:1}
+#loader svg{width:100%;height:100%;overflow:visible}
+#loader .track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:2}
+#loader .prog{fill:none;stroke:url(#lg);stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-origin:150px 150px}
+#loader .tick{fill:var(--bg);stroke:rgba(255,255,255,.3);stroke-width:2;transition:fill .3s,stroke .3s}
+#loader .tick.on{fill:#7F92FF;stroke:#7F92FF}
+#loader .head{fill:#00D2FF;filter:drop-shadow(0 0 8px #00D2FF)}
+#loader .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#loader .ref{font-size:12px;color:var(--dim);letter-spacing:.5px}
+#loader .stage{font-size:clamp(20px,4.5vw,26px);font-weight:700;margin-top:6px;min-height:1.5em;transition:opacity .2s}
+#loader .pct{font-size:14px;color:var(--peri);margin-top:6px}
+#loader .final .stage{background:linear-gradient(270deg,#C9B8FF,#00D2FF);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(30px,6vw,40px)}
+#loader .burst{position:absolute;inset:0;border-radius:50%;border:2px solid #00D2FF;opacity:0}
+#loader .final .burst{animation:burst 1s ease-out forwards}
+@keyframes burst{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.6)}}
+#loader .say{margin-top:64px;font-size:15px;color:var(--muted);opacity:0;transition:opacity .5s}
+#loader.done .say{opacity:1}
+#loader .skip{position:absolute;bottom:32px;font-size:12px;color:var(--dim)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rise,.jn,.jlabels span,.orbits,.scroll{opacity:1!important}
@@ -179,7 +205,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 }
 </style>
 </head>
-<body>
+<body class="loading">
+<div id="loader" role="status" aria-label="جارٍ التحميل: شكوى تمر بمراحلها حتى القرار">
+  <div class="ring" id="lring">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".5" stop-color="#7F92FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient></defs>
+      <circle class="track" cx="150" cy="150" r="120"/>
+      <circle class="prog" id="lprog" cx="150" cy="150" r="120" stroke-dasharray="754" stroke-dashoffset="754"/>
+      <g id="lticks"></g>
+      <circle class="head" id="lhead" cx="150" cy="30" r="6"/>
+    </svg>
+    <div class="mid"><span class="ref ltr">CMP-2026-00041</span><span class="stage" id="lstage">تقديم الشكوى</span><span class="pct ltr" id="lpct">0%</span><span class="burst"></span></div>
+  </div>
+  <p class="say">كل شكوى تصل إلى قرار</p>
+  <span class="skip">اضغط أي مكان للتخطي</span>
+</div>
 
 <header class="bar" id="bar"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#7F92FF" stroke-width="1.6"/><circle cx="20.8" cy="5.2" r="3.2" fill="#00D2FF"/></svg>كل شكوى تصل إلى قرار</a>
@@ -331,6 +371,47 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- loader: one complaint moves through the five stages, then the page opens
+  (function(){
+    var L = document.getElementById('loader'), body = document.body;
+    function ready(){ body.classList.remove('loading'); body.classList.add('ready'); document.dispatchEvent(new Event('cms:ready')); }
+    var seen = false; try { seen = sessionStorage.getItem('cms-intro') === '1'; } catch(e){}
+    if (reduce || seen || !L){ if (L) L.remove(); ready(); return; }
+    try { sessionStorage.setItem('cms-intro','1'); } catch(e){}
+    var stages = ['تقديم الشكوى','التحقق من البلاغ','الإحالة لمقدم الخدمة','الدراسة','القرار'];
+    var C = 2*Math.PI*120, prog = document.getElementById('lprog'), head = document.getElementById('lhead'),
+        st = document.getElementById('lstage'), pct = document.getElementById('lpct'), ticks = document.getElementById('lticks');
+    var marks = [0.0, 0.25, 0.5, 0.75, 1.0].map(function(f, i){
+      var a = -Math.PI/2 + f*2*Math.PI, c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', 150 + 120*Math.cos(a)); c.setAttribute('cy', 150 + 120*Math.sin(a)); c.setAttribute('r', i === 4 ? 0 : 7); c.setAttribute('class','tick'); ticks.appendChild(c); return c; });
+    var DUR = 3200, t0 = null, loaded = false, finished = false, last = -1;
+    window.addEventListener('load', function(){ loaded = true; });
+    setTimeout(function(){ loaded = true; }, 6000);              // never wait longer than this
+    function ease(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; }
+    function frame(ts){
+      if (!t0) t0 = ts;
+      var raw = Math.min(1, (ts - t0)/DUR); if (!loaded) raw = Math.min(raw, .92);
+      var p = ease(raw), a = -Math.PI/2 + p*2*Math.PI;
+      prog.setAttribute('stroke-dashoffset', C*(1 - p));
+      head.setAttribute('cx', 150 + 120*Math.cos(a)); head.setAttribute('cy', 150 + 120*Math.sin(a));
+      pct.textContent = Math.round(p*100) + '%';
+      var idx = Math.min(4, Math.floor(p*4.0001));
+      marks.forEach(function(m, i){ m.classList.toggle('on', i <= idx); });
+      if (idx !== last){ last = idx; st.textContent = stages[idx]; }
+      if (raw < 1){ requestAnimationFrame(frame); } else finish();
+    }
+    function finish(){
+      if (finished) return; finished = true;
+      st.textContent = 'قرار'; pct.textContent = '100%';
+      document.getElementById('lring').classList.add('final'); L.classList.add('done');
+      setTimeout(function(){ L.classList.add('out'); ready(); }, 1100);
+      setTimeout(function(){ L.remove(); }, 2300);
+    }
+    function skip(){ if (finished) return; t0 = -1e9; loaded = true; }
+    L.addEventListener('click', skip); document.addEventListener('keydown', skip, {once:true});
+    requestAnimationFrame(frame);
+  })();
   // count-up
   function fmt(n, comma){ return comma ? n.toLocaleString('en-US') : String(n); }
   document.querySelectorAll('[data-count]').forEach(function(el){
@@ -339,7 +420,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     var t0 = null, dur = 1800, delay = 1300;
     function step(ts){ if(!t0) t0 = ts; var p = Math.min(1,(ts-t0)/dur); var e = 1-Math.pow(1-p,3);
       el.textContent = fmt(Math.round(end*e), comma) + suf; if(p<1) requestAnimationFrame(step); }
-    setTimeout(function(){ requestAnimationFrame(step); }, delay);
+    function go(){ setTimeout(function(){ requestAnimationFrame(step); }, delay); }
+    if (document.body.classList.contains('ready')) go(); else document.addEventListener('cms:ready', go, {once:true});
   });
   // reveal on scroll
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
