@@ -242,6 +242,33 @@ pre{margin:0;background:#07052A;color:#DCD7F7;border:1px solid rgba(255,255,255,
 .close-q{font-size:clamp(26px,3.6vw,46px);line-height:1.3;font-weight:700;max-width:24ch}
 footer{font-size:14px;color:#C9C2F2}
 @media print{nav.toc,#prog,.cta,.btns,.scn,.xctl,.no-print{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.band{break-inside:avoid-page;padding-block:28px}.hero{min-height:0}.xv{--gap:96px}}
+
+/* ===== material and distinctive elements (same language as the submission page) ===== */
+.band>.wrap{position:relative;z-index:1}
+.band::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .35 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.06}
+.dark::after{background-image:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(4,2,14,.5) 100%)}
+.dark>.wrap::before{content:"";position:absolute;inset:-6vw -5vw;pointer-events:none;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07}
+nav.toc{backdrop-filter:none;background:rgba(14,5,56,.97)}
+/* chapter marker: orbit glyph + number, hairline */
+.ch b{display:inline-flex;align-items:center;gap:10px;width:auto;height:auto;border-radius:0;background:none;color:var(--hi);font-size:14px}
+.ch b::before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='10.5' fill='none' stroke='%237F92FF' stroke-width='1.6'/%3E%3Ccircle cx='20.4' cy='5.6' r='3.2' fill='%2300D2FF'/%3E%3C/svg%3E") center/contain no-repeat}
+.ch b::after{content:"·";color:var(--mute);margin-inline-start:2px}
+.ch::after{height:1px;opacity:.7}
+/* document header line instead of a pill */
+.kicker{border:0;border-radius:0;padding:0;gap:12px;color:#DCD7F7}
+.kicker::before{content:"";width:28px;height:2px;background:linear-gradient(270deg,#C9B8FF,#00D2FF)}
+.kicker i{display:none}
+.kicker .ref{color:#fff;font-weight:500;direction:ltr;unicode-bidi:isolate}
+.kicker .sep{width:4px;height:4px;border-radius:50%;background:#8A83B3}
+/* editorial numerals instead of tinted squares */
+.num,.idea .num{display:block;width:auto;height:auto;border-radius:0;background:linear-gradient(270deg,var(--violet),#0000FF 60%,#00A3C7);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:44px;font-weight:400;line-height:1;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.dark .num,.slab .num{background:linear-gradient(270deg,#C9B8FF,#7FD9FF);-webkit-background-clip:text;background-clip:text}
+.card{border-radius:14px}
+.card.lift{background:linear-gradient(180deg,#fff,#FBFAFF) padding-box,linear-gradient(160deg,rgba(94,26,213,.28),rgba(94,26,213,.06) 40%,rgba(0,163,199,.22)) border-box;border:1px solid transparent}
+.dark .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)) padding-box,linear-gradient(160deg,rgba(201,184,255,.35),rgba(255,255,255,.05) 40%,rgba(0,210,255,.25)) border-box;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+/* hero numbers with micro-evidence */
+.stats .mv{display:block;height:20px;margin:8px 0 4px}
+.stats .mv svg{height:20px;width:auto;display:block}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -252,14 +279,14 @@ footer{font-size:14px;color:#C9C2F2}
 <header class="band dark hero" id="top">
  <div class="wrap">
   <div>
-   <span class="kicker"><i></i>مقترح منظومي · مشروع تدريبي · نسخة للنقاش</span>
+   <span class="kicker"><span class="ref">SRS v0.11</span><span class="sep"></span>مقترح منظومي، مشروع تدريبي<span class="sep"></span>نسخة للنقاش · رجب 1448هـ</span>
    <h1>نظام شكاوى المستفيدين<br><span class="gtext">من التقديم إلى القرار، والمتكرر في لوحة مؤشرات</span></h1>
    <p class="lead" style="color:#DCD7F7">نظام إلكتروني لإدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات والفضاء والتقنية. يربط المستفيد ومقدم الخدمة وإدارات الهيئة في مسار واحد. البسيطة تُحال للشركة أولاً، والمعقدة يدرسها باحث، والشكاوى المتكررة تظهر في لوحة المؤشرات.</p>
    <ul class="stats">
-    <li><b>16</b><span>حالة، ولكل حالة مفتوحة مسؤول ومهلة</span></li>
-    <li><b>11</b><span>دوراً بصلاحيات في الخادم</span></li>
-    <li><b>48</b><span>شاشة في نموذج أولي، ونظام مبني يعمل</span></li>
-    <li><b>3+1</b><span>مراحل تطور وأفق بعيد</span></li>
+    <li><b>16</b><span class="mv" aria-hidden="true"><svg viewBox="0 0 152 20"><circle cx="150.0" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="140.6" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="131.2" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="121.8" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="112.4" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="103.0" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="93.6" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="84.2" cy="10" r="3.2" fill="#00D2FF" opacity="1"/><circle cx="74.8" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="65.4" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="56.0" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="46.6" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="37.2" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="27.8" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="18.4" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/><circle cx="9.0" cy="10" r="3.2" fill="#7F92FF" opacity="0.75"/></svg></span><span>حالة، ولكل حالة مفتوحة مسؤول ومهلة</span></li>
+    <li><b>11</b><span class="mv" aria-hidden="true"><svg viewBox="0 0 152 20"><rect x="142.0" y="2" width="8" height="18" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="128.4" y="6" width="8" height="14" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="114.8" y="2" width="8" height="18" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="101.2" y="6" width="8" height="14" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="87.6" y="2" width="8" height="18" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="74.0" y="6" width="8" height="14" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="60.4" y="2" width="8" height="18" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="46.8" y="6" width="8" height="14" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="33.2" y="2" width="8" height="18" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="19.6" y="6" width="8" height="14" rx="1.5" fill="#B9A6FF" opacity=".8"/><rect x="6.0" y="2" width="8" height="18" rx="1.5" fill="#B9A6FF" opacity=".8"/></svg></span><span>دوراً بصلاحيات في الخادم</span></li>
+    <li><b>48</b><span class="mv" aria-hidden="true"><svg viewBox="0 0 152 20"><rect x="143.0" y="0.5" width="7" height="5" rx="1" fill="#7FD9FF" opacity=".85"/><rect x="133.6" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="124.2" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="114.8" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="105.4" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="96.0" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="86.6" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="77.2" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="67.8" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="58.4" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="49.0" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="39.6" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="30.2" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="20.8" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="11.4" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="2.0" y="0.5" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="143.0" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="133.6" y="7.3" width="7" height="5" rx="1" fill="#7FD9FF" opacity=".85"/><rect x="124.2" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="114.8" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="105.4" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="96.0" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="86.6" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="77.2" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="67.8" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="58.4" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="49.0" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="39.6" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="30.2" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="20.8" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="11.4" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="2.0" y="7.3" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="143.0" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="133.6" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="124.2" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="114.8" y="14.1" width="7" height="5" rx="1" fill="#7FD9FF" opacity=".85"/><rect x="105.4" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="96.0" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="86.6" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="77.2" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="67.8" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="58.4" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="49.0" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="39.6" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="30.2" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="20.8" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="11.4" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/><rect x="2.0" y="14.1" width="7" height="5" rx="1" fill="#7F92FF" opacity=".85"/></svg></span><span>شاشة في نموذج أولي، ونظام مبني يعمل</span></li>
+    <li><b>3+1</b><span class="mv" aria-hidden="true"><svg viewBox="0 0 152 20"><rect x="114" y="8" width="36" height="4" rx="2" fill="#00D2FF"/><rect x="72" y="8" width="36" height="4" rx="2" fill="#7F92FF"/><rect x="30" y="8" width="36" height="4" rx="2" fill="#B9A6FF"/><line x1="0" y1="10" x2="24" y2="10" stroke="#B9A6FF" stroke-width="2" stroke-dasharray="3 4"/></svg></span><span>مراحل تطور وأفق بعيد</span></li>
    </ul>
    <div class="cta">
     <a class="p" href="#xray">شاهد تشريح الشاشة</a>
@@ -268,7 +295,7 @@ footer{font-size:14px;color:#C9C2F2}
    </div>
   </div>
   <figure aria-label="الحلقة المغلقة: شكوى، ثم حل، ثم بيانات، ثم نمط، ثم إجراء تنظيمي">
-   <svg id="ring" viewBox="-40 0 520 440" role="img" aria-label="حلقة مغلقة من ست مراحل تبدأ بالشكوى وتنتهي بإجراء تنظيمي">
+   <svg id="ring" viewBox="-70 0 580 440" role="img" aria-label="حلقة مغلقة من ست مراحل تبدأ بالشكوى وتنتهي بإجراء تنظيمي">
     <defs>
      <linearGradient id="gring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D2FF"/><stop offset=".5" stop-color="#0000FF"/><stop offset="1" stop-color="#5E1AD5"/></linearGradient>
      <radialGradient id="gcen"><stop offset="0" stop-color="#5E1AD5" stop-opacity=".9"/><stop offset="1" stop-color="#5E1AD5" stop-opacity="0"/></radialGradient>
@@ -277,7 +304,7 @@ footer{font-size:14px;color:#C9C2F2}
     <circle cx="220" cy="220" r="160" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="22"/>
     <circle class="flow" cx="220" cy="220" r="160" fill="none" stroke="url(#gring)" stroke-width="4" stroke-dasharray="40 200" stroke-linecap="round"/>
     <circle cx="220" cy="220" r="160" fill="none" stroke="url(#gring)" stroke-width="1.5" opacity=".6"/>
-    <g id="ringNodes"></g>
+    <g id="ringTicks"></g><g id="ringNodes"></g>
     <text x="220" y="212" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">الحلقة المغلقة</text>
     <text x="220" y="240" text-anchor="middle" fill="#C9C2F2" font-size="14">من الحالة الفردية إلى السوق</text>
    </svg>
@@ -581,7 +608,8 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){li
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
 
 /* ---------- hero ring ---------- */
-{const R=['شكوى','حل وقرار','بيانات منظمة','نمط متكرر','إجراء تنظيمي','تحسّن الخدمة (الهدف)'];
+{const R=['شكوى','حل وقرار','بيانات منظمة','نمط متكرر','إجراء تنظيمي','تحسن الخدمة'];
+ $('#ringTicks').innerHTML=Array.from({length:72},(_,k)=>{const a=-Math.PI/2+k*2*Math.PI/72,r1=k%6===0?176:179,r2=185;return `<line x1="${220+r1*Math.cos(a)}" y1="${220+r1*Math.sin(a)}" x2="${220+r2*Math.cos(a)}" y2="${220+r2*Math.sin(a)}" stroke="${k%6===0?'rgba(127,217,255,.55)':'rgba(255,255,255,.18)'}" stroke-width="${k%6===0?1.8:1.1}"/>`}).join('');
  $('#ringNodes').innerHTML=R.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/R.length,x=220+160*Math.cos(a),y=220+160*Math.sin(a);
   return `<g><circle cx="${x}" cy="${y}" r="9" fill="${i===0?'#00D2FF':'#fff'}" stroke="#5E1AD5" stroke-width="3"/><text direction="ltr" x="${x+(Math.cos(a)>.3?18:Math.cos(a)<-.3?-18:0)}" y="${y+(Math.sin(a)<-.5?-18:Math.sin(a)>.5?32:6)}" text-anchor="${Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle'}" fill="#fff" font-size="15" font-weight="700">${t}</text></g>`}).join('')}
 
@@ -855,7 +883,7 @@ $('#kpis').innerHTML=[['المخرجات','النظام يعمل وكل المس
 
 /* ---------- 14 scope ---------- */
 $('#scopeT tbody').innerHTML=[['البوابات الثلاث، والتسجيل بنفاذ والجوال والبريد (والزائر بالجواز)',1,''],['المسار الكامل: إحالة، دراسة، تفويض ولجنة بدائرتين، تنفيذ',1,''],['التحقق الآلي من البلاغ (محاكاة مقدم خدمة تجريبي)',1,'ربط فعلي بمقدمي الخدمات'],['صندوق الإحالات و API بنفس منطق البوابة',1,''],['المهل وسلّم التصعيد واقتراح البديل للمدير',1,''],['أحداث النظام تغذي الإشعارات (Outbox)',1,'طابور رسائل'],['لوحة المؤشرات والتصدير: المتكرر والالتزام',1,'مستودع بيانات'],['اقتراح التصنيف بالكلمات المفتاحية',1,'تعلم الآلة'],['Webhooks، تطبيق جوال، تلخيص آلي',0,'المرحلة 2'],['ربط بقياسات الجودة، كشف الأعطال، بطاقات الأداء',0,'المرحلة 3'],['المحرك لجهات تنظيمية أخرى',0,'الأفق البعيد']].map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]?'y':'mute'}">${r[1]?'نعم':'لا'}</td><td class="mute">${esc(r[2])}</td></tr>`).join('');
-$('#dlv').innerHTML=[['قرار التقنية','لماذا Flask و SQLite',1],['وثيقة المتطلبات SRS v0.11','16 حالة، و83 متطلباً، والافتراضات A-01..A-62',1],['حالات الاستخدام','UC-01..UC-20 بمواصفاتها، ومخطط UML',1],['الرؤية المنظومية','هذه الصفحة ووثيقتها',1],['المقارنة المعيارية وخط أساس الحجم','6 جهات، و150 شكوى يومياً',1],['تصميم الواجهات','48 شاشة ونظام تصميم وتبرير',1],['مراجعة النظام بالنموذج الموحد','61 فحصاً في 10 جولات، ومحاكاة 7,500 شكوى',1],['التصميم المعماري وقاعدة البيانات','DFD بثلاثة مستويات، و37 جدولاً و ERD',1],['النظام المطوّر','Flask لكل الأدوار و API لمقدمي الخدمات',1],['الاختبار','318 حالة اختبار، و83/83 متطلباً، وزرع 31 خطأً، و42 عيباً موثقاً بإصلاحه، ومحاكاة إطلاق 5 أسابيع',1],['دليل المستخدم','حسب الدور، بلقطات من النظام الفعلي، و PDF',1]].map(d=>`<li class="${d[2]?'ok':''}"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
+$('#dlv').innerHTML=[['قرار التقنية','لماذا Flask و SQLite',1],['وثيقة المتطلبات SRS v0.11','16 حالة، و83 متطلباً، والافتراضات A-01..A-62',1],['حالات الاستخدام','UC-01..UC-20 بمواصفاتها، ومخطط UML',1],['الرؤية المنظومية','هذه الصفحة ووثيقتها',1],['المقارنة المعيارية وخط أساس الحجم','6 جهات، و150 شكوى يومياً',1],['تصميم الواجهات','48 شاشة ونظام تصميم وتبرير',1],['مراجعة النظام بالنموذج الموحد','61 فحصاً في 10 جولات، ومحاكاة 7,500 شكوى',1],['التصميم المعماري وقاعدة البيانات','DFD بثلاثة مستويات، و37 جدولاً و ERD',1],['النظام المطوّر','Flask لكل الأدوار و API لمقدمي الخدمات',1],['الاختبار','316 اختباراً ناجحاً من 318، و83/83 متطلباً، و30 من 31 خطأً مزروعاً، و42 عيباً موثقاً بإصلاحه، ومحاكاة إطلاق 35 يوماً',1],['دليل المستخدم','حسب الدور، بلقطات من النظام الفعلي، و PDF',1]].map(d=>`<li class="${d[2]?'ok':''}"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
 }
 </script>
 </body>
