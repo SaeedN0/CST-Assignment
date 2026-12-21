@@ -21,16 +21,33 @@
   --grad:linear-gradient(270deg,#5E1AD5 0%,#2A10E8 50%,#0000FF 75%,#00D2FF 100%);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plex Arabic",Tahoma,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;background:#0B0720}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Plex Arabic",Tahoma,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 
 /* ---------- entry screen ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;
-  background:radial-gradient(1100px 700px at 18% 55%,rgba(94,26,213,.55),transparent 60%),radial-gradient(800px 600px at 85% 10%,rgba(0,0,255,.35),transparent 60%),radial-gradient(700px 500px at 10% 100%,rgba(0,210,255,.18),transparent 60%),var(--bg)}
-.grain{position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:3px 3px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+  background:radial-gradient(1100px 700px at 18% 55%,rgba(94,26,213,.55),transparent 60%),radial-gradient(800px 600px at 85% 10%,rgba(0,0,255,.35),transparent 60%),radial-gradient(700px 500px at 10% 100%,rgba(0,210,255,.18),transparent 60%)}
+/* ---------- material: aurora fields, blueprint grid, film grain, vignette ---------- */
+.fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+#loader .fx{position:absolute;z-index:0}
+.fx i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.fx .a1{width:62vmax;height:62vmax;left:-18vmax;top:-14vmax;background:radial-gradient(circle,rgba(94,26,213,.85),transparent 62%);animation:dr1 24s ease-in-out infinite alternate}
+.fx .a2{width:52vmax;height:52vmax;right:-16vmax;top:18vmax;background:radial-gradient(circle,rgba(0,0,255,.6),transparent 62%);animation:dr2 30s ease-in-out infinite alternate}
+.fx .a3{width:44vmax;height:44vmax;left:28vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(0,210,255,.35),transparent 62%);animation:dr3 36s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate(14vmax,10vmax) scale(1.12)}}
+@keyframes dr2{to{transform:translate(-12vmax,-8vmax) scale(.9)}}
+@keyframes dr3{to{transform:translate(-10vmax,-12vmax) scale(1.2)}}
+.fx .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;background-position:center;-webkit-mask-image:radial-gradient(ellipse 65% 60% at 50% 45%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 65% 60% at 50% 45%,#000 20%,transparent 78%)}
+.fx .noise{position:absolute;inset:-60px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.11;mix-blend-mode:overlay}
+#loader .fx .noise{animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-18px,12px)}40%{transform:translate(14px,-20px)}60%{transform:translate(-10px,-8px)}80%{transform:translate(20px,16px)}100%{transform:translate(0,0)}}
+.fx .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(4,2,14,.78) 100%)}
+.page-fx i{opacity:.55}
+/* glass panels with a gradient hairline */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)) padding-box,linear-gradient(160deg,rgba(201,184,255,.38),rgba(255,255,255,.05) 38%,rgba(255,255,255,.03) 62%,rgba(0,210,255,.3)) border-box;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 60px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .frame{position:absolute;inset:28px;border:1px solid rgba(255,255,255,.10);pointer-events:none}
 .c{position:absolute;width:26px;height:26px;border-color:var(--peri);border-style:solid;opacity:.9}
 .c.tl{top:28px;left:28px;border-width:2px 0 0 2px}.c.tr{top:28px;right:28px;border-width:2px 2px 0 0}
@@ -46,6 +63,7 @@ a{color:inherit}
 @keyframes fade{to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
+.fx-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,#000 10%,transparent 75%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:flex-start}
 .copy{max-width:700px;padding:96px 0 120px}
 .rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -97,7 +115,7 @@ h1 .g{white-space:nowrap;background:linear-gradient(270deg,#C9B8FF 0%,#7F92FF 45
 
 /* ---------- sections ---------- */
 section.s{padding:120px 0;position:relative}
-section.s+section.s{border-top:1px solid var(--line)}
+section.s+section.s::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1160px,90%);height:1px;background:linear-gradient(90deg,transparent,rgba(127,146,255,.45),rgba(0,210,255,.35),transparent)}
 .eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--peri);margin:0}
 .eyebrow em{font-style:normal;color:var(--dim);font-size:13px}
 h2{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:12px 0 0;font-weight:700}
@@ -117,8 +135,8 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:12px 0 0;font-weight:7
 
 /* video */
 .player{display:grid;grid-template-columns:1fr 300px;gap:32px;margin-top:48px;align-items:start}
-.vbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.vbox video{display:block;width:100%;height:auto}
+.vbox{position:relative;border-radius:14px;overflow:hidden;padding:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vbox video{display:block;width:100%;height:auto;border-radius:10px;background:#000}
 .chapters{list-style:none;margin:0;padding:0;counter-reset:ch}
 .chapters li{counter-increment:ch}
 .chapters button{all:unset;cursor:pointer;display:flex;gap:14px;width:100%;padding:14px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1.5;transition:color .2s}
@@ -145,8 +163,8 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:12px 0 0;font-weight:7
 /* docs */
 .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:48px}
 @media (min-width:1100px){.docs{grid-template-columns:repeat(5,1fr)}}
-.doc{display:block;text-decoration:none;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .3s,border-color .3s,background .3s;position:relative;overflow:hidden}
-.doc:hover{transform:translateY(-4px);border-color:rgba(127,146,255,.55);background:rgba(127,146,255,.07)}
+.doc{display:block;text-decoration:none;padding:22px;border-radius:12px;transition:transform .3s,border-color .3s,background .3s;position:relative;overflow:hidden}
+.doc:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 70px rgba(94,26,213,.35)}
 .doc small{color:var(--peri);font-size:13px;font-weight:500}
 .doc strong{display:block;font-size:18px;font-weight:700;margin-top:6px}
 .doc span{display:block;color:var(--dim);font-size:14px;margin-top:6px;line-height:1.6}
@@ -154,7 +172,7 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:12px 0 0;font-weight:7
 .doc:hover::after{transform:translateX(-4px);color:#fff}
 
 /* code */
-pre{background:#05030F;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-x:auto;direction:ltr;text-align:left;font-size:14px;line-height:1.9;color:#D9D4F5;margin:36px 0 0}
+pre{border-radius:12px;padding:22px;overflow-x:auto;direction:ltr;text-align:left;font-size:14px;line-height:1.9;color:#D9D4F5;margin:36px 0 0}
 pre .p{color:var(--peri)}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 
@@ -175,15 +193,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 /* ---------- loader: one complaint travels the path until it reaches a decision ---------- */
 body.loading{overflow:hidden}
 body:not(.ready) .hero *{animation-play-state:paused!important}
-#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(600px 500px at 50% 50%,rgba(94,26,213,.35),transparent 70%),var(--bg);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),opacity .4s 1s;clip-path:circle(150% at 50% 50%)}
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),opacity .4s 1s;clip-path:circle(150% at 50% 50%)}
 #loader.out{clip-path:circle(0% at 50% 50%);opacity:0}
 #loader.out .ring,#loader.out .say,#loader.out .skip{opacity:0;transition:opacity .35s}
-#loader .ring{position:relative;width:min(340px,72vw);aspect-ratio:1}
+#loader .ring{position:relative;z-index:1;width:min(360px,70vw);aspect-ratio:1}
+#loader .say,#loader .skip{z-index:1}
+#loader .disc{fill:url(#ld);stroke:rgba(255,255,255,.09);stroke-width:1}
+#loader .orb{transform-box:view-box;transform-origin:150px 150px;animation:spin 60s linear infinite}
+#loader .orb2{animation-duration:90s;animation-direction:reverse}
+#loader .o{fill:none;stroke:rgba(201,184,255,.16);stroke-width:1}
+#loader .glow{fill:none;stroke:url(#lg);stroke-width:9;opacity:.55;transform:rotate(-90deg);transform-origin:150px 150px}
+#loader .lab{position:absolute;font-size:13px;color:var(--dim);white-space:nowrap;transition:color .3s,text-shadow .3s}
+#loader .lab.on{color:#fff;text-shadow:0 0 14px rgba(127,146,255,.9)}
+#loader .lab0{top:-6%;left:50%;transform:translate(-50%,-100%)}
+#loader .lab1{right:-4%;top:50%;transform:translate(100%,-50%)}
+#loader .lab2{bottom:-6%;left:50%;transform:translate(-50%,100%)}
+#loader .lab3{left:-4%;top:50%;transform:translate(-100%,-50%)}
 #loader svg{width:100%;height:100%;overflow:visible}
 #loader .track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:2}
 #loader .prog{fill:none;stroke:url(#lg);stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-origin:150px 150px}
-#loader .tick{fill:var(--bg);stroke:rgba(255,255,255,.3);stroke-width:2;transition:fill .3s,stroke .3s}
-#loader .tick.on{fill:#7F92FF;stroke:#7F92FF}
+#loader .tick{fill:#0B0720;stroke:rgba(255,255,255,.35);stroke-width:2;transition:fill .3s,stroke .3s,filter .3s}
+#loader .tick.on{fill:#7F92FF;stroke:#fff;filter:drop-shadow(0 0 6px #7F92FF)}
 #loader .head{fill:#00D2FF;filter:drop-shadow(0 0 8px #00D2FF)}
 #loader .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #loader .ref{font-size:12px;color:var(--dim);letter-spacing:.5px}
@@ -207,10 +237,18 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
 </head>
 <body class="loading">
 <div id="loader" role="status" aria-label="جارٍ التحميل: شكوى تمر بمراحلها حتى القرار">
+  <div class="fx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><span class="grid"></span><span class="noise"></span><span class="vig"></span></div>
   <div class="ring" id="lring">
+    <span class="lab lab0">تقديم</span><span class="lab lab1">تحقق</span><span class="lab lab2">إحالة</span><span class="lab lab3">دراسة</span>
     <svg viewBox="0 0 300 300" aria-hidden="true">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".5" stop-color="#7F92FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient></defs>
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".5" stop-color="#7F92FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
+        <radialGradient id="ld" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#7F92FF" stop-opacity=".22"/><stop offset=".7" stop-color="#5E1AD5" stop-opacity=".08"/><stop offset="1" stop-color="#0B0720" stop-opacity="0"/></radialGradient>
+        <filter id="lb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <g class="orb"><circle class="o" cx="150" cy="150" r="146" stroke-dasharray="2 7"/><circle cx="150" cy="4" r="2.5" fill="#C9B8FF"/></g>
+      <g class="orb orb2"><circle class="o" cx="150" cy="150" r="172" opacity=".6"/><circle cx="322" cy="150" r="2" fill="#00D2FF"/></g>
+      <circle class="disc" cx="150" cy="150" r="104"/>
       <circle class="track" cx="150" cy="150" r="120"/>
+      <circle class="glow" id="lglow" cx="150" cy="150" r="120" stroke-dasharray="754" stroke-dashoffset="754" filter="url(#lb)"/>
       <circle class="prog" id="lprog" cx="150" cy="150" r="120" stroke-dasharray="754" stroke-dashoffset="754"/>
       <g id="lticks"></g>
       <circle class="head" id="lhead" cx="150" cy="30" r="6"/>
@@ -221,13 +259,15 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <span class="skip">اضغط أي مكان للتخطي</span>
 </div>
 
+<div class="fx page-fx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><span class="noise"></span><span class="vig"></span></div>
+
 <header class="bar" id="bar"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#7F92FF" stroke-width="1.6"/><circle cx="20.8" cy="5.2" r="3.2" fill="#00D2FF"/></svg>نظام إدارة شكاوى المستفيدين</a>
   <nav aria-label="أقسام الصفحة"><a href="#vision">العرض التفاعلي</a><a href="#video">النظام وهو يعمل</a><a href="#sim">المحاكاة</a><a href="#docs">الوثائق</a><a href="#code">الكود</a></nav>
 </div></header>
 
 <section class="hero" id="top">
-  <div class="grain"></div>
+  <div class="fx-hero-grid" aria-hidden="true"></div>
   <div class="orbits" aria-hidden="true">
     <svg viewBox="0 0 800 800">
       <defs>
@@ -302,7 +342,7 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <h2 class="reveal">قصة شكوى أحمد، على النظام الفعلي</h2>
   <p class="sub reveal">أحمد فُعّلت على خطه باقة لم يطلبها، فصارت فاتورته 500 ريال بدل 150. نتابع شكواه من التقديم حتى الدراسة، من أعين كل طرف.</p>
   <div class="player">
-    <div class="vbox reveal"><video id="vid" controls preload="metadata" poster="media/poster.jpg" src="media/story.mp4"></video></div>
+    <div class="vbox glass reveal"><video id="vid" controls preload="metadata" poster="media/poster.jpg" src="media/story.mp4"></video></div>
     <ol class="chapters reveal" aria-label="فصول الفيديو">
       <li><button data-t="6">أحمد يقدّم شكواه، والنظام يتحقق من بلاغه<time class="ltr">0:06</time></button></li>
       <li><button data-t="19">موظف الفرز واقتراح التصنيف الآلي<time class="ltr">0:19</time></button></li>
@@ -342,16 +382,16 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <p class="eyebrow reveal">04 <em>الوثائق</em></p>
   <h2 class="reveal">من المتطلبات إلى الاختبار، وكل قرار بسببه</h2>
   <div class="docs">
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/01-SRS.md"><small>01</small><strong>المتطلبات (SRS)</strong><span>83 متطلباً، والفجوات والافتراضات بقرارها وسببها</span></a>
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/02-use-cases.md"><small>02</small><strong>حالات الاستخدام</strong><span>الأطراف وما يفعله كل طرف</span></a>
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/context/benchmark.md"><small>03</small><strong>المقارنة المعيارية</strong><span>جهات تنظيمية ومعيار ISO 10002</span></a>
-    <a class="doc reveal" href="04-wireframes/index.html"><small>04</small><strong>النموذج الأولي للواجهات</strong><span>48 شاشة قبل البرمجة، وقصة أحمد خطوة بخطوة</span></a>
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/05-design.md"><small>05</small><strong>التصميم والصلاحيات</strong><span>الهيكلية، ومن يحق له كل إجراء</span></a>
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/06-database.md"><small>06</small><strong>قاعدة البيانات</strong><span>الجداول والعلاقات وقاموس البيانات</span></a>
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/09-system-review.md"><small>07</small><strong>مراجعة النظام قبل البرمجة</strong><span>فحص المسار ومحاكاته على 7,500 شكوى</span></a>
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/07-testing.md"><small>08</small><strong>الاختبار</strong><span>316 اختباراً ناجحاً، و42 عيباً صُحح</span></a>
-    <a class="doc reveal" href="08-user-manual.pdf"><small>09</small><strong>دليل المستخدم (PDF)</strong><span>كل شاشة لكل دور، بلقطات من النظام</span></a>
-    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/10-final-review.md"><small>10</small><strong>المراجعة النهائية</strong><span>الحدود المعروفة وسببها</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/01-SRS.md"><small>01</small><strong>المتطلبات (SRS)</strong><span>83 متطلباً، والفجوات والافتراضات بقرارها وسببها</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/02-use-cases.md"><small>02</small><strong>حالات الاستخدام</strong><span>الأطراف وما يفعله كل طرف</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/context/benchmark.md"><small>03</small><strong>المقارنة المعيارية</strong><span>جهات تنظيمية ومعيار ISO 10002</span></a>
+    <a class="doc glass reveal" href="04-wireframes/index.html"><small>04</small><strong>النموذج الأولي للواجهات</strong><span>48 شاشة قبل البرمجة، وقصة أحمد خطوة بخطوة</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/05-design.md"><small>05</small><strong>التصميم والصلاحيات</strong><span>الهيكلية، ومن يحق له كل إجراء</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/06-database.md"><small>06</small><strong>قاعدة البيانات</strong><span>الجداول والعلاقات وقاموس البيانات</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/09-system-review.md"><small>07</small><strong>مراجعة النظام قبل البرمجة</strong><span>فحص المسار ومحاكاته على 7,500 شكوى</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/07-testing.md"><small>08</small><strong>الاختبار</strong><span>316 اختباراً ناجحاً، و42 عيباً صُحح</span></a>
+    <a class="doc glass reveal" href="08-user-manual.pdf"><small>09</small><strong>دليل المستخدم (PDF)</strong><span>كل شاشة لكل دور، بلقطات من النظام</span></a>
+    <a class="doc glass reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/10-final-review.md"><small>10</small><strong>المراجعة النهائية</strong><span>الحدود المعروفة وسببها</span></a>
   </div>
 </div></section>
 
@@ -359,7 +399,7 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
   <p class="eyebrow reveal">05 <em>الكود</em></p>
   <h2 class="reveal">شغّله بنفسك في ثلاثة أوامر</h2>
   <p class="sub reveal">Python وFlask وSQLite. الحسابات التجريبية في صفحة <span class="ltr">/demo</span>، وكلمة المرور <span class="ltr">Demo@1234</span>.</p>
-  <pre class="reveal"><span class="p">$</span> git clone https://github.com/SaeedN0/CST-Assignment.git && cd CST-Assignment
+  <pre class="glass reveal"><span class="p">$</span> git clone https://github.com/SaeedN0/CST-Assignment.git && cd CST-Assignment
 <span class="p">$</span> python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 <span class="p">$</span> FLASK_APP=app .venv/bin/flask init-db --force && .venv/bin/flask seed && .venv/bin/flask run</pre>
   <div class="links reveal"><a class="btn ghost" href="https://github.com/SaeedN0/CST-Assignment">المستودع على GitHub</a></div>
@@ -381,7 +421,7 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
     try { sessionStorage.setItem('cms-intro','1'); } catch(e){}
     var stages = ['تقديم الشكوى','التحقق من البلاغ','الإحالة لمقدم الخدمة','الدراسة','القرار'];
     var C = 2*Math.PI*120, prog = document.getElementById('lprog'), head = document.getElementById('lhead'),
-        st = document.getElementById('lstage'), pct = document.getElementById('lpct'), ticks = document.getElementById('lticks');
+        st = document.getElementById('lstage'), pct = document.getElementById('lpct'), ticks = document.getElementById('lticks'), glow = document.getElementById('lglow'), labs = document.querySelectorAll('#loader .lab');
     var marks = [0.0, 0.25, 0.5, 0.75, 1.0].map(function(f, i){
       var a = -Math.PI/2 + f*2*Math.PI, c = document.createElementNS('http://www.w3.org/2000/svg','circle');
       c.setAttribute('cx', 150 + 120*Math.cos(a)); c.setAttribute('cy', 150 + 120*Math.sin(a)); c.setAttribute('r', i === 4 ? 0 : 7); c.setAttribute('class','tick'); ticks.appendChild(c); return c; });
@@ -393,11 +433,11 @@ body:not(.ready) .hero *{animation-play-state:paused!important}
       if (!t0) t0 = ts;
       var raw = Math.min(1, (ts - t0)/DUR); if (!loaded) raw = Math.min(raw, .92);
       var p = ease(raw), a = -Math.PI/2 + p*2*Math.PI;
-      prog.setAttribute('stroke-dashoffset', C*(1 - p));
+      prog.setAttribute('stroke-dashoffset', C*(1 - p)); glow.setAttribute('stroke-dashoffset', C*(1 - p));
       head.setAttribute('cx', 150 + 120*Math.cos(a)); head.setAttribute('cy', 150 + 120*Math.sin(a));
       pct.textContent = Math.round(p*100) + '%';
       var idx = Math.min(4, Math.floor(p*4.0001));
-      marks.forEach(function(m, i){ m.classList.toggle('on', i <= idx); });
+      marks.forEach(function(m, i){ m.classList.toggle('on', i <= idx); }); labs.forEach(function(l, i){ l.classList.toggle('on', i <= idx); });
       if (idx !== last){ last = idx; st.textContent = stages[idx]; }
       if (raw < 1){ requestAnimationFrame(frame); } else finish();
     }
