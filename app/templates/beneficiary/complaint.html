@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip, stages, timeline, file_list %}
 {% block title %}{{ c.ref_no }}{% endblock %}
 {% block public %}
-<a class="back-link" href="{{ url_for('beneficiary.dashboard') }}">{{ icon("arrow-right") }} شكاواي</a>
+<a class="back-link" href="{{ url_for('beneficiary.dashboard') }}">{{ icon("arrow-right") }} الشكاوى المقدمة</a>
 <div class="page-head"><div class="page-head__text">
   <span class="caption"><span class="ref">{{ c.ref_no }}</span> · {{ c.provider.name }}{% if c.beneficiary_category %} · {{ c.beneficiary_category.name }}{% endif %}</span>
   <h1>{{ c.subject }}</h1>

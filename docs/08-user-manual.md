@@ -66,7 +66,7 @@ export FLASK_APP=app
 ### 2.2 تقديم شكوى (5 خطوات، نحو 5 دقائق)
 **قبل أن تشتكي:** بلّغ مقدم الخدمة أولاً واحصل على **رقم البلاغ**، وامنحه **5 أيام عمل**. الهيئة جهة تصعيد بعد مقدم الخدمة.
 
-![شكاواي](08-user-manual/img/05-beneficiary-home.png)
+![الشكاوى المقدمة](08-user-manual/img/05-beneficiary-home.png)
 
 1. **الشركة:** اختر الشركة التي تشتكي منها، وهي مرتبة حسب القطاع. البريد والطرود ليست من اختصاص المنصة.
    ![الخطوة 1](08-user-manual/img/06-new-provider.png)
@@ -103,7 +103,7 @@ export FLASK_APP=app
 ### 2.5 القرار والإغلاق
 عند صدور القرار يُخطر الجميع. تنزّل القرار كصفحة قابلة للطباعة أو الحفظ PDF. إن كان القرار يلزم الشركة بإجراء، تتابع الهيئة تنفيذه حتى الإغلاق، ثم يظهر استبيان الرضا. وعلى الجوال تعمل الصفحات كلها:
 
-<p><img src="08-user-manual/img/36-mobile-home.png" alt="الجوال: شكاواي" width="300"> <img src="08-user-manual/img/37-mobile-decision.png" alt="الجوال: القرار" width="300"></p>
+<p><img src="08-user-manual/img/36-mobile-home.png" alt="الجوال: الشكاوى المقدمة" width="300"> <img src="08-user-manual/img/37-mobile-decision.png" alt="الجوال: القرار" width="300"></p>
 
 ---
 
@@ -148,7 +148,7 @@ export FLASK_APP=app
 ---
 
 ## 5. الباحث المختص
-![شكاواي المسندة](08-user-manual/img/16-researcher-list.png)
+![الشكاوى المسندة إليّ](08-user-manual/img/16-researcher-list.png)
 
 ### 5.1 الدراسة وطلب الإفادة
 ![الدراسة](08-user-manual/img/17-researcher-study.png)

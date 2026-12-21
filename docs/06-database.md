@@ -88,7 +88,7 @@
 
 | الفهرس | الاستعلام | الشاشة أو العملية |
 |---|---|---|
-| `ix_complaints_beneficiary (beneficiary_id, state)` | شكاواي | B-06 |
+| `ix_complaints_beneficiary (beneficiary_id, state)` | الشكاوى المقدمة | B-06 |
 | `ix_complaints_researcher (researcher_id, state)` | قائمة عمل الباحث | R-01 |
 | `ix_complaints_team (team_id, state)` | بانتظار الإسناد، العبء | L-01 |
 | `ix_complaints_provider (provider_id, state)` | التزام المقدم | P-01، M-01 |

@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% from "_icons.html" import icon %}{% from "_macros.html" import status, sla_chip %}
-{% block title %}شكاواي{% endblock %}
+{% block title %}الشكاوى المقدمة{% endblock %}
 {% block public %}
-<div class="page-head"><div class="page-head__text"><h1>شكاواي</h1><p class="muted" style="margin:0">{{ action_needed|length + others|length }} شكوى{% if action_needed %} · {{ action_needed|length }} تحتاج إجراءً منك{% endif %}</p></div>
+<div class="page-head"><div class="page-head__text"><h1>الشكاوى المقدمة</h1><p class="muted" style="margin:0">{{ action_needed|length + others|length }} شكوى{% if action_needed %} · {{ action_needed|length }} تحتاج إجراءً منك{% endif %}</p></div>
   <div class="page-head__actions"><a class="btn" href="{{ url_for('beneficiary.new') }}">{{ icon("plus") }} شكوى جديدة</a></div></div>
 {% if not action_needed and not others %}
 <div class="empty"><div class="empty__icon">{{ icon("inbox") }}</div><h2>لا توجد لديك شكاوى بعد</h2>

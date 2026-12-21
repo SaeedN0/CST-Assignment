@@ -10,5 +10,5 @@
   <li class="is-future"><span class="tl-dot tl-dot--future">{{ icon("building") }}</span><span class="tl-title">تُحال لمقدم الخدمة للرد خلال 5 أيام عمل، أو يدرسها باحث مختص</span></li>
   <li class="is-future"><span class="tl-dot tl-dot--future">{{ icon("user") }}</span><span class="tl-title">تقرر أنت: هل حُلّت مشكلتك؟</span></li>
 </ol>
-<div class="btn-group"><a class="btn" href="{{ url_for('beneficiary.complaint', cid=c.id) }}">متابعة الشكوى</a><a class="btn btn--secondary" href="{{ url_for('beneficiary.dashboard') }}">العودة لشكاواي</a></div>
+<div class="btn-group"><a class="btn" href="{{ url_for('beneficiary.complaint', cid=c.id) }}">متابعة الشكوى</a><a class="btn btn--secondary" href="{{ url_for('beneficiary.dashboard') }}">العودة إلى الشكاوى المقدمة</a></div>
 {% endblock %}

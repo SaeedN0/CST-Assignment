@@ -3,104 +3,367 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نظام إدارة شكاوى المستفيدين · التسليم</title>
+<title>كل شكوى تصل إلى قرار · نظام إدارة شكاوى المستفيدين</title>
+<meta name="description" content="نظام إلكتروني لإدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات والفضاء والتقنية. مشروع تدريبي، إعداد: سعيد.">
+<meta name="theme-color" content="#0B0720">
 <style>
-@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(media/fonts/plex-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(media/fonts/plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(media/fonts/plex-arabic-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(media/fonts/plex-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(media/fonts/plex-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(media/fonts/plex-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
-:root{--violet:#5E1AD5;--blue:#0000FF;--cyan:#00D2FF;--ink:#17212B;--muted:#5A6672;--line:#DCE1E7;--bg:#FFFFFF;--soft:#F6F4FC}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(media/fonts/plex-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(media/fonts/plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(media/fonts/plex-arabic-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(media/fonts/plex-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(media/fonts/plex-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(media/fonts/plex-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+
+:root{
+  --violet:#5E1AD5;--blue:#0000FF;--cyan:#00D2FF;--peri:#7F92FF;--lav:#C9B8FF;
+  --bg:#0B0720;--bg2:#120C2E;--panel:rgba(255,255,255,.04);--line:rgba(255,255,255,.12);
+  --ink:#FFFFFF;--muted:#B5AEDB;--dim:#8A83B3;
+  --grad:linear-gradient(270deg,#5E1AD5 0%,#2A10E8 50%,#0000FF 75%,#00D2FF 100%);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plex Arabic",Tahoma,sans-serif;line-height:1.7}
-a{color:var(--violet)}
-.top{background:linear-gradient(270deg,#5E1AD5 0%,#2A10E8 55%,#0000FF 82%,#00D2FF 100%);color:#fff}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.top .wrap{padding-top:56px;padding-bottom:56px}
-.tag{font-size:15px;font-weight:500;opacity:.9;margin:0}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.25;margin:10px 0 12px;font-weight:700}
-.lead{font-size:19px;font-weight:400;max-width:760px;margin:0;color:#EFEAFF}
-.by{margin:22px 0 0;font-weight:500}
-section{padding:44px 0;border-bottom:1px solid var(--line)}
-h2{font-size:26px;margin:0 0 6px}
-.k{color:var(--violet);font-weight:500;font-size:15px;margin:0}
-.desc{color:var(--muted);margin:4px 0 20px;max-width:760px}
-.hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-right:4px solid var(--violet);padding:24px;background:var(--soft)}
-.btn{display:inline-block;background:var(--violet);color:#fff;text-decoration:none;font-weight:500;padding:12px 26px}
-.btn:hover{background:#4a12ad}
-video{width:100%;display:block;border:1px solid var(--line);background:#000}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:8px 0 18px}
-.nums div{border-top:1px solid var(--ink);padding-top:10px}
-.nums b{display:block;font-size:40px;font-weight:400;line-height:1.2}
-.nums span{color:var(--muted);font-size:15px}
-ul.docs{list-style:none;padding:0;margin:0;columns:2;column-gap:40px}
-ul.docs li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
-ul.docs li span{display:block;color:var(--muted);font-size:14px}
-pre{background:#121A23;color:#E6EDF3;padding:16px;overflow-x:auto;direction:ltr;text-align:left;font-size:14px}
-footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
-@media (max-width:700px){ul.docs{columns:1}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plex Arabic",Tahoma,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- entry screen ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1100px 700px at 18% 55%,rgba(94,26,213,.55),transparent 60%),radial-gradient(800px 600px at 85% 10%,rgba(0,0,255,.35),transparent 60%),radial-gradient(700px 500px at 10% 100%,rgba(0,210,255,.18),transparent 60%),var(--bg)}
+.grain{position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:3px 3px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.frame{position:absolute;inset:28px;border:1px solid rgba(255,255,255,.10);pointer-events:none}
+.c{position:absolute;width:26px;height:26px;border-color:var(--peri);border-style:solid;opacity:.9}
+.c.tl{top:28px;left:28px;border-width:2px 0 0 2px}.c.tr{top:28px;right:28px;border-width:2px 2px 0 0}
+.c.bl{bottom:28px;left:28px;border-width:0 0 2px 2px}.c.br{bottom:28px;right:28px;border-width:0 2px 2px 0}
+
+.orbits{position:absolute;left:-8vw;top:50%;width:min(92vh,880px);height:min(92vh,880px);transform:translateY(-50%);opacity:0;animation:fade 1.6s .2s ease-out forwards}
+.orbits svg{width:100%;height:100%;overflow:visible}
+.spin{transform-box:view-box;transform-origin:400px 400px;animation:spin linear infinite}
+.s1{animation-duration:26s}.s2{animation-duration:44s;animation-direction:reverse}.s3{animation-duration:70s}.s4{animation-duration:110s;animation-direction:reverse}
+.pulse{transform-box:view-box;transform-origin:400px 400px;animation:pulse 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.5}}
+@keyframes fade{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:flex-start}
+.copy{max-width:640px;padding:96px 0 120px}
+.rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.tag{display:inline-flex;gap:10px;align-items:center;font-size:14px;font-weight:500;color:var(--lav);border:1px solid rgba(201,184,255,.3);padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.04)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);display:inline-block}
+h1{font-size:clamp(46px,7.4vw,96px);line-height:1.12;margin:22px 0 0;font-weight:700;letter-spacing:-.5px}
+h1 .g{background:linear-gradient(270deg,#C9B8FF 0%,#7F92FF 45%,#00D2FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);margin:22px 0 0;max-width:560px}
+.by{margin:18px 0 0;font-size:15px;color:var(--dim)}.by b{color:#fff;font-weight:500}
+
+/* journey line */
+.journey{margin:40px 0 0;position:relative;max-width:600px}
+.journey svg{width:100%;height:56px;display:block;overflow:visible}
+.jl{stroke:url(#jg);stroke-width:2;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.6s 1.2s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.jn{opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.jn circle{transform-box:fill-box;transform-origin:center}
+.jlabels{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:4px}
+.jlabels span{opacity:0;animation:fade .6s forwards}
+.jlabels span:last-child{color:#fff;font-weight:700}
+
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:16px;padding:14px 26px;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn.primary{background:#fff;color:#2A0E78;box-shadow:0 10px 40px rgba(94,26,213,.45)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(0,210,255,.35)}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:18px;height:18px}
+
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:0;margin-top:48px;max-width:620px}
+.stats div{padding:0 22px;border-left:1px solid var(--line)}.stats div:first-child{padding-right:0}.stats div:last-child{border-left:0}
+.stats b{display:block;font-size:30px;font-weight:700;line-height:1.2}
+.stats span{font-size:13px;color:var(--dim);line-height:1.5;display:block;margin-top:4px}
+
+.scroll{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);z-index:3;color:var(--dim);font-size:12px;text-align:center;text-decoration:none;opacity:0;animation:fade 1s 3.4s forwards}
+.scroll span{display:block;width:22px;height:36px;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;margin:8px auto 0;position:relative}
+.scroll span::after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* ---------- sticky bar ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,7,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.bar nav{display:flex;gap:22px;font-size:14px}
+.bar nav a{text-decoration:none;color:var(--muted)}.bar nav a:hover{color:#fff}
+
+/* ---------- sections ---------- */
+section.s{padding:120px 0;position:relative}
+section.s+section.s{border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--peri);margin:0}
+.eyebrow em{font-style:normal;color:var(--dim);font-size:13px}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:12px 0 0;font-weight:700}
+.sub{color:var(--muted);font-size:18px;max-width:720px;margin:16px 0 0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* feature card: interactive page */
+.feature{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(127,146,255,.15);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);display:block}
+.shot:hover{transform:perspective(1400px) rotateY(0) rotateX(0) translateY(-4px)}
+.shot img{display:block;width:100%;height:auto}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,255,255,.12),transparent 40%)}
+.points{list-style:none;padding:0;margin:26px 0 0}
+.points li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px;color:var(--muted)}
+.points li b{color:#fff;font-weight:500;min-width:28px;font-size:14px;color:var(--peri)}
+
+/* video */
+.player{display:grid;grid-template-columns:1fr 300px;gap:32px;margin-top:48px;align-items:start}
+.vbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vbox video{display:block;width:100%;height:auto}
+.chapters{list-style:none;margin:0;padding:0;counter-reset:ch}
+.chapters li{counter-increment:ch}
+.chapters button{all:unset;cursor:pointer;display:flex;gap:14px;width:100%;padding:14px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1.5;transition:color .2s}
+.chapters button:hover,.chapters button.on{color:#fff}
+.chapters button::before{content:counter(ch);font-size:13px;color:var(--peri);min-width:18px;padding-top:2px}
+.chapters time{margin-inline-start:auto;color:var(--dim);font-size:13px}
+
+/* simulation */
+.sim{display:grid;grid-template-columns:1fr 340px;gap:48px;margin-top:48px;align-items:center}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:rgba(255,255,255,.08)}
+.chart .l1{fill:none;stroke:#7A7398;stroke-width:3;stroke-dasharray:2000;stroke-dashoffset:2000}
+.chart .l2{fill:none;stroke:url(#cg);stroke-width:4;stroke-dasharray:2000;stroke-dashoffset:2000}
+.chart.in .l1{transition:stroke-dashoffset 2.4s ease-out;stroke-dashoffset:0}
+.chart.in .l2{transition:stroke-dashoffset 2.4s .5s ease-out;stroke-dashoffset:0}
+.chart .lab{font-size:30px;fill:var(--muted);font-family:"Plex Arabic",sans-serif}
+.axis{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-top:8px}
+.kpis div{padding:20px 0;border-top:1px solid var(--line)}
+.kpis b{display:block;font-size:44px;font-weight:700;line-height:1.1}
+.kpis b.g{background:linear-gradient(270deg,#C9B8FF,#00D2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpis span{color:var(--muted);font-size:15px}
+
+/* docs */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:48px}
+@media (min-width:1100px){.docs{grid-template-columns:repeat(5,1fr)}}
+.doc{display:block;text-decoration:none;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .3s,border-color .3s,background .3s;position:relative;overflow:hidden}
+.doc:hover{transform:translateY(-4px);border-color:rgba(127,146,255,.55);background:rgba(127,146,255,.07)}
+.doc small{color:var(--peri);font-size:13px;font-weight:500}
+.doc strong{display:block;font-size:18px;font-weight:700;margin-top:6px}
+.doc span{display:block;color:var(--dim);font-size:14px;margin-top:6px;line-height:1.6}
+.doc::after{content:"←";position:absolute;left:20px;top:20px;color:var(--dim);transition:transform .3s,color .3s}
+.doc:hover::after{transform:translateX(-4px);color:#fff}
+
+/* code */
+pre{background:#05030F;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-x:auto;direction:ltr;text-align:left;font-size:14px;line-height:1.9;color:#D9D4F5;margin:36px 0 0}
+pre .p{color:var(--peri)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media (max-width:900px){
+  .orbits{left:auto;right:-40vw;opacity:.45!important;width:120vw;height:120vw;top:42%}
+  .feature,.player,.sim{grid-template-columns:1fr}
+  .shot{transform:none}
+  .bar nav{display:none}
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:22px}
+  .stats div{border-left:0!important;padding:0!important}
+  section.s{padding:84px 0}
+  .frame,.c{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rise,.jn,.jlabels span,.orbits,.scroll{opacity:1!important}
+  .jl{stroke-dashoffset:0!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<p class="tag">نموذج تدريبي بألوان هوية الهيئة دون شعارها</p>
-<h1>نظام إدارة شكاوى المستفيدين</h1>
-<p class="lead">نظام إلكتروني لإدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات والفضاء والتقنية: لكل شكوى مسؤول ومهلة في كل مرحلة، حتى تصل إلى قرار.</p>
-<p class="by">إعداد: سعيد</p>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#7F92FF" stroke-width="1.6"/><circle cx="20.8" cy="5.2" r="3.2" fill="#00D2FF"/></svg>كل شكوى تصل إلى قرار</a>
+  <nav aria-label="أقسام الصفحة"><a href="#vision">العرض التفاعلي</a><a href="#video">النظام وهو يعمل</a><a href="#sim">المحاكاة</a><a href="#docs">الوثائق</a><a href="#code">الكود</a></nav>
 </div></header>
 
-<main class="wrap">
-<section>
-<p class="k">ابدأ من هنا</p>
-<div class="hero">
-<div><h2>العرض التفاعلي للمشروع</h2><p class="desc" style="margin-bottom:0">الصورة الكاملة في صفحة واحدة: الأطراف، ومسار الشكوى خطوة بخطوة، والتكامل مع مقدمي الخدمات، وما بُني فعلاً وما هو رؤية.</p></div>
-<a class="btn" href="ecosystem-vision.html">افتح العرض التفاعلي</a>
-</div>
+<section class="hero" id="top">
+  <div class="grain"></div>
+  <div class="orbits" aria-hidden="true">
+    <svg viewBox="0 0 800 800">
+      <defs>
+        <linearGradient id="og" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".5" stop-color="#5E1AD5"/><stop offset="1" stop-color="#00D2FF"/></linearGradient>
+        <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#7F92FF"/><stop offset="1" stop-color="#5E1AD5" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="400" cy="400" r="90" fill="url(#core)" class="pulse" opacity=".9"/>
+      <g class="spin s1"><circle cx="400" cy="400" r="150" fill="none" stroke="url(#og)" stroke-width="1.6" opacity=".95"/><circle cx="550" cy="400" r="7" fill="#00D2FF"/><circle cx="550" cy="400" r="16" fill="#00D2FF" opacity=".2"/></g>
+      <g class="spin s2"><circle cx="400" cy="400" r="225" fill="none" stroke="url(#og)" stroke-width="1.4" opacity=".7"/><circle cx="400" cy="175" r="6" fill="#fff"/><circle cx="225" cy="540" r="4" fill="#C9B8FF"/></g>
+      <g class="spin s3"><circle cx="400" cy="400" r="310" fill="none" stroke="url(#og)" stroke-width="1.2" opacity=".45" stroke-dasharray="3 10"/><circle cx="90" cy="400" r="5" fill="#7F92FF"/></g>
+      <g class="spin s4"><circle cx="400" cy="400" r="395" fill="none" stroke="#fff" stroke-width="1" opacity=".12"/><circle cx="679" cy="679" r="4" fill="#00D2FF" opacity=".8"/></g>
+    </svg>
+  </div>
+  <div class="frame" aria-hidden="true"></div><div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+
+  <div class="wrap"><div class="copy">
+    <span class="tag rise" style="animation-delay:.25s"><i></i>نظام إدارة شكاوى المستفيدين · نموذج تدريبي</span>
+    <h1 class="rise" style="animation-delay:.45s">كل شكوى<br><span class="g">تصل إلى قرار</span></h1>
+    <p class="lead rise" style="animation-delay:.7s">نظام إلكتروني لإدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات والفضاء والتقنية: لكل شكوى مسؤول ومهلة في كل مرحلة، من تقديمها حتى القرار.</p>
+
+    <div class="journey" aria-label="مسار الشكوى: تقديم، ثم تحقق، ثم إحالة، ثم دراسة، ثم قرار">
+      <svg viewBox="0 0 600 56" aria-hidden="true">
+        <defs><linearGradient id="jg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".6" stop-color="#7F92FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient></defs>
+        <line x1="592" y1="28" x2="8" y2="28" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+        <path class="jl" d="M592 28 H8"/>
+        <g class="jn" style="animation-delay:1.25s"><circle cx="592" cy="28" r="7" fill="#C9B8FF"/></g>
+        <g class="jn" style="animation-delay:1.8s"><circle cx="446" cy="28" r="7" fill="#A9A6FF"/></g>
+        <g class="jn" style="animation-delay:2.3s"><circle cx="300" cy="28" r="7" fill="#7F92FF"/></g>
+        <g class="jn" style="animation-delay:2.8s"><circle cx="154" cy="28" r="7" fill="#40B4FF"/></g>
+        <g class="jn" style="animation-delay:3.3s"><circle cx="8" cy="28" r="18" fill="#00D2FF" opacity=".25"/><circle cx="8" cy="28" r="9" fill="#00D2FF"/></g>
+      </svg>
+      <div class="jlabels"><span style="animation-delay:1.3s">تقديم</span><span style="animation-delay:1.85s">تحقق</span><span style="animation-delay:2.35s">إحالة</span><span style="animation-delay:2.85s">دراسة</span><span style="animation-delay:3.35s">قرار</span></div>
+    </div>
+
+    <div class="cta rise" style="animation-delay:1s">
+      <a class="btn primary" href="ecosystem-vision.html">افتح العرض التفاعلي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      <a class="btn ghost" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد النظام في دقيقة ونصف</a>
+    </div>
+
+    <div class="stats rise" style="animation-delay:1.2s">
+      <div><b data-count="3785" data-fmt="1">0</b><span>شكوى في محاكاة الإطلاق دون خطأ</span></div>
+      <div><b data-count="316">0</b><span>اختباراً آلياً ناجحاً</span></div>
+      <div><b data-count="51" data-suffix="%">0</b><span>حُلّت عند الشركة دون باحث</span></div>
+      <div><b data-count="0">0</b><span>رقم هوية يصل مقدم الخدمة</span></div>
+    </div>
+    <p class="by rise" style="animation-delay:1.4s">إعداد: <b>سعيد</b> · بألوان هوية الهيئة دون شعارها</p>
+  </div></div>
+
+  <a class="scroll" href="#vision" aria-label="انتقل إلى المحتوى">مرّر للأسفل<span></span></a>
 </section>
 
-<section>
-<p class="k">النظام وهو يعمل · دقيقة ونصف</p>
-<h2>قصة شكوى أحمد على النظام الفعلي</h2>
-<p class="desc">أحمد يقدّم شكوى على باقة فُعّلت دون طلبه، ثم نتابعها عند موظف الفرز، ومقدم الخدمة (وبياناته الشخصية محجوبة)، ثم صفحة أحمد، ولوحة مؤشرات القيادة.</p>
-<video controls preload="metadata" src="media/story.mp4"></video>
-</section>
+<main>
+<section class="s" id="vision"><div class="wrap">
+  <p class="eyebrow reveal">01 <em>ابدأ من هنا</em></p>
+  <div class="feature">
+    <div class="reveal">
+      <h2>العرض التفاعلي للمشروع</h2>
+      <p class="sub">الصورة الكاملة في صفحة واحدة تتنقل فيها: من المشكلة إلى الحل، ومسار الشكوى خطوة بخطوة، وما بُني فعلاً وما هو رؤية للمستقبل.</p>
+      <ul class="points">
+        <li><b>16</b>حالة للشكوى، ولكل حالة مفتوحة مسؤول واحد ومهلة</li>
+        <li><b>11</b>دوراً بصلاحيات يُتحقق منها في الخادم</li>
+        <li><b>48</b>شاشة في النموذج الأولي، ونظام مبني يعمل</li>
+      </ul>
+      <div class="cta" style="margin-top:30px"><a class="btn primary" href="ecosystem-vision.html">افتح العرض التفاعلي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+    </div>
+    <a class="shot reveal" href="ecosystem-vision.html" aria-label="افتح العرض التفاعلي"><img src="media/vision.jpg" width="1200" height="750" alt="الشاشة الأولى من العرض التفاعلي: نظام شكاوى المستفيدين من التقديم إلى القرار، مع حلقة مسار الشكوى" loading="lazy"></a>
+  </div>
+</div></section>
 
-<section>
-<p class="k">محاكاة الإطلاق</p>
-<h2>شُغّل النظام الفعلي 35 يوماً بحجم 150 شكوى في يوم العمل</h2>
-<p class="desc">قبل الإطلاق، شُغّل كود النظام نفسه على حجم السوق السعودي المقدّر، لمعرفة أين ستتأخر الشكاوى وكم يحتاج من موظفين.</p>
-<div class="nums">
-<div><b>3,785</b><span>شكوى مرت بالنظام دون خطأ، ودون شكوى عالقة</span></div>
-<div><b>51%</b><span>من الشكاوى المغلقة حلّتها الشركة عند الإحالة، دون حاجة لباحث</span></div>
-<div><b>59% ← 100%</b><span>الإسناد لباحث في موعده، بعد تعديل عدد رؤساء الفرق</span></div>
-</div>
-<a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/11-launch-simulation.md">تقرير المحاكاة كاملاً</a>
-</section>
+<section class="s" id="video"><div class="wrap">
+  <p class="eyebrow reveal">02 <em>النظام وهو يعمل</em></p>
+  <h2 class="reveal">قصة شكوى أحمد، على النظام الفعلي</h2>
+  <p class="sub reveal">أحمد فُعّلت على خطه باقة لم يطلبها، فصارت فاتورته 500 ريال بدل 150. نتابع شكواه من التقديم حتى الدراسة، من أعين كل طرف.</p>
+  <div class="player">
+    <div class="vbox reveal"><video id="vid" controls preload="metadata" poster="media/poster.jpg" src="media/story.mp4"></video></div>
+    <ol class="chapters reveal" aria-label="فصول الفيديو">
+      <li><button data-t="6">أحمد يقدّم شكواه، والنظام يتحقق من بلاغه<time class="ltr">0:06</time></button></li>
+      <li><button data-t="19">موظف الفرز واقتراح التصنيف الآلي<time class="ltr">0:19</time></button></li>
+      <li><button data-t="34">مدى ترى المشكلة دون هوية أحمد<time class="ltr">0:34</time></button></li>
+      <li><button data-t="47">أحمد يتابع شكواه بمواعيدها<time class="ltr">0:47</time></button></li>
+      <li><button data-t="62">لوحة القيادة ترصد الأنماط المتكررة<time class="ltr">1:02</time></button></li>
+    </ol>
+  </div>
+</div></section>
 
-<section>
-<p class="k">الوثائق</p>
-<h2>من المتطلبات إلى الاختبار</h2>
-<p class="desc">كل وثيقة تذكر سبب كل قرار، وكل رقم في العرض مصدره هنا.</p>
-<ul class="docs">
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/01-SRS.md">المتطلبات (SRS)</a><span>83 متطلباً، والفجوات والافتراضات بقرارها وسببها</span></li>
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/02-use-cases.md">حالات الاستخدام</a><span>الأطراف وما يفعله كل طرف</span></li>
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/context/benchmark.md">المقارنة المعيارية</a><span>جهات تنظيمية ومعيار ISO 10002</span></li>
-<li><a href="04-wireframes/index.html">النموذج الأولي للواجهات</a><span>الشاشات قبل البرمجة</span></li>
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/05-design.md">التصميم والصلاحيات</a><span>الهيكلية، ومن يحق له كل إجراء</span></li>
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/06-database.md">قاعدة البيانات</a><span>الجداول والعلاقات وقاموس البيانات</span></li>
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/09-system-review.md">مراجعة النظام قبل البرمجة</a><span>فحص المسار ومحاكاته على 7,500 شكوى</span></li>
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/07-testing.md">الاختبار</a><span>316 اختباراً ناجحاً، و42 عيباً صُحح</span></li>
-<li><a href="08-user-manual.pdf">دليل المستخدم (PDF)</a><span>كل شاشة لكل دور</span></li>
-<li><a href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/10-final-review.md">المراجعة النهائية</a><span>الحدود المعروفة وسببها</span></li>
-</ul>
-</section>
+<section class="s" id="sim"><div class="wrap">
+  <p class="eyebrow reveal">03 <em>محاكاة الإطلاق</em></p>
+  <h2 class="reveal">جُرّب قبل أن يُطلق: 35 يوماً بحجم السوق</h2>
+  <p class="sub reveal">شُغّل كود النظام نفسه بـ 150 شكوى في يوم العمل. فكشفت المحاكاة أين ستتأخر الشكاوى قبل الإطلاق: كل شكوى تمر برئيس الفريق مرتين، فتراكمت عنده.</p>
+  <div class="sim">
+    <div class="chart reveal" id="chart">
+      <svg viewBox="0 -40 1300 500" role="img" aria-label="خلال 35 يوماً: برئيس واحد لكل فريق تراكمت 958 شكوى تنتظر، وبرئيس لكل 12 باحثاً بقيت 152">
+        <defs><linearGradient id="cg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient></defs>
+        <line class="grid" x1="0" y1="440" x2="1300" y2="440"/><line class="grid" x1="0" y1="220" x2="1300" y2="220" stroke-dasharray="4 8"/>
+        <polyline class="l1" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,430.3 994.1,425.4 955.9,422.4 917.6,412.8 879.4,400.0 841.2,374.4 802.9,366.0 764.7,369.6 726.5,362.6 688.2,349.4 650.0,331.8 611.8,301.0 573.5,279.8 535.3,269.2 497.1,264.0 458.8,240.2 420.6,218.2 382.4,191.0 344.1,156.2 305.9,133.4 267.6,125.8 229.4,114.8 191.2,108.2 152.9,85.4 114.7,64.6 76.5,46.6 38.2,26.0 0.0,18.4"/>
+        <polyline class="l2" points="1300.0,440.0 1261.8,440.0 1223.5,440.0 1185.3,440.0 1147.1,439.6 1108.8,433.8 1070.6,427.2 1032.4,438.6 994.1,429.8 955.9,433.4 917.6,428.6 879.4,424.6 841.2,399.0 802.9,390.8 764.7,428.2 726.5,413.6 688.2,415.4 650.0,410.0 611.8,400.8 573.5,379.8 535.3,370.0 497.1,412.2 458.8,401.2 420.6,405.6 382.4,403.4 344.1,400.0 305.9,378.4 267.6,368.8 229.4,399.0 191.2,400.8 152.9,401.2 114.7,400.4 76.5,399.0 38.2,379.2 0.0,373.2"/>
+        <text class="lab" x="30" y="-8" text-anchor="start" direction="rtl">رئيس واحد لكل فريق: 958 شكوى تنتظر</text>
+        <text class="lab" x="30" y="345" text-anchor="start" direction="rtl" style="fill:#7FD9FF">رئيس لكل 12 باحثاً: 152</text>
+      </svg>
+      <div class="axis"><span>اليوم 1</span><span>اليوم 35</span></div>
+    </div>
+    <div class="kpis reveal">
+      <div><b class="g">59% ← 100%</b><span>من الشكاوى أُسندت لباحث في موعدها، بعد تعديل عدد رؤساء الفرق</span></div>
+      <div><b>3,785</b><span>شكوى مرّت بالنظام دون خطأ ودون شكوى عالقة</span></div>
+      <div><b>51%</b><span>من الشكاوى المغلقة حلّتها الشركة عند الإحالة، دون حاجة لباحث</span></div>
+    </div>
+  </div>
+  <div class="links reveal"><a class="btn ghost" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/11-launch-simulation.md">تقرير المحاكاة كاملاً</a></div>
+</div></section>
 
-<section>
-<p class="k">الكود</p>
-<h2>تشغيل النظام محلياً</h2>
-<p class="desc">Python وFlask وSQLite. الحسابات التجريبية في صفحة <code>/demo</code>، وكلمة المرور <code>Demo@1234</code>.</p>
-<pre>git clone https://github.com/SaeedN0/CST-Assignment.git && cd CST-Assignment
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-FLASK_APP=app .venv/bin/flask init-db --force && .venv/bin/flask seed && .venv/bin/flask run</pre>
-<a href="https://github.com/SaeedN0/CST-Assignment">المستودع على GitHub</a>
-</section>
+<section class="s" id="docs"><div class="wrap">
+  <p class="eyebrow reveal">04 <em>الوثائق</em></p>
+  <h2 class="reveal">من المتطلبات إلى الاختبار، وكل قرار بسببه</h2>
+  <div class="docs">
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/01-SRS.md"><small>01</small><strong>المتطلبات (SRS)</strong><span>83 متطلباً، والفجوات والافتراضات بقرارها وسببها</span></a>
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/02-use-cases.md"><small>02</small><strong>حالات الاستخدام</strong><span>الأطراف وما يفعله كل طرف</span></a>
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/context/benchmark.md"><small>03</small><strong>المقارنة المعيارية</strong><span>جهات تنظيمية ومعيار ISO 10002</span></a>
+    <a class="doc reveal" href="04-wireframes/index.html"><small>04</small><strong>النموذج الأولي للواجهات</strong><span>48 شاشة قبل البرمجة، وقصة أحمد خطوة بخطوة</span></a>
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/05-design.md"><small>05</small><strong>التصميم والصلاحيات</strong><span>الهيكلية، ومن يحق له كل إجراء</span></a>
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/06-database.md"><small>06</small><strong>قاعدة البيانات</strong><span>الجداول والعلاقات وقاموس البيانات</span></a>
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/09-system-review.md"><small>07</small><strong>مراجعة النظام قبل البرمجة</strong><span>فحص المسار ومحاكاته على 7,500 شكوى</span></a>
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/07-testing.md"><small>08</small><strong>الاختبار</strong><span>316 اختباراً ناجحاً، و42 عيباً صُحح</span></a>
+    <a class="doc reveal" href="08-user-manual.pdf"><small>09</small><strong>دليل المستخدم (PDF)</strong><span>كل شاشة لكل دور، بلقطات من النظام</span></a>
+    <a class="doc reveal" href="https://github.com/SaeedN0/CST-Assignment/blob/main/docs/10-final-review.md"><small>10</small><strong>المراجعة النهائية</strong><span>الحدود المعروفة وسببها</span></a>
+  </div>
+</div></section>
+
+<section class="s" id="code"><div class="wrap">
+  <p class="eyebrow reveal">05 <em>الكود</em></p>
+  <h2 class="reveal">شغّله بنفسك في ثلاثة أوامر</h2>
+  <p class="sub reveal">Python وFlask وSQLite. الحسابات التجريبية في صفحة <span class="ltr">/demo</span>، وكلمة المرور <span class="ltr">Demo@1234</span>.</p>
+  <pre class="reveal"><span class="p">$</span> git clone https://github.com/SaeedN0/CST-Assignment.git && cd CST-Assignment
+<span class="p">$</span> python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+<span class="p">$</span> FLASK_APP=app .venv/bin/flask init-db --force && .venv/bin/flask seed && .venv/bin/flask run</pre>
+  <div class="links reveal"><a class="btn ghost" href="https://github.com/SaeedN0/CST-Assignment">المستودع على GitHub</a></div>
+</div></section>
 </main>
-<footer class="wrap">مشروع تدريبي، وليس خدمة رسمية. أسماء مقدمي الخدمات والأشخاص خيالية، والخدمات الخارجية (نفاذ والرسائل) محاكاة.</footer>
+
+<footer><div class="wrap"><span>مشروع تدريبي، وليس خدمة رسمية. أسماء مقدمي الخدمات والأشخاص خيالية، ونفاذ والرسائل محاكاة.</span><span>إعداد: سعيد</span></div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // count-up
+  function fmt(n, comma){ return comma ? n.toLocaleString('en-US') : String(n); }
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var end = +el.dataset.count, suf = el.dataset.suffix || '', comma = el.dataset.fmt;
+    if (reduce || end === 0){ el.textContent = fmt(end, comma) + suf; return; }
+    var t0 = null, dur = 1800, delay = 1300;
+    function step(ts){ if(!t0) t0 = ts; var p = Math.min(1,(ts-t0)/dur); var e = 1-Math.pow(1-p,3);
+      el.textContent = fmt(Math.round(end*e), comma) + suf; if(p<1) requestAnimationFrame(step); }
+    setTimeout(function(){ requestAnimationFrame(step); }, delay);
+  });
+  // reveal on scroll
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.15}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el,i){
+    el.style.transitionDelay = (el.parentElement.classList.contains('docs') ? (i%3)*90 : 0) + 'ms';
+    if (io) io.observe(el); else el.classList.add('in');
+  });
+  // sticky bar after the entry screen
+  var bar = document.getElementById('bar'), hero = document.getElementById('top');
+  function onScroll(){ bar.classList.toggle('on', window.scrollY > hero.offsetHeight - 80); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // video chapters
+  var v = document.getElementById('vid');
+  document.querySelectorAll('.chapters button').forEach(function(b){
+    b.addEventListener('click', function(){ v.currentTime = +b.dataset.t; v.play(); });
+  });
+  v.addEventListener('timeupdate', function(){
+    var bs = document.querySelectorAll('.chapters button'), cur = null;
+    bs.forEach(function(b){ if (v.currentTime >= +b.dataset.t) cur = b; b.classList.remove('on'); });
+    if (cur) cur.classList.add('on');
+  });
+})();
+</script>
 </body>
 </html>

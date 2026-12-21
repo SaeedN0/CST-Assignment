@@ -36,7 +36,7 @@ def requires_role(*roles):
 def nav_for(role: str) -> list[dict]:
     ep = request.endpoint or ""
     items = {
-        "beneficiary": [("beneficiary.dashboard", "شكاواي", "home"), ("beneficiary.new", "شكوى جديدة", "plus"),
+        "beneficiary": [("beneficiary.dashboard", "الشكاوى المقدمة", "home"), ("beneficiary.new", "شكوى جديدة", "plus"),
                         ("auth.notifications", "الإشعارات", "bell")],
         "provider": [("provider.inbox", "الصندوق", "inbox"), ("provider.api_help", "الربط التقني (API)", "link")],
         "exec": [("staff.dashboard", "لوحة المؤشرات", "chart")],
@@ -45,7 +45,7 @@ def nav_for(role: str) -> list[dict]:
         "manager": [("staff.escalations", "المتصاعدة", "alert"), ("staff.worklist", "شكاوى الإدارة", "list"),
                     ("staff.dashboard", "لوحة المؤشرات", "chart")],
         "lead": [("staff.worklist", "شكاوى الفريق", "users"), ("staff.dashboard", "مؤشرات", "chart")],
-    }.get(role, [("staff.worklist", {"triage": "الوارد للفرز", "researcher": "شكاواي المسندة", "dept": "طلبات الإيضاح",
+    }.get(role, [("staff.worklist", {"triage": "الوارد للفرز", "researcher": "الشكاوى المسندة إليّ", "dept": "طلبات الإيضاح",
                                      "committee": "الشكاوى المرفوعة", "delegate": "القرارات المفوّضة"}.get(role, "القائمة"), "inbox")])
     out = []
     for endpoint, label, ic in items:

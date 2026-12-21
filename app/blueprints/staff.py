@@ -67,7 +67,7 @@ def worklist():
     if show == "mine":
         items = [x for x in items if x["acts"]]
     items.sort(key=lambda x: (not x["acts"], x["due"]))          # what needs me first, then nearest deadline
-    title = {"triage": "الوارد للفرز", "lead": "شكاوى الفريق", "researcher": "شكاواي المسندة", "dept": "طلبات الإيضاح الواردة",
+    title = {"triage": "الوارد للفرز", "lead": "شكاوى الفريق", "researcher": "الشكاوى المسندة إليّ", "dept": "طلبات الإيضاح الواردة",
              "committee": "الشكاوى المرفوعة للجنة", "delegate": "القرارات المفوّضة", "manager": "شكاوى الإدارة"}[role]
     sessions = []
     if role == "committee":

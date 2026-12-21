@@ -58,14 +58,14 @@
  {
   "file": "b-05-dashboard-empty.html",
   "id": "B-05",
-  "title": "شكاواي (حالة فارغة)",
+  "title": "الشكاوى المقدمة (حالة فارغة)",
   "role": "beneficiary",
   "mobile": true
  },
  {
   "file": "b-06-dashboard.html",
   "id": "B-06",
-  "title": "شكاواي (مطلوب منك إجراء)",
+  "title": "الشكاوى المقدمة (مطلوب منك إجراء)",
   "role": "beneficiary",
   "mobile": true
  },

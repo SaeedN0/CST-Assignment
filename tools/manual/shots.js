@@ -97,7 +97,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
     await p.fill('input[name=national_id]', '1087654321'); await submit(p, 'form');
     await shot(p, '04-nafath', 'نفاذ: رقم التحقق');
     await submit(p, 'form');
-    await shot(p, '05-beneficiary-home', 'شكاواي', true);
+    await shot(p, '05-beneficiary-home', 'الشكاوى المقدمة', true);
     await visit(p, '/b/new', '06-new-provider', 'الخطوة 1: مقدم الخدمة');
     await p.locator('label.choice-card', { hasText: 'مدى' }).first().click(); await submit(p, 'main form');   // A-60: one question
     newCid = (p.url().match(/\/c\/(\d+)/) || [])[1];
@@ -155,7 +155,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
   // ---------------- 5. researcher, department, committee, delegate, manager, exec, admin, provider screens
   const first = (q) => (sql(q)[0] || [])[0];
   const pages = [
-    ['سارة القحطاني', 'researcher', '/staff/', '16-researcher-list', 'شكاواي المسندة'],
+    ['سارة القحطاني', 'researcher', '/staff/', '16-researcher-list', 'الشكاوى المسندة إليّ'],
     ['سارة القحطاني', 'researcher', `/staff/c/${first("SELECT id FROM complaints WHERE state='in_study' AND researcher_id=(SELECT id FROM users WHERE full_name='سارة القحطاني') LIMIT 1")}`, '17-researcher-study', 'الدراسة وطلب الإفادة', true],
     ['سارة القحطاني', 'researcher', `/staff/c/${first("SELECT id FROM complaints WHERE state='awaiting_info' LIMIT 1")}`, '18-researcher-requests', 'طلبات متوازية', true],
     ['عمر الحربي', 'dept', '/staff/', '19-dept-list', 'طلبات الإيضاح'],
@@ -203,7 +203,7 @@ function flow(name, ok, detail = '') { report.flows.push({ name, ok, detail }); 
     const closed = first("SELECT c.id FROM complaints c JOIN decisions d ON d.complaint_id=c.id WHERE c.state='closed' LIMIT 1");
     const owner = first(`SELECT u.full_name FROM complaints c JOIN users u ON u.id=c.beneficiary_id WHERE c.id=${closed}`);
     const m = await session(owner, null, 390);
-    await visit(m, '/b/', '36-mobile-home', 'الجوال: شكاواي', true);
+    await visit(m, '/b/', '36-mobile-home', 'الجوال: الشكاوى المقدمة', true);
     await visit(m, `/b/c/${closed}`, '37-mobile-decision', 'الجوال: القرار والاستبيان', true);
     await m.context().close();
   }

@@ -99,7 +99,7 @@ ROLES = {
 
 # (key, label, href, icon, count, alert)
 NAV = {
-    "beneficiary": [("dashboard", "شكاواي", "b-06-dashboard.html", "home", None, False),
+    "beneficiary": [("dashboard", "الشكاوى المقدمة", "b-06-dashboard.html", "home", None, False),
                     ("new", "شكوى جديدة", "b-07-start.html", "plus", None, False),
                     ("notifications", "الإشعارات", "n-01-notifications.html", "bell", None, False)],
     "triage": [("inbox", "الوارد للفرز", "t-01-inbox.html", "inbox", "14", True),
@@ -108,7 +108,7 @@ NAV = {
              ("approve", "بانتظار الاعتماد", "l-02-approve.html", "check", "2", False),
              ("team", "شكاوى الفريق", "l-01-assign.html", "list", "38", False),
              ("dashboard", "مؤشرات الفريق", "m-01-dashboard.html", "chart", None, False)],
-    "researcher": [("cases", "شكاواي المسندة", "r-01-cases.html", "list", "9", False)],
+    "researcher": [("cases", "الشكاوى المسندة إليّ", "r-01-cases.html", "list", "9", False)],
     "provider": [("inbox", "الصندوق", "p-01-inbox.html", "inbox", "6", True),
                  ("referrals", "الإحالات", "p-01-inbox.html", "send", "3", False),
                  ("requests", "طلبات الإفادة", "p-01-inbox.html", "message", "2", False),

@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% from "_icons.html" import icon %}
 {% block title %}شكوى جديدة{% endblock %}{% block width %}narrow{% endblock %}
 {% block public %}
-<a class="back-link" href="{{ url_for('beneficiary.dashboard') }}">{{ icon("arrow-right") }} شكاواي</a>
+<a class="back-link" href="{{ url_for('beneficiary.dashboard') }}">{{ icon("arrow-right") }} الشكاوى المقدمة</a>
 {% set c = None %}{% include "beneficiary/_steps.html" %}
 {# One question on this page: which company. The sector follows from the company (round 3, A-60). #}
 <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
